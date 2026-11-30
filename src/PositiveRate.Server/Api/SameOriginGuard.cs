@@ -21,6 +21,10 @@ public static class SameOriginGuard
             return;
         }
 
+        // Another site could also show the school's own page inside its page and have a click land on a button here.
+        // The school's pages are shown by the school alone.
+        context.Response.Headers.XFrameOptions = "SAMEORIGIN";
+        context.Response.Headers.ContentSecurityPolicy = "frame-ancestors 'self'";
         await next(context);
     });
 

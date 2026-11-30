@@ -8,6 +8,9 @@ namespace PositiveRate.Recording;
 /// <summary>One gzip-compressed file per flight: a header line, then one JSON sample per line.</summary>
 public sealed class DiskTelemetryStore(string dataDir) : ITelemetryStore
 {
+    /// <summary>An hour of flight is some tens of megabytes compressed. Nothing a student flew comes near this.</summary>
+    public const long MaxKeptBytes = 1024L * 1024 * 1024;
+
     private static readonly byte[] SimTimeProperty = "simTimeS"u8.ToArray();
 
     private readonly string _dir = Path.Combine(dataDir, "telemetry");
@@ -60,7 +63,26 @@ public sealed class DiskTelemetryStore(string dataDir) : ITelemetryStore
         Directory.CreateDirectory(_dir);
         // Written aside first, so a copy cut short never stands for the flight.
         var partial = PathFor(flightId) + ".partial";
-        using (var file = new FileStream(partial, FileMode.Create, FileAccess.Write)) kept.CopyTo(file);
+        var whole = false;
+        try
+        {
+            using var file = new FileStream(partial, FileMode.Create, FileAccess.Write);
+            var buffer = new byte[81920];
+            int read;
+            while ((read = kept.Read(buffer)) > 0)
+            {
+                // Counted while writing: a backup's entry can unpack to far more than it weighs.
+                if (file.Length + read > MaxKeptBytes) throw new InvalidDataException("A flight's telemetry is larger than a recording can be.");
+                file.Write(buffer, 0, read);
+            }
+
+            whole = true;
+        }
+        finally
+        {
+            if (!whole) File.Delete(partial);
+        }
+
         File.Move(partial, PathFor(flightId));
     }
 

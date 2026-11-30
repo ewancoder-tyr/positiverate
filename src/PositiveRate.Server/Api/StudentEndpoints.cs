@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Configuration;
 
 namespace PositiveRate.Server;
 
@@ -24,7 +25,10 @@ public static class StudentEndpoints
             return Results.NoContent();
         });
 
-        api.MapGet("/devices", (HttpContext context) =>
-            new DevicesResponse(NetworkHosts.Addresses().Select(address => $"{context.Request.Scheme}://{address}:{context.Connection.LocalPort}").ToList()));
+        api.MapGet("/devices", (HttpContext context, IConfiguration config) =>
+        {
+            var open = NetworkHosts.OpenToNetwork(config["Urls"]);
+            return new DevicesResponse(open, open ? [.. NetworkHosts.Addresses().Select(address => $"{context.Request.Scheme}://{address}:{context.Connection.LocalPort}")] : []);
+        });
     }
 }

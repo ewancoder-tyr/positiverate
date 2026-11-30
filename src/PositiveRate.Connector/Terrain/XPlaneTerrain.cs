@@ -15,6 +15,9 @@ public interface ITerrainSource
 /// </summary>
 public sealed class XPlaneTerrain(Func<string?> xPlaneFolder) : ITerrainSource
 {
+    /// <summary>X-Plane's largest squares unpack to some tens of megabytes. A file far beyond that is no scenery, and is not worth the memory.</summary>
+    internal const long MaxDsfBytes = 1024L * 1024 * 1024;
+
     public Task<ElevationGrid?> ReadAsync(int southDeg, int westDeg, CancellationToken ct) =>
         // Unpacking is a second or so of work, kept off the thread that streams the flight.
         Task.Run(() => Read(southDeg, westDeg), ct);
@@ -46,14 +49,22 @@ public sealed class XPlaneTerrain(Func<string?> xPlaneFolder) : ITerrainSource
         Span<byte> start = stackalloc byte[2];
         file.ReadExactly(start);
         file.Position = 0;
-        if (start[0] != '7' || start[1] != 'z') return File.ReadAllBytes(path);
+        if (start[0] != '7' || start[1] != 'z') return file.Length <= MaxDsfBytes ? File.ReadAllBytes(path) : null;
 
         using var archive = SevenZipArchive.OpenArchive(file);
         var entry = archive.Entries.FirstOrDefault(e => !e.IsDirectory);
         if (entry is null) return null;
         using var data = entry.OpenEntryStream();
         using var copy = new MemoryStream();
-        data.CopyTo(copy);
+        var buffer = new byte[81920];
+        int read;
+        while ((read = data.Read(buffer)) > 0)
+        {
+            // Counted while unpacking: a small archive can say it holds anything.
+            if (copy.Length + read > MaxDsfBytes) return null;
+            copy.Write(buffer, 0, read);
+        }
+
         return copy.ToArray();
     }
 }

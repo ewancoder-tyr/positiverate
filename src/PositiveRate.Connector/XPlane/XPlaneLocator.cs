@@ -9,7 +9,14 @@ public static partial class XPlaneLocator
 
     /// <summary>An install is recognized by the airport data we read.</summary>
     public static bool IsInstall(string? path) =>
-        !string.IsNullOrWhiteSpace(path) && File.Exists(Path.Combine(path, "Global Scenery", "Global Airports", "Earth nav data", "apt.dat"));
+        !string.IsNullOrWhiteSpace(path) && !IsOnAnotherComputer(path) && File.Exists(Path.Combine(path, "Global Scenery", "Global Airports", "Earth nav data", "apt.dat"));
+
+    /// <summary>
+    /// A path that names another computer (<c>\\server\share</c>). It is refused before it is looked at: only looking would make
+    /// Windows sign in to that computer as the student, and whoever runs it could keep what was sent.
+    /// </summary>
+    internal static bool IsOnAnotherComputer(string path) =>
+        path.StartsWith(@"\\", StringComparison.Ordinal) || (OperatingSystem.IsWindows() && path.StartsWith("//", StringComparison.Ordinal));
 
     public static string? Find() => Candidates().FirstOrDefault(IsInstall);
 

@@ -12,7 +12,7 @@ public static class StartupNotice
         var url = Local(app.Urls.First());
         Console.WriteLine();
         Console.WriteLine($"Positive Rate is running at {url}");
-        foreach (var address in NetworkHosts.Addresses())
+        foreach (var address in NetworkHosts.OpenToNetwork(app.Urls.First()) ? NetworkHosts.Addresses() : [])
             Console.WriteLine($"On a phone or tablet on the same network: {listening.Scheme}://{address}:{listening.Port}");
         Console.WriteLine(app.Configuration.GetValue("Host:QuitButton", false)
             ? "To stop the school, press Quit on its Profile page, or close this window."
@@ -25,7 +25,7 @@ public static class StartupNotice
     private static UriBuilder Listening(string urls) =>
         new(urls.Split(';')[0].Replace("*", "localhost", StringComparison.Ordinal).Replace("+", "localhost", StringComparison.Ordinal));
 
-    /// <summary>The school listens on every address of this computer; on this computer it is opened by name.</summary>
+    /// <summary>Whatever addresses of this computer the school listens on, on this computer it is opened by name.</summary>
     public static string Local(string urls)
     {
         var listening = Listening(urls);

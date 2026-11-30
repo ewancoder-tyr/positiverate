@@ -31,7 +31,8 @@ public static class CourseText
             .Select(item => item.ValueKind == JsonValueKind.Null ? "a list has an empty item (null)." : Problem(item))
             .FirstOrDefault(problem => problem is not null),
         JsonValueKind.Object => element.EnumerateObject()
-            .Select(property => property.NameEquals("url") && !IsWebAddress(property.Value)
+            // The reader takes "Url" for "url", so the check does too.
+            .Select(property => property.Name.Equals("url", StringComparison.OrdinalIgnoreCase) && !IsWebAddress(property.Value)
                 ? $"the link '{property.Value}' must be a web address that begins with http:// or https://."
                 : Problem(property.Value))
             .FirstOrDefault(problem => problem is not null),

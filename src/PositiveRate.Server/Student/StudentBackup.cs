@@ -71,6 +71,7 @@ public sealed class StudentBackup(IBackupStore store, BackupWriter writer, IFlig
         var restoredFlights = records.FlightIds.ToHashSet();
         if (restoredFlights.Any(id => !BackupArchive.IsPlainId(id))) throw new InvalidRequestException("This backup can't be read: it names a flight in a way the school never does.");
         var carried = zip.Entries.Select(e => (Entry: e, Flight: BackupArchive.FlightOf(e.FullName))).Where(e => e.Flight is not null && restoredFlights.Contains(e.Flight)).ToList();
+        if (carried.Any(e => e.Entry.Length > DiskTelemetryStore.MaxKeptBytes)) throw new InvalidRequestException("This backup can't be read: one of its flights is far larger than any recording.");
 
         using var held = live.HoldStored();
         RequireNoRecording(userId);

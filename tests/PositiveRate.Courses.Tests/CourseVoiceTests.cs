@@ -38,6 +38,25 @@ public sealed class CourseVoiceTests : IDisposable
     /// <summary>Bytes that begin as Opus in an Ogg file does (the first page, with the Opus header as its one packet) and then say who made them.</summary>
     private static byte[] Opus(string said) => [.. "OggS"u8, 0, 2, .. new byte[20], 1, 19, .. "OpusHead"u8, 1, 1, .. new byte[9], .. Encoding.UTF8.GetBytes(said)];
 
+    [Fact]
+    public void A_voice_archive_writes_only_plain_names_whatever_system_reads_them()
+    {
+        var line = LineAudio.FileName(Ten);
+        var names = new HashSet<string> { line };
+        var into = Path.Combine(_root, "unpacked", "voice");
+        // Made on Unix, where a backslash and a colon are letters of a name; on Windows they would name a folder and a drive.
+        using var archive = RawZip.Write(
+            new RawEntry(line + ".mp3", Mp3("plain"), 3 << 8, 0),
+            new RawEntry(@"..\" + line + ".mp3", Mp3("above"), 3 << 8, 0),
+            new RawEntry(@"\\server\share\" + line + ".mp3", Mp3("elsewhere"), 3 << 8, 0),
+            new RawEntry("C:" + line + ".mp3", Mp3("drive"), 3 << 8, 0));
+
+        Assert.Equal(1, VoiceArchive.Unpack(archive, into, names));
+
+        Assert.Equal([line + ".mp3"], Directory.GetFiles(Path.Combine(_root, "unpacked"), "*", SearchOption.AllDirectories).Select(Path.GetFileName));
+        Assert.Equal(Mp3("plain"), File.ReadAllBytes(Path.Combine(into, line + ".mp3")));
+    }
+
     private static string Put(string course, string folder, string name, byte[] bytes)
     {
         Directory.CreateDirectory(Path.Combine(course, folder));

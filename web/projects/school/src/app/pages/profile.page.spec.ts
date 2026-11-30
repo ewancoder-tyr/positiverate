@@ -95,6 +95,16 @@ describe('ProfilePage', () => {
     expect(setXPlaneFolder).toHaveBeenCalledWith('/sim');
   });
 
+  it('says the school answers only on this computer, and lists its addresses once it is opened to the network', async () => {
+    const closed = await showPage(ProfilePage, { syllabus, api: { devices: () => Promise.resolve({ open: false, urls: [] }) } });
+    expect(closed.text()).toContain('The school answers only on this computer.');
+    expect(closed.texts('.device-urls li')).toEqual([]);
+
+    const open = await showPage(ProfilePage, { syllabus, api: { devices: () => Promise.resolve({ open: true, urls: ['http://192.168.1.20:4300'] }) } });
+    expect(open.text()).not.toContain('The school answers only on this computer.');
+    expect(open.texts('.device-urls li')).toEqual(['http://192.168.1.20:4300']);
+  });
+
   it('asks for the folder when X-Plane was not found', async () => {
     const page = await showPage(ProfilePage, { syllabus, api: { xplaneFolder: () => Promise.resolve({ airports: 0, loading: false }) } });
     expect(page.texts('p.problem')).toEqual(['X-Plane was not found. Enter its folder below.']);

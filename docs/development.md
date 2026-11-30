@@ -52,7 +52,7 @@ Lint rejects a hex color, a pixel font size or radius, or a hand-written `@media
 
 ## Settings
 
-`src/PositiveRate.Host/appsettings.json` holds the address, the data folder, the course folders, the catalog's address, and what the connector may do to the sim. A phone or tablet on the same network can open the school at this computer's address; to keep it to this computer, set `Urls` to `http://localhost:4300`.
+`src/PositiveRate.Host/appsettings.json` holds the address, the data folder, the course folders, the catalog's address, and what the connector may do to the sim. The school answers only on this computer; for a phone or tablet on the same network to open it, set `Urls` to `http://*:4300`.
 
 `Courses:ExtraDir` names a second course folder anywhere, such as another drive. It is read together with `courses/`.
 

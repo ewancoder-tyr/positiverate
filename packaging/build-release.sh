@@ -22,7 +22,10 @@ version="${1:-$(tr -d '[:space:]' < "$root/packaging/VERSION")}"
 out="$root/release"
 cache="$root/tools/release-cache"
 piper_archive="https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz"
+piper_archive_sha256="a50cb45f355b7af1f6d758c1b360717877ba0a398cc8cbe6d2a7a3a26e225992"
 voice="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx"
+voice_sha256="abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a"
+voice_json_sha256="44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d"
 # The address of a school started only to list the lines to speak.
 lines_port=4391
 # The bit rate of the spoken lines in a download, in kbit/s of Opus (16 is clear enough for speech).
@@ -43,12 +46,24 @@ c172p_files="LICENSE README.md Models/c172-common.ac Models/fuselage.png Models/
 sources_name="positiverate-$version-gpl-sources"
 # What packs the AppImage, and the runtime it starts with: the static one, which needs no libfuse2 on the student's system.
 appimagetool_url="https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage"
+appimagetool_sha256="ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0"
 appimage_runtime_url="https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64"
+appimage_runtime_sha256="2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d"
 # The runtime's own source, and the source of libfuse (LGPL-2.1) that it links statically: offered in the source archive.
 appimage_runtime_source="https://github.com/AppImage/type2-runtime/archive/refs/tags/20251108.tar.gz"
 libfuse_source="https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz"
+libfuse_source_sha256="70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0"
 
-fetch() { [ -f "$2" ] || { mkdir -p "$(dirname "$2")" && curl -fsSL -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
+# fetch <address> <file> [sha256]: downloads the file unless the cache has it. With a checksum, the file is checked every
+# time, a cached one too: what runs in this build or goes into a download must be the file that was looked at, whatever
+# the address serves today.
+fetch() {
+  [ -f "$2" ] || { mkdir -p "$(dirname "$2")" && curl -fsSL -o "$2.part" "$1" && mv "$2.part" "$2"; }
+  [ -z "${3:-}" ] || echo "$3  $2" | sha256sum -c --quiet - || {
+    echo "$2 is not the file this build expects: its checksum differs. Delete it to download it again; if it still differs, $1 has changed." >&2
+    exit 1
+  }
+}
 
 # The suffix of a download that includes the shipped courses.
 with_course="-with-course"
@@ -90,9 +105,9 @@ piper_pack() {
   local pack="$1"
   shift
   echo "Speaking the lines with Piper ($(basename "$pack"))"
-  fetch "$piper_archive" "$cache/piper_linux_x86_64.tar.gz"
-  fetch "$voice" "$cache/voice.onnx"
-  fetch "$voice.json" "$cache/voice.onnx.json"
+  fetch "$piper_archive" "$cache/piper_linux_x86_64.tar.gz" "$piper_archive_sha256"
+  fetch "$voice" "$cache/voice.onnx" "$voice_sha256"
+  fetch "$voice.json" "$cache/voice.onnx.json" "$voice_json_sha256"
   [ -x "$cache/piper/piper" ] || tar -xzf "$cache/piper_linux_x86_64.tar.gz" -C "$cache"
 
   # The lines are asked of the school just built, started beside any school already running, with those courses alone.
@@ -202,8 +217,8 @@ appimage() {
   local dir="$1" name="$2"
   local appdir="$out/$name.AppDir"
   echo "Packing $name.AppImage"
-  fetch "$appimagetool_url" "$cache/appimagetool-1.9.1-x86_64.AppImage"
-  fetch "$appimage_runtime_url" "$cache/appimage-runtime-20251108-x86_64"
+  fetch "$appimagetool_url" "$cache/appimagetool-1.9.1-x86_64.AppImage" "$appimagetool_sha256"
+  fetch "$appimage_runtime_url" "$cache/appimage-runtime-20251108-x86_64" "$appimage_runtime_sha256"
   chmod +x "$cache/appimagetool-1.9.1-x86_64.AppImage"
 
   rm -rf "$appdir"
@@ -232,8 +247,9 @@ gpl_sources() {
   cp "$root"/dev/model/*.mjs "$root/LICENSE" "$dir/c172p-model/converter/"
   # The AppImage's runtime: its source (MIT, with the libfuse patch it applies) and libfuse's (LGPL-2.1).
   mkdir -p "$dir/appimage-runtime"
+  # No checksum: GitHub packs a tag's archive when it is asked for, and its bytes are not promised to stay the same.
   fetch "$appimage_runtime_source" "$cache/type2-runtime-20251108.tar.gz"
-  fetch "$libfuse_source" "$cache/fuse-3.15.0.tar.xz"
+  fetch "$libfuse_source" "$cache/fuse-3.15.0.tar.xz" "$libfuse_source_sha256"
   cp "$cache/type2-runtime-20251108.tar.gz" "$cache/fuse-3.15.0.tar.xz" "$dir/appimage-runtime/"
   sed -e "s#@VERSION@#$version#" -e "s#@SITE_URL@#$site_url#" -e "s#@C172P_COMMIT@#$c172p_commit#" \
     "$root/packaging/legal/GPL-SOURCES-README.txt" > "$dir/README.txt"

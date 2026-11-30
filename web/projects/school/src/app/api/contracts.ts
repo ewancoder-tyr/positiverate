@@ -533,6 +533,7 @@ export interface DeviationCheck {
 }
 
 export interface DevicesResponse {
+  open: boolean;
   urls: string[];
 }
 

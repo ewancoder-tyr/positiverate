@@ -43,6 +43,30 @@ public class SchoolApiTests
     }
 
     [Fact]
+    public async Task Another_web_site_cannot_show_the_schools_pages_inside_its_own()
+    {
+        await using var school = await TestSchool.StartAsync();
+
+        using var answer = await school.Http.GetAsync("/api/engine");
+
+        Assert.Equal("SAMEORIGIN", answer.Headers.GetValues("X-Frame-Options").Single());
+        Assert.Equal("frame-ancestors 'self'", answer.Headers.GetValues("Content-Security-Policy").Single());
+    }
+
+    [Theory]
+    [InlineData("http://localhost:4300", false)]
+    [InlineData("http://127.0.0.1:4300", false)]
+    [InlineData("http://[::1]:4300", false)]
+    [InlineData("http://*:4300", true)]
+    [InlineData("http://+:4300", true)]
+    [InlineData("http://0.0.0.0:4300", true)]
+    [InlineData("http://192.168.1.20:4300", true)]
+    [InlineData("http://localhost:4300;http://*:4301", true)]
+    [InlineData(null, false)]
+    public void The_school_is_open_to_the_network_only_when_its_address_says_so(string? urls, bool open) =>
+        Assert.Equal(open, NetworkHosts.OpenToNetwork(urls));
+
+    [Fact]
     public async Task Another_web_site_cannot_change_anything()
     {
         await using var school = await TestSchool.StartAsync();

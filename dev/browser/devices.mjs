@@ -1,4 +1,5 @@
 // Two devices on the real school: a desktop on localhost and a tablet on the network address.
+// The school must listen on the network for that (--Urls=http://*:<port>): by default it answers on this computer alone.
 // Checks that a done tick made on one shows on the other, and that taking control on the tablet makes the desktop read-only.
 // It ticks the first lesson and unticks it again, and releases the controls, so the student's progress ends as it began.
 // BASE=<school> node devices.mjs <outDir> [tabletBase]   (it ticks and unticks a lesson there, so it takes no school by default: school.mjs)

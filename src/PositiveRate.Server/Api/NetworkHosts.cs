@@ -8,7 +8,8 @@ using Microsoft.Extensions.Configuration;
 namespace PositiveRate.Server;
 
 /// <summary>
-/// The school is open to every device on the student's network, so a phone or tablet can follow a flight.
+/// The school listens on this computer alone unless its address (<c>Urls</c>) says otherwise. Told to listen on the network,
+/// it is open to every device there, so a phone or tablet can follow a flight.
 /// It answers to an address, to "localhost", and to this computer's name, and to no other name:
 /// a web site elsewhere can point its own name at this computer, and its pages would then count as the school's.
 /// More names, for a server reached by a domain name, go in Server:HostNames, where "*" allows any.
@@ -35,6 +36,14 @@ public static class NetworkHosts
             await next(context);
         });
     }
+
+    /// <summary>
+    /// Whether the school listens for other computers at all. False for the addresses that name this computer alone
+    /// (<c>http://localhost:4300</c>); true for any other, such as <c>http://*:4300</c>.
+    /// </summary>
+    public static bool OpenToNetwork(string? urls) =>
+        (urls ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Any(url =>
+            !Uri.TryCreate(url.Replace("*", "0.0.0.0", StringComparison.Ordinal).Replace("+", "0.0.0.0", StringComparison.Ordinal), UriKind.Absolute, out var address) || !address.IsLoopback);
 
     /// <summary>The addresses other devices on the network can reach this computer by: those of the connections that lead somewhere.</summary>
     public static IReadOnlyList<string> Addresses()

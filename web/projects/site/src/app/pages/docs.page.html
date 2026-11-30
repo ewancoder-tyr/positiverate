@@ -88,13 +88,14 @@
 <section class="section prose" id="devices">
   <h2>Other devices</h2>
   <p>
-    Any phone, tablet, or computer on your network can open the school, at the address the program shows when it starts; Profile
-    lists it too. They all show the same flight and the same progress. “Take control” at the top of the page makes one device the only
+    The school answers only on the computer it runs on. To follow a flight on a phone, tablet, or another computer on your network,
+    set <code>Urls</code> to <code>http://*:4300</code> in <code>appsettings.json</code> and start the school again: it then shows
+    the address to open, and Profile lists it too. They all show the same flight and the same progress. “Take control” at the top of the page makes one device the only
     one that can start an exercise, reposition the aircraft, or change anything; the others only watch until it gives the controls back.
   </p>
   <p>
-    <b>There is no login:</b> anyone on your network can use the school. To keep it to this computer, set <code>Urls</code> to
-    <code>http://localhost:4300</code> in <code>appsettings.json</code>.
+    <b>There is no login:</b> once it is opened to your network, anyone on that network can use the school. Open it only on a
+    network you trust.
   </p>
 </section>
 

@@ -25,6 +25,17 @@ public class XPlaneLocatorTests
         Assert.Equal([@"D:\X-Plane 12", @"E:\Other"], XPlaneLocator.InstallRecord("D:\\X-Plane 12\r\nE:\\Other\r\n"));
     }
 
+    [Theory]
+    [InlineData(@"\\10.0.0.66\x", true)]
+    [InlineData(@"\\?\UNC\server\share\X-Plane 12", true)]
+    [InlineData(@"D:\X-Plane 12", false)]
+    [InlineData("/mnt/games/X-Plane 12", false)]
+    public void A_folder_on_another_computer_is_never_looked_at(string path, bool another)
+    {
+        Assert.Equal(another, XPlaneLocator.IsOnAnotherComputer(path));
+        if (another) Assert.False(XPlaneLocator.IsInstall(path));
+    }
+
     [Fact]
     public void Only_a_folder_with_airport_data_counts_as_x_plane()
     {

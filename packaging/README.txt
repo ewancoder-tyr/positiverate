@@ -31,11 +31,12 @@ Port and addresses are in appsettings.json. If you change the port, change
 it in both Urls and Connector:ServerUrl.
 
 OTHER DEVICES
-Any phone, tablet, or computer on your network can open the school, at the
-address the program shows when it starts (also listed in Profile). They all
-show the same flight and the same progress. There is no login: anyone on your
-network can use it. To keep it to this computer, set Urls to
-http://localhost:4300.
+The school answers only on this computer. To follow a flight on a phone,
+tablet, or another computer on your network, set Urls to http://*:4300 in
+appsettings.json and start the school again: it then shows the address to
+open (also listed in Profile). They all show the same flight and the same
+progress. There is no login: anyone on that network can then use the school,
+so do this only on a network you trust.
 "Take control" at the top of the page makes one device the only one that can
 start an exercise, reposition the aircraft, or change anything; the others
 only watch until it gives the controls back.

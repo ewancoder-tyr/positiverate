@@ -63,8 +63,9 @@ public static class VoiceArchive
             var lines = 0;
             foreach (var entry in zip.Entries)
             {
-                // Only plain names: nothing in a folder, so nothing can be written outside the voice.
-                if (entry.FullName != entry.Name || entry.Name.Length == 0) continue;
+                // Only plain names: nothing in a folder, so nothing can be written outside the voice. A backslash or a colon
+                // is no part of a name on any system, and on Windows either would name a folder or a drive.
+                if (entry.FullName != entry.Name || entry.Name.Length == 0 || entry.Name.AsSpan().IndexOfAny('\\', ':') >= 0) continue;
 
                 var line = IsLine(entry.Name) && names.Contains(Path.GetFileNameWithoutExtension(entry.Name));
                 if (!line && entry.Name != CourseVoices.Manifest) continue;

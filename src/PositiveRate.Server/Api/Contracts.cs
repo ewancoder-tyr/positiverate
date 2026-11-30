@@ -92,8 +92,10 @@ public sealed record LiveState(
     // Which device has the controls, as the device asking sees it.
     ControlState? Control = null);
 
-/// <summary>Where another device can open the school: this computer's addresses on the network.</summary>
-public sealed record DevicesResponse(IReadOnlyList<string> Urls);
+/// <summary>
+/// Open: the school listens for other devices at all. Urls: where another device can open it, this computer's addresses on the network.
+/// </summary>
+public sealed record DevicesResponse(bool Open, IReadOnlyList<string> Urls);
 
 /// <summary>
 /// Cues has the instructor name a target that is missed. Level is the step of the mastery ladder to begin at: no higher than one above the highest the student has passed.

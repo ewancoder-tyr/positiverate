@@ -29,7 +29,7 @@ export function recordingToReport(recordings: ReportableRecording[], url: string
       <form (submit)="$event.preventDefault(); sendsTo() ? send() : save()">
         <h2 id="report-title">Report a problem</h2>
         <p class="muted small">
-          A report holds what you write, the recording you choose with its replay, and the versions of the school and your courses. Your progress, logbook, and name stay out of it.
+          A report holds what you write, the page you are on, the recording you choose with its replay and the files of its course, the flight connected right now, your strictness setting, and the versions of the school, your courses, and your operating system. Your progress, logbook, and name stay out of it.
           @if (sendsTo(); as host) { Sending delivers it to me at {{ host }}, and nowhere else. } @else { Nothing is sent from here: you get a file. }
         </p>
         <label for="report-description">What went wrong?</label>

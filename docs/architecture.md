@@ -44,7 +44,7 @@ The gatherer (`Recording`), the replay, and the grader know nothing of the schoo
 
 **The school changes the sim only when asked.** Placing the aircraft, setting the weather, and failing a system are three separate requests, each behind its own button and its own permission in the connector. The server can send the connector only a fixed list of messages.
 
-**Local first, hosted possible.** There is no login: the school answers every device on the local network so a tablet can follow a flight. Every record still carries a user id, storage sits behind interfaces, and nothing hard-codes localhost.
+**Local first, hosted possible.** There is no login. The school listens on its own computer alone by default; told to listen on the network (`Urls`), it answers every device there so a tablet can follow a flight. Every record still carries a user id, storage sits behind interfaces, and nothing hard-codes localhost.
 
 ## The web workspace
 

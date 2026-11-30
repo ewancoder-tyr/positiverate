@@ -1,6 +1,6 @@
 import { RouterLink } from '@angular/router';
 import { Component, computed, inject, signal } from '@angular/core';
-import { ApiService, ProfileSettings, XPlaneFolderStatus } from '../api.service';
+import { ApiService, DevicesResponse, ProfileSettings, XPlaneFolderStatus } from '../api.service';
 import { ControlService } from '../control.service';
 import { VoiceControls } from '../components/voice-controls';
 import { QuitSchool } from '../components/quit-school';
@@ -83,12 +83,14 @@ const CATEGORIES = [
 
     <section class="panel">
       <h2>Other devices</h2>
-      <p class="muted small">Open the school on a phone, tablet, or another computer on the same network to follow a flight from there. Every device shows the same flight, the same exercise in progress, and the same course progress. There is no login, so anyone on your network can open it.</p>
-      @if (deviceUrls(); as urls) {
-        @if (urls.length) {
-          <p class="small">On the other device, open:</p>
+      <p class="muted small">A phone, tablet, or another computer on the same network can open the school and follow a flight from there. Every device shows the same flight, the same exercise in progress, and the same course progress.</p>
+      @if (devices(); as d) {
+        @if (!d.open) {
+          <p class="small">The school answers only on this computer. To open it to your network, set <span class="mono">Urls</span> to <span class="mono">http://*:4300</span> in <span class="mono">appsettings.json</span> and start the school again. There is no login, so anyone on that network can then open it and use it: do this only on a network you trust.</p>
+        } @else if (d.urls.length) {
+          <p class="small">There is no login, so anyone on your network can open it. On the other device, open:</p>
           <ul class="device-urls mono">
-            @for (url of urls; track url) { <li><a [href]="url">{{ url }}</a></li> }
+            @for (url of d.urls; track url) { <li><a [href]="url">{{ url }}</a></li> }
           </ul>
         } @else {
           <p class="small muted">This computer has no network address at the moment.</p>
@@ -188,14 +190,14 @@ export class ProfilePage {
   protected readonly folderInput = signal('');
   protected readonly folderError = signal<string | null>(null);
   /** Null until the server has answered. */
-  protected readonly deviceUrls = signal<string[] | null>(null);
+  protected readonly devices = signal<DevicesResponse | null>(null);
   protected readonly active = computed(() => this.settings()?.profiles.find((p) => p.id === this.settings()?.active));
 
   constructor() {
     this.api.profile().then((s) => this.settings.set(s), () => this.error.set('The server isn’t running, so strictness can’t be changed right now.'));
     // The request fails when this server has no connector, and the panel is then not shown.
     void this.showFolder();
-    this.api.devices().then((d) => this.deviceUrls.set(d.urls), () => this.deviceUrls.set(null));
+    this.api.devices().then((d) => this.devices.set(d), () => this.devices.set(null));
   }
 
   private async showFolder(): Promise<void> {
