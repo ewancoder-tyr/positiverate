@@ -25,7 +25,7 @@ Everything in `web.md` under "Text a user reads" holds here, strictly: the site 
 - Aerial photographs in the replay cover the United States only; elsewhere the same choice shows the street map.
 - The replay's map needs an internet connection. The terrain does not, once a place has been flown.
 - What goes over the internet: the catalog request from the school, the map and elevation tiles from the browser, and a problem report when the student presses Send. No account, and nothing about the student otherwise.
-- The school answers every device on the local network without a login.
+- The school has no login: it answers only on its own computer until it is opened to the local network, and then every device there.
 - Courses made by others are not checked.
 - What the recorded voices cover, and that a line nobody voiced is said by the browser.
 - What has not been tested (Windows, macOS, other aircraft, Safari).

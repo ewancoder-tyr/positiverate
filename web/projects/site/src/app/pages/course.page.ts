@@ -33,6 +33,14 @@ export class CoursePage {
     { number: 7, title: 'First solo', covers: 'Three patterns flown alone and judged on every leg: two touch-and-goes and a full stop.', exam: true },
   ];
 
+  /** From `courses/positive-rate-ppl-navigation`. */
+  protected readonly navigation: FlownLesson[] = [
+    { title: 'Ground operations', covers: 'The fuel, electrical, and ignition systems, the engine start, the taxi by the airport diagram, the run-up, and the shutdown. Then all of it in one flight, from a cold aircraft back to a cold aircraft.' },
+    { title: 'Local navigation', covers: 'A route planned on the chart, with checkpoints that can’t be mistaken. Then the route flown by hand, by landmark, heading, and clock, with no moving map.' },
+    { title: 'Cross-country', covers: 'A flight that ends at another airport: a route around high ground, an altitude for every leg, the mixture leaned for the height, and the arrival briefed before the airport is in sight.' },
+    { title: 'Solo cross-country', covers: 'A flight to another airport, planned and flown alone, with a time to keep and fuel to have left. Then the exam on the whole course.' },
+  ];
+
   /** From `courses/positive-rate-ppl-extreme`. */
   protected readonly extreme: FlownLesson[] = [
     { title: 'Short-field takeoff and landing', covers: 'Lift off at 51 KIAS and clear 50 ft at 56. Then a 61 KIAS approach to a touchdown on the numbers, graded on the point, the centerline, and the landing roll.' },
