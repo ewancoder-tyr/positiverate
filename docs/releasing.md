@@ -19,6 +19,13 @@ Then, as on every push, the site's image is built with the Download page made fr
 
 A published version is never built again: a push with the same version only deploys. To fix a release, release the next version.
 
+**When the release job fails, nothing is published and the site stays as it was.** Fix the cause and push again with the same version: the job starts over. What makes that safe:
+
+- The release is a draft until every file is uploaded, and only then shown. An upload cut short leaves a draft, which the next run removes and makes again.
+- Everything the build downloads and then runs or ships has its SHA-256 in `packaging/build-release.sh`, and is taken from an address that names a version or a commit, never a branch. A download that differs stops the build with the file's name. To move to a newer file, change its address and its checksum together.
+- Downloads, the catalog, and the deployment's mirror of the release are tried again on a failed connection.
+- If the catalog does not list a shipped course in the version its manifest names, the build stops at its first step, saying so: run `./upload-catalog.sh` and push again.
+
 To prepare one (the `release` skill does this):
 
 1. Write what changed for pilots under "Unreleased" in `CHANGELOG.md` as the work is done. For the release, rename "Unreleased" to it (`## Beta 0.6 (date)`) with a fresh empty "Unreleased" above.

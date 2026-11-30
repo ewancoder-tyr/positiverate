@@ -24,10 +24,19 @@ const stop = (why) => {
   process.exit(1);
 };
 
+/** A connection that fails or a server's own error (5xx) is tried again: one bad minute must not fail a release. */
 async function fetched(url) {
-  const response = await fetch(url, { cache: 'no-store' }).catch((error) => stop(`${url} cannot be reached: ${error.message}`));
-  if (!response.ok) stop(`${url} answers ${response.status}.`);
-  return Buffer.from(await response.arrayBuffer());
+  for (let attempt = 1; ; attempt++) {
+    const last = attempt === 4;
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (response.ok) return Buffer.from(await response.arrayBuffer());
+      if (response.status < 500 || last) stop(`${url} answers ${response.status}.`);
+    } catch (error) {
+      if (last) stop(`${url} cannot be reached: ${error.message}`);
+    }
+    await new Promise((done) => setTimeout(done, 5000));
+  }
 }
 
 const catalog = address.endsWith('/') ? address : `${address}/`;

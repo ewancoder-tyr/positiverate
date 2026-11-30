@@ -60,7 +60,7 @@ libfuse_source_sha256="70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401
 # the address serves today. A cached file that fails the check is downloaded once more before the build gives up.
 fetch() {
   if [ -n "${3:-}" ] && [ -f "$2" ] && ! echo "$3  $2" | sha256sum -c --status -; then rm -f "$2"; fi
-  [ -f "$2" ] || { mkdir -p "$(dirname "$2")" && curl -fsSL -o "$2.part" "$1" && mv "$2.part" "$2"; }
+  [ -f "$2" ] || { mkdir -p "$(dirname "$2")" && curl -fsSL --retry 4 --retry-delay 5 -o "$2.part" "$1" && mv "$2.part" "$2"; }
   [ -z "${3:-}" ] || echo "$3  $2" | sha256sum -c --status - || {
     echo "$2 is not the file this build expects: its checksum differs, so $1 has changed." >&2
     exit 1
@@ -97,6 +97,10 @@ mkdir -p "$cache"
 # Only this build's own files: release/ also holds other things, such as a catalog published into release/catalog.
 mkdir -p "$out"
 rm -rf "$out"/positiverate-* "$out/SHA256SUMS" "$out/release.json"
+
+# First, since it is the one step that depends on something done by hand: a course not yet published to the catalog
+# stops the build here, before the minutes of building and speaking.
+ship_courses
 
 (cd "$root/web" && { [ -d node_modules ] || npm ci; } && npx ng build)
 (cd "$root" && dotnet test PositiveRate.slnx --nologo -v quiet)
@@ -259,7 +263,6 @@ gpl_sources() {
   rm -rf "$dir"
 }
 
-ship_courses
 piper_pack "$cache/voice-piper-school"
 # shellcheck disable=SC2086
 piper_pack "$cache/voice-piper" $shipped_courses

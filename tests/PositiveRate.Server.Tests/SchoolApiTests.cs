@@ -531,7 +531,8 @@ public class SchoolApiTests
         socket.Abort();
 
         await TestSchool.UntilAsync(async () => !(await school.LiveAsync()).GetProperty("connected").GetBoolean());
-        Assert.Equal("finished", (await school.AttemptAsync(id)).GetProperty("status").GetString());
+        // The flight is gone from the live state a moment before its recording is closed.
+        await TestSchool.UntilAsync(async () => (await school.AttemptAsync(id)).GetProperty("status").GetString() == "finished");
     }
 
     [Fact]

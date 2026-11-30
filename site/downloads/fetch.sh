@@ -10,7 +10,12 @@ while read -r sum file; do
     continue
   fi
   echo "Fetching $file"
-  wget -q -T 60 -O "$file.part" "$RELEASE_ADDRESS/$file"
+  # A connection cut short is tried again: one bad minute must not fail a deployment.
+  for try in 1 2 3 4; do
+    wget -q -T 60 -O "$file.part" "$RELEASE_ADDRESS/$file" && break
+    [ "$try" = 4 ] && { echo "$file could not be fetched from $RELEASE_ADDRESS." >&2; exit 1; }
+    sleep 10
+  done
   if ! echo "$sum  $file.part" | sha256sum -c -s; then
     rm -f "$file.part"
     echo "$file is not the file the release lists: its checksum differs." >&2

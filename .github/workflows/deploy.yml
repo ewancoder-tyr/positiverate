@@ -93,7 +93,8 @@ jobs:
         run: |
           version="$(tr -d '[:space:]' < packaging/VERSION)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" > /dev/null 2>&1; then
+          # A draft is a release whose upload was cut short: it does not count, and is made again below.
+          if [ "$(gh release view "v$version" --json isDraft --jq .isDraft 2> /dev/null)" = "false" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -133,14 +134,20 @@ jobs:
 
       # The notes are the version's section of the changelog. The source archive of the GPL part goes up with
       # the downloads: they may not be passed on without it.
+      #
+      # The release is a draft until every file is up, and only then shown: an upload cut short leaves a draft,
+      # which the next run removes and makes again, never a release with files missing.
       - name: Publish the release
         if: steps.version.outputs.published != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          version="${{ steps.version.outputs.version }}"
           name="$(jq -r .name release/release.json)"
           awk -v heading="## $name" 'index($0, heading) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > release/notes.md
-          gh release create "v$version" --target "$GITHUB_SHA" --title "$name" --notes-file release/notes.md \
+          gh release delete "v$VERSION" --yes 2> /dev/null || true
+          gh release create "v$VERSION" --draft --target "$GITHUB_SHA" --title "$name" --notes-file release/notes.md \
             release/positiverate-* release/SHA256SUMS release/release.json
+          gh release edit "v$VERSION" --draft=false --latest
 
   build:
     runs-on: ubuntu-latest
