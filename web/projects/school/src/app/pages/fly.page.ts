@@ -10,6 +10,7 @@ import { LiveService } from '../live.service';
 import { RecordingService } from '../recording.service';
 import { RequestState } from '../request-state';
 import { SyllabusService } from '../syllabus.service';
+import { VariantService } from '../variant.service';
 
 /** The Document Picture-in-Picture API (Chromium only). */
 interface DocumentPictureInPicture {
@@ -71,6 +72,7 @@ export class FlyPage {
   protected readonly control = inject(ControlService);
   protected readonly requests = new RequestState();
   private readonly syllabus = inject(SyllabusService);
+  private readonly variants = inject(VariantService);
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');
   private readonly card = viewChild.required<ElementRef<HTMLElement>>('card');
 
@@ -93,7 +95,9 @@ export class FlyPage {
   protected readonly level = computed(() => this.state()?.attempt?.level ?? 1);
 
   protected readonly view = computed(() => {
-    const spec = this.syllabus.spec(this.exerciseId() ?? '');
+    const recorded = this.state()?.attempt?.exerciseId;
+    // Before a recording, the way of the lesson the student has chosen.
+    const spec = recorded ? this.syllabus.spec(recorded) : this.variants.wayFor(this.syllabus.lessonOf(this.id() ?? ''));
     return spec ? flyView(spec, this.state()?.attempt) : null;
   });
 

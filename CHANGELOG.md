@@ -4,6 +4,16 @@ Every release of Positive Rate, newest first.
 
 ## Unreleased
 
+- Every switch, cold and dark: the master switch now goes on before the lights and the avionics, which have no power without it. The dimmers are turned fully down first, and the radio dimmer up once the avionics master is on, so the radio displays can be read.
+- C172 PPL: Visual navigation can be flown in a G1000 Cessna 172. The lessons whose switches differ (Every switch, cold and dark; Engine start; the run-up; the shutdown; A complete flight, ramp to ramp) offer Steam gauges or G1000 on the lesson page. The G1000 way tests and arms the standby battery, reads the bus voltages, sets the standby altimeter, checks the HSI against the compass, and switches the standby battery off at the end. Your choice is remembered for every lesson, and a pass in either way passes the lesson.
+- C172 PPL: Visual navigation: the after-landing flow now switches the landing light off with the strobes, and the shutdown grades it off while you taxi in. The After landing checklist lists it too.
+- Engine start and the run-up wait for your press on the items you check rather than move: every switch off, the fuel selector, the altimeter, the fuel and mixture, the engine instruments, and the ammeter. The run-up now checks the rudder to each side after the ailerons. A complete flight, ramp to ramp, now stops at the hold line and checks the yoke and rudder to each limit before the run-up.
+- The run-up checks every item of the Before takeoff checklist: the flight instruments, the fuel quantity, and the warning lights are new. Engine start checks the engine gauges before the start.
+- On a G1000, the standby battery must be armed before the engine starts and off once you have shut down, in A complete flight, ramp to ramp, and in the three route flights. On a steam-gauge aircraft these lines do nothing.
+- Checklists: the Line up list has the landing light, and the full set lists the G1000's standby battery, its bus voltages, and both avionics switches wherever the quick set does.
+- Taxi to the runway and Airport signs and markings suggest practice of your own: taxiing the largest, busiest airports in your sim until every sign and marking reads at a glance.
+- For course authors: an exercise can be another way to fly a lesson (`alternativeOf`), and each way names its `variant`. The course format is 16.
+
 ## Beta 0.6 (2026-11-30)
 
 - A new course, C172 PPL: Visual navigation, follows First Solo. Its first stage is ground operations: every switch found in a cold cockpit, the engine start, the taxi by the airport diagram, the run-up, the shutdown, and a whole flight from your parking spot around the pattern and back to it. The lessons grade what you do with the switches: avionics off through the start, each magneto's drop, the taxi light, the strobes and landing light at the runway, and the order of the shutdown. A written exam ends the stage.

@@ -68,6 +68,14 @@ Of several systems one is picked at random, at a moment between the two times af
 
 Every exercise is flown wherever the student is. One that follows a flight flown somewhere in particular can also name that spot: the lesson page then offers a button that, once the student confirms, has X-Plane load a new flight there in the student's own aircraft, on the ground with the engine stopped. Nothing begins by itself, and the weather and the time stay as they are. It needs X-Plane 12.4 or later and a spot within 3 NM of an airport X-Plane has. Keep the lesson's texts free of the place, so it reads the same anywhere.
 
+### Another way to fly a lesson
+
+```json
+"alternativeOf": "engine-start", "variant": "G1000"
+```
+
+A lesson can be flown in more than one way, such as on a steam-gauge panel and on a G1000. Its own exercise keeps the lesson's id; each other way is an exercise of its own id that names the lesson in `alternativeOf`. Every exercise of such a lesson names its `variant`, and the lesson page offers them as a choice, remembered for every lesson. A pass of any of them passes the lesson. Keep the lesson's texts true for every way, and put what differs into each exercise's prompts and part briefs.
+
 ## Exams
 
 `exams/<id>.json` holds `id`, `title`, `version`, `passPercent`, an optional `intro`, and `questions`: each with an `id`, a `text`, an optional `topic` and `why`, and `options` with `"correct": true` on the right ones. More than one correct option makes it a question where every one that applies is chosen. Name the exam in the stage's milestone lesson with `"exam": "<id>"`; the milestone is then done by passing the exam. Raise `version` when a change alters what a set of answers scores.
@@ -78,4 +86,4 @@ The Courses page exports any course as `<id>-<version>.zip` and adds one from su
 
 ## The format number
 
-`format` in the manifest says which school can read the course. A school refuses a course written in a later format than it knows. When the school learns to read something new (a file, a property, a kind of check), `CourseFormat.Current` is raised, and a course that uses it states that format. `startPlace` needs format 15.
+`format` in the manifest says which school can read the course. A school refuses a course written in a later format than it knows. When the school learns to read something new (a file, a property, a kind of check), `CourseFormat.Current` is raised, and a course that uses it states that format. `startPlace` needs format 15, `alternativeOf` and `variant` format 16.

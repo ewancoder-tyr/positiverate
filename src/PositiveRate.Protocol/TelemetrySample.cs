@@ -349,6 +349,13 @@ public sealed record TelemetrySample
     public bool? StrobesOn { get; init; }
     public bool? TaxiLightOn { get; init; }
     public bool? PitotHeatOn { get; init; }
+    /// <summary>The G1000's standby battery: X-Plane's second battery. Armed counts as on. Unknown on an aircraft with one battery.</summary>
+    public bool? StandbyBatteryOn { get; init; }
+
+    /// <summary>The knob that lights the radios' displays, 0 fully counterclockwise.</summary>
+    public double? RadioDimmerRatio { get; init; }
+    /// <summary>The brightest of the panel's dimmers (panel, radio, pedestal, standby instruments, glareshield), 0 when all are fully counterclockwise. The cabin's flood lights are not among them.</summary>
+    public double? DimmersHighestRatio { get; init; }
 
     public bool? StallWarning { get; init; }
     public bool? OverG { get; init; }

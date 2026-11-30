@@ -52,6 +52,26 @@ public class XPlaneTelemetryMapTests
     }
 
     [Fact]
+    public void Only_an_aircraft_with_two_batteries_has_a_standby_battery()
+    {
+        const string Batteries = "sim/aircraft/electrical/num_batteries", On = "sim/cockpit2/electrical/battery_on";
+
+        Assert.Null(XPlaneTelemetryMap.Build(Values((Batteries, null, 1), (On, 1, 1)), 0)!.StandbyBatteryOn);
+        Assert.True(XPlaneTelemetryMap.Build(Values((Batteries, null, 2), (On, 1, 1)), 0)!.StandbyBatteryOn);
+        Assert.False(XPlaneTelemetryMap.Build(Values((Batteries, null, 2), (On, 1, 0)), 0)!.StandbyBatteryOn);
+    }
+
+    [Fact]
+    public void The_dimmers_leave_out_the_cabin_flood_lights()
+    {
+        const string Instruments = "sim/cockpit2/switches/instrument_brightness_ratio", Panel = "sim/cockpit2/switches/panel_brightness_ratio";
+
+        var floodsOn = Values((Instruments, 0, 0), (Instruments, 1, 0), (Instruments, 2, 0), (Instruments, 3, 0), (Panel, 0, 0.75), (Panel, 1, 0.75), (Panel, 2, 0.75), (Panel, 3, 0));
+        Assert.Equal(0, XPlaneTelemetryMap.Build(floodsOn, 0)!.DimmersHighestRatio);
+        Assert.Equal(0.5, XPlaneTelemetryMap.Build(Values((Instruments, 0, 0), (Panel, 3, 0.5)), 0)!.DimmersHighestRatio);
+    }
+
+    [Fact]
     public void A_paused_sim_is_reported_once_a_second()
     {
         var paused = new TelemetrySample { WallTimeMs = 10_500, Paused = true };

@@ -34,6 +34,19 @@ public sealed record ExerciseSpec
     /// </summary>
     public StartPlaceSpec? StartPlace { get; init; }
 
+    /// <summary>
+    /// The lesson this exercise is another way to fly, such as on a different panel of the same aircraft. Left out, the exercise is the one
+    /// of the lesson with its own id. A pass of any of a lesson's exercises passes the lesson.
+    /// </summary>
+    public string? AlternativeOf { get; init; }
+
+    /// <summary>What the student chooses this exercise by among the lesson's exercises, such as "G1000". Given on each of them when there are several.</summary>
+    public string? Variant { get; init; }
+
+    /// <summary>The lesson this exercise passes.</summary>
+    [JsonIgnore]
+    public string LessonId => AlternativeOf ?? ExerciseId;
+
     /// <summary>The exercise fails systems of the aircraft while it is flown, so it is only recorded once the student has agreed to that.</summary>
     [JsonIgnore]
     public bool FailsSystems => Tasks.Any(t => t.Failures.Count > 0);

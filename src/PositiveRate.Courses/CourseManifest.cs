@@ -54,8 +54,9 @@ public static class CourseFormat
     /// Format 13: <c>unaided</c> on an exercise (flown without help unless the student turns it on).
     /// Format 14: <c>relaxed</c> on a check (wider limits a miss still passes within, as a note).
     /// Format 15: <c>startPlace</c> on an exercise (a spot the student may choose to begin at, cold and dark, in a new flight of the sim).
+    /// Format 16: <c>alternativeOf</c> and <c>variant</c> on an exercise (another way to fly a lesson, chosen by the student; a pass of any passes it).
     /// </summary>
-    public const int Current = 15;
+    public const int Current = 16;
 
     // The first format that has each of these. A package that uses one is offered only to schools that read it (see Needed).
     public const int VoiceSamples = 10;

@@ -28,7 +28,7 @@ public sealed class Drafts(DraftFolders folders, IAuthoringHost host, DraftState
         var course = read.Course;
         var installed = host.Courses().FirstOrDefault(c => c.Id == id);
         return new DraftDetail(id, summary.Title, summary.Version, summary.Unfinished, read.Refused?.Problem,
-            course?.Curriculum.Course.Stages.Count, course?.Curriculum.Lessons.Count, course?.All.Count,
+            course?.Curriculum.Course.Stages.Count, course?.Curriculum.Lessons.Count, course?.All.Count(e => e.AlternativeOf is null),
             course?.Manifest.ClonedFrom ?? ManifestFile.In(folder)?.ClonedFrom, installed?.Version, state.Published(id), state.NextVersion(id, summary.Version), history.ToUndo(id)?.Path, history.ToRedo(id)?.Path, installed?.Trial ?? false);
     }
 

@@ -1,6 +1,7 @@
 {
   "exerciseId": "engine-start",
-  "syllabusVersion": 1,
+  "syllabusVersion": 4,
+  "variant": "Steam gauges",
   "aircraft": "C172",
   "startPlace": {
     "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
@@ -73,6 +74,10 @@
         {
           "after": "clear",
           "say": "Master switch on."
+        },
+        {
+          "after": "master",
+          "say": "Engine gauges: no flags, the readings plausible."
         }
       ],
       "pattern": {
@@ -103,44 +108,10 @@
           {
             "id": "off",
             "text": "Every switch off: lights, avionics master, fuel pump.",
-            "conditions": [
-              {
-                "field": "avionicsOn",
-                "op": "<=",
-                "value": 0
-              },
-              {
-                "field": "fuelPumpOn",
-                "op": "<=",
-                "value": 0
-              },
-              {
-                "field": "beaconOn",
-                "op": "<=",
-                "value": 0
-              },
-              {
-                "field": "navLightsOn",
-                "op": "<=",
-                "value": 0
-              },
-              {
-                "field": "taxiLightOn",
-                "op": "<=",
-                "value": 0
-              },
-              {
-                "field": "landingLightOn",
-                "op": "<=",
-                "value": 0
-              },
-              {
-                "field": "strobesOn",
-                "op": "<=",
-                "value": 0
-              }
-            ],
-            "holdSeconds": 1
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           },
           {
             "id": "breakers",
@@ -153,15 +124,10 @@
           {
             "id": "fuel",
             "text": "Fuel selector both.",
-            "conditions": [
-              {
-                "field": "fuelSelector",
-                "op": "near",
-                "value": 4,
-                "tol": 0.1
-              }
-            ],
-            "holdSeconds": 0.5
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           },
           {
             "id": "throttle",
@@ -228,6 +194,14 @@
               }
             ],
             "holdSeconds": 1
+          },
+          {
+            "id": "engine-gauges",
+            "text": "Engine gauges: no flags, the readings plausible.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           }
         ]
       },
@@ -380,14 +354,10 @@
           {
             "id": "charging",
             "text": "Ammeter charging. Low voltage light out.",
-            "conditions": [
-              {
-                "field": "lowVoltage",
-                "op": "<=",
-                "value": 0
-              }
-            ],
-            "holdSeconds": 2
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           },
           {
             "id": "avionics",

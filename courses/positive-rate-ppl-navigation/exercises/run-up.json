@@ -1,6 +1,7 @@
 {
   "exerciseId": "run-up",
-  "syllabusVersion": 1,
+  "syllabusVersion": 4,
+  "variant": "Steam gauges",
   "aircraft": "C172",
   "focus": [
     {
@@ -102,6 +103,18 @@
         },
         {
           "after": "right",
+          "say": "Rudder fully left."
+        },
+        {
+          "after": "rudder-left",
+          "say": "Fully right."
+        },
+        {
+          "after": "rudder-right",
+          "say": "Flight instruments checked, no flags."
+        },
+        {
+          "after": "instruments",
           "say": "Set the altimeter. It reads the field elevation, within seventy five feet."
         },
         {
@@ -110,6 +123,10 @@
         },
         {
           "after": "gyro",
+          "say": "Fuel quantity: enough for the flight, with the reserve."
+        },
+        {
+          "after": "fuel-quantity",
           "say": "Fuel selector both. Mixture rich."
         },
         {
@@ -191,17 +208,44 @@
             "holdSeconds": 0.5
           },
           {
-            "id": "altimeter",
-            "text": "Set the altimeter. It reads the field elevation, within seventy five feet.",
+            "id": "rudder-left",
+            "text": "Rudder fully left.",
             "conditions": [
               {
-                "field": "indicatedAltitudeFt",
-                "op": "apart<=",
-                "value": 75,
-                "pair": "altitudeFtMsl"
+                "field": "rudderPedalRatio",
+                "op": "<=",
+                "value": -0.7
               }
             ],
-            "holdSeconds": 2
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rudder-right",
+            "text": "Fully right.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": ">=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "instruments",
+            "text": "Flight instruments checked, no flags.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "altimeter",
+            "text": "Set the altimeter. It reads the field elevation, within seventy five feet.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           },
           {
             "id": "gyro",
@@ -211,22 +255,20 @@
             "manual": true
           },
           {
+            "id": "fuel-quantity",
+            "text": "Fuel quantity: enough for the flight, with the reserve.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
             "id": "fuel",
             "text": "Fuel selector both. Mixture rich.",
-            "conditions": [
-              {
-                "field": "fuelSelector",
-                "op": "near",
-                "value": 4,
-                "tol": 0.1
-              },
-              {
-                "field": "mixtureRatio",
-                "op": ">=",
-                "value": 0.9
-              }
-            ],
-            "holdSeconds": 1
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           },
           {
             "id": "trim",
@@ -288,6 +330,10 @@
         },
         {
           "after": "gauges",
+          "say": "Warning lights out."
+        },
+        {
+          "after": "warnings",
           "say": "Throttle to idle. The engine keeps running."
         },
         {
@@ -377,19 +423,18 @@
           {
             "id": "gauges",
             "text": "Engine instruments in the green. Ammeter charging.",
-            "conditions": [
-              {
-                "field": "oilPressurePsi",
-                "op": ">=",
-                "value": 50
-              },
-              {
-                "field": "lowVoltage",
-                "op": "<=",
-                "value": 0
-              }
-            ],
-            "holdSeconds": 2
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "warnings",
+            "text": "Warning lights out.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
           },
           {
             "id": "idle",

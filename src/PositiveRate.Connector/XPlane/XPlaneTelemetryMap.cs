@@ -46,6 +46,16 @@ internal static class XPlaneTelemetryMap
     private const int MaxEngines = 8;
     private const int GearLegs = 3;
 
+    private static readonly Dataref Batteries = new("sim/aircraft/electrical/num_batteries");
+    private static readonly Dataref StandbyBattery = new("sim/cockpit2/electrical/battery_on", 1);
+
+    /// <summary>
+    /// The Cessna 172's panel dimmers, steam and G1000 alike, REP's included: panel, radio, pedestal, and standby instruments, and the glareshield.
+    /// The first three panel brightness elements are the cabin's flood lights on the overhead, which are not the panel's.
+    /// </summary>
+    private static readonly Dataref[] Dimmers =
+        [.. Elements("sim/cockpit2/switches/instrument_brightness_ratio", 4), new("sim/cockpit2/switches/panel_brightness_ratio", 3)];
+
     public static readonly Dataref SimTime = new("sim/time/total_running_time_sec");
     public static readonly Dataref AircraftName = new("sim/aircraft/view/acf_ui_name");
 
@@ -289,6 +299,11 @@ internal static class XPlaneTelemetryMap
         Flag(s => s.StrobesOn, "sim/cockpit2/switches/strobe_lights_on"),
         Flag(s => s.TaxiLightOn, "sim/cockpit2/switches/taxi_light_on"),
         Flag(s => s.PitotHeatOn, "sim/cockpit2/ice/ice_pitot_heat_on_pilot"),
+        // A panel without a standby battery leaves it unknown, so a step that wants it armed or off waits for nothing there.
+        Computed(s => s.StandbyBatteryOn, [Batteries, StandbyBattery],
+            v => v.Number(Batteries) is >= 2 && v.Number(StandbyBattery) is { } on ? on != 0 : null),
+        Number(s => s.RadioDimmerRatio, "sim/cockpit2/switches/instrument_brightness_ratio", index: 1),
+        Computed(s => s.DimmersHighestRatio, Dimmers, v => Highest(v, Dimmers)),
         // Add-ons that model their own stall horn leave X-Plane's flag at 0 through a full stall: REP does.
         // REP's horn is heard while its level is above zero (1 from about 50 KIAS with full flaps); its "on" stayed 0 through that stall.
         AnyFlag(s => s.StallWarning, "sim/flightmodel/failures/stallwarning", "simcoders/rep/stallwarning/on", "simcoders/rep/stallwarning/level"),
@@ -357,6 +372,12 @@ internal static class XPlaneTelemetryMap
     {
         var known = elements.Select(values.Number).Where(v => v is not null).ToList();
         return known.Count == 0 ? null : known.Sum();
+    }
+
+    private static double? Highest(DatarefValues values, Dataref[] elements)
+    {
+        var known = elements.Select(values.Number).Where(v => v is not null).ToList();
+        return known.Count == 0 ? null : known.Max();
     }
 
     private static double? Mean(DatarefValues values, Dataref[] elements)

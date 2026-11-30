@@ -51,7 +51,8 @@ export class PartsProgressService {
       scores: new Map(Object.entries(counted?.partScores ?? {})),
       mastery: masteryOf(attempts),
     });
-    if (full) this.progress.markDone(spec.exerciseId);
+    // Any way of flying a lesson passes it.
+    if (full) this.progress.markDone(spec.alternativeOf ?? spec.exerciseId);
     return !!full;
   }
 }
