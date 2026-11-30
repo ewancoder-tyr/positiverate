@@ -1,9 +1,9 @@
 {
   "id": "positive-rate-ppl-navigation",
-  "format": 15,
+  "format": 16,
   "version": 1,
   "title": "C172 PPL: Visual navigation",
-  "summary": "The private pilot course after the first solo, in a steam-gauge Cessna 172: a whole flight from a cold aircraft back to a cold aircraft, by flow and checklist, then finding the way by landmark, heading, and clock, as far as a solo cross-country to another airport.",
+  "summary": "The private pilot course after the first solo, in a Cessna 172 with steam gauges or a G1000: a whole flight from a cold aircraft back to a cold aircraft, by flow and checklist, then finding the way by landmark, heading, and clock, as far as a solo cross-country to another airport.",
   "author": "Positive Rate",
   "aircraft": "C172",
   "licence": "MIT",

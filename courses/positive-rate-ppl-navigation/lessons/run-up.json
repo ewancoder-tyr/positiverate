@@ -14,10 +14,11 @@
       "title": "Checks",
       "steps": [
         "Parking brake: set.",
-        "Flight controls: to each limit, watching the surface move the right way.",
+        "Flight controls: yoke and rudder to each limit, watching the surface move the right way.",
+        "Flight instruments: checked, no flags. G1000: no red crosses on the PFD.",
         "Altimeter: set the reported setting, and compare with the field elevation. Within 75 ft.",
-        "Heading indicator: set to the compass.",
-        "Fuel selector: both. Mixture: rich. Trim: takeoff."
+        "Heading indicator: set to the compass. G1000: the HSI agrees with the compass, and the standby altimeter is set to match.",
+        "Fuel quantity: enough for the flight, with the reserve. Fuel selector: both. Mixture: rich. Trim: takeoff."
       ]
     },
     {
@@ -25,7 +26,7 @@
       "steps": [
         "Throttle: 1800 RPM. Look outside: the aircraft must not creep.",
         "Magnetos: right, both, left, both. Each drop no more than 150 RPM, and no more than 50 RPM between them.",
-        "Engine instruments: green. Ammeter: charging. Vacuum: green.",
+        "Engine instruments: green. Ammeter (G1000: battery amps): charging. Vacuum: green. Warning lights: out. G1000: no alerts on the PFD.",
         "Throttle: idle for a moment, then 1000 RPM."
       ]
     },

@@ -51,6 +51,7 @@ public class CueBeforeTheLimitTests
         ["avionicsOn"] = "A switch is on or off, and remembering it is the lesson: its position is the student's own doing, not a drift.",
         ["strobesOn"] = "A switch is on or off, and remembering it is the lesson: its position is the student's own doing, not a drift.",
         ["taxiLightOn"] = "A switch is on or off, and remembering it is the lesson: its position is the student's own doing, not a drift.",
+        ["landingLightOn"] = "A switch is on or off, and remembering it is the lesson: its position is the student's own doing, not a drift.",
         ["mixtureRatio"] = "A control the prompt says to set: its position is the student's own doing, not a drift.",
         ["autopilotServosOn"] = "The autopilot is engaged or not: engaging it is the student's own doing, not a drift.",
     };

@@ -1,6 +1,6 @@
 {
   "exerciseId": "solo-cross-country",
-  "syllabusVersion": 3,
+  "syllabusVersion": 5,
   "aircraft": "C172",
   "startPlace": {
     "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
@@ -95,6 +95,11 @@
                 "field": "heightAboveRunwayFt",
                 "op": ">=",
                 "value": 200
+              },
+              {
+                "field": "standbyBatteryOn",
+                "op": ">=",
+                "value": 1
               }
             ],
             "holdSeconds": 2
@@ -229,6 +234,11 @@
                 "field": "centerlineOffsetM",
                 "op": "abs>=",
                 "value": 45
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
               }
             ],
             "holdSeconds": 2
@@ -244,6 +254,11 @@
               },
               {
                 "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "standbyBatteryOn",
                 "op": "<=",
                 "value": 0
               }

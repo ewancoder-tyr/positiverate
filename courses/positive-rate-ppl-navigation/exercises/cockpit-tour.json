@@ -1,6 +1,7 @@
 {
   "exerciseId": "cockpit-tour",
-  "syllabusVersion": 1,
+  "syllabusVersion": 2,
+  "variant": "Steam gauges",
   "aircraft": "C172",
   "startPlace": {
     "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
@@ -35,8 +36,8 @@
         "electrical"
       ],
       "brief": {
-        "do": "From a cold aircraft: find the circuit breakers, work each of the five light switches and the avionics master, then switch the master on, read the annunciator panel, and switch it off again.",
-        "feel": "With the master off nothing lights up: you are learning where each switch is by hand. With it on, the panel comes alive and three red warnings stay lit.",
+        "do": "From a cold aircraft: find the circuit breakers, turn the dimmers down, and switch the master on. Read the annunciator panel, work each of the five light switches, then the avionics master, with the radio dimmer turned up until the radios can be read. Everything off again at the end.",
+        "feel": "Nothing on the panel works until the master is on: the lights and the avionics take their power from the battery. With it on, the panel comes alive and three red warnings stay lit.",
         "why": "The warnings are right. With the engine stopped there is no oil pressure, no vacuum, and no alternator output. Knowing what the panel looks like before the start is how you notice a light that stays on after it."
       }
     },
@@ -70,6 +71,18 @@
         },
         {
           "after": "breakers",
+          "say": "Find the dimmer knobs. Turn each one fully counterclockwise."
+        },
+        {
+          "after": "dimmers",
+          "say": "Master switch on: both halves, battery and alternator."
+        },
+        {
+          "after": "master",
+          "say": "Look at the annunciator panel. Oil pressure, vacuum, and volts are lit: the engine is not running."
+        },
+        {
+          "after": "annunciators",
           "say": "Beacon switch on."
         },
         {
@@ -98,18 +111,14 @@
         },
         {
           "after": "avionics",
+          "say": "Turn the radio dimmer up until the radio displays are easy to read."
+        },
+        {
+          "after": "radio-dimmer",
           "say": "Avionics master off."
         },
         {
           "after": "avionics-off",
-          "say": "Master switch on: both halves, battery and alternator."
-        },
-        {
-          "after": "master",
-          "say": "Look at the annunciator panel. Oil pressure, vacuum, and volts are lit: the engine is not running."
-        },
-        {
-          "after": "annunciators",
           "say": "Master switch off."
         }
       ],
@@ -166,6 +175,43 @@
           {
             "id": "breakers",
             "text": "Find the circuit breakers. Every one is in.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "dimmers",
+            "text": "Find the dimmer knobs. Turn each one fully counterclockwise.",
+            "conditions": [
+              {
+                "field": "dimmersHighestRatio",
+                "op": "<=",
+                "value": 0.02
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "master",
+            "text": "Master switch on: both halves, battery and alternator.",
+            "conditions": [
+              {
+                "field": "batteryOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "generatorOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "annunciators",
+            "text": "Look at the annunciator panel. Oil pressure, vacuum, and volts are lit: the engine is not running.",
             "conditions": [],
             "holdSeconds": 0,
             "manual": true,
@@ -276,6 +322,18 @@
             "holdSeconds": 0.5
           },
           {
+            "id": "radio-dimmer",
+            "text": "Turn the radio dimmer up until the radio displays are easy to read.",
+            "conditions": [
+              {
+                "field": "radioDimmerRatio",
+                "op": ">=",
+                "value": 0.25
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
             "id": "avionics-off",
             "text": "Avionics master off.",
             "conditions": [
@@ -286,31 +344,6 @@
               }
             ],
             "holdSeconds": 0.5
-          },
-          {
-            "id": "master",
-            "text": "Master switch on: both halves, battery and alternator.",
-            "conditions": [
-              {
-                "field": "batteryOn",
-                "op": ">=",
-                "value": 1
-              },
-              {
-                "field": "generatorOn",
-                "op": ">=",
-                "value": 1
-              }
-            ],
-            "holdSeconds": 1
-          },
-          {
-            "id": "annunciators",
-            "text": "Look at the annunciator panel. Oil pressure, vacuum, and volts are lit: the engine is not running.",
-            "conditions": [],
-            "holdSeconds": 0,
-            "manual": true,
-            "confirm": true
           },
           {
             "id": "master-off",

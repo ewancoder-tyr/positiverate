@@ -14,12 +14,14 @@
       "title": "Before start",
       "steps": [
         "Parking brake: set. Press the toe brakes first, then pull the handle.",
-        "Lights, avionics master, and fuel pump: off. Circuit breakers: in.",
+        "Lights, avionics (G1000: both avionics switches), and fuel pump: off. Circuit breakers: in.",
         "Fuel selector: both. Fuel shutoff valve: in.",
         "Throttle: open ¼ inch. Mixture: idle cutoff.",
         "Beacon: on.",
+        "G1000: standby battery held at test for 10 seconds, then armed. Bus voltages: essential 24 V or more, main 1.5 V or less.",
         "Look all around the propeller, and call “Clear prop!”",
-        "Master switch: on."
+        "Master switch: on.",
+        "Engine gauges: no flags, the readings plausible. G1000: no red crosses on the PFD, read before the master, on the standby battery."
       ]
     },
     {
@@ -37,8 +39,8 @@
         "Mixture: smoothly to rich as it fires.",
         "Oil pressure: rising into the green within 30 seconds. If not, shut down.",
         "Throttle: 1000 RPM.",
-        "Ammeter: charging. Low voltage light: out.",
-        "Avionics master: on.",
+        "Ammeter (G1000: battery amps): charging. Low voltage light or alert: out.",
+        "Avionics master (G1000: both avionics switches): on.",
         "Now read the checklist and confirm each item."
       ]
     }

@@ -1,0 +1,610 @@
+{
+  "exerciseId": "cockpit-tour-g1000",
+  "syllabusVersion": 1,
+  "variant": "G1000",
+  "aircraft": "C172",
+  "startPlace": {
+    "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
+    "latitudeDeg": 47.487151,
+    "longitudeDeg": 9.562412,
+    "headingDegTrue": 277.4
+  },
+  "noLadder": true,
+  "focus": [
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "mixtureRatio",
+      "label": "Mixture (rich is 1)",
+      "unit": "ratio"
+    },
+    {
+      "field": "fuelSelector",
+      "label": "Fuel selector (1 left, 3 right, 4 both)",
+      "unit": ""
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "electrical",
+      "title": "Standby battery, master, avionics, and lights",
+      "tasks": [
+        "electrical"
+      ],
+      "brief": {
+        "do": "From a cold aircraft: find the circuit breakers and turn the dimmers down. Test and arm the standby battery, read the bus voltages, and switch the master on. Read the alerts on the PFD, work each of the five light switches, then both avionics switches, with the radio and avionics dimmer turned up until the displays can be read. Everything off again at the end, the standby battery last.",
+        "feel": "The PFD comes alive on the standby battery alone, before the master is on. The lights and the rest of the avionics wait for the master. With it on, three alerts stay on the PFD.",
+        "why": "The standby battery keeps the PFD and the essential bus alive if the main battery and the alternator are lost, so it is tested before every flight. The bus voltages prove it feeds the essential bus and nothing else. The alerts are right: with the engine stopped there is no oil pressure, no vacuum, and no alternator output."
+      }
+    },
+    {
+      "id": "engine-fuel",
+      "title": "Engine controls and fuel",
+      "tasks": [
+        "engine-fuel"
+      ],
+      "brief": {
+        "do": "Move the throttle and the mixture through their whole travel, turn the fuel selector to each tank and back to both, and find the fuel shutoff valve and the ignition switch.",
+        "feel": "The mixture knob has a lock button and a long travel. The fuel selector clicks into each position.",
+        "why": "The mixture at idle cutoff and the fuel shutoff valve both stop the fuel. The key stops the spark. These are the controls you reach for in an emergency without looking, so you find them now, with time to look."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "electrical",
+      "title": "Standby battery, master, avionics, and lights",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cold and dark: engine stopped, standby battery and master switch off, every light switch off."
+        },
+        {
+          "after": "cold",
+          "say": "Find the circuit breakers. Every one is in."
+        },
+        {
+          "after": "breakers",
+          "say": "Find the dimmer knobs. Turn each one fully counterclockwise."
+        },
+        {
+          "after": "dimmers",
+          "say": "Standby battery: hold it at test for ten seconds. The test light stays on."
+        },
+        {
+          "after": "standby-test",
+          "say": "Standby battery armed."
+        },
+        {
+          "after": "standby-arm",
+          "say": "The PFD comes alive. Check the bus voltages: essential bus twenty four volts or more, main bus one and a half or less."
+        },
+        {
+          "after": "buses",
+          "say": "Master switch on: both halves, battery and alternator."
+        },
+        {
+          "after": "master",
+          "say": "Look at the alerts on the PFD. Oil pressure, low vacuum, and low volts are shown: the engine is not running."
+        },
+        {
+          "after": "annunciators",
+          "say": "Beacon switch on."
+        },
+        {
+          "after": "beacon",
+          "say": "Navigation lights on."
+        },
+        {
+          "after": "nav",
+          "say": "Taxi light on."
+        },
+        {
+          "after": "taxi",
+          "say": "Landing light on."
+        },
+        {
+          "after": "landing",
+          "say": "Strobes on."
+        },
+        {
+          "after": "strobes",
+          "say": "All five off again."
+        },
+        {
+          "after": "lights-off",
+          "say": "Avionics bus one and bus two on."
+        },
+        {
+          "after": "avionics",
+          "say": "Turn the radio and avionics dimmer up until the displays are easy to read."
+        },
+        {
+          "after": "radio-dimmer",
+          "say": "Both avionics switches off."
+        },
+        {
+          "after": "avionics-off",
+          "say": "Master switch off."
+        },
+        {
+          "after": "master-off",
+          "say": "Standby battery off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "cold",
+            "text": "Cold and dark: engine stopped, standby battery and master switch off, every light switch off.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 50
+              },
+              {
+                "field": "standbyBatteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "breakers",
+            "text": "Find the circuit breakers. Every one is in.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "dimmers",
+            "text": "Find the dimmer knobs. Turn each one fully counterclockwise.",
+            "conditions": [
+              {
+                "field": "dimmersHighestRatio",
+                "op": "<=",
+                "value": 0.02
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "standby-test",
+            "text": "Standby battery: hold it at test for ten seconds. The test light stays on.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "standby-arm",
+            "text": "Standby battery armed.",
+            "conditions": [
+              {
+                "field": "standbyBatteryOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "buses",
+            "text": "The PFD comes alive. Check the bus voltages: essential bus twenty four volts or more, main bus one and a half or less.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "master",
+            "text": "Master switch on: both halves, battery and alternator.",
+            "conditions": [
+              {
+                "field": "batteryOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "generatorOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "annunciators",
+            "text": "Look at the alerts on the PFD. Oil pressure, low vacuum, and low volts are shown: the engine is not running.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "beacon",
+            "text": "Beacon switch on.",
+            "conditions": [
+              {
+                "field": "beaconOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "nav",
+            "text": "Navigation lights on.",
+            "conditions": [
+              {
+                "field": "navLightsOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "taxi",
+            "text": "Taxi light on.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "landing",
+            "text": "Landing light on.",
+            "conditions": [
+              {
+                "field": "landingLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "strobes",
+            "text": "Strobes on.",
+            "conditions": [
+              {
+                "field": "strobesOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "lights-off",
+            "text": "All five off again.",
+            "conditions": [
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "avionics",
+            "text": "Avionics bus one and bus two on.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "radio-dimmer",
+            "text": "Turn the radio and avionics dimmer up until the displays are easy to read.",
+            "conditions": [
+              {
+                "field": "radioDimmerRatio",
+                "op": ">=",
+                "value": 0.25
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "avionics-off",
+            "text": "Both avionics switches off.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "master-off",
+            "text": "Master switch off.",
+            "conditions": [
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "standby-off",
+            "text": "Standby battery off.",
+            "conditions": [
+              {
+                "field": "standbyBatteryOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "found",
+          "type": "manual",
+          "label": "Breakers, bus voltages, and alerts",
+          "text": "Found the circuit breakers, read the bus voltages, and read which alerts the PFD showed"
+        }
+      ]
+    },
+    {
+      "id": "engine-fuel",
+      "title": "Engine controls and fuel",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Parking brake set."
+        },
+        {
+          "after": "brake",
+          "say": "Throttle fully forward."
+        },
+        {
+          "after": "throttle",
+          "say": "Throttle back to idle."
+        },
+        {
+          "after": "throttle-idle",
+          "say": "Mixture full rich: fully forward."
+        },
+        {
+          "after": "rich",
+          "say": "Mixture idle cutoff: fully out."
+        },
+        {
+          "after": "cutoff",
+          "say": "Fuel selector left."
+        },
+        {
+          "after": "left",
+          "say": "Fuel selector right."
+        },
+        {
+          "after": "right",
+          "say": "Fuel selector both."
+        },
+        {
+          "after": "both",
+          "say": "Find the fuel shutoff valve. It is pushed fully in."
+        },
+        {
+          "after": "shutoff",
+          "say": "Find the ignition switch. Read its five positions, and leave it off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "brake",
+            "text": "Parking brake set.",
+            "conditions": [
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "throttle",
+            "text": "Throttle fully forward.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "throttle-idle",
+            "text": "Throttle back to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rich",
+            "text": "Mixture full rich: fully forward.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "cutoff",
+            "text": "Mixture idle cutoff: fully out.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "left",
+            "text": "Fuel selector left.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 1,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "right",
+            "text": "Fuel selector right.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "both",
+            "text": "Fuel selector both.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 4,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "shutoff",
+            "text": "Find the fuel shutoff valve. It is pushed fully in.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "key",
+            "text": "Find the ignition switch. Read its five positions, and leave it off.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "found",
+          "type": "manual",
+          "label": "Shutoff valve and ignition switch",
+          "text": "Found the fuel shutoff valve and the ignition switch without turning the key"
+        }
+      ]
+    }
+  ],
+  "alternativeOf": "cockpit-tour"
+}

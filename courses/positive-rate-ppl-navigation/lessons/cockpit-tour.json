@@ -11,14 +11,19 @@
   ],
   "trials": [
     {
-      "change": "Each light switch on, then all off.",
-      "watch": "Where the row of switches is, and the order they stand in.",
-      "tip": "With the master off, nothing lights up. That is the point: you are reading the labels."
+      "change": "Dimmers fully counterclockwise, then the master switch on, engine stopped. On a G1000 the standby battery is tested and armed first.",
+      "watch": "The warnings: oil pressure, vacuum, and volts, on the annunciator panel or on the PFD.",
+      "tip": "These three go out after the start. Any one that stays is a reason to shut down."
     },
     {
-      "change": "Master switch on, engine stopped.",
-      "watch": "The annunciator panel: oil pressure, vacuum, and volts are lit.",
-      "tip": "These three go out after the start. Any one that stays is a reason to shut down."
+      "change": "Each light switch on, then all off.",
+      "watch": "Where the row of switches is, and the order they stand in.",
+      "tip": "The lights take their power from the battery: with the master off, none of them comes on."
+    },
+    {
+      "change": "Avionics master on, then the radio dimmer up.",
+      "watch": "The radio displays: with the dimmer down they stay dark although the radios are on.",
+      "tip": "A radio display that stays dark with the avionics on: check its dimmer before anything else."
     },
     {
       "change": "Throttle and mixture through their whole travel.",
@@ -31,7 +36,7 @@
   ],
   "standards": [
     "Every switch and valve the instructor names is found and moved.",
-    "The circuit breakers, the annunciator panel, the fuel shutoff valve, and the ignition switch are confirmed by you."
+    "The circuit breakers, the warnings, the fuel shutoff valve, and the ignition switch are confirmed by you."
   ],
   "theory": [
     "systems"
@@ -51,7 +56,7 @@
     ]
   },
   "inBrief": {
-    "do": "In a cold aircraft: find the circuit breakers, switch each light on and off, the avionics master, then the master itself. Move the throttle and mixture through their travel, and the fuel selector to each tank.",
+    "do": "In a cold aircraft: find the circuit breakers, turn the dimmers down, and switch the master on, after the standby battery on a G1000. Then each light on and off, and the avionics master, with the radio dimmer turned up until the radios can be read. Move the throttle and mixture through their travel, and the fuel selector to each tank.",
     "feel": "Slow and quiet. Nothing is judged for accuracy: a step that will not complete is a switch you have not found yet.",
     "why": "Fuel, spark, and electricity are three separate systems, and each has its own controls: the selector, the shutoff valve, and the mixture for fuel, the key for the spark, the master for electricity. Knowing which is which is what makes the checklists make sense."
   },

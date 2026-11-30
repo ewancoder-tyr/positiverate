@@ -17,6 +17,7 @@
       "steps": [
         "Start the engine by the checklist: avionics off, beacon on, clear prop.",
         "Brief the taxi route. Taxi light on, brake check, taxi to the hold line.",
+        "Stop at the hold line. Flight controls: yoke and rudder to each limit.",
         "Run-up and before-takeoff checks. Brief the departure.",
         "Flaps 10°, strobes and landing light on, line up."
       ]
@@ -44,7 +45,7 @@
     "Taxi speed of 15 knots or less.",
     "Pattern altitude ±150 ft.",
     "Touchdown within the touchdown zone, on the centerline.",
-    "Strobes off while taxiing in. The engine stopped with the mixture."
+    "Strobes and landing light off while taxiing in. The engine stopped with the mixture."
   ],
   "targets": [
     "vr",
@@ -78,7 +79,7 @@
     ]
   },
   "inBrief": {
-    "do": "Start the engine, taxi to the runway, run up, and line up. Take off, fly one pattern, and land. Clear the runway, complete the after-landing flow, taxi back to your parking spot, shut down, and secure the aircraft.",
+    "do": "Start the engine, taxi to the runway, check the flight controls, run up, and line up. Take off, fly one pattern, and land. Clear the runway, complete the after-landing flow, taxi back to your parking spot, shut down, and secure the aircraft.",
     "feel": "Longer and busier on the ground than any lesson so far, with a short, familiar flight in the middle. The instructor says little.",
     "why": "Each checklist sits at a point where the aircraft changes state: engine running, ready for takeoff, configured to land, clear of the runway, parked. Doing them in order on every flight is what makes a missed item stand out."
   }

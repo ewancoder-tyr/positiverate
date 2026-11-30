@@ -1,6 +1,7 @@
 {
   "exerciseId": "shutdown",
-  "syllabusVersion": 1,
+  "syllabusVersion": 2,
+  "variant": "Steam gauges",
   "aircraft": "C172",
   "focus": [
     {
@@ -50,7 +51,7 @@
         },
         {
           "after": "stopped",
-          "say": "After landing: flaps up, strobes off."
+          "say": "After landing: flaps up, strobes and landing light off."
         },
         {
           "after": "clean",
@@ -123,7 +124,7 @@
           },
           {
             "id": "clean",
-            "text": "After landing: flaps up, strobes off.",
+            "text": "After landing: flaps up, strobes and landing light off.",
             "conditions": [
               {
                 "field": "flapRatio",
@@ -132,6 +133,11 @@
               },
               {
                 "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
                 "op": "<=",
                 "value": 0
               }
@@ -309,6 +315,16 @@
           "type": "range",
           "label": "Strobes off while taxiing in",
           "field": "strobesOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "clean",
+          "step": "parked"
+        },
+        {
+          "id": "landing-light",
+          "type": "range",
+          "label": "Landing light off while taxiing in",
+          "field": "landingLightOn",
           "min": 0,
           "max": 0,
           "fromStep": "clean",
