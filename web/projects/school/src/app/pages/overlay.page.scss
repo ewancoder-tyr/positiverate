@@ -1,0 +1,43 @@
+@use 'tools' as *;
+
+// A page of plain instructions, so it brings back the list markers the reset takes away.
+:host {
+  display: block;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-top: 6px;
+  font-size: $text-display;
+  line-height: 1.25;
+}
+
+p {
+  margin-top: 12px;
+  line-height: 1.55;
+}
+
+ol,
+ul {
+  margin-top: 12px;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+
+ol {
+  list-style: decimal;
+}
+
+ul {
+  list-style: disc;
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+button {
+  margin-top: 18px;
+  padding: 11px 22px;
+}

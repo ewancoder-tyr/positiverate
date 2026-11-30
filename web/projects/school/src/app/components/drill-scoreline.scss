@@ -1,0 +1,26 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.scoreline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 14px 0 0;
+
+  b {
+    margin-left: 6px;
+    font-size: $text-display;
+  }
+}
+
+.last {
+  color: var(--text);
+}
+
+.best {
+  color: var(--amber);
+}

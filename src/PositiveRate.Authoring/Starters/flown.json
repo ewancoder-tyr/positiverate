@@ -1,0 +1,25 @@
+{
+  "id": "",
+  "kind": "maneuver",
+  "title": "",
+  "tagline": "One line under the title: what is flown.",
+  "briefing": "Two or three sentences on what is flown today.",
+  "setup": [
+    "In the air, in level flight."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Hold straight-and-level flight for 30 seconds."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft."
+  ],
+  "inBrief": {
+    "do": "What the pilot does, in a sentence.",
+    "feel": "How it feels when it goes well.",
+    "why": "Why it is flown this way."
+  }
+}

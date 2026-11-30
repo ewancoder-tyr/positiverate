@@ -1,0 +1,23 @@
+{
+  "id": "milestone-07",
+  "kind": "milestone",
+  "title": "You can plan and fly a cross-country",
+  "tagline": "Stage 7 complete: Cross-country navigation.",
+  "briefing": "You can now take the aircraft somewhere: plan the route on the chart, fly it by landmarks, heading, and time, and deal with being lost or having to divert.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Choose a route, checkpoints, and a cruising altitude on the chart.",
+      "Complete a navigation log with headings, times, and fuel.",
+      "Fly a leg by heading and time, and a route by pilotage.",
+      "Find your position when lost, and divert to another airport."
+    ]
+  },
+  "context": {
+    "text": "You can now take the aircraft somewhere: plan the route on the chart, fly it by landmarks, heading, and time, and deal with being lost or having to divert.",
+    "readMore": []
+  }
+}

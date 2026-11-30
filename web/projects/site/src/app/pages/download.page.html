@@ -1,0 +1,112 @@
+<header class="page-head prose">
+  <span class="eyebrow">Download</span>
+  @if (release; as r) {
+    <h1>{{ r.name }}</h1>
+    <p class="lede">Free, for Windows, macOS, and Linux. Nothing else to install: no runtime, and no plugin in the sim.</p>
+  } @else {
+    <h1>Not released yet</h1>
+    <p class="lede">There is no download yet.</p>
+  }
+</header>
+
+@if (release; as r) {
+  <section class="section prose downloads">
+    @for (s of systems; track s.id) {
+      <div class="system">
+        <h2>{{ s.name }}</h2>
+        <ul>
+          @for (d of main(s.id); track d.file; let first = $first) {
+            <li>
+              <a [class]="first || s.id === 'macos' ? 'primary' : 'ghost'" [href]="address(d.file)" download>{{ s.id === 'macos' ? d.label.replace('macOS, ', '') : d.kind }}</a>
+              <span class="muted small">{{ megabytes(d.size) }}</span>
+            </li>
+          }
+        </ul>
+        @switch (s.id) {
+          @case ('linux') {
+            <p class="small">
+              Make the AppImage executable (<code>chmod +x</code>, or “Allow executing” in its properties) and open it.
+              Your flights and courses are kept in <code>~/.local/share/positiverate</code>. The folder works like the Windows download.
+            </p>
+          }
+          @case ('windows') {
+            <p class="small">Extract the whole folder somewhere you can write to, such as Documents, and start <code>positiverate.exe</code>. The program is not code-signed: if Windows says it protected your PC, choose “More info”, then “Run anyway”.</p>
+          }
+          @case ('macos') {
+            <p class="small">The program is not signed with an Apple developer certificate, so macOS refuses a downloaded copy until you allow it: see <a routerLink="/docs" fragment="install">Install and start</a>.</p>
+          }
+        }
+      </div>
+    }
+    @if (withCourse) {
+      <p class="small muted with">Each download comes with {{ withCourse }}.</p>
+    }
+  </section>
+
+  @if (alone.length) {
+    <section class="section prose">
+      <details class="other">
+        <summary>The school alone, without a course</summary>
+        <p class="small">
+          A smaller file. On its first start it downloads {{ withCourse }} from the list of courses to download, which needs the internet once.
+        </p>
+        <ul class="plain small">
+          @for (d of alone; track d.file) {
+            <li><a [href]="address(d.file)" download>{{ d.label }}, {{ d.kind }}</a> <span class="muted">{{ megabytes(d.size) }}</span></li>
+          }
+        </ul>
+      </details>
+    </section>
+  }
+
+  <section class="section prose">
+    <h2>Before you download</h2>
+    <dl class="facts">
+      <div>
+        <dt>You need</dt>
+        <dd>X-Plane 12, version 12.1.1 or newer, on the same computer, and a Cessna 172 to fly.</dd>
+      </div>
+      <div>
+        <dt>Tested</dt>
+        <dd>On Linux. The Windows and macOS builds have not been tried on those systems yet.</dd>
+      </div>
+      <div>
+        <dt>Price</dt>
+        <dd>Free, under the MIT licence, with the parts made by others under their own licences (<a routerLink="/limits" fragment="licences">Licences</a>).</dd>
+      </div>
+      <div>
+        <dt>Checksums</dt>
+        <dd><a [href]="address('SHA256SUMS')">SHA256SUMS</a> lists the SHA-256 of every file.</dd>
+      </div>
+      <div>
+        <dt>GPL source</dt>
+        <dd>The source code of the parts made by others under the GNU GPL and LGPL (the Cessna model of the 3D replay, and libfuse in the AppImage's runtime): <a [href]="address(r.sources.file)">{{ r.sources.file }}</a>.</dd>
+      </div>
+    </dl>
+  </section>
+}
+
+@if (changelog.length) {
+  <section class="section prose changelog" id="changelog">
+    <h2>What’s new</h2>
+    <ng-container *ngTemplateOutlet="entryTpl; context: { $implicit: changelog[0] }" />
+    @if (changelog.length > 1) {
+      <details class="other">
+        <summary>Earlier versions</summary>
+        @for (entry of changelog.slice(1); track entry.title) {
+          <ng-container *ngTemplateOutlet="entryTpl; context: { $implicit: entry }" />
+        }
+      </details>
+    }
+  </section>
+}
+
+<ng-template #entryTpl let-entry>
+  <h3>{{ entry.title }}</h3>
+  @for (p of entry.paragraphs; track $index) { <p>{{ p }}</p> }
+  @if (entry.items.length) {
+    <ul class="plain">
+      @for (item of entry.items; track $index) { <li>{{ item }}</li> }
+    </ul>
+  }
+</ng-template>

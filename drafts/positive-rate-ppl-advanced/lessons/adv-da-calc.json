@@ -1,0 +1,36 @@
+{
+  "id": "adv-da-calc",
+  "kind": "ground",
+  "title": "Density altitude and performance",
+  "tagline": "Calculate density altitude and takeoff distance from POH tables.",
+  "briefing": "From pressure altitude and temperature, compute density altitude and the POH takeoff and landing distance.",
+  "setup": [
+    "POH performance tables.",
+    "A hot, high airport such as KLXV or KASE."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "atmosphere"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Obtain field elevation, altimeter setting, and temperature.",
+        "Compute pressure altitude.",
+        "Compute density altitude with the rule of thumb, then with a calculator.",
+        "Read POH takeoff and landing distances.",
+        "Compare with available runway length, with a safety margin."
+      ]
+    }
+  ],
+  "context": {
+    "text": "Comparing the computed distance to the runway gives a concrete go or no-go.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "milestone-02",
+  "kind": "milestone",
+  "title": "You can fly the four fundamentals",
+  "tagline": "Stage 2 complete: Basic flying.",
+  "briefing": "Straight-and-level, turns, climbs, and descents: every flight is made of these four. You can now fly each of them to a standard and move from one to the next.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Set cruise power and bring the aircraft to straight-and-level flight.",
+      "Trim until the aircraft holds its attitude with your hands off the yoke.",
+      "Find the level attitude by the horizon from nose high and nose low, and confirm it on the instruments.",
+      "Hold altitude, heading, and airspeed in straight-and-level flight.",
+      "Show that a trimmed aircraft returns to its trimmed attitude after a disturbance.",
+      "Feel the controls soften and the back pressure grow as the airspeed decreases.",
+      "Fly a level turn at 30° of bank through 180° each way, and a standard-rate turn.",
+      "Hold altitude in a turn with back pressure, and say why the turn needs it.",
+      "Tell a slip from a skid in a turn, and correct each with rudder.",
+      "Say what a shallow, a medium, and a steep bank each do with the ailerons neutral.",
+      "Say how the load factor and the stall speed grow with bank.",
+      "Relate bank and airspeed to the rate and the radius of a turn.",
+      "Keep the ball centered through a power change, with the rudder moving as the throttle does.",
+      "Climb at VY and at VX with full power, trimmed, with the ball centered, and level off.",
+      "See past the nose in a climb with shallow turns.",
+      "Explain the left-turning tendencies and hold them with right rudder at high power.",
+      "Show that an aircraft trimmed for a climb holds its airspeed with hands off the yoke.",
+      "Descend at cruise airspeed with power, and glide at best glide airspeed with none.",
+      "Turn in a climb, in a cruise descent, and in a glide while holding the airspeed.",
+      "Say what pitch and power each control in a climb and in a descent."
+    ]
+  },
+  "exam": "stage-02",
+  "context": {
+    "text": "Straight-and-level, turns, climbs, and descents: every flight is made of these four. You can now fly each of them to a standard and move from one to the next.",
+    "readMore": []
+  }
+}

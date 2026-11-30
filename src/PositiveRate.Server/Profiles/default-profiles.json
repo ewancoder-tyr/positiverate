@@ -1,0 +1,8 @@
+{
+  "active": "ppl",
+  "profiles": [
+    { "id": "relaxed", "name": "Relaxed", "multipliers": { "altitude": 1.5, "speed": 1.5, "attitude": 1.5, "heading": 1.5, "smoothness": 1.5, "duration": 1.5 } },
+    { "id": "ppl", "name": "Realistic PPL", "multipliers": { "altitude": 1, "speed": 1, "attitude": 1, "heading": 1, "smoothness": 1, "duration": 1 } },
+    { "id": "strict", "name": "Strict", "multipliers": { "altitude": 0.7, "speed": 0.7, "attitude": 0.7, "heading": 0.7, "smoothness": 0.7, "duration": 0.7 } }
+  ]
+}

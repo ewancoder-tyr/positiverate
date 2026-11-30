@@ -1,0 +1,10 @@
+{
+  "id": "new-course",
+  "format": 5,
+  "version": 1,
+  "title": "New course",
+  "summary": "Say in a sentence or two what a pilot can do after this course.",
+  "author": "",
+  "aircraft": "C172",
+  "unfinished": true
+}

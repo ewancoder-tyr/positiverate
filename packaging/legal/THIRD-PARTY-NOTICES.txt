@@ -1,0 +1,82 @@
+Positive Rate @VERSION@: third-party notices
+
+Positive Rate itself is under the MIT license: see LICENSE.txt.
+
+This download also contains the work of others, listed below with its license.
+Each part keeps its own license; none of them changes the license of another.
+The license texts are in the licenses folder next to this file.
+
+
+PARTS UNDER THE GNU GENERAL PUBLIC LICENSE
+
+The part in this section is free software under the GNU GPL. You may copy,
+change, and pass it on under that license, and you are entitled to its
+source code. It is
+in the file @SOURCES_ARCHIVE@, published in the same place as this download.
+If you cannot find it there, it is at @SITE_URL@
+This part comes with no warranty.
+
+The Cessna 172P model of the 3D replay
+    File:     web/models/c172p/c172p.glb
+    From:     the Cessna 172P of the FlightGear c172p team,
+              https://github.com/c172p-team/c172p (commit @C172P_COMMIT@)
+    License:  GNU General Public License, version 2 or (at your option) any
+              later version: web/models/c172p/LICENSE.txt
+    Changes:  made for Positive Rate on 2026-11-16 by converting the outside
+              of the aircraft to binary glTF; web/models/c172p/README.md says
+              what was changed.
+    The school works without this file: delete the folder and the replay shows
+    a plain stand-in.
+
+
+THE PROGRAM (positiverate, positiverate.exe)
+
+    The program contains the .NET runtime and ASP.NET Core
+    (MIT, Copyright (c) .NET Foundation and Contributors), with the work of
+    others listed in their own notices: licenses/dotnet/
+    It also contains the packages listed, each with its license, in
+    licenses/nuget/PACKAGES.txt (Microsoft.Data.Sqlite, SQLitePCLRaw, and
+    SQLite, which is in the public domain).
+
+
+THE WEB PAGES (web/)
+
+    Angular, RxJS, tslib, three.js, and the fonts B612 and B612 Mono
+    (Copyright 2012 The B612 Project Authors, SIL Open Font License 1.1) are
+    listed with their licenses in licenses/web/3rdpartylicenses.txt.
+
+    The pages decode the instructor's lines, which are Opus audio, with
+    opus-decoder and @wasm-audio-decoders/common (MIT, Copyright (c) Ethan
+    Halsall: licenses/spdx/MIT.txt). That decoder contains libopus, the Opus
+    codec of the Xiph.Org Foundation and others, under a BSD license:
+    licenses/libopus-COPYING
+
+
+THE VOICES (voice/)
+
+    The instructor's lines were written for Positive Rate.
+
+    the folders us and uk in a course's voice folder: spoken by synthetic voices of ElevenLabs
+    (https://elevenlabs.io). They are part of Positive Rate.
+
+    voice/piper: every line, spoken with Piper (https://github.com/rhasspy/piper)
+    and its voice "en_US-ryan-medium" from
+    https://huggingface.co/rhasspy/piper-voices. That voice was trained by the
+    Piper project on the RyanSpeech dataset (Rohola Zandie and others,
+    https://www.kaggle.com/datasets/roholazandie/ryanspeech), which is under
+    the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+    International license: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    This audio is passed on free of charge and under those same terms, and may
+    not be used for commercial purposes. The voice's model card is in
+    licenses/voice-en_US-ryan-medium-MODEL_CARD. Piper itself is not in this
+    download.
+
+
+NAMES
+
+    Positive Rate is an independent project. It is not affiliated with or
+    endorsed by Navigraph, Laminar Research, Textron Aviation, FlightGear,
+    VATSIM, ElevenLabs, or any other company or project named in it.
+    X-Plane is a trademark of Laminar Research. Navigraph is a trademark of
+    Navigraph. Cessna is a trademark of Textron Aviation. All other names
+    belong to their owners and are used only to say what the school works with.

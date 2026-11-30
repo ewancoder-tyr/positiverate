@@ -1,0 +1,195 @@
+{
+  "exerciseId": "stall-recovery",
+  "syllabusVersion": 4,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "stall",
+      "title": "Power-off stall straight ahead, to the standard",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark. Reduce the power to idle, left rudder as required."
+        },
+        {
+          "after": "idle",
+          "say": "Hold the altitude and the landmark as the airspeed decreases, until the stall warning."
+        },
+        {
+          "after": "warning",
+          "say": "Recover: nose just below the horizon. Full power, right rudder."
+        },
+        {
+          "after": "out",
+          "say": "Ease out of the descent, gently, and climb at seventy five knots back to your altitude."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Pick a landmark. Reduce the power to idle, left rudder as required.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.25
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "warning",
+            "text": "Hold the altitude and the landmark as the airspeed decreases, until the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "out",
+            "text": "Recover: nose just below the horizon. Full power, right rudder.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Ease out of the descent, gently, and climb at seventy five knots back to your altitude.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "wings-max",
+          "type": "maxAbs",
+          "label": "Bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 10,
+          "unit": "°"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 12,
+          "unit": "°",
+          "angle": true
+        },
+        {
+          "id": "secondary",
+          "type": "maxAbs",
+          "label": "No second stall in the pull-out",
+          "field": "stallWarning",
+          "category": "attitude",
+          "limit": 0.5,
+          "unit": "",
+          "fromStep": "out"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 10
+        },
+        {
+          "field": "headingDegTrue",
+          "op": "turned",
+          "value": 0,
+          "tol": 12
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "pitchDeg",
+        "bankDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "stall",
+      "title": "Straight ahead, to the standard",
+      "entry": "level",
+      "tasks": [
+        "stall"
+      ],
+      "brief": {
+        "do": "Close the throttle and hold the altitude and the landmark until the stall warning. At the warning, recover at once: nose just below the horizon, full power with right rudder, and climb at 75 KIAS. Wings within 10°, heading within 12°.",
+        "feel": "The horn, a light buffet, soft controls. A small relaxing of the back pressure stops the horn: let go fully and the C172 dives on its own. Then ease out gently.",
+        "why": "Recovering at the first sign of the stall is the reflex you want near the ground: less angle of attack first, power to limit the height lost. Pull hard in the climb and the wing stalls again, so the horn must stay quiet once it has stopped."
+      }
+    }
+  ]
+}

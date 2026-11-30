@@ -1,0 +1,29 @@
+{
+  "id": "milestone-01",
+  "kind": "milestone",
+  "title": "You can fly from the ramp and back to it",
+  "tagline": "Stage 1 complete: Ground operations.",
+  "briefing": "A flight begins well before the takeoff roll and ends after the engine stops. You can now start the Cessna 172 from cold, taxi it by the airport diagram, prove the engine before takeoff, and bring it back to its parking spot with everything off, by flow and checklist throughout.",
+  "milestone": {
+    "canDo": [
+      "Say how fuel, electricity, and the spark each reach the engine, and which control stops each.",
+      "Find every switch and valve of the checklists by hand.",
+      "Start the engine from cold, with the avionics off and the oil pressure checked first.",
+      "Read airport signs and markings, brief a taxi route from the diagram, and taxi it to the hold line.",
+      "Set the altimeter and check it against the field elevation.",
+      "Check each magneto, and decide from the drops whether the aircraft is fit to fly.",
+      "Use each light at its moment: beacon, taxi light, strobes, and landing light.",
+      "Clear the runway, taxi in, and secure the aircraft.",
+      "Fly a whole flight from a cold aircraft back to a cold aircraft on the same parking spot."
+    ]
+  },
+  "exam": "stage-01",
+  "context": {
+    "text": "A flight begins well before the takeoff roll and ends after the engine stops. You can now start the Cessna 172 from cold, taxi it by the airport diagram, prove the engine before takeoff, and bring it back to its parking spot with everything off, by flow and checklist throughout.",
+    "readMore": []
+  },
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": []
+}

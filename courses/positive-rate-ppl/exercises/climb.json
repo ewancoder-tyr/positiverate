@@ -1,0 +1,804 @@
+{
+  "exerciseId": "climb",
+  "syllabusVersion": 7,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vy",
+      "title": "Climb at VY, 75 KIAS",
+      "how": [
+        "Full power, and right rudder as the power comes in.",
+        "Raise the nose to the climb attitude and let the airspeed decrease to 75 KIAS.",
+        "Once the airspeed has settled, hold it with pitch for 30 seconds. Grading starts here, not during the slowdown.",
+        "Trim nose up until the yoke needs no pressure. Keep the ball centered with right rudder."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Full power, right rudder."
+        },
+        {
+          "after": "power",
+          "say": "Pitch for {vy:words} knots."
+        },
+        {
+          "after": "settle",
+          "say": "Hold {vy:words} knots for thirty seconds. Trim off the pressure, and keep the ball centered. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "Full power, right rudder.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "settle",
+            "text": "Pitch for {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "climb",
+            "text": "Hold {vy:words} knots for thirty seconds. Trim off the pressure, and keep the ball centered. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {vy} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$vy",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "trimmed",
+          "type": "manual",
+          "label": "Trimmed in the climb",
+          "text": "You trimmed until 75 KIAS held with no pressure on the yoke."
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-left",
+      "title": "Climbing turn left, 20°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Look left and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Lower the nose slightly and roll left to twenty degrees, easing off the right rudder. Hold the bank and {vy:words} knots, ball centered, for eighteen seconds. Eyes outside: note where the cowling cuts the horizon, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level and continue the climb."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Look left and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Lower the nose slightly and roll left to twenty degrees, easing off the right rudder. Hold the bank and {vy:words} knots, ball centered, for eighteen seconds. Eyes outside: note where the cowling cuts the horizon, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -20,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 18,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level and continue the climb.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 20°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 20,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {vy} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$vy",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg",
+        "verticalSpeedFpm"
+      ]
+    },
+    {
+      "id": "turn-right",
+      "title": "Climbing turn right, 20°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish a climb at {vy:words} knots, full power, and let it settle."
+        },
+        {
+          "after": "climbing",
+          "say": "Look right and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Lower the nose slightly and roll right to twenty degrees, with more right rudder. Hold the bank and {vy:words} knots, ball centered, for eighteen seconds. Eyes outside: note where the cowling cuts the horizon, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level and continue the climb."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "climbing",
+            "text": "Establish a climb at {vy:words} knots, full power, and let it settle.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Look right and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Lower the nose slightly and roll right to twenty degrees, with more right rudder. Hold the bank and {vy:words} knots, ball centered, for eighteen seconds. Eyes outside: note where the cowling cuts the horizon, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 20,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 18,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level and continue the climb.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 20°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 20,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {vy} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$vy",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg",
+        "verticalSpeedFpm"
+      ]
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing turns",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Bank left, fifteen degrees. Hold it and scan ahead."
+        },
+        {
+          "after": "left",
+          "say": "Bank right, fifteen degrees. Hold it and scan ahead."
+        },
+        {
+          "after": "right",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "wings",
+          "say": "Call: clear ahead."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "left",
+            "text": "Bank left, fifteen degrees. Hold it and scan ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "right",
+            "text": "Bank right, fifteen degrees. Hold it and scan ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "call",
+            "text": "Call: clear ahead.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Climb speed",
+          "field": "airspeedKt",
+          "min": "$vx",
+          "max": 90,
+          "unit": " kts"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Shallow banks",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 20,
+          "unit": "°"
+        },
+        {
+          "id": "climbing",
+          "type": "range",
+          "label": "Still climbing through the turns",
+          "field": "verticalSpeedFpm",
+          "category": "altitude",
+          "min": 0,
+          "unit": " ft/min"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 77.5,
+          "tol": 12.5
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 20
+        },
+        {
+          "field": "verticalSpeedFpm",
+          "op": ">=",
+          "value": 0
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "verticalSpeedFpm"
+      ]
+    },
+    {
+      "id": "vx",
+      "title": "Climb at VX, 65 KIAS",
+      "how": [
+        "Keep full power. Raise the nose a little more and let the airspeed decrease to 65 KIAS.",
+        "Once it has settled, hold it for 20 seconds and retrim. More right rudder is needed than at VY.",
+        "Compare the vertical speed with the climb at VY: it is lower. VX gains the most height over a distance, not in a given time."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Now the best angle of climb. Keep full power, raise the nose, and pitch for {vx:words} knots."
+        },
+        {
+          "after": "settle",
+          "say": "Hold {vx:words} knots for twenty seconds. Trim off the pressure, and keep the ball centered. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "settle",
+            "text": "Now the best angle of climb. Keep full power, raise the nose, and pitch for {vx:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vx",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "climb",
+            "text": "Hold {vx:words} knots for twenty seconds. Trim off the pressure, and keep the ball centered. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vx",
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {vx} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$vx",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "trimmed",
+          "type": "manual",
+          "label": "Trimmed in the climb",
+          "text": "You trimmed until 65 KIAS held with no pressure on the yoke."
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "level-off",
+      "title": "Level off",
+      "how": [
+        "Lower the nose to the level attitude and keep full power.",
+        "Let the aircraft accelerate toward cruise airspeed, holding the altitude with forward pressure and trim.",
+        "Reduce to cruise power, reduce the right rudder, and retrim."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Level off. Lower the nose to the level attitude, and keep full power."
+        },
+        {
+          "after": "nose",
+          "say": "Hold the altitude and accelerate toward cruise."
+        },
+        {
+          "after": "accel",
+          "say": "Reduce to cruise power, less right rudder, and retrim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "nose",
+            "text": "Level off. Lower the nose to the level attitude, and keep full power.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "accel",
+            "text": "Hold the altitude and accelerate toward cruise.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "cruise",
+            "text": "Reduce to cruise power, less right rudder, and retrim.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "throttleRatio"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "vy",
+      "title": "Climb at VY, 75 KIAS",
+      "entry": "level",
+      "tasks": [
+        "vy"
+      ],
+      "brief": {
+        "do": "Pick a landmark ahead. Full power with right rudder, raise the nose by the horizon, and let the airspeed settle at 75 KIAS. Hold it with pitch for 30 seconds and trim the pull away.",
+        "feel": "The nose is high and hides the view ahead. The pull grows as the airspeed falls, until it is trimmed off. The right foot works the whole time.",
+        "why": "An aircraft climbs on the power it has to spare. At full power there is none left to add, so pitch decides the airspeed, and 75 KIAS is where the spare power, and so the rate of climb, is greatest."
+      }
+    },
+    {
+      "id": "turns",
+      "title": "Turns in the climb",
+      "tasks": [
+        "turn-left",
+        "turn-right"
+      ],
+      "brief": {
+        "do": "In the climb at 75 KIAS, clear the turn, lower the nose slightly, and roll to 20°, left and then right. Hold 75 KIAS and the ball. Turning left takes less right rudder, turning right more.",
+        "feel": "The rate of climb drops in the turn. The right turn needs a good deal of right foot, the left turn very little.",
+        "why": "A bank needs more lift, and with no power left to add it costs airspeed unless the nose is lowered: climb rate is traded for turn. The cost grows quickly with bank, hence 20°. The slipstream yaw adds to the adverse yaw of a roll to the right and opposes that of a roll to the left."
+      },
+      "entry": "climb-vy"
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing turns in the climb",
+      "tasks": [
+        "clearing"
+      ],
+      "brief": {
+        "do": "Establish a climb at 75 KIAS and let it settle. Bank about 15° to the left, hold it for ten seconds and look ahead past the nose, then the same to the right, and return to the climb heading.",
+        "feel": "The nose blocks the view straight ahead. Each shallow bank swings it aside and opens a clear view of the sky you are climbing into. The airspeed hardly changes.",
+        "why": "In the climb attitude the cowling hides the airspace ahead and above, where traffic is hardest to see. A shallow bank costs almost no climb performance, because the load factor at 15° is only 1.04."
+      },
+      "entry": "climb-vy"
+    },
+    {
+      "id": "vx",
+      "title": "Climb at VX, 65 KIAS",
+      "tasks": [
+        "vx"
+      ],
+      "brief": {
+        "do": "Keep full power, raise the nose a little more, and let the airspeed settle at 65 KIAS. Hold it for 20 seconds, retrim, and compare the vertical speed with the climb at 75.",
+        "feel": "The nose is higher still, more right rudder is needed, and the vertical speed is lower than at 75 KIAS.",
+        "why": "VX gains the most height over a distance, not in a given time: the aircraft climbs a little slower but covers much less ground doing it. It is the speed for clearing an obstacle."
+      }
+    },
+    {
+      "id": "level-off",
+      "title": "Level off from the climb",
+      "tasks": [
+        "level-off"
+      ],
+      "brief": {
+        "do": "From the climb, lower the nose to the level attitude about 50 ft before the altitude you want, and keep full power. Hold the altitude while the aircraft accelerates, then set cruise power, ease off the right rudder, and retrim.",
+        "feel": "A steady push that grows as the airspeed builds, until the power comes back and the trim takes it.",
+        "why": "The aircraft is trimmed for 75 KIAS and wants to keep climbing at it. Full power is kept until cruise airspeed, because reducing it first would leave the aircraft slow and sinking."
+      },
+      "entry": "climb-vy"
+    }
+  ]
+}

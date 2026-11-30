@@ -1,0 +1,153 @@
+@use 'tools' as *;
+
+// The airspeed indicator, unrolled into a tape. Each speed is a mark above the bands, on one of several rows
+// so that neighbors don't collide: the template sets `--row` on each.
+$band-height: 34px;
+
+.tape-scroll {
+  overflow-x: auto;
+}
+
+.tape {
+  position: relative;
+  min-width: 720px;
+  height: 150px;
+}
+
+.mark {
+  position: absolute;
+  bottom: $band-height + 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: calc(var(--row) * #{$band-height} + 6px);
+  transform: translateX(-50%);
+  font-size: $text-label;
+  line-height: 1.2;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: calc(var(--row) * #{$band-height} + 4px);
+    border-left: $rule;
+  }
+}
+
+.bands {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: $band-height;
+  background: var(--bg);
+  border-radius: $radius-s;
+}
+
+.band {
+  position: absolute;
+
+  &.white {
+    top: 0;
+    height: 12px;
+    background: var(--arc-white);
+  }
+
+  &.green,
+  &.yellow {
+    bottom: 0;
+    height: 18px;
+  }
+
+  &.green {
+    background: var(--green);
+  }
+
+  &.yellow {
+    background: var(--amber);
+  }
+}
+
+.redline {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--red);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+
+  i {
+    @include swatch(12px, 12px, $lift: -1px);
+    border-radius: $radius-xs;
+
+    &.white {
+      background: var(--arc-white);
+    }
+
+    &.green {
+      background: var(--green);
+    }
+
+    &.yellow {
+      background: var(--amber);
+    }
+  }
+}
+
+// Where a published figure differs from the course's.
+.source {
+  display: block;
+  margin-top: 2px;
+  font-size: $text-small;
+  color: var(--sky);
+}
+
+figure {
+  margin: 0;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 8px;
+  }
+}
+
+// A picture with labelled points: the picture is the course's file, the points and their labels are drawn over it in the school's look.
+.annotated-scroll {
+  overflow-x: auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 760px;
+    height: auto;
+  }
+}
+
+.point {
+  fill: var(--amber);
+  stroke: var(--panel);
+  stroke-width: 3;
+}
+
+.point-title {
+  fill: var(--text);
+  font: 700 #{$text-compact} var(--sans);
+}
+
+.point-text {
+  fill: var(--muted);
+  font: #{$text-small} var(--sans);
+}

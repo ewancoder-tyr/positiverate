@@ -1,0 +1,59 @@
+{
+  "id": "level-offs",
+  "kind": "maneuver",
+  "title": "Leveling off on an altitude",
+  "tagline": "Begin the level-off before the altitude, and stop exactly on it.",
+  "briefing": "Practice for leveling off. From a climb and from a descent, you start the level-off before the altitude and stop exactly on it. You should be comfortable with climbs and descents.",
+  "setup": [
+    "In the air, at least 3,000 ft above the ground, in clear and calm air, with room to turn and nobody near.",
+    "Cruise power, about 2300 RPM, trimmed, flaps up.",
+    "Look outside and clear the area before each drill."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Note the altitude before you begin, and the one you are leveling at.",
+        "Lead the level-off by about 10% of the vertical speed: 50 feet for 500 ft/min.",
+        "From a climb: nose to the level attitude, let the airspeed build, then cruise power and trim.",
+        "From a descent: power in as the nose comes up, together.",
+        "Hold the new altitude with small pitch changes, and trim."
+      ]
+    }
+  ],
+  "standards": [
+    "No more than 80 ft past the altitude.",
+    "Then held within 50 ft for 10 seconds."
+  ],
+  "targets": [],
+  "theory": [
+    "climbs-descents",
+    "elevator",
+    "power"
+  ],
+  "commonMistakes": [
+    "Leveling on the altitude and floating through it.",
+    "Reducing to cruise power before the airspeed has built after a climb.",
+    "Raising the nose without power at the bottom of a descent, so it slows and sinks.",
+    "Watching the altimeter only and forgetting the attitude outside."
+  ],
+  "instructorNotes": [
+    {
+      "text": "The limits of these drills are the course’s own and may still change. The 10% lead is a rule of thumb, not a published figure.",
+      "source": "Instructor"
+    }
+  ],
+  "context": {
+    "text": "Every assigned altitude is a level-off, and an overshoot of a few hundred feet is a deviation from a clearance. A pilot who levels off on the number every time looks like one who is ahead of the aircraft.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook, chapter 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Two drills on the instructor's call: climb 400 feet and level off, then descend 400 feet and level off.",
+    "feel": "The vertical speed dies away just as the altimeter reaches the altitude, with no bounce through it.",
+    "why": "The aircraft carries its climb or descent for a moment after the nose moves, so the level-off begins a little early."
+  }
+}

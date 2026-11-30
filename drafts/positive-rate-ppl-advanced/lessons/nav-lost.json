@@ -1,0 +1,86 @@
+{
+  "id": "nav-lost",
+  "kind": "maneuver",
+  "title": "Lost procedures",
+  "tagline": "Unsure of position: climb, circle, conserve, and ask for help.",
+  "briefing": "Every pilot is at some time unsure of position. The procedure replaces hope with a fixed sequence: stop making it worse, gain height and time, and use every resource to fix the position, including asking.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "A chart of the area at hand.",
+    "Cloud base and airspace above that allow a 1,000 ft climb."
+  ],
+  "sections": [
+    {
+      "title": "Stop the error growing",
+      "steps": [
+        "Note the heading and the time.",
+        "Climb 1,000 ft at VY, if cloud and airspace allow.",
+        "Over the most prominent feature in sight, fly one full circle to the left at a shallow bank, studying the ground."
+      ]
+    },
+    {
+      "title": "Gain time",
+      "steps": [
+        "Reduce power to about 2100 RPM, and lean the mixture.",
+        "Check the fuel remaining, and convert it to minutes."
+      ]
+    },
+    {
+      "title": "Fix the position",
+      "steps": [
+        "Hold a steady heading and altitude.",
+        "From the last known position, the time since, and the groundspeed, mark on the chart how far you can have come.",
+        "Match the large features in sight to the chart inside that circle: a coastline, a river, a highway, a city.",
+        "If that fails, ask. Call the nearest approach control or Flight Service, or 121.5 MHz, and say you are unsure of your position.",
+        "With the transponder on, follow the instructions given. In distress, squawk 7700."
+      ]
+    }
+  ],
+  "standards": [
+    "Climb of 1,000 ft.",
+    "One full circle, bank 30° or less.",
+    "Altitude ±200 ft and heading ±15° while fixing the position."
+  ],
+  "targets": [
+    "vy"
+  ],
+  "theory": [
+    "navigation",
+    "radio",
+    "adm"
+  ],
+  "instructorNotes": [
+    {
+      "text": "On the practical test: select an appropriate course of action, maintain an appropriate heading and climb if necessary, identify prominent landmarks, and use navigation systems or contact an ATC facility for assistance.",
+      "source": "FAA Private Pilot ACS, Lost Procedures"
+    }
+  ],
+  "commonMistakes": [
+    "Flying on, expecting the next checkpoint to appear.",
+    "Descending for a closer look. It narrows the view and shortens radio range.",
+    "Delaying the call for help out of embarrassment. Controllers would much rather be asked early.",
+    "Turning toward whatever looks familiar, without checking it against the chart."
+  ],
+  "context": {
+    "text": "Being lost is rarely sudden. A checkpoint is missed, then another, and the pilot keeps going because turning back feels like failure. Accidents come from that continuation, usually through fuel or weather, not from the uncertainty itself. The procedure works because its first steps need no thought at all: note the time, climb, circle. By the end of the circle the panic has gone, and the chart can be read again.",
+    "readMore": [
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge Ch. 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      },
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From cruise, note the heading and time, and climb 1,000 ft. Fly one full circle to the left, looking for landmarks. Reduce power to conserve fuel, then hold a steady heading and altitude while you fix your position on the chart and say who you would call.",
+    "feel": "The climb opens the view: features that were hidden by the horizon appear. The circle feels like wasted time and is the opposite.",
+    "why": "Height extends the distance you can see and the range of the radio and of radar, all of which depend on line of sight. Lower power and a leaner mixture cut the fuel flow, which turns the fuel on board into more minutes. Circling holds you over one spot, so the area in which you can be stops growing."
+  }
+}

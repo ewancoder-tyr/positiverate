@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="PositiveRate.Connector.Tests" />
+    <ProjectReference Include="../PositiveRate.Protocol/PositiveRate.Protocol.csproj" />
+    <!-- Opens X-Plane's scenery files, which are 7-Zip archives, to read the sim's own ground heights. MIT. -->
+    <PackageReference Include="SharpCompress" />
+  </ItemGroup>
+</Project>

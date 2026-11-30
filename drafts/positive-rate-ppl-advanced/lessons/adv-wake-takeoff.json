@@ -1,0 +1,42 @@
+{
+  "id": "adv-wake-takeoff",
+  "kind": "maneuver",
+  "title": "Wake-aware takeoff",
+  "tagline": "Lift off before an imagined heavy’s rotation point, and climb above its path.",
+  "briefing": "Rotate before the point where the larger aircraft rotated, and stay above its climb path.",
+  "setup": [
+    "Treat 1,500 ft from the threshold as the heavy’s rotation point.",
+    "Runway at least 5,000 ft long, with a clear overrun."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Note where the larger aircraft rotated. Here: 1,500 ft from the threshold.",
+        "Line up at the very beginning of the runway.",
+        "Apply full power and hold the centerline.",
+        "Rotate at 55 KIAS and lift off before the rotation point.",
+        "Climb at 75 KIAS, above the other aircraft’s climb path. Turn upwind of it if you cannot stay above."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "collision-wake",
+    "takeoff-landing"
+  ],
+  "context": {
+    "text": "A departing heavy’s wake begins where it rotated. Being airborne before that point keeps you above it.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Imagine a heavy aircraft has just departed and rotated 1,500 ft down the runway. Apply full power, rotate at 55 KIAS so that you are airborne before that point, and climb above its path.",
+    "feel": "A normal takeoff, with one extra question answered before the throttle goes forward: where did it rotate, and will I be off the ground before there?",
+    "why": "Wingtip vortices begin when the wing starts making lift, at rotation. They sink at a few hundred feet per minute and drift with the wind. Lifting off before the other aircraft’s rotation point and staying above its climb path keeps you clear. If you cannot do both, wait at least two minutes."
+  }
+}

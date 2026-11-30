@@ -1,0 +1,509 @@
+{
+  "id": "stage-04",
+  "title": "Stage 4 exam: slow flight and flaps",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on slow flight, pitch and power, the flaps, the flap and stall speeds of the C172, and the recovery, with three questions from stages 2 and 3 that their exams did not ask. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "glide-rudder",
+      "topic": "Review: stages 2 and 3",
+      "text": "At idle in the glide, where does the ball tend to go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It asks for a little left rudder",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It asks for a lot of right rudder"
+        },
+        {
+          "id": "c",
+          "text": "It stays centered with the feet off"
+        },
+        {
+          "id": "d",
+          "text": "It asks for right rudder in left turns only"
+        }
+      ],
+      "why": "The aircraft is rigged to fly straight at cruise power. Below it the nose tends right, so a little left rudder."
+    },
+    {
+      "id": "root-first",
+      "topic": "Review: stages 2 and 3",
+      "text": "Why do the ailerons of the C172 keep some effect at the stall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The inner part of the wing is built to stall before the outer part, where the ailerons are",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The ailerons are larger than on other aircraft"
+        },
+        {
+          "id": "c",
+          "text": "The propeller blows air over them"
+        },
+        {
+          "id": "d",
+          "text": "They are moved by a separate motor"
+        }
+      ],
+      "why": "The stall begins at the root and works outward. It is a safety feature of the design, not a reason to use aileron freely near the stall."
+    },
+    {
+      "id": "dive-trim",
+      "topic": "Review: stages 2 and 3",
+      "text": "As the airspeed builds in the dive, what does the nose try to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rise, harder and harder, so it takes forward pressure and nose-down trim",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Drop further, so it takes back pressure"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, once the attitude is set"
+        },
+        {
+          "id": "d",
+          "text": "Swing to the right"
+        }
+      ],
+      "why": "The aircraft is trimmed for a lower airspeed, and the faster air makes the tail push down harder."
+    },
+    {
+      "id": "nose-high",
+      "topic": "Slow flight",
+      "text": "You reduce the airspeed and hold the altitude. What happens to the pitch attitude, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nose must come up: less airspeed means less lift, and more angle of attack makes up for it",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The nose must go down, to keep the airspeed from falling further"
+        },
+        {
+          "id": "c",
+          "text": "It stays the same: in level flight the attitude does not depend on the airspeed"
+        },
+        {
+          "id": "d",
+          "text": "The nose must come up, because the engine makes less thrust"
+        }
+      ],
+      "why": "The weight has not changed, so the lift may not either. With less airspeed the wing gets it from a higher angle of attack: the slower the flight, the closer the nose is to the horizon."
+    },
+    {
+      "id": "bank-15",
+      "topic": "Slow flight",
+      "text": "Why is the bank kept to about 15° in slow flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A turn needs more angle of attack and adds drag, and near the stall there is little of either margin left",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The ailerons cannot roll the aircraft further at low airspeed"
+        },
+        {
+          "id": "c",
+          "text": "A steeper bank would exceed the maneuvering speed"
+        },
+        {
+          "id": "d",
+          "text": "The flaps are damaged by more than 15° of bank"
+        }
+      ],
+      "why": "In a bank the nose has to come up to keep the altitude, and the wing is already at a high angle of attack. The extra drag also takes airspeed that cannot be spared."
+    },
+    {
+      "id": "recovery-push",
+      "topic": "Slow flight",
+      "text": "In trimmed slow flight you apply full power to return to cruise. What must the elevator do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Push, and firmly: the aircraft is trimmed for 65 kts and raises its nose as the power comes in",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Pull, to keep the nose from dropping as the aircraft accelerates"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the trim holds the altitude at any power"
+        },
+        {
+          "id": "d",
+          "text": "Pull first, to gain height before accelerating"
+        }
+      ],
+      "why": "A trim setting belongs to an airspeed. With more power the aircraft tries to keep that airspeed by climbing, so the nose is held down and the trim rolled forward as the airspeed builds."
+    },
+    {
+      "id": "on-speed-sinking",
+      "topic": "Pitch and power",
+      "text": "You are on the target 65 kts but descending at 200 ft/min. What is the correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the nose slightly and add a little power, together",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Add power only"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose only"
+        },
+        {
+          "id": "d",
+          "text": "Lower the nose and reduce the power"
+        }
+      ],
+      "why": "Raising the nose alone costs airspeed. Power alone stops the descent at a higher airspeed. Together they keep the airspeed and stop the descent."
+    },
+    {
+      "id": "fast-level",
+      "topic": "Pitch and power",
+      "text": "You are holding your altitude but at 75 kts, 10 kts too fast. What is the correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduce the power, and raise the nose as the airspeed comes down to keep the altitude",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Raise the nose only"
+        },
+        {
+          "id": "c",
+          "text": "Lower the nose and add power"
+        },
+        {
+          "id": "d",
+          "text": "Reduce the power and lower the nose"
+        }
+      ],
+      "why": "Less power lets the aircraft slow down, and the slower wing needs more angle of attack to carry the same weight."
+    },
+    {
+      "id": "slow-climbing",
+      "topic": "Pitch and power",
+      "text": "In slow flight that should be level, you are climbing at 300 ft/min and the airspeed has dropped to 56 kts. What is the correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose: the climb is traded for airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Add power only"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose and add power"
+        },
+        {
+          "id": "d",
+          "text": "Reduce the power"
+        }
+      ],
+      "why": "The climb shows the nose is too high: there is more power than level flight needs, and it is going into height. Lowering the nose turns that surplus into airspeed without touching the throttle, and lowers the angle of attack this close to the stall. Power alone leaves the nose where it is and mostly steepens the climb."
+    },
+    {
+      "id": "what-is-short",
+      "topic": "Pitch and power",
+      "text": "In a steady descent at a steady 65 kts, what is the aircraft short of?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Power: thrust is less than drag, and the weight makes up the difference along the downhill path",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Lift: it is far less than the weight"
+        },
+        {
+          "id": "c",
+          "text": "Airspeed: the wing is partly stalled"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: a steady descent means thrust equals drag"
+        }
+      ],
+      "why": "In any steady flight the forces balance, and in a shallow descent the lift is almost equal to the weight. At a fixed airspeed it is power that decides whether the aircraft climbs, holds, or descends."
+    },
+    {
+      "id": "flaps-change",
+      "topic": "The flaps",
+      "text": "What do the flaps change about the wing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its area and its shape: more surface, and more camber turning more air downward",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Its angle of attack only"
+        },
+        {
+          "id": "c",
+          "text": "Its span"
+        },
+        {
+          "id": "d",
+          "text": "Nothing about the wing: they are air brakes"
+        }
+      ],
+      "why": "Area and shape are two of the four things that decide lift, and the flaps are how the pilot changes them. The other two are angle of attack and dynamic pressure."
+    },
+    {
+      "id": "flaps-slower",
+      "topic": "The flaps",
+      "text": "Why can the aircraft fly slower with the flaps down?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flaps raise the most lift the wing can make, so the stall speed is lower",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Their drag slows the aircraft down"
+        },
+        {
+          "id": "c",
+          "text": "They move the center of gravity forward"
+        },
+        {
+          "id": "d",
+          "text": "They let the wing reach a higher angle of attack before it stalls"
+        }
+      ],
+      "why": "The same weight can be carried at a lower airspeed: 40 KIAS with full flaps against 48 clean in the C172. The drag is a second effect, useful for a steeper approach."
+    },
+    {
+      "id": "balloon",
+      "topic": "The flaps",
+      "text": "At 85 kts you set flaps 10° and keep the pitch attitude and the airspeed exactly as they were. What does the aircraft do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It climbs: the wing makes more lift at the same attitude and airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It descends, because of the drag"
+        },
+        {
+          "id": "c",
+          "text": "It stays level: lift depends only on attitude and airspeed"
+        },
+        {
+          "id": "d",
+          "text": "It stalls"
+        }
+      ],
+      "why": "This is the ballooning of a flap extension. To stay level instead, the nose has to come down."
+    },
+    {
+      "id": "flaps-level",
+      "topic": "The flaps",
+      "text": "In slow flight you extend a stage of flaps. What keeps the altitude and the airspeed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More power and a slightly lower nose, then retrim",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Less power and a higher nose, then retrim"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: leave the pitch and power, and let the trim take care of it"
+        },
+        {
+          "id": "d",
+          "text": "A lower nose and left aileron"
+        }
+      ],
+      "why": "Power counters the added drag. The lower nose counters the added lift: with flaps the wing needs less angle of attack for the same lift."
+    },
+    {
+      "id": "flaps-nose",
+      "topic": "The flaps",
+      "text": "Why does the nose of the C172 tend to rise when the flaps go down?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flaps change the downwash over the tailplane, which is pushed down harder",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The flaps move the center of gravity rearward"
+        },
+        {
+          "id": "c",
+          "text": "The flap motor pulls on the elevator cables"
+        },
+        {
+          "id": "d",
+          "text": "The added drag acts below the center of gravity"
+        }
+      ],
+      "why": "The tailplane of a high-wing Cessna sits in the air the wing has turned downward. A tailplane mounted high on the fin is affected far less."
+    },
+    {
+      "id": "vfe",
+      "topic": "Airspeeds and markings",
+      "text": "What is VFE in the C172, and where is it marked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "110 kts up to 10° of flaps, not marked. 85 kts beyond 10°, the top of the white arc",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "110 kts for any setting, the top of the white arc"
+        },
+        {
+          "id": "c",
+          "text": "85 kts for any setting, the top of the white arc"
+        },
+        {
+          "id": "d",
+          "text": "85 kts up to 10°, and 110 kts beyond"
+        }
+      ],
+      "why": "The more flap is out, the lower the limit. The 110 kts is not on the dial, so it has to be known by heart."
+    },
+    {
+      "id": "stall-speeds",
+      "topic": "Airspeeds and markings",
+      "text": "Which marks on the airspeed indicator are the two stall speeds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bottom of the white arc is VSO, full flaps, 40 KIAS. The bottom of the green arc is VS1, flaps up, 48 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The bottom of the green arc is VSO. The bottom of the white arc is VS1"
+        },
+        {
+          "id": "c",
+          "text": "The top of the white arc is VSO. The top of the green arc is VS1"
+        },
+        {
+          "id": "d",
+          "text": "Both are at the bottom of the green arc"
+        }
+      ],
+      "why": "The white arc is the flap operating range, from the stall with full flaps to VFE. The green arc begins at the clean stall speed."
+    },
+    {
+      "id": "white-arc",
+      "topic": "Airspeeds and markings",
+      "text": "You are level at 95 kts with the flaps up. Which flap setting may you select?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10° only",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Any setting: 95 kts is inside the green arc"
+        },
+        {
+          "id": "c",
+          "text": "None, until below 85 kts"
+        },
+        {
+          "id": "d",
+          "text": "10° or 20°"
+        }
+      ],
+      "why": "Up to 10° is allowed below 110 kts. Anything more needs 85 kts or less, the white arc."
+    },
+    {
+      "id": "dirty-order",
+      "topic": "Recovery",
+      "text": "Slow flight with flaps 30°. What is the order of the recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Full power with right rudder, flaps 20° at once, flaps 10° with the airspeed increasing, flaps up above 80 kts",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flaps up at once, then full power"
+        },
+        {
+          "id": "c",
+          "text": "Full power, then all the flaps up together above 65 kts"
+        },
+        {
+          "id": "d",
+          "text": "Nose down to gain airspeed, flaps up, then power"
+        }
+      ],
+      "why": "The last 10° of flaps is mostly drag, so it goes first. The rest still carries part of the weight until the airspeed has built."
+    },
+    {
+      "id": "flap-overspeed",
+      "topic": "Recovery",
+      "text": "At full power, level, with flaps 20° still out, what must not happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The airspeed passing 85 kts before the flaps are at 10° or less",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The airspeed passing 65 kts before the flaps are up"
+        },
+        {
+          "id": "c",
+          "text": "The engine speed passing 2300 RPM"
+        },
+        {
+          "id": "d",
+          "text": "The airspeed passing 110 kts before the flaps are at 20° or less"
+        }
+      ],
+      "why": "In the dirty configuration the airspeed is watched against the flap limits: 85 kts with more than 10°, 110 kts with 10°."
+    }
+  ]
+}

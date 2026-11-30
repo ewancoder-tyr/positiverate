@@ -1,0 +1,28 @@
+@use 'tools' as *;
+
+@mixin kind-chip {
+  --tone: var(--muted);
+
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--tone);
+  border-radius: $radius-s;
+  @include label($text-tiny, var(--tone));
+  white-space: nowrap;
+
+  &.flown {
+    --tone: var(--amber);
+  }
+
+  &.study {
+    --tone: var(--sky);
+  }
+
+  &.milestone {
+    --tone: var(--green);
+  }
+
+  &.missing {
+    --tone: var(--red);
+  }
+}

@@ -1,0 +1,94 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.start {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 24px;
+  @include card(22px 24px, 1px solid var(--amber));
+
+  .get {
+    margin-top: 6px;
+  }
+
+  .primary {
+    @include button-large;
+  }
+}
+
+.catalog {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.catalog-head {
+  @include spread(12px);
+  align-items: baseline;
+}
+
+// The catalog being away is no fault of the student's and changes nothing for them: one quiet line, never red.
+.unavailable {
+  margin-top: 24px;
+}
+
+.again {
+  @include link-button(var(--muted));
+  font-size: $text-small;
+}
+
+.community {
+  margin-top: 16px;
+}
+
+.offers {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+// One course to a card, as the installed ones are above, with a dashed edge: it is not here yet.
+.offer {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  @include card(18px 20px);
+  border-style: dashed;
+}
+
+// An offered course that says it is unfinished stands back, as an installed one does.
+.unfinished {
+  @include stood-back;
+}
+
+.offer-head {
+  h3 {
+    @include title;
+  }
+
+
+  @include spread(12px);
+  align-items: baseline;
+  width: 100%;
+}
+
+// The download, with its size beside it so it is read before the press.
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.size {
+  @include chip(var(--text));
+}
+
+.state {
+  @include label;
+}

@@ -1,0 +1,26 @@
+@use 'tools' as *;
+
+.lesson-tabs {
+  display: flex;
+  gap: 26px;
+  margin: 0 0 26px;
+  border-bottom: $rule;
+  overflow-x: auto;
+
+  @include below(phone) {
+    gap: 14px;
+  }
+}
+
+a {
+  // The open tab's underline lies over the row's own line.
+  margin-bottom: -1px;
+  padding: 10px 0;
+  @include underline-tab;
+  font-size: $text-body;
+  font-weight: 600;
+
+  @include below(phone) {
+    font-size: $text-ui;
+  }
+}

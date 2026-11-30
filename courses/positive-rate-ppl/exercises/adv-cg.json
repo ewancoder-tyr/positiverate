@@ -1,0 +1,151 @@
+{
+  "exerciseId": "adv-cg",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Slow to the warning",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Reduce power to idle. Maintain altitude."
+        },
+        {
+          "after": "idle",
+          "say": "Slow steadily to the stall warning."
+        },
+        {
+          "after": "warn",
+          "say": "Lower the nose."
+        },
+        {
+          "after": "aoa",
+          "say": "Full power. Recover to level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "idle",
+            "text": "Reduce power to idle. Maintain altitude.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "warn",
+            "text": "Slow steadily to the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 57.5,
+                "tol": 17.5
+              }
+            ]
+          },
+          {
+            "id": "aoa",
+            "text": "Lower the nose.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "power",
+            "text": "Full power. Recover to level.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "v",
+          "type": "atStep",
+          "label": "Airspeed at the warning",
+          "field": "airspeedKt",
+          "min": 40,
+          "max": 75,
+          "unit": " kts",
+          "step": "warn"
+        },
+        {
+          "id": "feel",
+          "type": "manual",
+          "label": "Handling",
+          "text": "Compared elevator feel and trim"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

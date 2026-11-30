@@ -1,0 +1,40 @@
+{
+  "id": "adv-slip-skid",
+  "kind": "effect",
+  "title": "Slips and skids in a turn",
+  "tagline": "Fly a turn with deliberate slip, then skid, and center the ball.",
+  "briefing": "Today you fly a turn badly on purpose. With too little rudder it slips, with too much it skids, and the ball shows which. Then you step on the ball and feel the turn come right.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "trials": [
+    {
+      "change": "In a 20° banked turn, hold rudder against the turn.",
+      "watch": "The ball slides to the inside of the turn: a slip. Rudder toward the ball centers it."
+    },
+    {
+      "change": "In the same turn, use too much rudder into the turn.",
+      "watch": "The ball slides to the outside of the turn: a skid. Rudder toward the ball centers it."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "rudder"
+  ],
+  "context": {
+    "text": "Reading the ball correctly is what prevents a skidding base-to-final turn.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In a 20° banked turn, use rudder against the turn until the ball slides to the inside: a slip. Center the ball. Then use too much rudder into the turn until the ball slides to the outside: a skid. Center it again.",
+    "feel": "In the slip you lean toward the low wing. In the skid you are pushed toward the outside of the turn. Step on the ball to center it.",
+    "why": "The ball shows whether the rate of turn matches the bank. In a slip the aircraft turns too slowly for its bank. In a skid the tail swings out and it turns too fast for its bank. A skid near the stall is the dangerous one: the inside wing stalls first and the aircraft rolls into the turn."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "leaning",
+  "kind": "maneuver",
+  "title": "Leaning the mixture",
+  "tagline": "Lean by the tachometer in cruise, lean again after a climb, and enrich for the descent.",
+  "briefing": "Today you set the mixture for the altitude you fly at. In cruise you lean until the RPM peaks and set it a touch richer. Then you climb and lean again, and descend and enrich, as you will on every leg of a cross-country.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "Level cruise above 3,000 ft MSL, trimmed.",
+    "Cruise power, about 2300 RPM, mixture rich."
+  ],
+  "sections": [
+    {
+      "title": "Lean in cruise",
+      "steps": [
+        "In level cruise, pull the mixture back slowly and watch the tachometer.",
+        "The RPM rises a little, stops, and begins to fall. The highest reading is the peak.",
+        "Push the mixture in a touch from the peak, and leave it."
+      ]
+    },
+    {
+      "title": "Lean again after a climb",
+      "steps": [
+        "Climb 1,000 ft at full power and 75 KIAS.",
+        "Level off, set cruise power, and trim.",
+        "Lean again for the new altitude."
+      ]
+    },
+    {
+      "title": "Enrich for the descent",
+      "steps": [
+        "Before descending, push the mixture in part of the way.",
+        "Descend 1,000 ft, and level off.",
+        "Before a landing the mixture goes to full rich, unless the field is a high one."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±150 ft while leaning.",
+    "The engine smooth throughout."
+  ],
+  "targets": [
+    "level",
+    "vy"
+  ],
+  "theory": [
+    "cross-country"
+  ],
+  "instructorNotes": [
+    {
+      "text": "This course leans by the tachometer: to peak RPM, then slightly richer. It works on any fixed-pitch aircraft, with no other gauge.",
+      "source": "Course method"
+    },
+    {
+      "text": "The Cessna 172S handbook leans by the EGT gauge: 50 °F rich of peak EGT is its recommended lean, and peak EGT its best economy, at 75% power or less at any altitude. For takeoff and climb it calls for leaning to maximum RPM above 3,000 ft. Check the POH of the aircraft you fly.",
+      "source": "C172S POH, Section 4"
+    }
+  ],
+  "commonMistakes": [
+    "Leaning fast, and passing the peak without seeing it.",
+    "Leaving the mixture at the peak, or lean of it, with the engine running rough.",
+    "Climbing a few thousand feet and never touching the mixture again.",
+    "Descending to the pattern still leaned for cruise."
+  ],
+  "context": {
+    "text": "Until now the mixture has been a lever you push in before the start and pull out to stop the engine. On a cross-country it is a control you set several times a flight. Leaned correctly the engine gives more power at altitude, uses less fuel, and keeps its spark plugs clean.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 7: Aircraft Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In level cruise, lean slowly until the RPM peaks, then enrich a touch. Climb 1,000 ft and lean again. Enrich part of the way, and descend 1,000 ft.",
+    "feel": "The tachometer creeps up as the mixture comes back, stops, and sags. Go further and the engine turns rough. A small push on the mixture smooths it at once.",
+    "why": "The engine needs fuel and air in proportion. Higher up the air is thinner, and a full-rich mixture carries more fuel than that air can burn. Leaning restores the proportion. A little richer than the peak keeps the cylinders cooler than the peak itself. Each new altitude has its own setting, and the denser air lower down needs the fuel back."
+  }
+}

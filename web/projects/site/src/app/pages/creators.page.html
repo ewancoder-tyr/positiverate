@@ -1,0 +1,289 @@
+<header class="page-head prose">
+  <span class="eyebrow">For creators</span>
+  <h1>Make a course, or change one</h1>
+  <p class="lede">
+    A course is made in the school itself: lay out its stages and lessons, edit each lesson, fly it, and publish it. Nothing in a course is code.
+  </p>
+</header>
+
+<app-page-contents [topics]="topics">
+
+<section class="feature prose" id="make">
+  <div class="feature-text">
+    <h2>Start a course</h2>
+    <p>“Make a course”, under Advanced on the Courses page, starts one in three ways.</p>
+    <ul class="plain">
+      <li><b>A new course.</b> One stage with a lesson to read and a lesson to fly, ready to be changed into yours.</li>
+      <li>
+        <b>A copy of a course.</b> “Duplicate” on any course gives you everything it has, its voice included, under an id and a
+        title of your own.
+      </li>
+      <li><b>A course as it is.</b> It keeps its id, and your next version takes its place.</li>
+    </ul>
+    <p>A course you work on is kept apart from the courses you fly. It gets among them when you try it or publish it.</p>
+    <p>
+      <b>Changed numbers do not make a course for another aircraft.</b> Check every figure and procedure against that aircraft’s
+      POH, and fly it.
+    </p>
+  </div>
+  <app-shot name="constructor-start" [width]="1400" [height]="987" [eager]="true"
+    alt="The Make a course page: a course being worked on, My first solo course, and under it Start a course, with the choice between a new course, a copy of a course, and changing a course, and fields for a title, an author, and an id.">
+    A course being worked on, and the three ways to start another.
+  </app-shot>
+</section>
+
+<section class="feature flip prose" id="syllabus">
+  <div class="feature-text">
+    <h2>Lay out the syllabus</h2>
+    <p>A course opens as its syllabus: stages, their sections, and the lessons of each in the order they are taken.</p>
+    <ul class="plain">
+      <li>Add a stage, a section, or a lesson where it belongs. Titles and summaries are typed over where they stand.</li>
+      <li>
+        A new lesson is flown and graded, read and ticked by hand, a pointer to material elsewhere, a set of questions, or the
+        milestone that ends a stage. Each starts with what its kind needs.
+      </li>
+      <li>The arrows move a lesson, a section, or a stage. A lesson crosses into the next section at the edge of its own.</li>
+      <li>Every change is saved as it is made. Undo and Redo take back and make again the last 100 saved changes.</li>
+    </ul>
+    <p>
+      One line says whether the school would take the course as it stands, and why not. The course’s details, its variables,
+      checklists, reference page, theory, and exams are under the syllabus, each by its name.
+    </p>
+  </div>
+  <app-shot name="constructor-course" [width]="1400" [height]="1510"
+    alt="A course being worked on, My first solo course: Ready to fly, with Try in the school and Publish, and under them its syllabus. Stage 1, The controls and the four forces, holds the sections The cockpit and Effects of the controls, each a list of lessons marked Study, Flown, or Milestone, with arrows to move them and Add a lesson under each.">
+    The syllabus: stages, sections, and lessons, changed where they stand.
+  </app-shot>
+</section>
+
+<section class="feature prose" id="edit">
+  <div class="feature-text">
+    <h2>Edit a lesson</h2>
+    <p>A lesson opens as blocks: its briefing, where the flight starts, and its tasks. A task is steps the instructor calls, and checks that grade them.</p>
+    <ul class="plain">
+      <li>A step has what the pilot sees, what the instructor says, and the targets that end it, each one line: the reading, how it is compared, the value.</li>
+      <li>A check is chosen by how it grades, with a line that says what that does.</li>
+      <li>A reading of the aircraft is picked by name: airspeed, bank, height above the runway.</li>
+      <li>Where a number stands, a figure of the course can be named instead, such as <code>$vy</code>.</li>
+      <li>What is rarely needed is folded under Advanced. A dotted name has a sentence of help: hold the pointer over it.</li>
+    </ul>
+    <p>
+      <b>Every block is also its JSON.</b> The braces on a block open that block in an editor that colors the text and says where
+      it stops being JSON, and the JSON view shows the lesson’s two files whole. Both edit the same lesson.
+    </p>
+  </div>
+  <app-shot name="constructor-form" [width]="1400" [height]="1408"
+    alt="A task of a lesson: its title, then Step 1 unfolded, with what is shown to the pilot and what the instructor says side by side, and five targets, each one line such as Vertical speed within 250 either side of zero, held for 30 seconds. Under the steps, Add a step and Add a step from a preset, and the checks Altitude, Heading, and Airspeed.">
+    A task: a step with its targets, and the checks that grade it.
+  </app-shot>
+</section>
+
+<section class="feature flip prose" id="presets">
+  <div class="feature-text">
+    <h2>Add a step from a preset</h2>
+    <p>
+      A preset is a sentence you fill in: “hold 75 knots, within 5, for 20 seconds”. It writes the line the instructor says, the
+      target the student sees, and the check that grades it, together.
+    </p>
+    <ul class="plain">
+      <li><b>Hold:</b> a reading where it is, at a value, at a value either side of zero, under a limit, between two values.</li>
+      <li>
+        <b>Reach or change:</b> reach a value, climb or descend by an amount, turn by so many degrees, lose no more than a limit.
+        A climb or a turn is measured from the step before it, so it works at any airport, altitude, and heading.
+      </li>
+      <li><b>Without a reading:</b> something to do that the student confirms, or that lasts a set time. These grade nothing.</li>
+    </ul>
+    <p>With X-Plane connected, “From the sim” takes the value the aircraft reads at that moment.</p>
+  </div>
+  <app-shot name="constructor-preset" [width]="1400" [height]="936"
+    alt="Add a step from a preset, under a task’s steps: the presets as buttons in three groups, Hold a value chosen, with the step’s id, what the instructor says, the reading Airspeed, the value 75, within 5, for 20 seconds, its name in the debrief, its strictness category, and its unit.">
+    The preset “Hold a value”, filled in.
+  </app-shot>
+</section>
+
+<section class="feature prose" id="try">
+  <div class="feature-text">
+    <h2>Fly it, and grade a flight again</h2>
+    <p>
+      “Try in the school” puts the course among your courses as it stands. Fly a lesson and read its debrief like any other, change
+      the course, and try it again.
+    </p>
+    <p>
+      A flight you have recorded can be graded again with the exercise as you have changed it: each check as it is graded now,
+      beside how it was graded. The recording keeps the grade it has.
+    </p>
+    <ul class="plain">
+      <li>Recordings of the course itself and of the course it was copied from are offered.</li>
+      <li>A course cannot be tried or published while a recording is running.</li>
+    </ul>
+  </div>
+  <app-shot name="constructor-regrade" [width]="1400" [height]="606"
+    alt="Grade a recording again, on a lesson’s page: a recording that passed with 95 is not passed, 76, with the altitude limit set to 10 ft, since it was flown 17.5 ft off; heading and airspeed still pass.">
+    A flight that passed, graded with a tighter altitude limit.
+  </app-shot>
+</section>
+
+<section class="feature prose" id="publish">
+  <div class="feature-text">
+    <h2>Publish and share</h2>
+    <p>
+      “Publish” gives the course its next version and puts the finished copy among your courses. Trying a course and saving it as a
+      file never change its version.
+    </p>
+    <p>
+      “Export” on the Courses page gives one zip. Send it to someone or post it where you like; they add it with “Install a course
+      from a file”. Nothing is uploaded to me, and there is no sign-in.
+    </p>
+    <ul class="plain">
+      <li>An archive holds one folder, named by the course’s id. It can be up to 256 MB, and one file up to 16 MB.</li>
+      <li>The school asks before it replaces a course you have, and warns when the file is the same version or an older one.</li>
+      <li>A replaced or removed course is moved into <code>.removed</code> inside the courses folder, where the last three are kept. The student’s flights and progress in it stay.</li>
+      <li>The school’s catalog holds only my own courses. A course cannot be submitted to it.</li>
+    </ul>
+    <p><b>I do not check what a shared course teaches.</b></p>
+  </div>
+  <app-shot name="courses" [width]="1400" [height]="1306"
+    alt="The Courses page: a search by name and a sort; under Your courses, C172 PPL: First Solo, marked Taking now and up to date with the catalog, with its voices to choose and listen to, and with Add voice, Duplicate, Export, and Remove; under More courses to download, C172 PPL: Extreme conditions, with its size beside Download; Advanced folded at the foot.">
+    The Courses page: every course you have has its voices, Add voice, Duplicate, Export, and Remove.
+  </app-shot>
+</section>
+
+<section class="feature flip prose" id="voice">
+  <div class="feature-text">
+    <h2>Give a course a voice</h2>
+    <p>
+      “Add voice” on a course opens every line the instructor says in it. A course can have several voices, each a folder inside
+      its <code>voice</code> folder: <code>voice/us</code>, <code>voice/uk</code>, or any name you give one. They go with the
+      export, and the pilot chooses which one to hear.
+    </p>
+    <ul class="plain">
+      <li><b>Your own recording.</b> Pick a voice or name a new one, then choose an mp3 for a line, at most 2 MB.</li>
+      <li>
+        <b>A script or an AI assistant</b>, with a speech service and your own key. The page has instructions ready to copy.
+        <code>GET /api/courses/&lt;id&gt;/voice?voice=&lt;name&gt;</code> lists the lines, each with the text to say and the name of its file.
+      </li>
+      <li>
+        <b>Piper</b>, a free speech program on your own computer, speaks the fallback: every line that still has no audio, into
+        the course’s <code>voice-fallback</code> folder. Piper is not in the download, and it may not work on a Mac. A Piper voice has a licence
+        of its own: check it before you share the course.
+      </li>
+    </ul>
+    <p>In flight, a line’s sound is looked for in this order:</p>
+    <ol class="steps">
+      <li>The voice the pilot chose, in its folder inside <code>voice</code>.</li>
+      <li>The course’s Piper audio, in <code>voice-fallback</code>.</li>
+      <li>The browser’s own speech, which sounds different on every system.</li>
+    </ol>
+    <p>
+      A line’s file is named by its text: the first 32 hex digits, in upper case, of the SHA-256 of the spoken text as UTF-8, plus
+      <code>.mp3</code>. <code>Not passed. Once more.</code> is <code>8FD63E6B4336409D1396A063BE2EF8A6.mp3</code>.
+    </p>
+    <p>A newer version of the course keeps the audio of every line it still says.</p>
+    <p>
+      In the catalog a course comes with one voice, the one its manifest names as <code>"defaultVoice"</code>, and with the Piper
+      audio of every line. Each other voice is a download of its own: the Courses page lists them with one line to listen to, the
+      longest line all the voices say, and the pilot downloads the voice they like. A course that names no default voice comes with
+      Piper alone.
+    </p>
+  </div>
+  <app-shot name="voice" [width]="1400" [height]="1110"
+    alt="The voice page of a course: the lines of its voice “us”, each saying whether that voice or the fallback says it, with a button to listen and Add voice, Replace, or Remove.">
+    The lines of a course in one of its voices.
+  </app-shot>
+</section>
+
+<section class="section prose" id="folder">
+    <h2>The files underneath</h2>
+    <p>
+      A course is one folder, named by the course’s id, with everything the course needs inside. Zipped, that folder is the course.
+      The editor writes these files, and they can be edited by hand as well.
+    </p>
+    <dl class="facts">
+      <div>
+        <dt>manifest.json</dt>
+        <dd>The id, version, title, summary, author, aircraft, and licence.</dd>
+      </div>
+      <div>
+        <dt>course.json</dt>
+        <dd>Stages, sections, and the order of lessons; practice drills; required hours.</dd>
+      </div>
+      <div>
+        <dt>lessons, exercises, exams</dt>
+        <dd>What the student reads, how each flown lesson is graded, and the written exams.</dd>
+      </div>
+      <div>
+        <dt>entries.json</dt>
+        <dd>The conditions a part of a lesson can start from, such as level flight.</dd>
+      </div>
+      <div>
+        <dt>variables.json</dt>
+        <dd>Figures named once, such as a climb speed, and used by name in every other file.</dd>
+      </div>
+      <div>
+        <dt>checklists, reference, theory, images</dt>
+        <dd>The course’s own pages and pictures.</dd>
+      </div>
+      <div>
+        <dt>voice</dt>
+        <dd>Optional: the course’s voices, one folder each.</dd>
+      </div>
+    </dl>
+    <p>
+      Pages are made of blocks that the school draws: text, tables, pictures, figures. There are no scripts and no HTML in a course.
+    </p>
+    <p>A course you work on in the school lies in <code>drafts/&lt;id&gt;</code> inside the school’s data folder.</p>
+    <p>To change a course by hand, without the editor:</p>
+    <ol class="steps">
+      <li>On the Courses page, press “Export” on a course. It saves <code>&lt;id&gt;-&lt;version&gt;.zip</code>, exactly the course’s folder.</li>
+      <li>Unzip it. Give the folder a new name, and write the same name as the <code>id</code> in <code>manifest.json</code>.</li>
+      <li>Put the folder into the <code>courses</code> folder beside the program and press “Look for courses again”.</li>
+      <li>Change the files, and press “Look for courses again” after a change. Raise <code>version</code> in the manifest before you give out a change.</li>
+    </ol>
+    <p>
+      A running school describes everything a course can hold at <code>/api/engine</code>: every file and its properties, every
+      telemetry field, every kind of check and condition, and the systems that can be failed.
+    </p>
+</section>
+
+<section class="section prose" id="refused">
+  <h2>A refused course</h2>
+  <p>
+    The school checks a course whenever it reads it. A course that is wrong is refused with the reason, shown on the Courses page,
+    and the school runs without it.
+  </p>
+  <ul class="plain">
+    <li>A variable that <code>variables.json</code> does not have.</li>
+    <li>An id of a lesson, exercise, or exam with anything but lower-case letters, digits, and hyphens, or one used twice.</li>
+    <li>A link that is not an http or https address, or a symbolic link in the folder.</li>
+    <li>A limit of zero or less, or a time outside 0 to 3600 seconds.</li>
+    <li>A course written for a newer school: the reason says to update the school.</li>
+  </ul>
+</section>
+
+<section class="section prose" id="second-folder">
+  <h2>A second courses folder</h2>
+  <p>
+    To keep courses outside the program’s folder, name a second folder in <code>appsettings.json</code> and start
+    the program again:
+  </p>
+  <pre><code>"Courses": {{ '{' }} "Dir": "courses", "ExtraDir": "D:\\courses" {{ '}' }}</code></pre>
+  <p>
+    On Linux or a Mac the folder is written like <code>/home/you/courses</code>. Both folders are read alike, and a course you add
+    is written to the second. If the same course is in both, the Courses page warns in red and teaches the higher version until one
+    copy is removed.
+  </p>
+</section>
+
+<section class="section prose" id="unfinished">
+  <h2>An unfinished course</h2>
+  <p>
+    <code>"unfinished": true</code> in <code>manifest.json</code> says the course is not ready. The school does not list it, and
+    the catalog does not offer it. While you try it from the course constructor, it is shown with a red WIP beside its name.
+    A new course and a copy start with it; take it out of the manifest when the course is ready.
+  </p>
+  <div class="actions">
+    <a class="ghost" routerLink="/docs">Documentation</a>
+    <a class="ghost" routerLink="/limits">Limits and credits</a>
+  </div>
+</section>
+</app-page-contents>

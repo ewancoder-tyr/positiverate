@@ -1,0 +1,25 @@
+{
+  "id": "milestone-04",
+  "kind": "milestone",
+  "title": "You understand the instruments and systems, and their failures",
+  "tagline": "Stage 4 complete: Instruments and systems.",
+  "briefing": "You know what feeds each instrument, how it fails, and what the failure looks like. You can fly by the instruments alone for a short time, and manage the engine and the electrical system.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Set and read the altimeter, and work out pressure altitude.",
+      "Use the heading indicator and the compass, and allow for the compass's errors.",
+      "Fly straight-and-level, turns, climbs, and descents by reference to the instruments alone.",
+      "Recognize a blocked pitot or static system, and a vacuum failure, and fly on what is left.",
+      "Deal with an alternator failure by shedding electrical load.",
+      "Use carburetor heat when it is needed."
+    ]
+  },
+  "context": {
+    "text": "You know what feeds each instrument, how it fails, and what the failure looks like. You can fly by the instruments alone for a short time, and manage the engine and the electrical system.",
+    "readMore": []
+  }
+}

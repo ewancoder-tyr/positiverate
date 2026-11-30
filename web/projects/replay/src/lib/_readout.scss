@@ -1,0 +1,47 @@
+@use 'tools' as *;
+
+// The readouts lie over the sky, so their colors are fixed and don't follow the theme.
+$hud-text: #e8eef1;
+$hud-muted: #9aabb6;
+$hud-background: rgb(12 17 21 / 0.78);
+$sky: #9fc4dc;
+
+@mixin readout-panel {
+  display: grid;
+  padding: 8px 10px;
+  background: $hud-background;
+  border-radius: $radius-m;
+  font-size: $text-label;
+  line-height: 1.35;
+  color: $hud-text;
+  pointer-events: none;
+
+  @include below(phone) {
+    padding: 5px 7px;
+    font-size: $text-tiny;
+  }
+
+  > div {
+    @include spread(10px);
+  }
+
+  dt {
+    color: $hud-muted;
+  }
+
+  dt i {
+    @include swatch(10px, 3px);
+  }
+
+  .note {
+    margin-top: 4px;
+    font-size: $text-tiny;
+    color: $hud-muted;
+  }
+}
+
+@mixin readout {
+  @include readout-panel;
+  position: absolute;
+  top: 10px;
+}

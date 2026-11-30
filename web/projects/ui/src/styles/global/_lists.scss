@@ -1,0 +1,40 @@
+@use '../tools' as *;
+
+.plain li {
+  position: relative;
+  margin-top: 6px;
+  padding-left: 18px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    background: var(--muted);
+    transform: rotate(45deg);
+  }
+}
+
+.steps {
+  counter-reset: step;
+
+  li {
+    position: relative;
+    counter-increment: step;
+    @include divided(10px 0 10px 44px, $flush: false);
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 28px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: $text-compact;
+      color: var(--amber);
+    }
+  }
+}

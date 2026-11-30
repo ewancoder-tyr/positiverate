@@ -1,0 +1,722 @@
+{
+  "exerciseId": "engine-failure",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightFtAgl",
+      "label": "Height above ground",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball",
+      "unit": "°"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine RPM",
+      "unit": "RPM"
+    }
+  ],
+  "parts": [
+    {
+      "id": "land-ahead",
+      "title": "Engine failure at low height: land ahead",
+      "tasks": [
+        "land-ahead"
+      ],
+      "brief": {
+        "do": "Take off and climb at 75 KIAS. A little above 200 ft the engine stops. Lower the nose at once for 70 KIAS and land ahead, within 30° either side of the nose and with no more than 30° of bank. Secure the engine if there is time, flare, and stop.",
+        "feel": "Sudden quiet, the nose still high in the climb attitude, and the airspeed falling. The ground is close and the pull to turn back toward the runway is strong.",
+        "why": "In the climb attitude without power the airspeed falls toward the stall within seconds, so the nose comes down first. Low down there is no height to spend on a turn: a steep turn raises the stall speed and loses height fast. A landing under control on rough ground ahead is far more survivable than a stall."
+      }
+    },
+    {
+      "id": "turn-back",
+      "title": "Engine failure above 1,000 ft: the turn back",
+      "tasks": [
+        "turn-back"
+      ],
+      "caution": "In a real aircraft, land ahead after an engine failure on the climb-out, with small turns only. A turn back is not to be tried below a height you have trained and proven it from. This part flies it to find what it costs.",
+      "brief": {
+        "do": "Take off and climb at 75 KIAS. A little above 1,000 ft the engine stops. Lower the nose for 70 KIAS, then turn left at 45° of bank with the ball centered until you face the runway. Land on it if you can make it, and on the best ground ahead if you cannot.",
+        "feel": "The turn feels steep and long with the ground close, and the nose wants to rise. The runway comes into view off to one side, not ahead.",
+        "why": "A turn back is more than 180°: after it you are beside the runway and must turn again to line up. At 45° of bank the stall speed is about a fifth higher, so the airspeed has to stay up and the ball centered."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "land-ahead",
+      "title": "Engine failure at low height: land ahead",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Line up. Brief it: engine failure below one thousand feet, land ahead.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "lined",
+          "say": "Full power. Take off."
+        },
+        {
+          "after": "airborne",
+          "say": "Climb at {vy:words} knots, straight ahead.",
+          "phase": "Upwind"
+        },
+        {
+          "after": "climbing",
+          "say": "Engine failure. Nose down: {glide-up:words} knots.",
+          "phase": "Emergency"
+        },
+        {
+          "after": "nose",
+          "say": "Land ahead, within thirty degrees of the nose. No more than thirty degrees of bank."
+        },
+        {
+          "after": "ahead",
+          "say": "Flare. Touch down slowly."
+        },
+        {
+          "after": "touchdown",
+          "say": "Brake. Stop straight ahead."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lined",
+            "text": "Line up. Brief it: engine failure below one thousand feet, land ahead.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 12
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "airborne",
+            "text": "Full power. Take off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Climb at {vy:words} knots, straight ahead.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "climbing",
+            "text": "Climb at {vy:words} knots, straight ahead.",
+            "conditions": [
+              {
+                "field": "engineFailed",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Engine failure. Nose down: {glide-up:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide-up",
+                "tol": 7
+              },
+              {
+                "field": "pitchDeg",
+                "op": "<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "ahead",
+            "text": "Land ahead, within thirty degrees of the nose. No more than thirty degrees of bank.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 69,
+                "tol": 11
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 30
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 30,
+                "other": "climb"
+              }
+            ]
+          },
+          {
+            "id": "touchdown",
+            "text": "Flare. Touch down slowly.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "id": "stop",
+            "text": "Brake. Stop straight ahead.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "react",
+          "type": "maxDuration",
+          "label": "Nose down for the glide within 10 s of the failure",
+          "fromStep": "climbing",
+          "step": "nose",
+          "limit": 10,
+          "ideal": 4,
+          "category": "duration"
+        },
+        {
+          "id": "glide-speed",
+          "type": "range",
+          "label": "Glide at {glide-up} kts flaps up, {glide-flaps} with flaps: never below 58",
+          "field": "airspeedKt",
+          "step": "ahead",
+          "min": 58,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "glide-bank",
+          "type": "maxAbs",
+          "label": "No more than 30° of bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "step": "ahead",
+          "limit": 30,
+          "unit": "°"
+        },
+        {
+          "id": "glide-heading",
+          "type": "band",
+          "label": "Landed ahead, within 30° of the takeoff heading",
+          "field": "headingDegMag",
+          "category": "heading",
+          "step": "ahead",
+          "relativeTo": "climb",
+          "angle": true,
+          "target": 0,
+          "limit": 30,
+          "unit": "°"
+        },
+        {
+          "id": "touchdown-speed",
+          "type": "atStep",
+          "label": "Touchdown at 60 kts or less",
+          "field": "airspeedKt",
+          "step": "touchdown",
+          "min": 0,
+          "max": 60,
+          "unit": " kts"
+        },
+        {
+          "id": "failure-height",
+          "type": "atStep",
+          "label": "Height when the engine failed",
+          "field": "heightAboveRunwayFt",
+          "step": "climbing",
+          "min": 0,
+          "max": 5000,
+          "unit": " ft",
+          "info": true
+        },
+        {
+          "id": "checklist",
+          "type": "manual",
+          "label": "Engine secured, time permitting",
+          "text": "Before touchdown, as time allowed: mixture idle cut-off, fuel shutoff valve off, ignition off, flaps as required, master off once the flaps were set, door unlatched."
+        }
+      ],
+      "failures": [
+        {
+          "systems": [
+            "engine"
+          ],
+          "step": "climbing",
+          "afterSeconds": 0,
+          "upToSeconds": 15
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "heightFtAgl",
+        "bankDeg",
+        "headingDegMag",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "turn-back",
+      "title": "Engine failure above 1,000 ft: the turn back",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Line up. Brief it: engine failure above one thousand feet, turn back.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "lined",
+          "say": "Full power. Take off."
+        },
+        {
+          "after": "airborne",
+          "say": "Climb at {vy:words} knots, straight ahead.",
+          "phase": "Upwind"
+        },
+        {
+          "after": "climbing",
+          "say": "Engine failure. Nose down: {glide-up:words} knots.",
+          "phase": "Emergency"
+        },
+        {
+          "after": "nose",
+          "say": "Turn left, back to the runway: forty five degrees of bank, {glide-up:words} knots, ball centered."
+        },
+        {
+          "after": "turn",
+          "say": "Wings level. Runway made: land on it. Not made: land on the best ground ahead."
+        },
+        {
+          "after": "back",
+          "say": "Flare. Touch down slowly."
+        },
+        {
+          "after": "touchdown",
+          "say": "Brake. Stop straight ahead."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lined",
+            "text": "Line up. Brief it: engine failure above one thousand feet, turn back.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 12
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "airborne",
+            "text": "Full power. Take off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Climb at {vy:words} knots, straight ahead.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "climbing",
+            "text": "Climb at {vy:words} knots, straight ahead.",
+            "conditions": [
+              {
+                "field": "engineFailed",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Engine failure. Nose down: {glide-up:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide-up",
+                "tol": 7
+              },
+              {
+                "field": "pitchDeg",
+                "op": "<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "turn",
+            "text": "Turn left, back to the runway: forty five degrees of bank, {glide-up:words} knots, ball centered.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -180,
+                "tol": 20,
+                "other": "climb"
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 45,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 71,
+                "tol": 9
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "text": "Wings level. Runway made: land on it. Not made: land on the best ground ahead.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 69,
+                "tol": 11
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 30
+              }
+            ]
+          },
+          {
+            "id": "touchdown",
+            "text": "Flare. Touch down slowly.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "id": "stop",
+            "text": "Brake. Stop straight ahead.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "react",
+          "type": "maxDuration",
+          "label": "Nose down for the glide within 10 s of the failure",
+          "fromStep": "climbing",
+          "step": "nose",
+          "limit": 10,
+          "ideal": 4,
+          "category": "duration"
+        },
+        {
+          "id": "turn-speed",
+          "type": "range",
+          "label": "Never below 62 kts in the turn",
+          "field": "airspeedKt",
+          "fromStep": "nose",
+          "step": "turn",
+          "min": 62,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "turn-bank",
+          "type": "maxAbs",
+          "label": "No more than 50° of bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "fromStep": "nose",
+          "step": "turn",
+          "limit": 50,
+          "unit": "°"
+        },
+        {
+          "id": "turn-ball",
+          "type": "maxAbs",
+          "label": "Ball centered in the turn: no skid",
+          "field": "slipDeg",
+          "category": "attitude",
+          "fromStep": "nose",
+          "step": "turn",
+          "limit": 3,
+          "unit": "°"
+        },
+        {
+          "id": "turn-cost",
+          "type": "atStep",
+          "label": "Height the turn cost, from the failure to the roll-out",
+          "field": "heightAboveRunwayFt",
+          "fromStep": "climbing",
+          "step": "turn",
+          "min": -5000,
+          "max": 500,
+          "unit": " ft",
+          "info": true
+        },
+        {
+          "id": "glide-speed",
+          "type": "range",
+          "label": "Glide at {glide-up} kts flaps up, {glide-flaps} with flaps: never below 58",
+          "field": "airspeedKt",
+          "step": "back",
+          "min": 58,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "glide-bank",
+          "type": "maxAbs",
+          "label": "No more than 30° of bank after the turn",
+          "field": "bankDeg",
+          "category": "attitude",
+          "step": "back",
+          "limit": 30,
+          "unit": "°"
+        },
+        {
+          "id": "touchdown-speed",
+          "type": "atStep",
+          "label": "Touchdown at 60 kts or less",
+          "field": "airspeedKt",
+          "step": "touchdown",
+          "min": 0,
+          "max": 60,
+          "unit": " kts"
+        },
+        {
+          "id": "failure-height",
+          "type": "atStep",
+          "label": "Height when the engine failed",
+          "field": "heightAboveRunwayFt",
+          "step": "climbing",
+          "min": 0,
+          "max": 5000,
+          "unit": " ft",
+          "info": true
+        },
+        {
+          "id": "decision",
+          "type": "manual",
+          "label": "Runway made, or the best ground chosen in time",
+          "text": "You landed on the runway, or once it was clear you could not make it, you picked the best ground ahead and did not stretch the glide."
+        },
+        {
+          "id": "checklist",
+          "type": "manual",
+          "label": "Engine secured, time permitting",
+          "text": "Before touchdown, as time allowed: mixture idle cut-off, fuel shutoff valve off, ignition off, flaps as required, master off once the flaps were set, door unlatched."
+        }
+      ],
+      "failures": [
+        {
+          "systems": [
+            "engine"
+          ],
+          "step": "climbing",
+          "afterSeconds": 0,
+          "upToSeconds": 15
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "heightFtAgl",
+        "bankDeg",
+        "slipDeg",
+        "headingDegMag",
+        "engineRpm"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true
+}

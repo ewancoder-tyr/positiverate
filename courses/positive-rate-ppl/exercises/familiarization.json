@@ -1,0 +1,752 @@
+{
+  "exerciseId": "familiarization",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "noLadder": true,
+  "focus": [
+    {
+      "field": "headYawDeg",
+      "label": "Head, left and right",
+      "unit": "°"
+    },
+    {
+      "field": "headPitchDeg",
+      "label": "Head, up and down",
+      "unit": "°"
+    },
+    {
+      "field": "yokePitchRatio",
+      "label": "Yoke, pitch (back is positive)",
+      "unit": "ratio"
+    },
+    {
+      "field": "yokeRollRatio",
+      "label": "Yoke, roll (right is positive)",
+      "unit": "ratio"
+    },
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedals (right is positive)",
+      "unit": "ratio"
+    },
+    {
+      "field": "leftBrakeRatio",
+      "label": "Left toe brake",
+      "unit": "ratio"
+    },
+    {
+      "field": "rightBrakeRatio",
+      "label": "Right toe brake",
+      "unit": "ratio"
+    },
+    {
+      "field": "elevatorTrimRatio",
+      "label": "Elevator trim (nose up is positive)",
+      "unit": "ratio"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flaps",
+      "unit": "ratio"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "parkingBrakeRatio",
+      "label": "Parking brake",
+      "unit": "ratio"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 0,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "parked"
+  },
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "views",
+      "title": "Your views",
+      "tasks": [
+        "views"
+      ],
+      "brief": {
+        "do": "Go through every view you have set, on the instructor’s call: the standard forward view, the higher one, the instruments, left, right, behind, and back to the standard view with one press.",
+        "feel": "Each view should come up the same every time, without hunting for it. With head tracking, switch it off for this part, so you know the keys work without it.",
+        "why": "You will fly by where the nose sits against the horizon, and that picture only repeats if your eye is in the same place every flight. Real pilots set the seat for the same reason, and airliners have a sighting device for eye height."
+      }
+    },
+    {
+      "id": "controls",
+      "title": "Every control, the right way",
+      "tasks": [
+        "controls"
+      ],
+      "brief": {
+        "do": "Move each control to its limit and back when called: yoke back and forward, left and right, each pedal, each toe brake, trim, flaps, and the throttle. Look at the surface it moves.",
+        "feel": "Nothing happens to the aircraft. A step that will not complete although you moved the control is the finding: that axis is reversed, short of full travel, or not assigned.",
+        "why": "The yoke moves the elevator for pitch and the ailerons for roll, and the pedals move the rudder for yaw. This part checks the direction of each, not only that it moves: “free and correct” is a checklist item before every flight."
+      }
+    },
+    {
+      "id": "rolling",
+      "title": "Roll and stop",
+      "tasks": [
+        "rolling"
+      ],
+      "brief": {
+        "do": "With the engine running: release the parking brake, add a little power until the aircraft moves, bring the power back, brake to a stop, and set the parking brake.",
+        "feel": "It takes more power to start rolling than to keep rolling. The toe brakes stop it gently if you press both evenly.",
+        "why": "It proves the last things the bench check cannot: that the throttle really drives the engine, that the brakes hold and release, and that the school records the aircraft moving."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "views",
+      "title": "The views",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Your standard forward view. This is the one every flight starts from."
+        },
+        {
+          "after": "forward",
+          "say": "The higher forward view, with the engine cowling in sight."
+        },
+        {
+          "after": "high",
+          "say": "Look down at the instruments."
+        },
+        {
+          "after": "panel",
+          "say": "Look left, along the wing."
+        },
+        {
+          "after": "left",
+          "say": "Look right."
+        },
+        {
+          "after": "right",
+          "say": "Look behind you."
+        },
+        {
+          "after": "rear",
+          "say": "Back to the standard forward view, with one press."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "forward",
+            "text": "Your standard forward view. This is the one every flight starts from.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "high",
+            "text": "The higher forward view, with the engine cowling in sight.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "panel",
+            "text": "Look down at the instruments.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "left",
+            "text": "Look left, along the wing.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "right",
+            "text": "Look right.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "rear",
+            "text": "Look behind you.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "home",
+            "text": "Back to the standard forward view, with one press.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "view",
+          "type": "manual",
+          "label": "Views set",
+          "text": "Every view came up with one press, and one press returned to the standard view"
+        }
+      ],
+      "charts": [
+        "headYawDeg",
+        "headPitchDeg"
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "The controls",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Elevator. Pull the yoke fully back. Look at the tail: the elevator moves up."
+        },
+        {
+          "after": "back",
+          "say": "Center it."
+        },
+        {
+          "after": "back-c",
+          "say": "Push the yoke fully forward. The elevator moves down."
+        },
+        {
+          "after": "forward",
+          "say": "Center it."
+        },
+        {
+          "after": "forward-c",
+          "say": "Ailerons. Turn the yoke fully left. The left aileron moves up, the right one down."
+        },
+        {
+          "after": "left",
+          "say": "Center it."
+        },
+        {
+          "after": "left-c",
+          "say": "Turn the yoke fully right. The right aileron moves up."
+        },
+        {
+          "after": "right",
+          "say": "Center it."
+        },
+        {
+          "after": "right-c",
+          "say": "Rudder. Full left pedal. The rudder moves left."
+        },
+        {
+          "after": "rleft",
+          "say": "Center it."
+        },
+        {
+          "after": "rleft-c",
+          "say": "Full right pedal. The rudder moves right."
+        },
+        {
+          "after": "rright",
+          "say": "Center it."
+        },
+        {
+          "after": "rright-c",
+          "say": "Brakes. Press the left toe brake only."
+        },
+        {
+          "after": "brake-l",
+          "say": "Now the right toe brake only."
+        },
+        {
+          "after": "brake-r",
+          "say": "Feet off the brakes."
+        },
+        {
+          "after": "brake-off",
+          "say": "Trim. Trim nose up, and watch the trim wheel turn."
+        },
+        {
+          "after": "trim-up",
+          "say": "Trim nose down, back to the takeoff mark."
+        },
+        {
+          "after": "trim-down",
+          "say": "Flaps. Lower them one notch at a time, all the way down."
+        },
+        {
+          "after": "flaps-down",
+          "say": "Flaps up."
+        },
+        {
+          "after": "flaps-up",
+          "say": "Throttle. Parking brake set. Advance the throttle smoothly to half."
+        },
+        {
+          "after": "throttle",
+          "say": "Smoothly back to idle."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "back",
+            "text": "Elevator. Pull the yoke fully back. Look at the tail: the elevator moves up.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": ">=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "back-c",
+            "text": "Center it.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": "abs<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "forward",
+            "text": "Push the yoke fully forward. The elevator moves down.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": "<=",
+                "value": -0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "forward-c",
+            "text": "Center it.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": "abs<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "left",
+            "text": "Ailerons. Turn the yoke fully left. The left aileron moves up, the right one down.",
+            "conditions": [
+              {
+                "field": "yokeRollRatio",
+                "op": "<=",
+                "value": -0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "left-c",
+            "text": "Center it.",
+            "conditions": [
+              {
+                "field": "yokeRollRatio",
+                "op": "abs<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "right",
+            "text": "Turn the yoke fully right. The right aileron moves up.",
+            "conditions": [
+              {
+                "field": "yokeRollRatio",
+                "op": ">=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "right-c",
+            "text": "Center it.",
+            "conditions": [
+              {
+                "field": "yokeRollRatio",
+                "op": "abs<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rleft",
+            "text": "Rudder. Full left pedal. The rudder moves left.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "<=",
+                "value": -0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rleft-c",
+            "text": "Center it.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rright",
+            "text": "Full right pedal. The rudder moves right.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": ">=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rright-c",
+            "text": "Center it.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "brake-l",
+            "text": "Brakes. Press the left toe brake only.",
+            "conditions": [
+              {
+                "field": "leftBrakeRatio",
+                "op": ">=",
+                "value": 0.5
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "brake-r",
+            "text": "Now the right toe brake only.",
+            "conditions": [
+              {
+                "field": "rightBrakeRatio",
+                "op": ">=",
+                "value": 0.5
+              },
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "brake-off",
+            "text": "Feet off the brakes.",
+            "conditions": [
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "trim-up",
+            "text": "Trim. Trim nose up, and watch the trim wheel turn.",
+            "conditions": [
+              {
+                "field": "elevatorTrimRatio",
+                "op": "rise",
+                "value": 0.03
+              }
+            ],
+            "holdSeconds": 0.2
+          },
+          {
+            "id": "trim-down",
+            "text": "Trim nose down, back to the takeoff mark.",
+            "conditions": [
+              {
+                "field": "elevatorTrimRatio",
+                "op": "drop",
+                "value": 0.03
+              }
+            ],
+            "holdSeconds": 0.2
+          },
+          {
+            "id": "flaps-down",
+            "text": "Flaps. Lower them one notch at a time, all the way down.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "flaps-up",
+            "text": "Flaps up.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "throttle",
+            "text": "Throttle. Parking brake set. Advance the throttle smoothly to half.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.45
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "idle",
+            "text": "Smoothly back to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "direction",
+          "type": "manual",
+          "label": "Free and correct",
+          "text": "Watched every control surface move the right way"
+        }
+      ],
+      "charts": [
+        "yokePitchRatio",
+        "yokeRollRatio",
+        "rudderPedalRatio",
+        "leftBrakeRatio",
+        "rightBrakeRatio",
+        "elevatorTrimRatio",
+        "flapRatio",
+        "throttleRatio"
+      ]
+    },
+    {
+      "id": "rolling",
+      "title": "Roll and stop",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "The engine is running, at idle."
+        },
+        {
+          "after": "running",
+          "say": "Hold the toe brakes and release the parking brake."
+        },
+        {
+          "after": "release",
+          "say": "Feet off the brakes. Add a little power until the aircraft rolls, then bring the throttle back."
+        },
+        {
+          "after": "moving",
+          "say": "Throttle idle. Brake smoothly to a stop."
+        },
+        {
+          "after": "stopped",
+          "say": "Set the parking brake."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "running",
+            "text": "The engine is running, at idle.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 450
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "release",
+            "text": "Hold the toe brakes and release the parking brake.",
+            "conditions": [
+              {
+                "field": "parkingBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "moving",
+            "text": "Feet off the brakes. Add a little power until the aircraft rolls, then bring the throttle back.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "stopped",
+            "text": "Throttle idle. Brake smoothly to a stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "parked",
+            "text": "Set the parking brake.",
+            "conditions": [
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Kept to a walking pace",
+          "field": "groundSpeedKt",
+          "max": 10,
+          "unit": " kts",
+          "min": 0
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "throttleRatio",
+        "leftBrakeRatio",
+        "rightBrakeRatio",
+        "parkingBrakeRatio",
+        "engineRpm"
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "<=",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

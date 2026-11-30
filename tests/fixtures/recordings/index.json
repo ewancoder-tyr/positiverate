@@ -1,0 +1,214 @@
+[
+  {
+    "name": "ground-check-1",
+    "exerciseId": "ground-check",
+    "course": "positive-rate-ppl-advanced",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 961
+  },
+  {
+    "name": "visual-references-1",
+    "exerciseId": "straight-level",
+    "skips": [
+      {
+        "taskId": "main",
+        "stepId": "bank30",
+        "t": 625.9453735351562
+      }
+    ],
+    "tryStarts": [],
+    "samples": 1701
+  },
+  {
+    "name": "elevator-1",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 791,
+    "part": "elevator"
+  },
+  {
+    "name": "trim-1",
+    "exerciseId": "level-flight",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 321,
+    "part": "attitude"
+  },
+  {
+    "name": "ailerons-1",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 901,
+    "part": "ailerons"
+  },
+  {
+    "name": "rudder-1",
+    "exerciseId": "controls",
+    "skips": [
+      {
+        "taskId": "yaw",
+        "stepId": "counter",
+        "t": 1097.2000732421875
+      }
+    ],
+    "tryStarts": [],
+    "samples": 981,
+    "part": "rudder"
+  },
+  {
+    "name": "bank-1",
+    "exerciseId": "level-turn",
+    "skips": [
+      {
+        "taskId": "main",
+        "stepId": "banked",
+        "t": 1250.0679931640625
+      }
+    ],
+    "tryStarts": [],
+    "samples": 641,
+    "part": "drop"
+  },
+  {
+    "name": "power-1",
+    "exerciseId": "power",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 651,
+    "part": "pitch"
+  },
+  {
+    "name": "straight-level-1",
+    "exerciseId": "straight-level",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 521
+  },
+  {
+    "name": "coordinated-rolling-1",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 991,
+    "part": "together"
+  },
+  {
+    "name": "level-turn-1",
+    "exerciseId": "level-turn",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1055,
+    "part": "left"
+  },
+  {
+    "name": "ground-check-2",
+    "exerciseId": "ground-check",
+    "course": "positive-rate-ppl-advanced",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1506
+  },
+  {
+    "name": "visual-references-2",
+    "exerciseId": "straight-level",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 902
+  },
+  {
+    "name": "visual-references-3",
+    "exerciseId": "straight-level",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1871
+  },
+  {
+    "name": "visual-references-4",
+    "exerciseId": "straight-level",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1043
+  },
+  {
+    "name": "visual-references-5",
+    "exerciseId": "straight-level",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 831
+  },
+  {
+    "name": "elevator-2",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1382,
+    "part": "elevator"
+  },
+  {
+    "name": "elevator-3",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1787,
+    "part": "elevator"
+  },
+  {
+    "name": "elevator-4",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1041,
+    "part": "elevator"
+  },
+  {
+    "name": "trim-2",
+    "exerciseId": "level-flight",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 2369,
+    "part": "attitude"
+  },
+  {
+    "name": "ailerons-2",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 2418,
+    "part": "ailerons"
+  },
+  {
+    "name": "ailerons-3",
+    "exerciseId": "controls",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 774,
+    "part": "ailerons"
+  },
+  {
+    "name": "climb-1",
+    "exerciseId": "climb",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 2379,
+    "part": "vy"
+  },
+  {
+    "name": "climb-2",
+    "exerciseId": "climb",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1384,
+    "part": "vy"
+  },
+  {
+    "name": "climb-3",
+    "exerciseId": "climb",
+    "skips": [],
+    "tryStarts": [],
+    "samples": 1606,
+    "part": "vy"
+  }
+]

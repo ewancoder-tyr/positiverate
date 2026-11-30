@@ -1,0 +1,40 @@
+{
+  "id": "adv-heading-sync",
+  "kind": "effect",
+  "title": "Heading indicator and compass",
+  "tagline": "Align the heading indicator to the compass and observe drift.",
+  "briefing": "On steam gauges, set the heading indicator to the compass in straight-and-level flight, and recheck about every 15 minutes. G1000 headings slave automatically.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "Steam gauges. G1000 pilots verify the AHRS heading instead."
+  ],
+  "trials": [
+    {
+      "change": "Set the heading indicator to the compass in steady level flight.",
+      "watch": "The two agree."
+    },
+    {
+      "change": "Hold the heading for a minute and compare again.",
+      "watch": "Little or no difference yet. Over 15 minutes a few degrees of drift is normal."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "context": {
+    "text": "Heading indicators drift. A quiet routine stops a slow navigation error from building.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In steady straight-and-level flight, compare the heading indicator with the magnetic compass and set the heading indicator to match. Hold the heading for a minute and compare again.",
+    "feel": "A small routine: read the compass, turn the knob, check. It only works while the aircraft is steady, because the compass is only right when it is still.",
+    "why": "The heading indicator is a gyroscope. It is steady in turns and in rough air, but it does not know where north is, and friction makes it drift slowly. The compass knows north but swings in turns and in acceleration. Set one from the other about every 15 minutes: more than about 3° of drift in that time is excessive."
+  }
+}

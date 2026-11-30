@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="../../src/PositiveRate.Publish/PositiveRate.Publish.csproj" />
+    <Using Include="PositiveRate.Courses" />
+    <Using Include="PositiveRate.Publishing" />
+  </ItemGroup>
+</Project>

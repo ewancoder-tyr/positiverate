@@ -1,0 +1,62 @@
+{
+  "id": "adv-q-pitot",
+  "kind": "drill",
+  "title": "Instrument failures",
+  "tagline": "Match the symptom to the blockage.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "drill": [
+    {
+      "q": "Pitot blocked, drain open?",
+      "a": "Airspeed falls to zero."
+    },
+    {
+      "q": "Pitot and drain blocked, static open?",
+      "a": "Airspeed acts like an altimeter."
+    },
+    {
+      "q": "Static blocked?",
+      "a": "Altimeter frozen, VSI zero, airspeed low above the blockage altitude and high below it."
+    },
+    {
+      "q": "Effect of using cabin alternate static?",
+      "a": "Altimeter and airspeed read slightly high. VSI shows a momentary climb."
+    },
+    {
+      "q": "High to low pressure with no altimeter update?",
+      "a": "The aircraft is lower than indicated."
+    },
+    {
+      "q": "Colder than standard?",
+      "a": "The aircraft is lower than indicated."
+    },
+    {
+      "q": "Compass turning error, north and south?",
+      "a": "Lags from north, leads from south."
+    },
+    {
+      "q": "ANDS?",
+      "a": "Accelerate North, Decelerate South, on east or west headings."
+    },
+    {
+      "q": "Altitude types: name all five.",
+      "a": "Indicated, true, absolute, pressure, density."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

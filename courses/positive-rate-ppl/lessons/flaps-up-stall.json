@@ -1,0 +1,64 @@
+{
+  "id": "flaps-up-stall",
+  "kind": "maneuver",
+  "title": "Flaps up too soon",
+  "tagline": "Why the flaps come up in stages: raise them all at once at 50 KIAS, and the wing stops flying.",
+  "briefing": "Today you practice the mistake of a go-around: taking the flaps up before the airspeed is there. In slow flight with flaps 30° you slow to 50 KIAS, raise the flaps all at once, and feel the aircraft sink into a stall. Then you recover and climb away.",
+  "setup": [
+    "Slow flight with flaps 30°, 65 KIAS, trimmed.",
+    "At least 3,000 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns first."
+  ],
+  "sections": [
+    {
+      "title": "The demonstration",
+      "steps": [
+        "Hold the altitude and slow to 50 KIAS, flaps still 30°.",
+        "Flaps up, all at once.",
+        "Hold the nose where it is, and watch the vertical speed."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Ease the nose just below the horizon until the warning stops.",
+        "Full power, right rudder.",
+        "Climb at Vy, {vy} KIAS (74 KIAS in the POH)."
+      ]
+    }
+  ],
+  "standards": [
+    "Bank no more than 30°.",
+    "No second stall warning once the recovery has begun."
+  ],
+  "targets": [
+    "vso",
+    "vs1",
+    "stall-warning",
+    "vy"
+  ],
+  "theory": [
+    "stalls",
+    "flaps"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The stall speed with flaps 30° is 40 KIAS and with the flaps up 48 KIAS, both at maximum weight with the center of gravity forward. The balked landing raises the flaps to 20° at once and the rest only after a safe altitude and 65 KIAS. Check the POH of yours.",
+      "source": "C172S POH, Section 5, Stall Speeds; Section 4, Balked Landing"
+    }
+  ],
+  "context": {
+    "text": "Raising the flaps from 30° to 20° takes away much drag and little lift. Raising the rest takes away the lift the wing needs at low airspeed. That is why a go-around raises them a stage at a time, and never all at once near the ground.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Slow flight, flaps 30°. Slow to 50 KIAS, flaps up all at once, hold the nose. As it sinks: nose just below the horizon, full power, climb at {vy}.",
+    "feel": "The aircraft settles under you and the warning sounds, though you changed nothing but the flaps.",
+    "why": "Flaps lower the stall speed, from about {vs1} KIAS clean to {vso} with flaps 30°. Take them away at an airspeed that close to the clean stall speed, and the wing stalls."
+  }
+}

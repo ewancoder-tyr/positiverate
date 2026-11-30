@@ -1,0 +1,60 @@
+@use 'tools' as *;
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: $layer-topbar;
+  background: tint(var(--bg), 94%);
+  border-bottom: $rule;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: var(--page-width);
+  height: $topbar-height;
+  margin: 0 auto;
+  padding: 0 $gutter;
+
+  // A phone has no room for the name and the pages in one row: the pages take a row of their own below.
+  @include below(narrow) {
+    flex-wrap: wrap;
+    gap: 0 14px;
+    height: auto;
+    padding: 8px $gutter-phone 0;
+  }
+}
+
+.brand {
+  @include brand-mark;
+}
+
+nav {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 22px;
+  min-width: 0;
+  overflow-x: auto;
+
+  // On a phone the pages take as many rows as they need: nothing is hidden off the side.
+  @include below(narrow) {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 16px;
+    padding-bottom: 4px;
+  }
+
+  a {
+    @include underline-tab;
+    font-size: $text-ui;
+    line-height: $topbar-height - 2px;
+
+    @include below(narrow) {
+      font-size: $text-small;
+      line-height: $topbar-height - 24px;
+    }
+  }
+}

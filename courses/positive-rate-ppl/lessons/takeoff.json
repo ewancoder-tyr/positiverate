@@ -1,0 +1,76 @@
+{
+  "id": "takeoff",
+  "kind": "maneuver",
+  "title": "Normal takeoff and climb",
+  "tagline": "Flaps 10°, hold the centerline, rotate at 55 KIAS, and climb at 75 with the ball centered.",
+  "briefing": "Today we take off. Flaps ten, full power, and you keep the centerline with your feet. Rotate at 55 KIAS, lower the nose to accelerate, climb at 75, and look back at the runway before the flaps come up at 300 ft.",
+  "setup": [
+    "Lined up on the centerline, before-takeoff checklist complete, flaps 10°."
+  ],
+  "sections": [
+    {
+      "title": "Ground roll",
+      "steps": [
+        "Flaps 10°. Lined up on the centerline. Eyes on the far end of the runway.",
+        "Apply full power smoothly.",
+        "Maintain the centerline with right rudder.",
+        "Verify the airspeed is indicating.",
+        "Reduce the rudder as the airspeed builds and the rudder gains authority."
+      ]
+    },
+    {
+      "title": "Rotation and initial climb",
+      "steps": [
+        "At 55 KIAS, rotate gently to the takeoff attitude. Too much pitch risks a tail strike and adds drag.",
+        "Lower the nose below the climb attitude, still climbing, and let the airspeed build to VY.",
+        "At 75 KIAS, raise the nose to the climb attitude and trim.",
+        "Ball centered with right rudder from liftoff on.",
+        "Look back: the aircraft should be on the extended centerline. Correct now, while the drift is small."
+      ]
+    },
+    {
+      "title": "Climb",
+      "steps": [
+        "At 300 ft AGL, flaps up. Hold the attitude as the aircraft sinks a little.",
+        "At 500 ft AGL, climb flow: throttle full, mixture rich, engine instruments checked.",
+        "At a safe altitude, complete the climb checklist.",
+        "Continue the climb at 75 KIAS along the extended centerline to 1,000 ft AGL."
+      ]
+    }
+  ],
+  "standards": [
+    "Centerline maintained within 10 m during the takeoff roll.",
+    "Ball within 2° from liftoff to 300 ft AGL.",
+    "Within 50 m of the extended centerline when looking back.",
+    "Climb at 75 kts ±7 from the climb attitude to 1,000 ft AGL.",
+    "Within 250 m of the extended centerline from liftoff to 1,000 ft AGL."
+  ],
+  "targets": [
+    "vr",
+    "vy"
+  ],
+  "theory": [
+    "takeoff-landing",
+    "power"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Normal takeoff: flaps 0° to 10°, rotate at 55 KIAS, climb at 70 to 80 KIAS. VY is 74 KIAS at sea level; the course flies 75 and takes off with flaps 10°. In gusty air, add about half the gust factor to the rotation and climb speeds.",
+      "source": "C172S POH, Section 4, Normal Takeoff and Enroute Climb"
+    }
+  ],
+  "context": {
+    "text": "Takeoff is mostly about staying on the centerline as full power pushes the nose left. Use the rudder pedals to steer. Rotate means gently raising the nose to lift off, at a speed called VR. A flow is done from memory, and the checklist that follows it confirms it. AGL means height above ground level, as opposed to the altimeter reading, which is height above sea level. Before this exercise, complete the Before take-off and Line up checklists.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 6: Takeoffs and Departure Climbs",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Flaps 10°. Apply full power smoothly and hold the centerline with rudder, less of it as the airspeed builds. Rotate gently at 55 KIAS, lower the nose below the climb attitude to accelerate, and at 75 raise it to the climb attitude. Ball centered, a look back for the extended centerline, flaps up at 300 ft, climb flow at 500 ft, 75 KIAS to 1,000 ft.",
+    "feel": "A pull to the left as the power comes in, held with right rudder. The rudder becomes more effective as the airspeed builds. Just after liftoff the nose is high and the airspeed slow to rise until you lower the nose: the climb flattens while the speed builds. In the climb the yaw to the left stays, so keep some right rudder for the ball.",
+    "why": "Full power at low airspeed is where the left-turning tendencies are strongest, on the roll and in the climb. Climbing at 60 KIAS with the nose high is a slow climb close to the stall: at 75 the climb is faster and an engine failure leaves time to lower the nose. A drift seen right after liftoff is a few meters; seen at 1,000 ft it is a few hundred."
+  }
+}

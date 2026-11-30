@@ -1,0 +1,153 @@
+{
+  "exerciseId": "adv-entry-45",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above runway",
+      "unit": "ft"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Centerline offset",
+      "unit": "m"
+    },
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along runway",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "45° entry",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish pattern altitude, well outside the pattern."
+        },
+        {
+          "after": "alt",
+          "say": "Join downwind, abeam midfield."
+        },
+        {
+          "after": "abeam",
+          "say": "Maintain pattern altitude past the threshold."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "alt",
+            "text": "Establish pattern altitude, well outside the pattern.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "abeam",
+            "text": "Join downwind, abeam midfield.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 500
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 2200
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          },
+          {
+            "id": "down",
+            "text": "Maintain pattern altitude past the threshold.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "h",
+          "type": "atStep",
+          "label": "Altitude on joining",
+          "field": "heightAboveRunwayFt",
+          "min": 850,
+          "max": 1150,
+          "unit": " ft",
+          "step": "abeam"
+        },
+        {
+          "id": "sp",
+          "type": "atStep",
+          "label": "Downwind spacing",
+          "field": "centerlineOffsetM",
+          "min": 500,
+          "max": 2200,
+          "unit": " m",
+          "step": "abeam",
+          "abs": true
+        },
+        {
+          "id": "look",
+          "type": "manual",
+          "label": "Lookout",
+          "text": "Scanned for traffic before joining"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0,
+    "place": "final",
+    "distanceNm": 6
+  },
+  "allowGround": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "adv-turn-radius",
+  "kind": "effect",
+  "title": "Airspeed, rate, and radius",
+  "tagline": "Fly 30° of bank fast and then slow, and compare the rate of turn.",
+  "briefing": "Today you hold 30° of bank and change only the airspeed. Fast, the aircraft comes around slowly and wide. Slow, it turns quickly and tightly.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "trials": [
+    {
+      "change": "Turn at 30° of bank and 105 KIAS.",
+      "watch": "About 6° per second: a full circle in about a minute."
+    },
+    {
+      "change": "Turn at 30° of bank and 70 KIAS.",
+      "watch": "About 9° per second, in a circle less than half the radius."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "load-factors",
+    "dives-slow-flight"
+  ],
+  "context": {
+    "text": "Slowing down tightens a turn far more than adding bank does, and without the load factor. It is the way to turn in a confined space, such as a valley.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly a 30° banked turn at 105 KIAS and note how fast the heading moves. Roll out, slow to 70 KIAS, and fly the same 30° bank again.",
+    "feel": "The same bank, a very different turn. At 70 kts the heading moves half as fast again, and the circle over the ground is less than half the size.",
+    "why": "At a given bank the sideways part of the lift is the same, but a slower aircraft has less momentum to swing round. Rate of turn is proportional to 1 ÷ airspeed, and radius to airspeed squared. At 30°: about 6° per second and a 1,700 ft radius at 105 kts, against 9° per second and 750 ft at 70 kts."
+  }
+}

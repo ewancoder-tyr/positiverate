@@ -1,0 +1,62 @@
+{
+  "id": "adv-q-engine",
+  "kind": "drill",
+  "title": "Engine and fuel",
+  "tagline": "Mixture, ignition, and fuel handling.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "engine"
+  ],
+  "drill": [
+    {
+      "q": "Fuel colors for 100LL, 100, and 80?",
+      "a": "Blue, green, red."
+    },
+    {
+      "q": "Why are there two magnetos?",
+      "a": "Redundancy, and more complete combustion from two plugs."
+    },
+    {
+      "q": "How do you reliably stop the engine?",
+      "a": "Mixture to idle cutoff."
+    },
+    {
+      "q": "Carb ice symptoms with a fixed-pitch propeller?",
+      "a": "RPM loss and roughness."
+    },
+    {
+      "q": "Why does RPM first fall when carb heat is applied?",
+      "a": "Heated air is less dense, so power falls until the ice melts."
+    },
+    {
+      "q": "Causes of detonation?",
+      "a": "High temperature, low-grade fuel, high manifold pressure at low RPM, or an excessively lean mixture."
+    },
+    {
+      "q": "Reduce power on a constant-speed propeller: which goes first?",
+      "a": "Manifold pressure, then RPM."
+    },
+    {
+      "q": "How do you cool a hot engine?",
+      "a": "Increase airspeed, enrich, reduce power, open cowl flaps."
+    },
+    {
+      "q": "Does a C172S have carburetor heat?",
+      "a": "No. It is fuel injected."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

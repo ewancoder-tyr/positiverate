@@ -1,0 +1,50 @@
+@use 'tools' as *;
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.theory-group {
+  margin: 32px 0 6px;
+  padding-top: 18px;
+  border-top: $rule;
+  font-size: $text-title;
+
+  // Inside a topic it is a heading of the article.
+  .theory-background & {
+    margin-bottom: 10px;
+  }
+}
+
+.theory-group-note {
+  margin: 0 0 14px;
+}
+
+.theory-background h3 {
+  margin: 22px 0 8px;
+  font-size: $text-compact;
+  color: var(--muted);
+}
+
+// The lessons that put a topic into practice.
+.practice {
+  li {
+    @include divided(7px 0);
+    font-size: $text-compact;
+
+    &.done .mono {
+      color: var(--green);
+    }
+  }
+
+  .mono {
+    font-size: $text-small;
+    color: var(--amber);
+  }
+
+  a:hover {
+    color: var(--amber);
+  }
+}

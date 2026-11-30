@@ -1,0 +1,76 @@
+{
+  "id": "adv-steep-turn",
+  "kind": "maneuver",
+  "title": "Steep turn, 45°",
+  "tagline": "A full 360 at 45° of bank, left and right, holding altitude and airspeed.",
+  "briefing": "Today we steepen the turn: a full circle at 45° of bank, holding altitude and airspeed, once left and once right as two parts. It takes more back pressure and more power than a 30° turn. It is a practical test maneuver, and practice in dividing your attention between the horizon and the instruments.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL.",
+    "Enter at or below VA, about 95 KIAS."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed. About 95 KIAS, at or below VA.",
+        "Clear the area: left, right, above, and below.",
+        "Pick a landmark straight ahead, well out on the horizon, and note the altitude. The circle ends on that landmark, so choose one you will find again.",
+        "Roll smoothly into 45° of bank.",
+        "Passing 30°, add back pressure and about 100 to 200 RPM."
+      ]
+    },
+    {
+      "title": "In the turn",
+      "steps": [
+        "Hold the nose on the horizon. Correct altitude with small pitch changes.",
+        "If the altitude is falling, reduce the bank slightly, then raise the nose.",
+        "Keep the ball centered."
+      ]
+    },
+    {
+      "title": "Rollout",
+      "steps": [
+        "Begin the rollout about 20° before the landmark.",
+        "Release the back pressure and reduce to cruise power as the wings come level."
+      ]
+    }
+  ],
+  "standards": [
+    "Bank 45°, within 7° (the ACS asks for 5°).",
+    "Altitude within 150 ft (the ACS asks for 100 ft).",
+    "Airspeed within 15 knots (the ACS asks for 10 knots).",
+    "Roll out on the landmark, within 15° (the ACS asks for 10°)."
+  ],
+  "targets": [
+    "va"
+  ],
+  "theory": [
+    "load-factors",
+    "lift"
+  ],
+  "instructorNotes": [
+    {
+      "text": "ACS tolerances: 45° ±5°, altitude ±100 ft, airspeed ±10 kts, rollout heading ±10°. A first pass is graded more widely; the higher levels tighten toward these.",
+      "source": "FAA Private Pilot ACS"
+    }
+  ],
+  "context": {
+    "text": "A required private pilot maneuver, and the clearest way to feel how bank costs lift.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot Airman Certification Standards",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At about 95 KIAS, pick a landmark straight ahead, roll into 45° of bank, add back pressure and a little power, and fly a full circle holding altitude and airspeed. Roll out on the landmark. The left and the right turn are separate parts.",
+    "feel": "The horizon cuts across the windshield at a steep angle. It takes a firm, steady pull to hold the nose on it, and the aircraft wants to keep rolling in. Let the nose drop and the altitude goes quickly.",
+    "why": "At 45° the wing makes 1.41 times the weight in lift, so it flies at a higher angle of attack, with more induced drag: hence the back pressure and the power. Stall speed is 19 percent higher. The outer wing travels faster and lifts more, which is the overbanking tendency."
+  }
+}

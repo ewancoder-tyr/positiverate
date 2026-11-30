@@ -1,0 +1,48 @@
+{
+  "id": "adv-chandelle",
+  "kind": "maneuver",
+  "title": "Chandelle (commercial preview)",
+  "tagline": "A maximum-performance climbing 180° turn, ending just above stall speed.",
+  "briefing": "From cruise, roll to about 30°, add full power, and raise the nose steadily through the first 90°. In the second 90°, hold pitch and shallow the bank to reach wings level just above stall speed.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL.",
+    "Enter near VA."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed. At or below VA.",
+        "Clear the area: left, right, above, and below.",
+        "Roll into 30° of bank.",
+        "Apply full power and begin raising the nose at a steady rate.",
+        "First 90°: hold 30° of bank while the pitch increases to its highest.",
+        "Second 90°: hold the pitch and roll out at a steady rate.",
+        "Arrive at 180° with the wings level, just above stall speed.",
+        "Lower the nose and accelerate to cruise without losing altitude."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "va"
+  ],
+  "theory": [
+    "load-factors",
+    "climbs-descents"
+  ],
+  "context": {
+    "text": "A commercial pilot maneuver, included as a preview. It is an exercise in energy management and coordination, and is not required for the private certificate.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From cruise, roll to 30° of bank, apply full power, and raise the nose steadily through the first 90° of turn. For the second 90°, hold that pitch and roll out slowly, arriving wings level just above the stall, 180° from where you began.",
+    "feel": "The nose climbs and the airspeed bleeds away while the controls grow soft. In the second half the rudder needed keeps increasing as the airspeed falls.",
+    "why": "The maneuver trades airspeed for altitude in a turn. Bank is fixed while pitch increases, then pitch is fixed while bank decreases, so the load on the wing falls as the airspeed does. Done well, it gains the most altitude the aircraft can manage in a 180° turn."
+  }
+}

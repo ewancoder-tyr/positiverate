@@ -1,0 +1,42 @@
+{
+  "id": "flaps",
+  "kind": "effect",
+  "title": "Effect of flaps",
+  "tagline": "Flaps add lift and drag and lower the stall speed.",
+  "briefing": "A short demonstration today. You lower flaps 10° and keep the attitude and the airspeed exactly as they were, and the aircraft climbs: the wing is making more lift.",
+  "setup": [
+    "Airspeed within limits: 110 KIAS for 10°, 85 KIAS beyond.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "trials": [
+    {
+      "change": "At 85 KIAS, set flaps 10° and keep the pitch attitude and the airspeed as they were, with the yoke and added power.",
+      "watch": "The aircraft climbs with the nose no higher than before."
+    }
+  ],
+  "standards": [
+    "Airspeed within the flap operating range, never above 110 KIAS."
+  ],
+  "targets": [
+    "vfe",
+    "vso",
+    "vs1"
+  ],
+  "theory": [
+    "flaps"
+  ],
+  "context": {
+    "text": "Flaps are panels on the rear of the wing that extend rearward and downward. They let the wing make more lift, so the aircraft can fly and land slower, and they add a lot of drag, which allows a steeper approach without gaining airspeed. They also move the nose, and they can be damaged at high speed. VFE is the maximum speed with flaps extended, so check it each time before you lower them.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 6: Flight Controls",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At 85 KIAS, level and trimmed, note the attitude and the airspeed. Set flaps 10° and keep both exactly as they were, and watch the altimeter.",
+    "feel": "With the attitude and the airspeed held, the aircraft climbs. On retraction it sinks.",
+    "why": "Flaps add camber and area to the wing: more lift at the same angle of attack, a lower stall speed (40 KIAS with full flaps against 48 clean), and more drag. So level flight with flaps takes a lower nose and more power. They also change the downwash over the tail, so every flap change ends with a retrim."
+  }
+}

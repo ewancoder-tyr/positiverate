@@ -1,0 +1,224 @@
+{
+  "exerciseId": "nav-lost",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "weather": null,
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish cruise, level and trimmed."
+        },
+        {
+          "after": "level",
+          "say": "You are unsure of your position. Note the heading and the time, and climb one thousand feet."
+        },
+        {
+          "after": "climb",
+          "say": "Circle to the left, looking for landmarks."
+        },
+        {
+          "after": "round",
+          "say": "Complete the circle, and roll out on the heading you began on."
+        },
+        {
+          "after": "circle",
+          "say": "Conserve fuel. About twenty one hundred RPM, and lean."
+        },
+        {
+          "after": "conserve",
+          "say": "Hold heading and altitude. Fix your position on the chart, and say who you would call."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "level",
+            "text": "Establish cruise, level and trimmed.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 105,
+                "tol": 12
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "climb",
+            "text": "You are unsure of your position. Note the heading and the time, and climb one thousand feet.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "rise",
+                "value": 900
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "round",
+            "text": "Circle to the left, looking for landmarks.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -120,
+                "tol": 30
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "circle",
+            "text": "Complete the circle, and roll out on the heading you began on.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 15,
+                "other": "climb"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "conserve",
+            "text": "Conserve fuel. About twenty one hundred RPM, and lean.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2200
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "fix",
+            "text": "Hold heading and altitude. Fix your position on the chart, and say who you would call.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 60,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank in the circle",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 30,
+          "unit": "°"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 200,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "hdg-fix",
+          "type": "deviation",
+          "label": "Heading while fixing the position",
+          "field": "headingDegMag",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true,
+          "step": "fix"
+        },
+        {
+          "id": "noted",
+          "type": "manual",
+          "label": "Heading and time",
+          "text": "Noted the heading and the time before anything else"
+        },
+        {
+          "id": "call",
+          "type": "manual",
+          "label": "Help",
+          "text": "Named the facility you would call, and the frequency"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 30
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "allowGround": true
+}

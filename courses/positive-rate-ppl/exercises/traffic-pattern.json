@@ -1,0 +1,826 @@
+{
+  "exerciseId": "traffic-pattern",
+  "syllabusVersion": 6,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flap lever",
+      "unit": "ratio"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Flaps ten. Line up on the centerline.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "lined",
+          "say": "Takeoff. Seventy five knots, maintain the centerline.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "up",
+          "say": "Look back: still on the extended centerline?"
+        },
+        {
+          "after": "ann:h300",
+          "say": "Three hundred feet. Flaps up.",
+          "phase": "Upwind"
+        },
+        {
+          "after": "ann:h500",
+          "say": "Five hundred feet. Climb flow.",
+          "phase": "Upwind"
+        },
+        {
+          "after": "ann:xwind",
+          "say": "Seven hundred feet. Clear left, turn crosswind.",
+          "phase": "Crosswind"
+        },
+        {
+          "after": "ann:level",
+          "say": "Pattern altitude. Level off, twenty three hundred RPM. Checks and trim wait for downwind.",
+          "phase": "Crosswind"
+        },
+        {
+          "after": "level",
+          "say": "Wings level, look left for traffic, and turn downwind. Don't fly crosswind too long.",
+          "phase": "Downwind"
+        },
+        {
+          "after": "dturn",
+          "say": "Downwind, parallel to the runway. Trim, then the before landing flow: fuel selector both, mixture rich, landing light on."
+        },
+        {
+          "after": "ann:abeam-rpm",
+          "say": "Abeam the touchdown point. Two thousand RPM.",
+          "phase": "Downwind"
+        },
+        {
+          "after": "abeam-rpm",
+          "say": "Flaps ten."
+        },
+        {
+          "after": "abeam-flaps",
+          "say": "Maintain altitude, {pattern-abeam-speed:words} knots."
+        },
+        {
+          "after": "ann:h45-rpm",
+          "say": "Forty five degrees. Seventeen hundred RPM.",
+          "phase": "Base"
+        },
+        {
+          "after": "h45-rpm",
+          "say": "Turn base, about thirty degrees of bank, with positive back pressure as you roll in: the nose wants to drop."
+        },
+        {
+          "after": "h45",
+          "say": "Base. Flaps twenty.",
+          "phase": "Base"
+        },
+        {
+          "after": "base-flaps",
+          "say": "{pattern-base-speed:Words} knots. Check the PAPI: power for the path."
+        },
+        {
+          "after": "ann:final-flaps",
+          "say": "Final. Flaps thirty.",
+          "phase": "Final"
+        },
+        {
+          "after": "final-flaps",
+          "say": "Seventy knots, and trim for it."
+        },
+        {
+          "after": "final",
+          "say": "On final: two white and two red, seventy knots or less, on the centerline.",
+          "phase": "Final"
+        },
+        {
+          "after": "glide",
+          "say": "Short final. {threshold:Words} knots, and hold it steady to the threshold."
+        },
+        {
+          "after": "ann:thr",
+          "say": "Threshold. In the flare: nose up, power smoothly to idle.",
+          "phase": "Landing"
+        },
+        {
+          "after": "ann:down",
+          "say": "Flare. Touchdown on the markings."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lined",
+            "text": "Flaps ten. Line up on the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              },
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.333,
+                "tol": 0.06
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "up",
+            "text": "Takeoff. Seventy five knots, maintain the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "lookback",
+            "text": "Look back: still on the extended centerline?",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 50
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              }
+            ]
+          },
+          {
+            "id": "h300",
+            "text": "Three hundred feet. Flaps up.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 300
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 270
+              }
+            ]
+          },
+          {
+            "id": "h500",
+            "text": "Five hundred feet. Climb flow.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ]
+          },
+          {
+            "id": "xwind",
+            "text": "Seven hundred feet. Clear left, turn crosswind.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 640
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 12
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 650
+              }
+            ]
+          },
+          {
+            "id": "level",
+            "text": "Pattern altitude. Level off, twenty three hundred RPM. Checks and trim wait for downwind.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 180
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 5,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 880
+              }
+            ]
+          },
+          {
+            "id": "dturn",
+            "text": "Wings level, look left for traffic, and turn downwind. Don't fly crosswind too long.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -180,
+                "tol": 25,
+                "other": "lined"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "flow",
+            "text": "Downwind, parallel to the runway. Trim, then the before landing flow: fuel selector both, mixture rich, landing light on.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "abeam-rpm",
+            "text": "Abeam the touchdown point. Two thousand RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2200
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 400
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "abeam-flaps",
+            "text": "Flaps ten.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "abeam",
+            "text": "Maintain altitude, {pattern-abeam-speed:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-abeam-speed",
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "absnear",
+                "value": 1600,
+                "tol": 900
+              }
+            ]
+          },
+          {
+            "id": "h45-rpm",
+            "text": "Forty five degrees. Seventeen hundred RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1850
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": "past45",
+                "value": 0.9,
+                "other": "centerlineOffsetM"
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "h45",
+            "text": "Turn base, about thirty degrees of bank, with positive back pressure as you roll in: the nose wants to drop.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "base-flaps",
+            "text": "Base. Flaps twenty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "base",
+            "text": "{pattern-base-speed:Words} knots. Check the PAPI: power for the path.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "final-flaps",
+            "text": "Final. Flaps thirty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 350
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "final",
+            "text": "Seventy knots, and trim for it.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 7
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "glide",
+            "text": "On final: two white and two red, seventy knots or less, on the centerline.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -450
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 77
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ]
+          },
+          {
+            "id": "s61",
+            "text": "Short final. {threshold:Words} knots, and hold it steady to the threshold.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -150
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$threshold",
+                "tol": 4
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. In the flare: nose up, power smoothly to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 40
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ],
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 42.5,
+                "tol": 22.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 62,
+                "tol": 6
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Flare. Touchdown on the markings.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "lookback-track",
+          "type": "atStep",
+          "label": "Extended centerline when looking back",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 50,
+          "unit": " m",
+          "step": "lookback",
+          "abs": true
+        },
+        {
+          "id": "final-bank",
+          "type": "maxAbs",
+          "label": "Bank limited to 30°",
+          "field": "bankDeg",
+          "limit": 33,
+          "unit": "°"
+        },
+        {
+          "id": "downwind",
+          "type": "atStep",
+          "label": "Downwind spacing from the runway",
+          "field": "centerlineOffsetM",
+          "min": 700,
+          "max": 2500,
+          "unit": " m",
+          "step": "abeam",
+          "abs": true
+        },
+        {
+          "id": "thr-height",
+          "type": "atStep",
+          "label": "Threshold crossing height",
+          "field": "heightAboveRunwayFt",
+          "min": 20,
+          "max": 65,
+          "unit": " ft",
+          "step": "thr"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "min": 56,
+          "max": "$glide",
+          "unit": " kts",
+          "step": "thr"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "Centerline at threshold",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 15,
+          "unit": " m",
+          "step": "thr",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "min": 100,
+          "max": 450,
+          "unit": " m past threshold",
+          "step": "down"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "touchdown-bank",
+          "type": "atStep",
+          "label": "Wings level at touchdown",
+          "field": "bankDeg",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "touchdown-power",
+          "type": "atStep",
+          "label": "Power idle at touchdown",
+          "field": "throttleRatio",
+          "min": 0,
+          "max": 0.15,
+          "step": "down"
+        },
+        {
+          "id": "touchdown-flaps",
+          "type": "atStep",
+          "label": "Flaps 30° at touchdown",
+          "field": "flapRatio",
+          "min": 0.95,
+          "max": 1,
+          "step": "down"
+        },
+        {
+          "id": "early-turn",
+          "type": "maxAbs",
+          "label": "Wings level in the climb-out below 500 ft",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 15,
+          "unit": "°",
+          "fromStep": "up",
+          "step": "h500"
+        },
+        {
+          "id": "vfe",
+          "type": "range",
+          "label": "No nose drop: {vfe} kts or less from the turn to base on (VFE flaps 20°)",
+          "field": "airspeedKt",
+          "min": 0,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "h45-rpm",
+          "step": "glide"
+        },
+        {
+          "id": "final-speed",
+          "type": "range",
+          "label": "Final at 60 to 77 kts",
+          "field": "airspeedKt",
+          "min": 60,
+          "max": 77,
+          "unit": " kts",
+          "fromStep": "final",
+          "step": "glide"
+        },
+        {
+          "id": "glidepath",
+          "type": "band",
+          "label": "On the glidepath on final",
+          "field": "glidepathDeg",
+          "category": "attitude",
+          "target": 3,
+          "limit": 1,
+          "unit": "°",
+          "fromStep": "final",
+          "step": "glide"
+        },
+        {
+          "id": "s61-speed",
+          "type": "band",
+          "label": "{threshold} kts stable on short final",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$threshold",
+          "limit": 4,
+          "unit": " kts",
+          "fromStep": "glide",
+          "step": "s61"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 33
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true
+}

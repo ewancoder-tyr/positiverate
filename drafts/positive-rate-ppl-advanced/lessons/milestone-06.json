@@ -1,0 +1,24 @@
+{
+  "id": "milestone-06",
+  "kind": "milestone",
+  "title": "You can decide whether to fly",
+  "tagline": "Stage 6 complete: Weather and flight planning.",
+  "briefing": "Much of a pilot's work is done on the ground. You can now read the weather and the notices for a flight, check it against the VFR rules, weigh the risks, and make the go or no-go decision.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Decode a METAR, and brief the weather along a route.",
+      "State the VFR weather minimums and the rules that apply to a flight.",
+      "Read NOTAMs and pick out what affects the flight.",
+      "Assess the risks of a flight with PAVE and the 5 Ps.",
+      "Make and explain a go or no-go decision."
+    ]
+  },
+  "context": {
+    "text": "Much of a pilot's work is done on the ground. You can now read the weather and the notices for a flight, check it against the VFR rules, weigh the risks, and make the go or no-go decision.",
+    "readMore": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "milestone-01",
+  "kind": "milestone",
+  "title": "You can prepare the aircraft and its passengers",
+  "tagline": "Stage 1 complete: Before the flight.",
+  "briefing": "A flight begins well before the engine starts. You can now check the fuel, the instruments, and the required equipment, brief a passenger, and check the views, the controls, and the brakes from the seat.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Check the fuel, the instruments, and the required equipment before flight.",
+      "Brief a passenger with the SAFETY briefing.",
+      "Check the views, the flight controls, and the brakes before the first taxi."
+    ]
+  },
+  "context": {
+    "text": "A flight begins well before the engine starts. You can now check the fuel, the instruments, and the required equipment, brief a passenger, and check the views, the controls, and the brakes from the seat.",
+    "readMore": []
+  }
+}

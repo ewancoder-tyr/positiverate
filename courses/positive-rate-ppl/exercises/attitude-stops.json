@@ -1,0 +1,1031 @@
+{
+  "exerciseId": "attitude-stops",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "tasks": [
+    {
+      "id": "bank-ladder",
+      "title": "Bank ladder",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Wings level, and note your altitude."
+        },
+        {
+          "after": "ready",
+          "say": "Roll into a turn, fifteen degrees of bank, and stop there."
+        },
+        {
+          "after": "b15",
+          "say": "Steepen to thirty degrees. Add a little back pressure as the bank comes in."
+        },
+        {
+          "after": "b30",
+          "say": "Steepen to forty five degrees, with more back pressure."
+        },
+        {
+          "after": "b45",
+          "say": "Shallow to thirty degrees, easing the back pressure."
+        },
+        {
+          "after": "s30",
+          "say": "Shallow to fifteen degrees."
+        },
+        {
+          "after": "s15",
+          "say": "Roll out, wings level. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "ready",
+            "text": "Wings level, and note your altitude.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "b15",
+            "text": "Roll into a turn, fifteen degrees of bank, and stop there.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "b30",
+            "text": "Steepen to thirty degrees. Add a little back pressure as the bank comes in.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "b45",
+            "text": "Steepen to forty five degrees, with more back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 45,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "s30",
+            "text": "Shallow to thirty degrees, easing the back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "s15",
+            "text": "Shallow to fifteen degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "level",
+            "text": "Roll out, wings level. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude through the whole ladder",
+          "field": "altitudeFtMsl",
+          "fromStep": "ready",
+          "limit": 100,
+          "ideal": 20,
+          "unit": " ft",
+          "category": "altitude"
+        },
+        {
+          "id": "past-b15",
+          "type": "overshoot",
+          "label": "Stopped at 15° (steepening)",
+          "field": "bankDeg",
+          "fromStep": "ready",
+          "step": "b15",
+          "target": 15,
+          "beyond": 1,
+          "abs": true,
+          "limit": 5,
+          "ideal": 1,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "past-b30",
+          "type": "overshoot",
+          "label": "Stopped at 30° (steepening)",
+          "field": "bankDeg",
+          "fromStep": "b15",
+          "step": "b30",
+          "target": 30,
+          "beyond": 1,
+          "abs": true,
+          "limit": 5,
+          "ideal": 1,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "past-b45",
+          "type": "overshoot",
+          "label": "Stopped at 45° (steepening)",
+          "field": "bankDeg",
+          "fromStep": "b30",
+          "step": "b45",
+          "target": 45,
+          "beyond": 1,
+          "abs": true,
+          "limit": 5,
+          "ideal": 1,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "past-s30",
+          "type": "overshoot",
+          "label": "Stopped at 30° (shallowing)",
+          "field": "bankDeg",
+          "fromStep": "b45",
+          "step": "s30",
+          "target": 30,
+          "beyond": -1,
+          "abs": true,
+          "limit": 5,
+          "ideal": 1,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "past-s15",
+          "type": "overshoot",
+          "label": "Stopped at 15° (shallowing)",
+          "field": "bankDeg",
+          "fromStep": "s30",
+          "step": "s15",
+          "target": 15,
+          "beyond": -1,
+          "abs": true,
+          "limit": 5,
+          "ideal": 1,
+          "unit": "°",
+          "category": "attitude"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 150
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "verticalSpeedFpm",
+        "pitchDeg"
+      ]
+    },
+    {
+      "id": "roll-out",
+      "title": "Roll out on a heading",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Wings level, and note your heading."
+        },
+        {
+          "after": "ready",
+          "say": "Turn left ninety degrees, thirty degrees of bank. Begin the roll-out about fifteen degrees before the heading."
+        },
+        {
+          "after": "in1",
+          "say": "Roll out on the heading, and hold it."
+        },
+        {
+          "after": "out1",
+          "say": "Now right ninety degrees, back to the first heading."
+        },
+        {
+          "after": "in2",
+          "say": "Roll out on the heading, and hold it."
+        },
+        {
+          "after": "out2",
+          "say": "Left ninety degrees again."
+        },
+        {
+          "after": "in3",
+          "say": "Roll out on the heading, and hold it."
+        },
+        {
+          "after": "out3",
+          "say": "Right ninety degrees, back to the first heading."
+        },
+        {
+          "after": "in4",
+          "say": "Roll out on the heading, and hold it."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "ready",
+            "text": "Wings level, and note your heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "in1",
+            "text": "Turn left ninety degrees, thirty degrees of bank. Begin the roll-out about fifteen degrees before the heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "out1",
+            "text": "Roll out on the heading, and hold it.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 30,
+                "other": "ready"
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 10,
+                "other": "ready"
+              }
+            ]
+          },
+          {
+            "id": "in2",
+            "text": "Now right ninety degrees, back to the first heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "out2",
+            "text": "Roll out on the heading, and hold it.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 30,
+                "other": "ready"
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 10,
+                "other": "ready"
+              }
+            ]
+          },
+          {
+            "id": "in3",
+            "text": "Left ninety degrees again.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "out3",
+            "text": "Roll out on the heading, and hold it.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 30,
+                "other": "ready"
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 10,
+                "other": "ready"
+              }
+            ]
+          },
+          {
+            "id": "in4",
+            "text": "Right ninety degrees, back to the first heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "out4",
+            "text": "Roll out on the heading, and hold it.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 30,
+                "other": "ready"
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 10,
+                "other": "ready"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading1",
+          "type": "band",
+          "label": "Rolled out on the heading (turn 1, left)",
+          "field": "headingDegMag",
+          "step": "out1",
+          "relativeTo": "ready",
+          "target": -90,
+          "angle": true,
+          "limit": 10,
+          "ideal": 2,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "heading2",
+          "type": "band",
+          "label": "Rolled out on the heading (turn 2, right)",
+          "field": "headingDegMag",
+          "step": "out2",
+          "relativeTo": "ready",
+          "target": 0,
+          "angle": true,
+          "limit": 10,
+          "ideal": 2,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "heading3",
+          "type": "band",
+          "label": "Rolled out on the heading (turn 3, left)",
+          "field": "headingDegMag",
+          "step": "out3",
+          "relativeTo": "ready",
+          "target": -90,
+          "angle": true,
+          "limit": 10,
+          "ideal": 2,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "heading4",
+          "type": "band",
+          "label": "Rolled out on the heading (turn 4, right)",
+          "field": "headingDegMag",
+          "step": "out4",
+          "relativeTo": "ready",
+          "target": 0,
+          "angle": true,
+          "limit": 10,
+          "ideal": 2,
+          "unit": "°",
+          "category": "heading"
+        }
+      ],
+      "charts": [
+        "headingDegMag",
+        "bankDeg",
+        "altitudeFtMsl"
+      ]
+    },
+    {
+      "id": "level-attitude",
+      "title": "Back to the level attitude",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cruise power, level flight. Look outside, and note where the horizon sits on the cowling."
+        },
+        {
+          "after": "ref",
+          "say": "Nose well above the level attitude, and hold it there."
+        },
+        {
+          "after": "up1",
+          "say": "Lower the nose back to the level attitude, by the horizon."
+        },
+        {
+          "after": "settle1",
+          "say": "Hold it there. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "back1",
+          "say": "Nose well below the level attitude, and hold it there."
+        },
+        {
+          "after": "down1",
+          "say": "Raise the nose back to the level attitude, by the horizon."
+        },
+        {
+          "after": "settle2",
+          "say": "Hold it there. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "back2",
+          "say": "Nose well above the level attitude, and hold it there."
+        },
+        {
+          "after": "up2",
+          "say": "Lower the nose back to the level attitude, by the horizon."
+        },
+        {
+          "after": "settle3",
+          "say": "Hold it there. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "back3",
+          "say": "Nose well below the level attitude, and hold it there."
+        },
+        {
+          "after": "down2",
+          "say": "Raise the nose back to the level attitude, by the horizon."
+        },
+        {
+          "after": "settle4",
+          "say": "Hold it there. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "ref",
+            "text": "Cruise power, level flight. Look outside, and note where the horizon sits on the cowling.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 8
+          },
+          {
+            "id": "up1",
+            "text": "Nose well above the level attitude, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "settle1",
+            "text": "Lower the nose back to the level attitude, by the horizon.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "back1",
+            "text": "Hold it there. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "down1",
+            "text": "Nose well below the level attitude, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "settle2",
+            "text": "Raise the nose back to the level attitude, by the horizon.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "back2",
+            "text": "Hold it there. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "up2",
+            "text": "Nose well above the level attitude, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "settle3",
+            "text": "Lower the nose back to the level attitude, by the horizon.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "back3",
+            "text": "Hold it there. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "down2",
+            "text": "Nose well below the level attitude, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "settle4",
+            "text": "Raise the nose back to the level attitude, by the horizon.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "back4",
+            "text": "Hold it there. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "changed",
+                "value": 0,
+                "tol": 3,
+                "other": "ref"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "pitch1",
+          "type": "band",
+          "label": "Level attitude found from nose high (first time)",
+          "field": "pitchDeg",
+          "step": "back1",
+          "relativeTo": "ref",
+          "target": 0,
+          "limit": 2,
+          "ideal": 0.5,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "vs1",
+          "type": "maxAbs",
+          "label": "Vertical speed in that hold (first time, from nose high)",
+          "field": "verticalSpeedFpm",
+          "step": "back1",
+          "limit": 200,
+          "unit": " ft/min",
+          "category": "altitude"
+        },
+        {
+          "id": "pitch2",
+          "type": "band",
+          "label": "Level attitude found from nose low (first time)",
+          "field": "pitchDeg",
+          "step": "back2",
+          "relativeTo": "ref",
+          "target": 0,
+          "limit": 2,
+          "ideal": 0.5,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "vs2",
+          "type": "maxAbs",
+          "label": "Vertical speed in that hold (first time, from nose low)",
+          "field": "verticalSpeedFpm",
+          "step": "back2",
+          "limit": 200,
+          "unit": " ft/min",
+          "category": "altitude"
+        },
+        {
+          "id": "pitch3",
+          "type": "band",
+          "label": "Level attitude found from nose high (second time)",
+          "field": "pitchDeg",
+          "step": "back3",
+          "relativeTo": "ref",
+          "target": 0,
+          "limit": 2,
+          "ideal": 0.5,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "vs3",
+          "type": "maxAbs",
+          "label": "Vertical speed in that hold (second time, from nose high)",
+          "field": "verticalSpeedFpm",
+          "step": "back3",
+          "limit": 200,
+          "unit": " ft/min",
+          "category": "altitude"
+        },
+        {
+          "id": "pitch4",
+          "type": "band",
+          "label": "Level attitude found from nose low (second time)",
+          "field": "pitchDeg",
+          "step": "back4",
+          "relativeTo": "ref",
+          "target": 0,
+          "limit": 2,
+          "ideal": 0.5,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "vs4",
+          "type": "maxAbs",
+          "label": "Vertical speed in that hold (second time, from nose low)",
+          "field": "verticalSpeedFpm",
+          "step": "back4",
+          "limit": 200,
+          "unit": " ft/min",
+          "category": "altitude"
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "verticalSpeedFpm",
+        "altitudeFtMsl"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "bank-ladder",
+      "title": "Bank ladder",
+      "tasks": [
+        "bank-ladder"
+      ],
+      "brief": {
+        "do": "In one turn, without leveling between: 15°, 30°, 45°, back to 30°, 15°, and wings level, each held 5 seconds, at one altitude.",
+        "feel": "The roll stops where you mean it to, not a few degrees later and back again. The steeper the bank, the more back pressure, and it eases off again as the bank comes out.",
+        "why": "The aircraft keeps rolling until you stop it: the aileron is taken out a moment before the bank is reached, and the bank then held with small inputs. More bank tilts more of the lift sideways, so more back pressure keeps enough of it upward to hold the altitude."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "roll-out",
+      "title": "Roll out on a heading",
+      "tasks": [
+        "roll-out"
+      ],
+      "brief": {
+        "do": "Four turns of 90° at 30° of bank, left, right, left, right, each rolled out on its heading and held 3 seconds.",
+        "feel": "The roll-out begins well before the heading: at 30° of bank, about 15° early. The wings come level just as the nose reaches it.",
+        "why": "The aircraft keeps turning while the wings come level, so a roll-out begun on the heading ends past it. Leading by about half the bank angle is a rule of thumb for an ordinary rate of roll."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "level-attitude",
+      "title": "Back to the level attitude",
+      "tasks": [
+        "level-attitude"
+      ],
+      "brief": {
+        "do": "Note the level attitude, then raise the nose well above it, bring it back, and hold; lower it well below, bring it back, and hold. Twice.",
+        "feel": "The nose goes back to one place on the horizon and stays there. The vertical speed settles afterwards, without chasing it.",
+        "why": "At a fixed power, one attitude gives level flight. Found by the picture outside, it is right at once; found by the vertical speed, which lags, it is always a few seconds late and overshoots."
+      },
+      "entry": "level"
+    }
+  ]
+}

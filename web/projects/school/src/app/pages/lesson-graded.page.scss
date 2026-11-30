@@ -1,0 +1,15 @@
+@use 'tools' as *;
+
+.numbers {
+  max-width: 360px;
+
+  > div {
+    @include spread(14px);
+    padding: 5px 0;
+    font-size: $text-compact;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+}

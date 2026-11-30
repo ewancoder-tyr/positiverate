@@ -1,0 +1,80 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+
+  @include below(tablet) {
+    display: block;
+  }
+}
+
+.contents {
+  position: sticky;
+  top: $topbar-height + 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: calc(100vh - #{$topbar-height + 48px});
+  margin-top: 56px;
+  overflow-y: auto;
+
+  a {
+    padding: 5px 0 5px 12px;
+    border-left: 2px solid var(--line);
+    color: var(--muted);
+    font-size: $text-compact;
+    line-height: 1.35;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &.current {
+      border-left-color: var(--amber);
+      color: var(--text);
+    }
+  }
+
+  // Without room for two columns, the list stands above the sections as a card, and does not follow the page.
+  @include below(tablet) {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 6px 20px;
+    max-height: none;
+    margin-top: 20px;
+    @include card(14px 18px);
+
+    a {
+      padding: 0;
+      border-left: 0;
+      @include text-link;
+    }
+  }
+}
+
+.contents-label {
+  @include label;
+  margin-bottom: 8px;
+  padding-left: 14px;
+
+  @include below(tablet) {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    padding-left: 0;
+  }
+}
+
+// The first section starts level with the contents.
+.contents-body > :first-child {
+  margin-top: 56px;
+}
+
+// A heading jumped to must clear the bar at the head of the page.
+.contents-body ::ng-deep section {
+  scroll-margin-top: $topbar-height + 48px;
+}

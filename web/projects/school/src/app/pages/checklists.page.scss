@@ -1,0 +1,52 @@
+@use 'tools' as *;
+
+.print-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.panel-note {
+  margin-top: 12px;
+}
+
+.check-rules {
+  margin-bottom: 18px;
+
+  @include print {
+    margin-bottom: 2mm;
+    color: $ink;
+  }
+}
+
+.check-source {
+  font-size: $text-small;
+  color: var(--muted);
+
+  @include print {
+    font-size: 0.85em;
+    color: $ink;
+  }
+}
+
+// The title of the printed sheet.
+.print-only {
+  display: none;
+
+  @include print {
+    display: block;
+    margin-bottom: 3mm;
+    font-size: 16pt;
+    color: $ink;
+  }
+}
+
+// The lists themselves are styled by the checklist board. The sheet sets the size everything on paper is measured in.
+.sheet {
+  @include print {
+    --s: 7.8pt;
+    font-size: var(--s);
+  }
+}

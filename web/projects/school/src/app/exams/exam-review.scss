@@ -1,0 +1,227 @@
+@use './exam-tools' as *;
+
+// At the root, so that every rule below outweighs it.
+@include reset;
+
+:host {
+  display: block;
+  max-width: $measure;
+}
+
+.placard {
+  @include placard;
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  background: linear-gradient(90deg, tint(var(--red), 10%), transparent 70%), var(--panel);
+  border-left: 3px solid var(--red);
+  @include box;
+
+  .outcome {
+    font-size: $text-call;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .score {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: $text-small;
+    color: var(--muted);
+  }
+
+  &.passed {
+    background: linear-gradient(90deg, tint(var(--green), 10%), transparent 70%), var(--panel);
+    border-left-color: var(--green);
+
+    .outcome {
+      color: var(--green);
+    }
+  }
+}
+
+.readouts {
+  margin-top: 12px;
+  @include readouts;
+}
+
+.topics,
+.route {
+  margin-top: 22px;
+}
+
+.reveal {
+  margin-top: 22px;
+  @include quiet-button;
+}
+
+.hint {
+  margin-top: 6px;
+  @include small-label;
+}
+
+.topics li {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+
+  .track {
+    height: 6px;
+    background: var(--line);
+    border-radius: 3px;
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--amber);
+      border-radius: 3px;
+    }
+  }
+
+  .count {
+    font-family: var(--mono);
+    color: var(--amber);
+  }
+
+  &.full {
+    .track span {
+      background: var(--green);
+    }
+
+    .count {
+      color: var(--green);
+    }
+  }
+
+  &.none .count {
+    color: var(--red);
+  }
+}
+
+// One square per question, in the order of the answers below: green for correct, red for missed.
+.legs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+
+  button {
+    min-width: 34px;
+    padding: 5px 0;
+    font-family: var(--mono);
+    font-size: $text-small;
+    color: var(--red);
+    background: tint(var(--red), 10%);
+    border: 1px solid tint(var(--red), 55%);
+    border-radius: 4px;
+
+    &.right {
+      color: var(--green);
+      background: tint(var(--green), 10%);
+      border-color: tint(var(--green), 55%);
+    }
+
+    &:hover {
+      border-color: currentColor;
+    }
+  }
+}
+
+.only {
+  display: block;
+  margin-top: 12px;
+  @include small-label;
+}
+
+.answers {
+  margin-top: 14px;
+}
+
+.answer {
+  margin-bottom: 12px;
+  border-left: 3px solid var(--red);
+  @include box;
+
+  &.right {
+    border-left-color: var(--green);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    @include placard;
+
+    .q {
+      color: var(--text);
+    }
+
+    .mark {
+      margin-left: auto;
+      color: var(--red);
+    }
+  }
+
+  &.right .head .mark {
+    color: var(--green);
+  }
+
+  .text {
+    margin-top: 8px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  ul {
+    margin: 10px 0;
+  }
+
+  ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 10px;
+    border-left: 3px solid transparent;
+    color: var(--muted);
+
+    &.correct {
+      color: inherit;
+      background: tint(var(--green), 7%);
+      border-color: var(--green);
+    }
+
+    &.wrong {
+      color: inherit;
+      background: tint(var(--red), 7%);
+      border-color: var(--red);
+    }
+  }
+
+  .tag {
+    flex: none;
+    @include placard;
+  }
+
+  .correct .tag {
+    color: var(--green);
+  }
+
+  .wrong .tag {
+    color: var(--red);
+  }
+
+  .why {
+    @include small-label;
+    line-height: 1.5;
+  }
+}

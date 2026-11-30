@@ -1,0 +1,66 @@
+{
+  "id": "adv-q-vfr",
+  "kind": "drill",
+  "title": "VFR minimums and rules",
+  "tagline": "Visibility, cloud clearance, fuel, and altitudes.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "vfr-weather"
+  ],
+  "drill": [
+    {
+      "q": "Basic VFR ceiling and visibility in controlled airspace at an airport?",
+      "a": "Ceiling at least 1,000 ft, visibility at least 3 SM."
+    },
+    {
+      "q": "Cloud clearance in Class C, D, and E below 10,000 ft?",
+      "a": "500 ft below, 1,000 ft above, 2,000 ft horizontal."
+    },
+    {
+      "q": "Class B cloud clearance?",
+      "a": "Clear of clouds, with 3 SM visibility."
+    },
+    {
+      "q": "Class E at or above 10,000 ft MSL?",
+      "a": "5 SM, and 1,000 ft below, 1,000 ft above, 1 SM horizontal."
+    },
+    {
+      "q": "Class G day at or below 1,200 ft AGL?",
+      "a": "1 SM, clear of clouds."
+    },
+    {
+      "q": "VFR fuel reserves for airplanes?",
+      "a": "30 minutes by day, 45 minutes by night."
+    },
+    {
+      "q": "VFR cruising altitude on a magnetic course of 095°, above 3,000 ft AGL?",
+      "a": "Odd thousands plus 500 ft, such as 5,500."
+    },
+    {
+      "q": "On a magnetic course of 240°?",
+      "a": "Even thousands plus 500 ft, such as 6,500."
+    },
+    {
+      "q": "Minimum altitude over a congested area?",
+      "a": "1,000 ft above the highest obstacle within 2,000 ft horizontally."
+    },
+    {
+      "q": "Special VFR requirements by day?",
+      "a": "1 SM visibility, clear of clouds, with an ATC clearance."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "14 CFR (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-14"
+      }
+    ]
+  }
+}

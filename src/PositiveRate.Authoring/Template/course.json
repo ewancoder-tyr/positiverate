@@ -1,0 +1,20 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "First stage",
+      "summary": "What this stage teaches.",
+      "sections": [
+        {
+          "id": "first-section",
+          "title": "First section",
+          "summary": "What these lessons have in common.",
+          "lessons": [
+            "before-you-fly",
+            "straight-and-level"
+          ]
+        }
+      ]
+    }
+  ]
+}

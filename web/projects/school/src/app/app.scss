@@ -1,0 +1,221 @@
+@use 'tools' as *;
+
+main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 32px $gutter 80px;
+
+  @include below(phone) {
+    padding: 24px $gutter-phone 64px;
+  }
+
+  // A page without the top bar, such as the in-flight view.
+  &.bare {
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  @include print {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+footer {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 $gutter 32px;
+
+  @include below(phone) {
+    padding: 0 $gutter-phone 24px;
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: $layer-topbar;
+  background: tint(var(--bg), 94%);
+  border-bottom: $rule;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: var(--page-width);
+  height: $topbar-height;
+  margin: 0 auto;
+  padding: 0 $gutter;
+
+  // A phone has no room for the course and the tabs in one row: the tabs take a row of their own below.
+  @include below(phone) {
+    flex-wrap: wrap;
+    gap: 0 14px;
+    height: auto;
+    padding: 8px $gutter-phone 0;
+  }
+}
+
+.brand {
+  @include brand-mark;
+}
+
+nav {
+  flex: 1;
+  display: flex;
+  gap: 22px;
+  min-width: 0;
+  overflow-x: auto;
+
+  @include below(phone) {
+    order: 1;
+    flex-basis: 100%;
+    gap: 14px;
+  }
+
+  a {
+    @include underline-tab;
+    font-size: $text-ui;
+    line-height: $topbar-height - 2px;
+
+    @include below(phone) {
+      font-size: $text-small;
+    }
+  }
+}
+
+// The small outlined thing at the end of the bar: who has the controls.
+@mixin bar-item {
+  padding: 5px 10px;
+  border: $rule;
+  border-radius: $radius-m;
+  font-size: $text-small;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@mixin bar-item-hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+@mixin bar-item-on {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+// The course on show, and the way to the others. It gives way before the tabs do.
+.course-switch {
+  @include bar-item;
+  flex-shrink: 1;
+  min-width: 64px;
+  max-width: 220px;
+  margin-left: -12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    @include bar-item-hover;
+  }
+
+  &.active {
+    @include bar-item-on;
+  }
+
+  @include below(phone) {
+    flex: 1;
+    max-width: none;
+    margin-left: -4px;
+  }
+}
+
+.control {
+  @include bar-item;
+  background: none;
+
+  &.mine {
+    @include bar-item-on;
+  }
+
+  &.watching {
+    cursor: help;
+  }
+
+  // A phone's bar has no room for the offer. It shows who has the controls once someone does, and Profile has the button.
+  @include below(phone) {
+    &:not(.mine, .watching) {
+      display: none;
+    }
+  }
+}
+
+button.control:hover {
+  @include bar-item-hover;
+}
+
+.notice {
+  margin: 0;
+  padding: 6px $gutter;
+  border-top: $rule;
+  text-align: center;
+  color: var(--red);
+
+  @include below(phone) {
+    padding: 6px $gutter-phone;
+  }
+}
+
+.count {
+  font-size: $text-ui;
+  color: var(--green);
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+}
+
+// The in-flight picture waits in a corner until the browser floats it. Once floating, it only needs to stay on the page.
+.pip-dock {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: $layer-dock;
+  width: min(340px, calc(100vw - 32px));
+  @include card(10px, $border: 1px solid var(--amber));
+
+  &.on {
+    display: block;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    border-radius: $radius-s;
+    background: var(--bg);
+  }
+
+  p,
+  .control {
+    margin-top: 8px;
+  }
+
+  &.floating {
+    width: auto;
+    padding: 6px;
+
+    video {
+      width: 1px;
+      height: 1px;
+      aspect-ratio: auto;
+      opacity: 0;
+    }
+
+    .control {
+      margin-top: 0;
+    }
+  }
+}

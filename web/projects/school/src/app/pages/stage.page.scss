@@ -1,0 +1,51 @@
+@use 'tools' as *;
+
+.stage-bar {
+  max-width: 420px;
+  margin-top: 16px;
+  background: var(--panel-2);
+}
+
+.section {
+  margin-top: 30px;
+  scroll-margin-top: 20px;
+}
+
+.section-head {
+  margin-bottom: 8px;
+
+  h2 {
+    margin: 0;
+
+    // The section's number.
+    > .mono:first-child {
+      margin-right: 6px;
+      font-weight: 400;
+      color: var(--amber);
+    }
+
+    .small {
+      margin-left: 8px;
+      font-weight: 400;
+    }
+  }
+}
+
+.log li.milestone .chip {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+// Room for a lesson's five pips, kept on every row.
+.rank {
+  flex: none;
+  width: 61px;
+}
+
+.stage-rank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin-top: 12px;
+}

@@ -1,0 +1,43 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+.standards {
+  li {
+    @include divided(7px 0);
+    font-size: $text-compact;
+    line-height: 1.45;
+  }
+
+  + .small {
+    margin-top: 8px;
+  }
+}
+
+.targets {
+  > div {
+    @include spread(14px);
+    padding: 5px 0;
+    font-size: $text-ui;
+  }
+
+  dt {
+    flex: none;
+    color: var(--muted);
+  }
+
+  dd {
+    text-align: right;
+  }
+}
+
+.primary {
+  @include button-block;
+  margin: 20px 0 8px;
+}
+
+.next-ex {
+  margin-top: 4px;
+}

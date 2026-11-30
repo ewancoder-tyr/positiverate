@@ -1,0 +1,14 @@
+{
+  "id": "before-you-fly",
+  "kind": "ground",
+  "title": "Before you fly",
+  "tagline": "A lesson that is read and ticked by hand.",
+  "briefing": "Write here what the pilot should know or prepare before the first flight of the course.",
+  "sections": [
+    {
+      "steps": [
+        "Write one thing to do on each line."
+      ]
+    }
+  ]
+}

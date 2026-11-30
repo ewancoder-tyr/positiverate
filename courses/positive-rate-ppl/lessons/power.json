@@ -1,0 +1,49 @@
+{
+  "id": "power",
+  "kind": "effect",
+  "title": "Effect of power",
+  "tagline": "A power change moves the nose in pitch and in yaw. The rudder goes with the throttle.",
+  "briefing": "Today the throttle moves the nose. First you change the power with the controls held still and watch the nose pitch and swing. Then you do it again and keep the nose on a landmark with your feet.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "trials": [
+    {
+      "change": "Increase power without changing control pressure.",
+      "watch": "The nose pitches up and yaws left."
+    },
+    {
+      "change": "Reduce power below cruise.",
+      "watch": "The nose pitches down and a descent begins."
+    },
+    {
+      "change": "Full power, then about 1500 RPM, then full power, with the nose held on a landmark.",
+      "watch": "The rudder needed to keep the ball centered: more right with more power, less with less.",
+      "tip": "Move the rudder with the throttle, not after it."
+    }
+  ],
+  "standards": [
+    "Rudder with power: ball centered at each power setting."
+  ],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "power"
+  ],
+  "context": {
+    "text": "The throttle does more than change speed. The propeller throws a spiral of air back over the tail, so more power tends to raise the nose and swing it left, and less power does the opposite. The aircraft is built to balance at cruise power only, so at every other setting you hold a small correction with rudder and elevator.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From trimmed cruise, add power with the controls held still and watch the nose, then reduce it. Then do it again with the nose held on a landmark, moving the rudder with the throttle to keep the ball centered.",
+    "feel": "More power: the nose rises and swings left, and the ball slides right. Less power: the nose drops and a descent begins. Held on the landmark, the right foot goes in and out with the throttle.",
+    "why": "The aircraft is trimmed for an airspeed, so extra thrust makes it climb rather than accelerate. The propeller’s spiraling slipstream strikes the left side of the fin, and together with torque and P-factor it yaws the nose left at high power."
+  }
+}

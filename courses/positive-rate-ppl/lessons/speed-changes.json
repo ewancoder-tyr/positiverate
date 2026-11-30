@@ -1,0 +1,62 @@
+{
+  "id": "speed-changes",
+  "kind": "maneuver",
+  "title": "Changing airspeed without changing altitude",
+  "tagline": "Pitch against power, a little at a time, and trim at every speed.",
+  "briefing": "Practice for pitch, power, and trim. You change the airspeed and the flaps a step at a time without changing altitude, trim hands off, and catch the glide airspeed. You should be comfortable with slow flight and with the flaps.",
+  "setup": [
+    "In the air, at least 3,000 ft above the ground, in clear and calm air, with room to turn and nobody near.",
+    "Cruise power, about 2300 RPM, trimmed, flaps up.",
+    "Look outside and clear the area before each drill."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Power first, then hold the altitude with the pitch as the airspeed changes.",
+        "Small changes, often: a little more back pressure as it slows, a little forward as it speeds up.",
+        "Trim at every new speed: hold the attitude, roll the wheel until the pressure is gone, and check.",
+        "With each stage of flap: add power as it goes down, against the drag, and lower the nose against the lift.",
+        "Flaps: 110 KIAS at most up to 10°, 85 KIAS beyond (C172S POH)."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed ladder: altitude within 100 ft, heading within 10°, each airspeed within 5 knots.",
+    "Flap ladder: altitude within 80 ft, 65 knots within 5, never above 85 knots with more than 10° of flaps.",
+    "Hands off: airspeed within 5 knots and altitude within 80 ft for 20 seconds, trimmed within a minute.",
+    "Glide: 68 knots settled within 25 seconds of the throttle closing, then held within 4."
+  ],
+  "targets": [],
+  "theory": [
+    "elevator",
+    "flaps",
+    "power",
+    "climbs-descents"
+  ],
+  "commonMistakes": [
+    "Pulling the nose up to hold altitude without taking power off, or the other way round.",
+    "One large pitch change that overshoots, instead of several small ones.",
+    "Flying a new speed by force and never trimming.",
+    "Letting the nose drop as the power is closed for the glide, then catching 75 or 60 instead of 68."
+  ],
+  "instructorNotes": [
+    {
+      "text": "The limits of these drills are the course’s own and may still change. The RPM figures are approximate and change with altitude and weight: judge the airspeed and the altitude, not the needle. Detecting that the yoke is released depends on the yoke reading near its center; with a spring-loaded yoke that is right, with others it is not checked.",
+      "source": "Instructor"
+    }
+  ],
+  "context": {
+    "text": "Every approach is a speed change at a set altitude or rate, and every engine failure begins with catching the glide. These drills repeat the hands' part of it until it no longer takes thought.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook, chapter 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Four drills on the instructor's call: an airspeed ladder, a flap ladder, trimming hands off at two speeds, and catching the glide at 68 knots.",
+    "feel": "The airspeed changes, the altitude does not. Pressure on the yoke is a sign to trim.",
+    "why": "Power decides whether the aircraft holds its altitude, pitch decides its airspeed, and trim takes the force away so it stays there."
+  }
+}

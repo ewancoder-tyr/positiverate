@@ -1,0 +1,57 @@
+{
+  "id": "stall-horn",
+  "kind": "maneuver",
+  "title": "Flying on the stall warning",
+  "tagline": "Twenty seconds with the stall warning buzzing.",
+  "briefing": "Today you get used to the stall warning. You slow down until it sounds and keep it buzzing for twenty seconds, so that the sound becomes familiar and stops being a fright.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "High enough that every recovery is complete no lower than 1,500 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "On the horn",
+      "steps": [
+        "Power to idle, and slow to the stall warning holding the altitude.",
+        "Keep it buzzing for 20 seconds.",
+        "Lower the nose until it stops, add power, and fly level."
+      ]
+    }
+  ],
+  "standards": [
+    "The stall warning held for 20 seconds; short gaps are excused."
+  ],
+  "targets": [
+    "stall-warning",
+    "vs1",
+    "critical-aoa"
+  ],
+  "theory": [
+    "stalls"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Flying on the warning is the old practical test's minimum controllable airspeed, still taught for the feel of the aircraft at the edge. The current practical test flies slow flight just above the warning, with the horn quiet: on the checkride a warning in slow flight counts against you.",
+      "source": "FAA Private Pilot ACS, Slow Flight"
+    }
+  ],
+  "context": {
+    "text": "The stall warning horn sounds when the wing comes close to the angle at which it stalls. It does not mean the aircraft has stalled. Here you keep it sounding and see that the aircraft still flies, slowly and with soft controls, so that the sound becomes a familiar signal and not a surprise.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Slow to the stall warning and keep it buzzing for 20 seconds. Then lower the nose until it stops, add power, and fly level.",
+    "feel": "A high nose, a slack yoke, and a horn that comes and goes with small changes of pitch.",
+    "why": "The warning is set by the angle of attack, a little below the critical angle. The pitch controls the angle of attack; the power only decides whether the aircraft climbs, holds its height, or descends at it."
+  }
+}

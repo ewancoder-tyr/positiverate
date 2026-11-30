@@ -1,0 +1,53 @@
+{
+  "id": "adv-banked-straight",
+  "kind": "maneuver",
+  "title": "Banked, but straight",
+  "tagline": "Full right rudder, and the heading held with the bank.",
+  "briefing": "Today you put in full right rudder and keep the aircraft straight with the ailerons alone. The nose wants to swing right, and a left bank stops it. These crossed controls are the ones of a crosswind landing with the wind from the left.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Procedure",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Clear the area: left, right, above, and below.",
+        "Pick a reference point on the horizon, straight ahead.",
+        "Press the right rudder pedal smoothly all the way to the stop. The nose starts to swing right.",
+        "Lower the left wing with the yoke as the nose starts to move, and use as much bank as it takes to keep the nose on the point.",
+        "The rudder stays at the stop. The bank alone decides where the nose goes: nose moving right, more left bank; nose moving left, less.",
+        "Hold the altitude with the yoke. With the power untouched, watch the airspeed decrease: the sideslip adds drag.",
+        "The ball sits to the left, toward the low wing. That is correct here: don't center it.",
+        "To finish, level the wings and ease the rudder off together."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "rudder",
+    "ailerons"
+  ],
+  "context": {
+    "text": "The wing-low crosswind landing uses exactly this: one wing down into the wind, and opposite rudder to keep the nose aligned with the runway.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Press full right rudder and hold it at the stop. Bank left as the nose starts to swing, and keep the nose on its reference point with the bank alone: more left bank if it moves right, less if it moves left. Hold the altitude, and watch the airspeed decrease. Hold it for several seconds, then level the wings and ease the rudder off together.",
+    "feel": "Crossed controls: right pedal at the stop, yoke to the left. The ball sits to the left, you lean toward the low wing, the nose stays on its point, and the airspeed slowly decreases.",
+    "why": "Full rudder yaws the nose right, so the airflow meets the fuselage from the left and the aircraft would turn right. Banking left tilts the lift the other way, and when the two balance the heading stays put while the aircraft slips sideways through the air. This is the control position of the wing-low crosswind landing, with the wind from the left. The sideways airflow over the fuselage adds drag, so with the power unchanged and the altitude held the airspeed decreases: the forward slip uses the same drag to lose altitude."
+  },
+  "commonMistakes": [
+    "Easing off the rudder while working the bank: it stays at the stop.",
+    "Banking too late, so the nose has already swung off the point.",
+    "Centering the ball out of habit, which turns the sideslip back into a turn.",
+    "Letting the nose drop as the bank comes in."
+  ]
+}

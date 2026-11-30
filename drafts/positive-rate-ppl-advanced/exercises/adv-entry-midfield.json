@@ -1,0 +1,146 @@
+{
+  "exerciseId": "adv-entry-midfield",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above runway",
+      "unit": "ft"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Centerline offset",
+      "unit": "m"
+    },
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along runway",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Midfield crossing",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cross midfield, five hundred feet above the pattern."
+        },
+        {
+          "after": "cross",
+          "say": "Continue clear of the pattern."
+        },
+        {
+          "after": "clear",
+          "say": "Descend to pattern altitude. Scan for traffic."
+        },
+        {
+          "after": "alt",
+          "say": "Turn and join downwind at forty five degrees."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "cross",
+            "text": "Cross midfield, five hundred feet above the pattern.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1400
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "clear",
+            "text": "Continue clear of the pattern.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 3000
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "alt",
+            "text": "Descend to pattern altitude. Scan for traffic.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "abeam",
+            "text": "Turn and join downwind at forty five degrees.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 500
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 2200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "h",
+          "type": "atStep",
+          "label": "Crossing height",
+          "field": "heightAboveRunwayFt",
+          "min": 1400,
+          "max": 2100,
+          "unit": " ft",
+          "step": "cross"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0,
+    "place": "final",
+    "distanceNm": 6
+  },
+  "allowGround": true
+}

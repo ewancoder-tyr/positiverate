@@ -1,0 +1,88 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  margin-bottom: 12px;
+
+  input {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 7px 10px;
+    font: inherit;
+    font-size: $text-ui;
+    @include field;
+  }
+}
+
+.filter {
+  @include segmented;
+  flex-wrap: wrap;
+
+  @include below(phone) {
+    button {
+      padding: 7px 9px;
+    }
+  }
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  @include divided(10px 0);
+
+  @include below(phone) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.words {
+  grid-column: 1;
+  margin: 0;
+}
+
+.about {
+  grid-column: 1;
+  margin: 0;
+}
+
+.source {
+  &.own {
+    color: var(--green);
+  }
+
+  &.silent {
+    color: var(--amber);
+  }
+}
+
+.acts {
+  display: flex;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  gap: 14px;
+  align-items: baseline;
+
+  @include below(phone) {
+    grid-row: auto;
+    grid-column: 1;
+    margin-top: 4px;
+  }
+}
+
+.act {
+  @include link-button(var(--muted));
+  font-size: $text-small;
+  @include disabled;
+}
+
+.more {
+  margin-top: 12px;
+}

@@ -1,0 +1,132 @@
+// This module can leave the app, so its stylesheets stand alone. All they take from the page that hosts them are the
+// color and font tokens (--panel, --panel-2, --line, --amber, --green, --red, --sky, --muted, --on-accent, --mono, ...):
+// no tools, no shared classes, and no reset.
+//
+// The look is a flight deck's: small capital labels in the instrument font, figures in boxes like a panel's readouts,
+// and green, amber, and red used as an instrument's arcs use them.
+
+$text-tiny: 11px;
+$text-small: 13px;
+$text-body: 15px;
+$text-question: 20px;
+$text-figure: 22px;
+$text-call: 30px;
+$radius: 6px;
+$radius-box: 8px;
+$rule: 1px solid var(--line);
+$measure: 76ch;
+
+@mixin reset {
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+  }
+
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+}
+
+// A color at partial strength over whatever lies under it.
+@function tint($color, $share) {
+  @return color-mix(in srgb, #{$color} #{$share}, transparent);
+}
+
+@mixin box {
+  padding: 18px 20px;
+  background: var(--panel);
+  border: $rule;
+  border-radius: $radius-box;
+}
+
+// A small label in capitals, as engraved beside an instrument.
+@mixin placard($color: var(--muted)) {
+  font-family: var(--mono);
+  font-size: $text-tiny;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color;
+}
+
+@mixin readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
+  border: $rule;
+  border-radius: $radius;
+
+  > div {
+    padding: 10px 12px;
+    background: var(--panel-2);
+
+    // The last one fills what is left of its row.
+    &:last-child {
+      grid-column-end: -1;
+    }
+  }
+
+  dt {
+    @include placard;
+  }
+
+  dd {
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: $text-figure;
+    line-height: 1.2;
+  }
+
+  small {
+    font-size: $text-small;
+    color: var(--muted);
+  }
+}
+
+@mixin main-button {
+  padding: 10px 22px;
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: $radius;
+}
+
+@mixin quiet-button {
+  padding: 10px 18px;
+  background: none;
+  border: $rule;
+  border-radius: $radius;
+
+  &:hover:not(:disabled) {
+    border-color: var(--muted);
+  }
+}
+
+@mixin small-label {
+  font-size: $text-small;
+  color: var(--muted);
+}

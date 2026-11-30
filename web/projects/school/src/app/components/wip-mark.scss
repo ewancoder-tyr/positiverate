@@ -1,0 +1,26 @@
+@use 'tools' as *;
+
+// Red, as what is wrong or dangerous is: an unfinished course can teach something wrong.
+// It keeps its own size and weight whatever heading or button it stands in.
+:host {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 1px 5px;
+  vertical-align: 0.15em;
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: $text-tiny;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: $tracking-label;
+  text-transform: none;
+  white-space: nowrap;
+  border: $rule;
+  border-color: var(--red);
+  border-radius: $radius-s;
+}
+
+// At the head of the line that says what the mark means.
+:host(.lead) {
+  margin: 0 0.5em 0 0;
+}

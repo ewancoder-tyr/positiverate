@@ -1,0 +1,28 @@
+{
+  "id": "milestone-02",
+  "kind": "milestone",
+  "title": "You can find your way by eye",
+  "tagline": "Stage 2 complete: Local navigation.",
+  "briefing": "You can now leave the pattern and find your way back without a magenta line. You plan a route on the chart, choose checkpoints that can’t be mistaken, and fly it by landmark, heading, and clock.",
+  "milestone": {
+    "canDo": [
+      "Choose checkpoints with a shape of their own, and reject the ones with a lookalike.",
+      "Fix a point that has nothing on it by two landmarks.",
+      "Pick a cruising altitude from the terrain heights on the chart.",
+      "Turn a groundspeed into miles per minute, and a distance into a time.",
+      "Hold a heading and an altitude against the clock.",
+      "Confirm a checkpoint by a second feature, and say what would prove you wrong.",
+      "Fly a leg without landmarks by heading and time.",
+      "Fly a planned local route by hand, with no moving map, and land back where you started."
+    ]
+  },
+  "exam": "stage-02",
+  "context": {
+    "text": "You can now leave the pattern and find your way back without a magenta line. You plan a route on the chart, choose checkpoints that can’t be mistaken, and fly it by landmark, heading, and clock.",
+    "readMore": []
+  },
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": []
+}

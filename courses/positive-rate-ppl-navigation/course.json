@@ -1,0 +1,172 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "Ground operations",
+      "summary": "The aircraft’s fuel, electrical, and ignition systems, the engine start, the taxi by the airport diagram, the run-up, and the shutdown. Then all of it in one flight, from a cold aircraft back to a cold aircraft.",
+      "sections": [
+        {
+          "id": "cockpit",
+          "title": "The aircraft on the ramp",
+          "summary": "What feeds the engine, what makes the electricity, and what makes the spark. Then every switch and valve found by hand in a cold cockpit.",
+          "theory": [
+            "systems"
+          ],
+          "lessons": [
+            "navigraph-11",
+            "cockpit-tour"
+          ]
+        },
+        {
+          "id": "start-taxi",
+          "title": "Engine start, taxi, and run-up",
+          "summary": "Starting the engine by flow and checklist, reading the signs and markings, taxiing a briefed route to the hold line, and proving the engine before takeoff.",
+          "theory": [
+            "systems",
+            "ground-procedures",
+            "airport-ops"
+          ],
+          "lessons": [
+            "engine-start",
+            "q-signs",
+            "taxi-out",
+            "run-up"
+          ]
+        },
+        {
+          "id": "ramp-to-ramp",
+          "title": "From ramp to ramp",
+          "summary": "Clearing the runway, taxiing in, and securing the aircraft. Then a complete flight: start, taxi, run-up, one pattern, and back to the same parking spot.",
+          "theory": [
+            "ground-procedures",
+            "airport-ops"
+          ],
+          "lessons": [
+            "shutdown",
+            "ramp-to-ramp",
+            "milestone-01"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Local navigation",
+      "summary": "A route planned on the chart, with checkpoints that can’t be mistaken and an altitude that shows them. Then the route flown by hand, by landmark, heading, and clock, with no moving map.",
+      "sections": [
+        {
+          "id": "planning",
+          "title": "The route on the chart",
+          "summary": "What makes a landmark a checkpoint, how a route is drawn through them, how long each leg takes, and how high to fly.",
+          "theory": [
+            "navigation"
+          ],
+          "lessons": [
+            "navigraph-12",
+            "route-plan"
+          ]
+        },
+        {
+          "id": "pilotage",
+          "title": "By landmark, heading, and clock",
+          "summary": "Legs held against the clock on a heading alone. Then the planned route flown from takeoff to landing, each checkpoint confirmed by eye.",
+          "theory": [
+            "navigation"
+          ],
+          "lessons": [
+            "timed-legs",
+            "local-route",
+            "milestone-02"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Cross-country",
+      "summary": "A flight that ends at another airport: a route drawn around high ground, an altitude for every leg, the mixture set for the height, and an arrival briefed before the airport is in sight.",
+      "sections": [
+        {
+          "id": "cross-country-planning",
+          "title": "The plan for a longer flight",
+          "summary": "The heights on the chart turned into a route and an altitude for each leg, the point where the descent begins, and the briefing of an airport you have never seen.",
+          "theory": [
+            "cross-country",
+            "navigation"
+          ],
+          "lessons": [
+            "navigraph-13",
+            "cross-country-plan"
+          ]
+        },
+        {
+          "id": "to-another-airport",
+          "title": "To another airport",
+          "summary": "The mixture leaned in cruise, leaned again after a climb, and enriched for the descent. Then the planned flight, from one ramp to another.",
+          "theory": [
+            "cross-country"
+          ],
+          "lessons": [
+            "leaning",
+            "cross-country",
+            "milestone-03"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Solo cross-country",
+      "summary": "A flight to another airport, planned and flown alone, with a time to keep. Then the exam on the whole course.",
+      "sections": [
+        {
+          "id": "solo",
+          "title": "On your own plan",
+          "summary": "What a solo cross-country asks for, and the flight itself: nobody calls the steps.",
+          "theory": [
+            "cross-country",
+            "navigation"
+          ],
+          "lessons": [
+            "navigraph-14",
+            "solo-cross-country",
+            "milestone-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "intro": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. It begins on the ramp, with a cold aircraft and a checklist, then leaves the pattern on a route you plan yourself and fly by landmark, heading, and clock. It ends with a flight to another airport, planned and flown alone.",
+  "links": [
+    {
+      "label": "Airplane Flying Handbook",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+    },
+    {
+      "label": "Pilot’s Handbook of Aeronautical Knowledge (PHAK)",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "label": "Aeronautical Information Manual (AIM)",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+    },
+    {
+      "label": "Navigraph Academy Virtual PPL (free account)",
+      "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl"
+    }
+  ],
+  "welcome": {
+    "goal": "to a flight alone to another airport, found by landmark, heading, and clock, from a cold aircraft on one ramp to a cold aircraft on another",
+    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. First the ground: what feeds, powers, and fires the engine, every switch in a cold cockpit, the engine start, the taxi by the airport diagram, the run-up, and the shutdown, each by flow and checklist, ending with a complete flight from your parking spot around the pattern and back to it. Then navigation by eye: you plan a local route on the chart, hold headings against the clock, and fly the route by hand with no moving map. Then the cross-country: a route around high ground with an altitude for every leg, the mixture leaned for the height, and an arrival at an airport you have never seen. The last flight is yours alone. Lessons open one at a time, as each one before is done.",
+    "after": [
+      {
+        "title": "At the edge",
+        "text": "C172 PPL: Extreme conditions takes the same aircraft to a short field, an engine failure after takeoff, and a 15 knot crosswind."
+      },
+      {
+        "title": "Fly online",
+        "text": "Join VATSIM, a free network where real people act as air traffic controllers. A flight there begins exactly as this course does: cold and dark on the ramp, with a taxi route to brief."
+      }
+    ]
+  }
+}

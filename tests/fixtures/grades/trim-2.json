@@ -1,0 +1,348 @@
+{
+  "exerciseId": "level-flight",
+  "syllabusVersion": 2,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 33.3,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "power",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "picture",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "trim",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "attitude-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 2788.949951171875,
+      "endS": 2974.62939453125,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 186 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "attitude",
+      "status": "unfinished",
+      "passed": false,
+      "score": 33.3,
+      "startS": 2979.8291015625,
+      "endS": 2987.629150390625,
+      "milestones": [
+        "nose"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "nose",
+          "label": "Raise the nose a little, until the vertical speed shows about five hundred feet per minute up, and hold it there.",
+          "expected": "Done",
+          "actual": "At 8 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "trimmed",
+          "label": "Hold the attitude and trim off the pressure. The airspeed is still falling, so the pressure comes back: keep trimming, a little at a time, until the airspeed has stopped falling. If it falls toward seventy knots, add power, with right rudder to keep the ball centered.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "release",
+          "label": "Airspeed steady. Now stop pushing and pulling for ten seconds, wings level with roll only. The attitude and the airspeed should hold.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "no-pressure",
+          "label": "Control pressure relieved",
+          "expected": "No pressure needed to hold the new attitude once the airspeed had settled",
+          "actual": "Not measured",
+          "status": "manual"
+        },
+        {
+          "id": "attitude",
+          "label": "Pitch attitude, pitch let go",
+          "expected": "Within 2\u00B0",
+          "actual": "Not reported by this aircraft",
+          "status": "not-checked"
+        },
+        {
+          "id": "airspeed",
+          "label": "Airspeed, pitch let go",
+          "expected": "Within 5 kts",
+          "actual": "Not reported by this aircraft",
+          "status": "not-checked"
+        }
+      ],
+      "current": {
+        "stepId": "trimmed",
+        "heldS": 8.6,
+        "holdSeconds": 10,
+        "elapsedS": 38.2,
+        "minSeconds": 15,
+        "goals": [
+          {
+            "field": "pitchDeg",
+            "op": "steady",
+            "value": 1,
+            "actual": 0.02285909652709961,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "airspeedKt",
+            "op": "steady",
+            "value": 2,
+            "actual": 1.5520553588867188,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "routine",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 2788.949951171875,
+      "endS": 3025.962158203125,
+      "grade": {
+        "exerciseId": "level-flight",
+        "syllabusVersion": 2,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 33.3,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "attitude-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 2788.949951171875,
+            "endS": 2974.62939453125,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 186 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "attitude",
+            "status": "unfinished",
+            "passed": false,
+            "score": 33.3,
+            "startS": 2979.8291015625,
+            "endS": 2987.629150390625,
+            "milestones": [
+              "nose"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "nose",
+                "label": "Raise the nose a little, until the vertical speed shows about five hundred feet per minute up, and hold it there.",
+                "expected": "Done",
+                "actual": "At 8 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "trimmed",
+                "label": "Hold the attitude and trim off the pressure. The airspeed is still falling, so the pressure comes back: keep trimming, a little at a time, until the airspeed has stopped falling. If it falls toward seventy knots, add power, with right rudder to keep the ball centered.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "release",
+                "label": "Airspeed steady. Now stop pushing and pulling for ten seconds, wings level with roll only. The attitude and the airspeed should hold.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "no-pressure",
+                "label": "Control pressure relieved",
+                "expected": "No pressure needed to hold the new attitude once the airspeed had settled",
+                "actual": "Not measured",
+                "status": "manual"
+              },
+              {
+                "id": "attitude",
+                "label": "Pitch attitude, pitch let go",
+                "expected": "Within 2\u00B0",
+                "actual": "Not reported by this aircraft",
+                "status": "not-checked"
+              },
+              {
+                "id": "airspeed",
+                "label": "Airspeed, pitch let go",
+                "expected": "Within 5 kts",
+                "actual": "Not reported by this aircraft",
+                "status": "not-checked"
+              }
+            ],
+            "current": {
+              "stepId": "trimmed",
+              "heldS": 8.6,
+              "holdSeconds": 10,
+              "elapsedS": 38.2,
+              "minSeconds": 15,
+              "goals": [
+                {
+                  "field": "pitchDeg",
+                  "op": "steady",
+                  "value": 1,
+                  "actual": 0.02285909652709961,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "steady",
+                  "value": 2,
+                  "actual": 1.5520553588867188,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "attitude"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "power",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "picture",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "trim",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "attitude",
+      "bestTry": 1,
+      "passed": false,
+      "score": 33.3,
+      "tries": 1
+    },
+    {
+      "partId": "routine",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

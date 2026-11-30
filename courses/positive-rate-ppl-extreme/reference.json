@@ -1,0 +1,249 @@
+{
+  "title": "Cessna 172 reference",
+  "lede": "Figures from the Cessna 172S POH, Revision 5 (19 July 2004), at maximum weight unless a weight is given. Always refer to the POH of the aircraft being flown.",
+  "blocks": [
+    {
+      "type": "speed-tape",
+      "title": "Airspeed indicator",
+      "tape": {
+        "min": 30,
+        "max": 175,
+        "arcs": [
+          {
+            "label": "Flaps range",
+            "from": "$vso",
+            "to": "$vfe",
+            "tone": "white"
+          },
+          {
+            "label": "Normal range",
+            "from": "$vs1",
+            "to": "$vno",
+            "tone": "green"
+          },
+          {
+            "label": "Smooth air only",
+            "from": "$vno",
+            "to": "$vne",
+            "tone": "yellow"
+          }
+        ],
+        "neverExceed": "$vne",
+        "marks": [
+          {
+            "label": "Lift-off",
+            "knots": "$liftoff"
+          },
+          {
+            "label": "Obstacle",
+            "knots": "$obstacle"
+          },
+          {
+            "label": "Short approach",
+            "knots": "$short-approach"
+          },
+          {
+            "label": "Glide",
+            "knots": "$glide"
+          },
+          {
+            "label": "Vy",
+            "knots": "$vy"
+          },
+          {
+            "label": "Va light",
+            "knots": "$va-light"
+          },
+          {
+            "label": "Va",
+            "knots": "$va"
+          },
+          {
+            "label": "Vfe 10°",
+            "knots": "$vfe-10"
+          },
+          {
+            "label": "Vno",
+            "knots": "$vno"
+          },
+          {
+            "label": "Vne",
+            "knots": "$vne"
+          }
+        ]
+      }
+    },
+    {
+      "type": "figures",
+      "title": "Numbers",
+      "figures": [
+        {
+          "id": "liftoff",
+          "label": "Short-field lift-off",
+          "value": "{liftoff} kts",
+          "note": "Flaps 10°, at 2,550 lb.",
+          "source": "C172S POH, Figure 5-5"
+        },
+        {
+          "id": "obstacle",
+          "label": "Short-field climb to 50 ft",
+          "value": "{obstacle} kts",
+          "note": "Flaps 10°, until all obstacles are cleared. Flaps up slowly after 60 KIAS.",
+          "source": "C172S POH, Section 4"
+        },
+        {
+          "id": "vy",
+          "label": "Vy / climb",
+          "value": "{vy} kts",
+          "note": "Best rate of climb: the most height for the time.",
+          "source": "POH: 74 KIAS at sea level, 72 KIAS at 10,000 ft"
+        },
+        {
+          "id": "short-approach",
+          "label": "Short-field approach",
+          "value": "{short-approach} kts",
+          "note": "Flaps 30°, until the flare.",
+          "source": "C172S POH, Section 4"
+        },
+        {
+          "id": "final",
+          "label": "Crosswind final",
+          "value": "{final} kts, flaps 20°",
+          "note": "The course’s figure.",
+          "source": "POH: 65 to 75 KIAS flaps up, 60 to 70 KIAS flaps down"
+        },
+        {
+          "id": "max-crosswind",
+          "label": "Maximum demonstrated crosswind",
+          "value": "{max-crosswind} kts",
+          "note": "Shown to be controllable in certification. Not a limitation.",
+          "source": "C172S POH, Section 4"
+        },
+        {
+          "id": "glide-up",
+          "label": "Engine failure after takeoff, flaps up",
+          "value": "{glide-up} kts",
+          "source": "C172S POH, Section 3"
+        },
+        {
+          "id": "glide-flaps",
+          "label": "Engine failure after takeoff, flaps down",
+          "value": "{glide-flaps} kts",
+          "source": "C172S POH, Section 3"
+        },
+        {
+          "id": "glide",
+          "label": "Best glide",
+          "value": "{glide} kts",
+          "note": "The most distance for the height, at maximum weight.",
+          "source": "C172S POH, Section 3"
+        },
+        {
+          "id": "va",
+          "label": "Va, and the most for rough air",
+          "value": "{va} kts at 2,550 lb, 98 at 2,200 lb, {va-light} at 1,900 lb",
+          "note": "Maneuvering speed. Lower when the aircraft is lighter.",
+          "source": "C172S POH, Sections 2 and 4"
+        },
+        {
+          "id": "vfe",
+          "label": "Vfe",
+          "value": "{vfe-10} kts to 10°, {vfe} kts beyond",
+          "note": "Maximum flaps-extended speed.",
+          "source": "C172S POH, Section 2"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Crosswind component",
+      "note": "The part of the wind that blows across the runway. Multiply the wind speed by the factor.",
+      "columns": [
+        "Wind angle to the runway",
+        "Factor",
+        "A 15 knot wind gives"
+      ],
+      "rows": [
+        [
+          "10°",
+          "0.2",
+          "3 kts"
+        ],
+        [
+          "20°",
+          "0.3",
+          "5 kts"
+        ],
+        [
+          "30°",
+          "0.5",
+          "8 kts"
+        ],
+        [
+          "45°",
+          "0.7",
+          "11 kts"
+        ],
+        [
+          "60°",
+          "0.9",
+          "13 kts"
+        ],
+        [
+          "90°",
+          "1.0",
+          "15 kts"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Short-field distances",
+      "note": "C172S POH, Figures 5-5 and 5-11: 2,550 lb, paved, level, dry runway, no wind, 20 °C. Feet.",
+      "columns": [
+        "Pressure altitude",
+        "Takeoff ground roll",
+        "Takeoff to clear 50 ft",
+        "Landing ground roll",
+        "Landing from 50 ft"
+      ],
+      "rows": [
+        [
+          "Sea level",
+          "995",
+          "1,690",
+          "585",
+          "1,350"
+        ],
+        [
+          "2,000 ft",
+          "1,195",
+          "2,035",
+          "630",
+          "1,420"
+        ],
+        [
+          "4,000 ft",
+          "1,440",
+          "2,480",
+          "675",
+          "1,495"
+        ],
+        [
+          "6,000 ft",
+          "1,745",
+          "3,075",
+          "730",
+          "1,580"
+        ],
+        [
+          "8,000 ft",
+          "2,120",
+          "3,880",
+          "790",
+          "1,670"
+        ]
+      ]
+    }
+  ]
+}

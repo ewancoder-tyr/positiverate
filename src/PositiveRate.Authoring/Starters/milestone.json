@@ -1,0 +1,12 @@
+{
+  "id": "",
+  "kind": "milestone",
+  "title": "",
+  "tagline": "The stage is complete.",
+  "briefing": "What the pilot has learned in this stage.",
+  "milestone": {
+    "canDo": [
+      "One thing the pilot can do now on each line."
+    ]
+  }
+}

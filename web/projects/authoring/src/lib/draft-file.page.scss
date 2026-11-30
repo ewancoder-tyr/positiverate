@@ -1,0 +1,52 @@
+@use 'tools' as *;
+
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  @include text-link;
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+// Save stays in reach while a long file is scrolled.
+.tools {
+  position: sticky;
+  top: $topbar-height;
+  z-index: $layer-raised;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 10px 0;
+  background: var(--bg);
+
+  // On a phone the host's top bar is two rows high and would cover it: there it scrolls with the page.
+  @include below(phone) {
+    position: static;
+  }
+}
+
+.views {
+  @include segmented;
+}
+
+.problem {
+  overflow-wrap: anywhere;
+}
+
+.remove {
+  @include link-button(var(--muted));
+  margin-top: 24px;
+  font-size: $text-small;
+}
+
+.about {
+  margin: 6px 0 0;
+
+  a {
+    @include text-link;
+  }
+}

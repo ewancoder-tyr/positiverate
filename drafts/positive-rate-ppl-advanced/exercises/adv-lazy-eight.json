@@ -1,0 +1,188 @@
+{
+  "exerciseId": "adv-lazy-eight",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Lazy eight",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Begin a climbing turn. Fifteen degrees of bank, nose up."
+        },
+        {
+          "after": "up",
+          "say": "Thirty degrees of bank as the nose passes the horizon."
+        },
+        {
+          "after": "top",
+          "say": "Nose low. Bank fifteen."
+        },
+        {
+          "after": "down",
+          "say": "Wings level, entry airspeed."
+        },
+        {
+          "after": "wings",
+          "say": "Repeat in the opposite direction."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "up",
+            "text": "Begin a climbing turn. Fifteen degrees of bank, nose up.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 6
+              },
+              {
+                "field": "pitchDeg",
+                "op": ">=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "top",
+            "text": "Thirty degrees of bank as the nose passes the horizon.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 6
+              },
+              {
+                "field": "pitchDeg",
+                "op": "near",
+                "value": 0,
+                "tol": 4
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "down",
+            "text": "Nose low. Bank fifteen.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 7
+              },
+              {
+                "field": "pitchDeg",
+                "op": "<=",
+                "value": -2
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "wings",
+            "text": "Wings level, entry airspeed.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 6
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "repeat",
+            "text": "Repeat in the opposite direction.",
+            "conditions": [],
+            "holdSeconds": 30,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank limit",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 35,
+          "unit": "°"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 300,
+          "unit": " ft"
+        },
+        {
+          "id": "sym",
+          "type": "manual",
+          "label": "Symmetry",
+          "text": "Both loops looked the same"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 35
+        },
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 300
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

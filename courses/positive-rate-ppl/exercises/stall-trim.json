@@ -1,0 +1,285 @@
+{
+  "exerciseId": "stall-trim",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flaps",
+      "unit": "ratio"
+    },
+    {
+      "field": "elevatorTrimRatio",
+      "label": "Elevator trim",
+      "unit": "ratio"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "approach",
+      "title": "The approach, flaps thirty, trimmed",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Power to about fifteen hundred RPM. Hold the altitude and slow below eighty five knots, then flaps in stages to thirty."
+        },
+        {
+          "after": "slow",
+          "say": "Establish an approach descent at sixty five knots, and trim it fully: no pressure on the yoke."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "slow",
+            "text": "Power to about fifteen hundred RPM. Hold the altitude and slow below eighty five knots, then flaps in stages to thirty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "approach",
+            "text": "Establish an approach descent at sixty five knots, and trim it fully: no pressure on the yoke.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "airspeedKt",
+        "flapRatio"
+      ]
+    },
+    {
+      "id": "go-around",
+      "title": "The go-around against the trim",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Go around: full power, smoothly. Feel the nose rise."
+        },
+        {
+          "after": "power",
+          "say": "Push firmly, and hold the nose at a climb attitude, not higher. Right rudder."
+        },
+        {
+          "after": "push",
+          "say": "Flaps twenty, and trim nose down to ease the push."
+        },
+        {
+          "after": "up20",
+          "say": "Climb at sixty knots."
+        },
+        {
+          "after": "climb",
+          "say": "Above sixty five knots: flaps ten, then up, and climb at {vy:words} knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "Go around: full power, smoothly. Feel the nose rise.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "push",
+            "text": "Push firmly, and hold the nose at a climb attitude, not higher. Right rudder.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "<=",
+                "value": 12
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "pitchDeg",
+                "op": "<=",
+                "value": 15
+              }
+            ]
+          },
+          {
+            "id": "up20",
+            "text": "Flaps twenty, and trim nose down to ease the push.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "climb",
+            "text": "Climb at sixty knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 60,
+                "tol": 7
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "up10",
+            "text": "Above sixty five knots: flaps ten, then up, and climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 63
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "pitch",
+          "type": "maxAbs",
+          "label": "Nose held below 15°",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "limit": 15,
+          "unit": "°"
+        },
+        {
+          "id": "horn",
+          "type": "maxAbs",
+          "label": "No stall warning",
+          "field": "stallWarning",
+          "category": "attitude",
+          "limit": 0.5,
+          "unit": ""
+        },
+        {
+          "id": "wings-max",
+          "type": "maxAbs",
+          "label": "Bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 15,
+          "unit": "°"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "pitchDeg",
+          "op": "<=",
+          "value": 15
+        },
+        {
+          "field": "stallWarning",
+          "op": "<=",
+          "value": 0
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 15
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "airspeedKt",
+        "flapRatio",
+        "elevatorTrimRatio"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 90,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "trim",
+      "title": "Go-around against the trim",
+      "tasks": [
+        "approach",
+        "go-around"
+      ],
+      "brief": {
+        "do": "Slow below 85 KIAS, flaps to 30°, descend at 65 KIAS and trim off all the pressure. Then go around: full power, and push firmly to hold the nose at a climb attitude. Flaps 20° and trim nose down, climb at 60 KIAS, then the flaps up above 65 KIAS.",
+        "feel": "With the trim set for a slow approach, full power lifts the nose far and fast. It takes a surprising, sustained push to hold it, until the trim takes the load off.",
+        "why": "An approach is trimmed well nose up. Full power adds a strong pitch-up of its own, and an unchecked nose climbs to the stall at low height: the trim stall of a go-around. Hold the attitude, then retrim."
+      }
+    }
+  ]
+}

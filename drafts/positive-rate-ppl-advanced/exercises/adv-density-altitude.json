@@ -1,0 +1,142 @@
+{
+  "exerciseId": "adv-density-altitude",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along runway",
+      "unit": "m"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Takeoff",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Compute density altitude and expected takeoff roll."
+        },
+        {
+          "after": "da",
+          "say": "Lean the mixture if the POH directs it."
+        },
+        {
+          "after": "lean",
+          "say": "Full power."
+        },
+        {
+          "after": "power",
+          "say": "Rotate."
+        },
+        {
+          "after": "off",
+          "say": "Climb to five hundred feet."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "da",
+            "text": "Compute density altitude and expected takeoff roll.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "lean",
+            "text": "Lean the mixture if the POH directs it.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "power",
+            "text": "Full power.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "off",
+            "text": "Rotate.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 1500,
+                "tol": 1500
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Climb to five hundred feet.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "off-pt",
+          "type": "atStep",
+          "label": "Lift-off distance",
+          "field": "runwayAlongM",
+          "min": 0,
+          "max": 3000,
+          "unit": " m",
+          "step": "off"
+        },
+        {
+          "id": "compare",
+          "type": "manual",
+          "label": "Comparison",
+          "text": "Compared against the other attempt"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true
+}

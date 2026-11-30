@@ -1,0 +1,22 @@
+{
+  "id": "milestone-08",
+  "kind": "milestone",
+  "title": "You have had a first look beyond the private certificate",
+  "tagline": "Stage 8 complete: Beyond the private certificate.",
+  "briefing": "The private certificate is a beginning. You have now flown two maneuvers from the commercial training and seen what changes at high speed, which is where the aircraft to come will spend their time.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Fly a chandelle: a maximum-performance climbing turn through 180°.",
+      "Fly a lazy eight, with pitch, bank, and airspeed changing smoothly throughout.",
+      "Say what changes in high-speed flight, and why it matters for faster aircraft."
+    ]
+  },
+  "context": {
+    "text": "The private certificate is a beginning. You have now flown two maneuvers from the commercial training and seen what changes at high speed, which is where the aircraft to come will spend their time.",
+    "readMore": []
+  }
+}

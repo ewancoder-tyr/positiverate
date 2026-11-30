@@ -1,0 +1,990 @@
+{
+  "exerciseId": "taxi-patterns",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedal",
+      "unit": ""
+    },
+    {
+      "field": "leftBrakeRatio",
+      "label": "Left toe brake",
+      "unit": ""
+    },
+    {
+      "field": "rightBrakeRatio",
+      "label": "Right toe brake",
+      "unit": ""
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": ""
+    },
+    {
+      "field": "yawRateDegS",
+      "label": "Turn rate",
+      "unit": "°/s"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Off centerline",
+      "unit": "m"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 0,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "parked"
+  },
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "line",
+      "title": "Straight along a line",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Stop on a taxiway line or a runway centerline, with a long clear stretch ahead."
+        },
+        {
+          "after": "lineup",
+          "say": "Taxi along the line and settle at about 10 knots."
+        },
+        {
+          "after": "settle",
+          "say": "Hold the line and the speed for 30 seconds."
+        },
+        {
+          "after": "roll",
+          "say": "Throttle idle. Stop on the line."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lineup",
+            "text": "Stop on a taxiway line or a runway centerline, with a long clear stretch ahead.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "settle",
+            "text": "Taxi along the line and settle at about 10 knots.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "near",
+                "value": 10,
+                "tol": 1.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "roll",
+            "text": "Hold the line and the speed for 30 seconds.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "near",
+                "value": 10,
+                "tol": 3
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 4.5
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          },
+          {
+            "id": "halt",
+            "text": "Throttle idle. Stop on the line.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading held along the line",
+          "field": "headingDegMag",
+          "step": "roll",
+          "angle": true,
+          "limit": 3,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "pace",
+          "type": "band",
+          "label": "Taxi speed held",
+          "field": "groundSpeedKt",
+          "step": "roll",
+          "target": 10,
+          "limit": 2,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "centerline",
+          "type": "maxAbs",
+          "label": "On a runway: distance from the centerline",
+          "field": "centerlineOffsetM",
+          "step": "roll",
+          "limit": 2,
+          "unit": " m",
+          "info": true
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "rudderPedalRatio",
+        "centerlineOffsetM"
+      ]
+    },
+    {
+      "id": "eight",
+      "title": "Figure eight",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Taxi straight at about 6 knots, with open pavement on both sides."
+        },
+        {
+          "after": "straight",
+          "say": "Begin a steady left circle. Hold the speed, and hold the pedal still."
+        },
+        {
+          "after": "l1",
+          "say": "Half way round."
+        },
+        {
+          "after": "l2",
+          "say": "Three quarters. Look for the point where the circle began."
+        },
+        {
+          "after": "l3",
+          "say": "Close the circle on the point where it began."
+        },
+        {
+          "after": "l4",
+          "say": "Now the same to the right: a steady right circle. Hold the speed, and hold the pedal still."
+        },
+        {
+          "after": "r1",
+          "say": "Half way round."
+        },
+        {
+          "after": "r2",
+          "say": "Three quarters. Look for the point where the circle began."
+        },
+        {
+          "after": "r3",
+          "say": "Close the circle on the point where it began."
+        },
+        {
+          "after": "r4",
+          "say": "Straighten the nosewheel and stop."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "straight",
+            "text": "Taxi straight at about 6 knots, with open pavement on both sides.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "near",
+                "value": 6,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "l1",
+            "text": "Begin a steady left circle. Hold the speed, and hold the pedal still.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 5,
+                "other": "straight"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "l2",
+            "text": "Half way round.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 5,
+                "other": "l1"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "l3",
+            "text": "Three quarters. Look for the point where the circle began.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5,
+                "other": "straight"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "l4",
+            "text": "Close the circle on the point where it began.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 4,
+                "other": "straight"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 6,
+                "other": "straight"
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "text": "Now the same to the right: a steady right circle. Hold the speed, and hold the pedal still.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5,
+                "other": "l4"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "r2",
+            "text": "Half way round.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5,
+                "other": "r1"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "r3",
+            "text": "Three quarters. Look for the point where the circle began.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 5,
+                "other": "l4"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "r4",
+            "text": "Close the circle on the point where it began.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 4,
+                "other": "l4"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 6,
+                "other": "l4"
+              }
+            ]
+          },
+          {
+            "id": "halt",
+            "text": "Straighten the nosewheel and stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "left-closed",
+          "type": "closed",
+          "label": "Left circle closed on its starting point",
+          "fromStep": "straight",
+          "step": "l4",
+          "limit": 6
+        },
+        {
+          "id": "right-closed",
+          "type": "closed",
+          "label": "Right circle closed on its starting point",
+          "fromStep": "l4",
+          "step": "r4",
+          "limit": 6
+        },
+        {
+          "id": "pace",
+          "type": "band",
+          "label": "Speed held round both circles",
+          "field": "groundSpeedKt",
+          "fromStep": "straight",
+          "step": "r4",
+          "target": 6,
+          "limit": 2,
+          "unit": " kts",
+          "category": "speed"
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "rudderPedalRatio",
+        "yawRateDegS"
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "near",
+          "value": 6,
+          "tol": 2
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "title": "A square",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Taxi straight at about 6 knots. This heading is the first side of the square."
+        },
+        {
+          "after": "straight",
+          "say": "First side: straight ahead for 40 meters."
+        },
+        {
+          "after": "leg1",
+          "say": "Turn 90 degrees right, then straighten."
+        },
+        {
+          "after": "turn1",
+          "say": "Second side: straight ahead for 40 meters."
+        },
+        {
+          "after": "leg2",
+          "say": "Turn 90 degrees right, then straighten."
+        },
+        {
+          "after": "turn2",
+          "say": "Third side: straight ahead for 40 meters."
+        },
+        {
+          "after": "leg3",
+          "say": "Turn 90 degrees right, then straighten."
+        },
+        {
+          "after": "turn3",
+          "say": "Fourth side: straight ahead for 40 meters."
+        },
+        {
+          "after": "leg4",
+          "say": "Last corner: turn 90 degrees right, back onto the first heading."
+        },
+        {
+          "after": "turn4",
+          "say": "Stop."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "straight",
+            "text": "Taxi straight at about 6 knots. This heading is the first side of the square.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "near",
+                "value": 6,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "leg1",
+            "text": "First side: straight ahead for 40 meters.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "away>=",
+                "value": 40
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 7.5,
+                "other": "straight"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "turn1",
+            "text": "Turn 90 degrees right, then straighten.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "leg2",
+            "text": "Second side: straight ahead for 40 meters.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "away>=",
+                "value": 40
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 7.5,
+                "other": "turn1"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "turn2",
+            "text": "Turn 90 degrees right, then straighten.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "leg3",
+            "text": "Third side: straight ahead for 40 meters.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "away>=",
+                "value": 40
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 7.5,
+                "other": "turn2"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "turn3",
+            "text": "Turn 90 degrees right, then straighten.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "leg4",
+            "text": "Fourth side: straight ahead for 40 meters.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "away>=",
+                "value": 40
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 7.5,
+                "other": "turn3"
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "turn4",
+            "text": "Last corner: turn 90 degrees right, back onto the first heading.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 10,
+                "other": "straight"
+              }
+            ]
+          },
+          {
+            "id": "halt",
+            "text": "Stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "side1",
+          "type": "deviation",
+          "label": "First side straight",
+          "field": "headingDegMag",
+          "fromStep": "straight",
+          "step": "leg1",
+          "angle": true,
+          "limit": 5,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "side2",
+          "type": "deviation",
+          "label": "Second side straight",
+          "field": "headingDegMag",
+          "fromStep": "turn1",
+          "step": "leg2",
+          "angle": true,
+          "limit": 5,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "side3",
+          "type": "deviation",
+          "label": "Third side straight",
+          "field": "headingDegMag",
+          "fromStep": "turn2",
+          "step": "leg3",
+          "angle": true,
+          "limit": 5,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "side4",
+          "type": "deviation",
+          "label": "Fourth side straight",
+          "field": "headingDegMag",
+          "fromStep": "turn3",
+          "step": "leg4",
+          "angle": true,
+          "limit": 5,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "closed",
+          "type": "closed",
+          "label": "The square closed on its starting point",
+          "fromStep": "straight",
+          "step": "turn4",
+          "limit": 10
+        },
+        {
+          "id": "pace",
+          "type": "band",
+          "label": "Speed held round the square",
+          "field": "groundSpeedKt",
+          "fromStep": "straight",
+          "step": "turn4",
+          "target": 6,
+          "limit": 2,
+          "unit": " kts",
+          "category": "speed"
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "rudderPedalRatio"
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "near",
+          "value": 6,
+          "tol": 2
+        }
+      ]
+    },
+    {
+      "id": "pivot",
+      "title": "Turn around in the least space",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Stop with clear pavement all round you."
+        },
+        {
+          "after": "stopped",
+          "say": "Turn around to the left in the least space: full left pedal, a little power, and left brake as needed. Keep the inside wheel rolling."
+        },
+        {
+          "after": "left90",
+          "say": "Keep it turning until you face the way you came."
+        },
+        {
+          "after": "left180",
+          "say": "Pedals neutral, throttle idle, and stop."
+        },
+        {
+          "after": "between",
+          "say": "Turn around to the right in the least space: full right pedal, a little power, and right brake as needed. Keep the inside wheel rolling."
+        },
+        {
+          "after": "right90",
+          "say": "Keep it turning until you face the way you came."
+        },
+        {
+          "after": "right180",
+          "say": "Pedals neutral, throttle idle, and stop."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "stopped",
+            "text": "Stop with clear pavement all round you.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "left90",
+            "text": "Turn around to the left in the least space: full left pedal, a little power, and left brake as needed. Keep the inside wheel rolling.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 4,
+                "other": "stopped"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 14,
+                "other": "stopped"
+              }
+            ]
+          },
+          {
+            "id": "left180",
+            "text": "Keep it turning until you face the way you came.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 4,
+                "other": "left90"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 14,
+                "other": "stopped"
+              }
+            ]
+          },
+          {
+            "id": "between",
+            "text": "Pedals neutral, throttle idle, and stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "right90",
+            "text": "Turn around to the right in the least space: full right pedal, a little power, and right brake as needed. Keep the inside wheel rolling.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 4,
+                "other": "between"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 14,
+                "other": "between"
+              }
+            ]
+          },
+          {
+            "id": "right180",
+            "text": "Keep it turning until you face the way you came.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 4,
+                "other": "right90"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "latitudeDeg",
+                "op": "away<=",
+                "value": 14,
+                "other": "between"
+              }
+            ]
+          },
+          {
+            "id": "halt",
+            "text": "Pedals neutral, throttle idle, and stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "left-space",
+          "type": "strayed",
+          "label": "Space used turning left",
+          "fromStep": "stopped",
+          "step": "left180",
+          "limit": 14,
+          "ideal": 6.5
+        },
+        {
+          "id": "right-space",
+          "type": "strayed",
+          "label": "Space used turning right",
+          "fromStep": "between",
+          "step": "right180",
+          "limit": 14,
+          "ideal": 6.5
+        },
+        {
+          "id": "pace",
+          "type": "range",
+          "label": "Kept to a walking pace",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 6,
+          "unit": " kts"
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "rudderPedalRatio",
+        "leftBrakeRatio",
+        "rightBrakeRatio",
+        "throttleRatio"
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "<=",
+          "value": 6
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "line",
+      "title": "Straight along a line",
+      "tasks": [
+        "line"
+      ],
+      "brief": {
+        "do": "Line up on a painted line, then taxi along it for 30 seconds at about 10 knots with the heading held.",
+        "feel": "Small pedal pressures, made early. The nose answers a moment after the pedal, so a correction held until the nose is back on the line is already too much.",
+        "why": "The pedals steer the nosewheel through springs, so it follows with a lag, and the propeller’s slipstream pushes the tail a little at every power change. Looking far down the line shows a drift while it is still small."
+      }
+    },
+    {
+      "id": "eight",
+      "title": "Figure eight",
+      "tasks": [
+        "eight"
+      ],
+      "brief": {
+        "do": "A full circle to the left, then a full circle to the right, each closed on the point where it began, at a steady 6 knots.",
+        "feel": "Once the turn is set, the pedal stays still. Changing speed changes the circle, so the throttle is as much a part of the turn as the pedal.",
+        "why": "On the ground the radius of a turn comes from how far the nosewheel is turned, and a held pedal gives a round circle. A circle that does not close shows the pedal moved or the speed changed on the way round."
+      }
+    },
+    {
+      "id": "square",
+      "title": "A square",
+      "tasks": [
+        "square"
+      ],
+      "brief": {
+        "do": "Four straight sides of 40 meters with a 90° right turn at each corner, ending where you began.",
+        "feel": "Each corner needs the pedal taken out before the new heading arrives, or the nose swings past it.",
+        "why": "Leading the rollout is the same habit as in the air: the aircraft keeps turning for a moment after the control is neutral. Equal sides and square corners bring you back to the start."
+      }
+    },
+    {
+      "id": "pivot",
+      "title": "Turn around in the least space",
+      "tasks": [
+        "pivot"
+      ],
+      "brief": {
+        "do": "From a stop, turn through 180° to the left in as little space as you can, stop, and do the same to the right.",
+        "feel": "Full pedal alone gives a wide turn. A little inside brake tightens it sharply, and too much stops the aircraft. A short burst of power keeps it moving.",
+        "why": "The pedals alone turn the nosewheel about 10° each way. Braking the inside wheel swings it on to about 30°, and the aircraft then turns about a point near that wheel. Keep the wheel rolling slowly: pivoting on a locked wheel scrubs the tire and twists the landing gear."
+      }
+    }
+  ]
+}

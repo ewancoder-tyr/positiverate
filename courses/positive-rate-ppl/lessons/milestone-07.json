@@ -1,0 +1,24 @@
+{
+  "id": "milestone-07",
+  "kind": "milestone",
+  "title": "You have passed the solo check ride",
+  "tagline": "Stage 7 complete: First solo. The course is done.",
+  "briefing": "Three patterns flown alone, judged on every leg. This is the milestone every pilot remembers, and the end of this course: you can take the aircraft around the pattern and back to the runway safely, with nobody beside you. It is not the whole private pilot syllabus: ground operations, emergencies, and navigation come after the first solo.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Fly three consecutive traffic patterns to the standard, without help.",
+      "Hold pattern altitude, airspeeds, and configuration on every leg.",
+      "Cross the threshold at 61 KIAS at the right height, and land on the centerline in the touchdown zone, with no tail strike and no hard landing.",
+      "Judge your own approach, and go around when it calls for it."
+    ]
+  },
+  "exam": "stage-07",
+  "context": {
+    "text": "Three patterns flown alone, judged on every leg. This is the milestone every pilot remembers, and the end of this course: you can take the aircraft around the pattern and back to the runway safely, with nobody beside you. It is not the whole private pilot syllabus: ground operations, emergencies, and navigation come after the first solo.",
+    "readMore": []
+  }
+}

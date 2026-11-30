@@ -1,0 +1,82 @@
+{
+  "id": "power-off-descent",
+  "kind": "maneuver",
+  "title": "Power-off glide",
+  "tagline": "Establish and maintain best glide airspeed, 68 KIAS, straight and in 30° turns.",
+  "briefing": "Today the throttle goes to idle and you glide. You hold the best glide airspeed, 68 KIAS, straight and in 30° turns, then return to level flight. Every engine-out procedure starts with this glide.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Reduce power smoothly to idle.",
+        "Left rudder as required.",
+        "Pitch for best glide airspeed, 68 KIAS.",
+        "Trim to relieve control pressure."
+      ]
+    },
+    {
+      "title": "Turns in the glide",
+      "steps": [
+        "Clear the area in the direction of turn.",
+        "Lower the pitch attitude.",
+        "Establish a 30° bank with coordinated controls.",
+        "Maintain 68 KIAS with pitch.",
+        "Hold the bank for 15 seconds, then roll wings level."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Full power, smoothly.",
+        "Right rudder as required.",
+        "Forward pressure to hold level flight, and retrim.",
+        "At cruise airspeed, reduce to cruise power."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 68 kts ±5, held 20 seconds once it has settled.",
+    "Turns: aim for bank 30° ±5° (a moment out to ±7° still passes), airspeed 68 kts ±5, at least 90° each way.",
+    "Ball centered."
+  ],
+  "targets": [
+    "glide",
+    "bank"
+  ],
+  "theory": [
+    "climbs-descents",
+    "power"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Practice at idle. Do not shut down the engine in flight for training. Clear the engine periodically during extended glides.",
+      "source": "Standard training practice"
+    },
+    {
+      "text": "68 knots is best glide, not VX. VX is 65 knots in the course and 62 KIAS in the C172S POH.",
+      "source": "C172S POH"
+    }
+  ],
+  "context": {
+    "text": "With the engine at idle the aircraft is a glider, trading height for speed. Best glide speed, 68 knots here, carries you the farthest. Too fast or too slow means less distance. If the engine ever stops, this speed gives you the most time and the most choice of where to land.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 4: Energy Management",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Close the throttle smoothly, hold the nose up as the airspeed falls to 68 KIAS, then pitch to hold 68 and trim. Turn at 30° each way, lowering the nose first. To recover, full power with right rudder, push to hold level, then cruise power and retrim.",
+    "feel": "It goes quiet. The nose wants to drop as the power comes off, and holding 68 takes a good deal of nose-up trim. The descent is clearly steeper than the cruise descent.",
+    "why": "With no thrust, the part of the weight acting along the glide path balances drag. Best glide speed is where the wing makes its lift for the least drag, so the glide is flattest: about 1.5 NM for every 1,000 ft (POH). Faster or slower, the glide steepens."
+  }
+}

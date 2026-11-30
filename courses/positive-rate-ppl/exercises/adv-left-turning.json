@@ -1,0 +1,287 @@
+{
+  "exerciseId": "adv-left-turning",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedal",
+      "unit": "ratio"
+    },
+    {
+      "field": "yawRateDegS",
+      "label": "Yaw rate (nose right is positive)",
+      "unit": "°/s"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Part one, cruise. Let go of the yoke and take your feet off the rudder. Watch the wings and the ball for thirty seconds."
+        },
+        {
+          "after": "hands1",
+          "say": "Full power. Pitch for {vy:words} knots, and trim until the yoke needs no pressure."
+        },
+        {
+          "after": "climb",
+          "say": "Part two, climb power. Let go of the yoke, feet off the rudder. Watch the ball move right and the left wing drop. Recover before thirty degrees of bank."
+        },
+        {
+          "after": "release",
+          "say": "Keep your hands and feet off. Watch whether the bank settles or keeps steepening. If it reaches thirty degrees, recover."
+        },
+        {
+          "after": "settle",
+          "say": "Recover. Wings level with aileron and right rudder, still at climb power."
+        },
+        {
+          "after": "recover",
+          "say": "Part three. Same power. Hold right rudder until the ball is centered, and keep your feet there."
+        },
+        {
+          "after": "ball",
+          "say": "Now let go of the yoke only. Keep the ball centered with your feet. Watch the wings for thirty seconds."
+        },
+        {
+          "after": "hands3",
+          "say": "Take the controls. Reduce to cruise power and level off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "hands1",
+            "text": "Part one, cruise. Let go of the yoke and take your feet off the rudder. Watch the wings and the ball for thirty seconds.",
+            "conditions": [],
+            "holdSeconds": 30,
+            "measure": true
+          },
+          {
+            "id": "climb",
+            "text": "Full power. Pitch for {vy:words} knots, and trim until the yoke needs no pressure.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 8
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 8
+          },
+          {
+            "id": "release",
+            "text": "Part two, climb power. Let go of the yoke, feet off the rudder. Watch the ball move right and the left wing drop. Recover before thirty degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -10
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 10
+          },
+          {
+            "id": "settle",
+            "text": "Keep your hands and feet off. Watch whether the bank settles or keeps steepening. If it reaches thirty degrees, recover.",
+            "conditions": [],
+            "holdSeconds": 25,
+            "measure": true
+          },
+          {
+            "id": "recover",
+            "text": "Recover. Wings level with aileron and right rudder, still at climb power.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "ball",
+            "text": "Part three. Same power. Hold right rudder until the ball is centered, and keep your feet there.",
+            "conditions": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 0.7
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "hands3",
+            "text": "Now let go of the yoke only. Keep the ball centered with your feet. Watch the wings for thirty seconds.",
+            "conditions": [],
+            "holdSeconds": 30,
+            "measure": true
+          },
+          {
+            "id": "cruise",
+            "text": "Take the controls. Reduce to cruise power and level off.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.85
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "p1",
+          "type": "spread",
+          "label": "Part one, cruise, feet off: bank change in 30 s",
+          "field": "bankDeg",
+          "step": "hands1",
+          "limit": 10,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "p2",
+          "type": "spread",
+          "label": "Part two, climb power, feet off: bank change while hands off",
+          "field": "bankDeg",
+          "step": "settle",
+          "limit": 4,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "p2-end",
+          "type": "atStep",
+          "label": "Part two: bank when the hands-off time ended",
+          "field": "bankDeg",
+          "step": "settle",
+          "min": -90,
+          "max": 90,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "p3",
+          "type": "spread",
+          "label": "Part three, climb power, ball centered: bank change in 30 s",
+          "field": "bankDeg",
+          "step": "hands3",
+          "limit": 10,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "bank-max",
+          "type": "maxAbs",
+          "label": "Recovered before the bank grew steep",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 35,
+          "unit": "°"
+        },
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 60,
+          "max": 130,
+          "unit": " kts"
+        },
+        {
+          "id": "ball-check",
+          "type": "manual",
+          "label": "Ball to the right, feet off at climb power",
+          "text": "With feet off the rudder at climb power, the ball sat right of center."
+        },
+        {
+          "id": "compare",
+          "type": "manual",
+          "label": "Saw the difference rudder makes",
+          "text": "At climb power the aircraft rolled left feet off, and stayed near wings level with the ball centered."
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 35
+        },
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 95,
+          "tol": 35
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

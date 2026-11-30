@@ -1,0 +1,340 @@
+{
+  "exerciseId": "straight-level",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 75,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": [
+      "The sim was paused during this recording. It still counts, but paused time doesn\u0027t go toward logged hours."
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 337.3506164550781,
+      "endS": 406.61883544921875,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 69 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "main",
+      "status": "unfinished",
+      "passed": false,
+      "score": 75,
+      "startS": 411.78515625,
+      "endS": 411.78515625,
+      "milestones": [],
+      "refs": [
+        {
+          "field": "altitudeFtMsl",
+          "value": 4455.6869786528,
+          "label": "Start 4456"
+        },
+        {
+          "field": "headingDegTrue",
+          "value": 352.61810302734375,
+          "label": "Start 353"
+        },
+        {
+          "field": "airspeedKt",
+          "value": 97.45259094238281,
+          "label": "Start 97"
+        }
+      ],
+      "marks": [],
+      "checks": [
+        {
+          "id": "hold",
+          "label": "Maintain straight and level for thirty seconds. Eyes outside, with only a glance at the instruments.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "altitude",
+          "label": "Altitude",
+          "expected": "Within 100 ft",
+          "actual": "0.0 ft from start",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "heading",
+          "label": "Heading",
+          "expected": "Within 5\u00B0",
+          "actual": "0.0\u00B0 from start",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "airspeed",
+          "label": "Airspeed",
+          "expected": "Within 10 kts",
+          "actual": "0.0 kts from start",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "current": {
+        "stepId": "hold",
+        "heldS": 5.5,
+        "holdSeconds": 30,
+        "elapsedS": 5.5,
+        "goals": [
+          {
+            "field": "verticalSpeedFpm",
+            "op": "abs\u003C=",
+            "value": 250,
+            "actual": 172.124755859375,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "bankDeg",
+            "op": "abs\u003C=",
+            "value": 6,
+            "actual": 1.1997054815292358,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "altitudeFtMsl",
+            "op": "within",
+            "value": 150,
+            "actual": 8.577850992775893,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "headingDegTrue",
+            "op": "turned",
+            "value": 0,
+            "tol": 8,
+            "actual": -0.00787353515625,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "airspeedKt",
+            "op": "within",
+            "value": 15,
+            "actual": -0.7606887817382812,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 337.3506164550781,
+      "endS": 417.2851867675781,
+      "grade": {
+        "exerciseId": "straight-level",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 75,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": [
+            "The sim was paused during this recording. It still counts, but paused time doesn\u0027t go toward logged hours."
+          ]
+        },
+        "tasks": [
+          {
+            "taskId": "establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 337.3506164550781,
+            "endS": 406.61883544921875,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 69 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "main",
+            "status": "unfinished",
+            "passed": false,
+            "score": 75,
+            "startS": 411.78515625,
+            "endS": 411.78515625,
+            "milestones": [],
+            "refs": [
+              {
+                "field": "altitudeFtMsl",
+                "value": 4455.6869786528,
+                "label": "Start 4456"
+              },
+              {
+                "field": "headingDegTrue",
+                "value": 352.61810302734375,
+                "label": "Start 353"
+              },
+              {
+                "field": "airspeedKt",
+                "value": 97.45259094238281,
+                "label": "Start 97"
+              }
+            ],
+            "marks": [],
+            "checks": [
+              {
+                "id": "hold",
+                "label": "Maintain straight and level for thirty seconds. Eyes outside, with only a glance at the instruments.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "altitude",
+                "label": "Altitude",
+                "expected": "Within 100 ft",
+                "actual": "0.0 ft from start",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "heading",
+                "label": "Heading",
+                "expected": "Within 5\u00B0",
+                "actual": "0.0\u00B0 from start",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "airspeed",
+                "label": "Airspeed",
+                "expected": "Within 10 kts",
+                "actual": "0.0 kts from start",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "current": {
+              "stepId": "hold",
+              "heldS": 5.5,
+              "holdSeconds": 30,
+              "elapsedS": 5.5,
+              "goals": [
+                {
+                  "field": "verticalSpeedFpm",
+                  "op": "abs\u003C=",
+                  "value": 250,
+                  "actual": 172.124755859375,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "bankDeg",
+                  "op": "abs\u003C=",
+                  "value": 6,
+                  "actual": 1.1997054815292358,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "altitudeFtMsl",
+                  "op": "within",
+                  "value": 150,
+                  "actual": 8.577850992775893,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "headingDegTrue",
+                  "op": "turned",
+                  "value": 0,
+                  "tol": 8,
+                  "actual": -0.00787353515625,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "within",
+                  "value": 15,
+                  "actual": -0.7606887817382812,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "main"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "main",
+      "bestTry": 1,
+      "passed": false,
+      "score": 75,
+      "tries": 1
+    }
+  ],
+  "level": 1
+}

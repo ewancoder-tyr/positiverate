@@ -1,0 +1,104 @@
+@use 'tools' as *;
+
+.profile-tabs {
+  @include segmented;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.panel h3 {
+  margin-top: 24px;
+}
+
+.multipliers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+
+  label {
+    @include spread(10px);
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--panel-2);
+    border-radius: $radius-m;
+    font-size: $text-compact;
+  }
+
+  input {
+    width: 72px;
+    padding: 4px 6px;
+    @include field(var(--bg), $radius-s);
+    font-size: $text-ui;
+  }
+}
+
+.setting {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+
+  input {
+    margin-top: 6px;
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &.hardcore {
+    margin: 14px 0;
+  }
+
+  &.auto-end {
+    margin-top: 14px;
+  }
+}
+
+.folder-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+
+  input {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: 8px 10px;
+    @include field;
+  }
+}
+
+.folder-path {
+  overflow-wrap: anywhere;
+}
+
+.device-urls {
+  margin-top: 6px;
+  font-size: $text-compact;
+
+  a {
+    color: var(--amber);
+  }
+}
+
+.control-button {
+  margin-top: 10px;
+}
+
+.danger-zone {
+  border-color: tint(var(--red), 45%, var(--line));
+}
+
+.danger {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: none;
+  border: 1px solid;
+  border-radius: $radius-m;
+  font-size: $text-ui;
+  @include danger;
+  @include disabled;
+}

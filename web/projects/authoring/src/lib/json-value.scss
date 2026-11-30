@@ -1,0 +1,71 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+// The colored text lies under a field of the same size whose own text is not drawn: what is typed is the field's, what is seen is the text's.
+.editor {
+  display: grid;
+  max-height: 420px;
+  overflow: auto;
+  @include field(var(--bg));
+
+  &.tall {
+    max-height: 75vh;
+  }
+
+  &:focus-within {
+    border-color: var(--muted);
+  }
+
+  &.bad {
+    border-color: var(--red);
+  }
+}
+
+pre,
+textarea {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  font-size: $text-small;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 2;
+}
+
+pre {
+  color: var(--muted);
+  pointer-events: none;
+}
+
+textarea {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  background: none;
+  color: transparent;
+  caret-color: var(--text);
+  outline: 0;
+}
+
+.key {
+  color: var(--sky);
+}
+
+.string {
+  color: var(--text);
+}
+
+.number {
+  color: var(--amber);
+}
+
+.word {
+  color: var(--green);
+}

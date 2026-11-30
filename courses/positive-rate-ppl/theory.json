@@ -1,0 +1,2267 @@
+[
+  {
+    "id": "lift",
+    "title": "Aerodynamic forces and lift",
+    "tagline": "The four forces, the generation of lift, and the effect of bank.",
+    "figure": {
+      "src": "lift-bank.webp",
+      "alt": "Rear view of a high-wing aircraft banked 30 degrees to the right, with an arrow for total lift perpendicular to the wings and arrows for its vertical and horizontal components.",
+      "caption": "Forces in a level turn, viewed from behind, banked right. Only the vertical component opposes weight, so angle of attack must increase to maintain altitude.",
+      "key": [
+        {
+          "color": "amber",
+          "label": "Total lift"
+        },
+        {
+          "color": "sky",
+          "label": "Vertical and horizontal components"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "Four forces act on an aircraft in flight: lift, weight, thrust, and drag."
+      },
+      {
+        "text": "The wing produces lift by deflecting the airstream downward (downwash). By Newton’s third law, the equal and opposite reaction acts upward on the wing."
+      },
+      {
+        "text": "Airflow remains attached to the curved upper surface of the wing, much as water follows the back of a spoon held under a tap."
+      },
+      {
+        "text": "Lift depends on wing area, airfoil shape, angle of attack, and dynamic pressure, which is a function of airspeed and air density."
+      },
+      {
+        "text": "The pilot can increase lift in two ways:",
+        "sub": [
+          "Increase airspeed. Lift varies with the square of airspeed.",
+          "Increase angle of attack, up to the critical angle of attack."
+        ]
+      },
+      {
+        "text": "The production of lift creates induced drag."
+      },
+      {
+        "text": "In a bank, total lift divides into vertical and horizontal components.",
+        "sub": [
+          "The horizontal component turns the aircraft.",
+          "To maintain altitude, angle of attack must increase to restore the vertical component."
+        ]
+      },
+      {
+        "text": "The vertical speed indicator has a slight lag."
+      },
+      {
+        "text": "Outside visual references are the primary reference for attitude and heading in VFR flight."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Axes of the aircraft",
+        "points": [
+          {
+            "text": "All three axes pass through the center of gravity and are perpendicular to one another."
+          },
+          {
+            "text": "Longitudinal axis (nose to tail): roll. Lateral axis (wingtip to wingtip): pitch. Vertical axis: yaw."
+          }
+        ]
+      },
+      {
+        "title": "The airfoil",
+        "points": [
+          {
+            "text": "The chord line is the straight line from leading edge to trailing edge. The mean camber line lies midway between the upper and lower surfaces."
+          },
+          {
+            "text": "Angle of attack is the angle between the chord line and the relative wind."
+          },
+          {
+            "text": "Bernoulli’s principle describes the same flow from the pressure side: faster flow over the upper surface coincides with lower static pressure. Pressure and downwash are two descriptions of one mechanism."
+          },
+          {
+            "text": "A symmetrical airfoil also produces lift at a positive angle of attack."
+          },
+          {
+            "text": "The center of pressure is the point through which the resultant lift acts. On a typical cambered airfoil it moves forward as angle of attack increases."
+          }
+        ]
+      },
+      {
+        "title": "Lift and drag relationships",
+        "points": [
+          {
+            "text": "Lift = CL × ½ρV² × S, where CL is the coefficient of lift, ρ air density, V true airspeed, and S wing area.",
+            "sub": [
+              "Lift varies with the square of velocity: at 200 knots an airfoil produces four times the lift it produces at 100 knots at the same angle of attack.",
+              "Maintaining level flight at a higher airspeed therefore requires a substantially lower angle of attack."
+            ]
+          },
+          {
+            "text": "The lift-to-drag ratio (CL/CD) measures airfoil efficiency. It is greatest at a small positive angle of attack, around 6° on a typical airfoil."
+          },
+          {
+            "text": "Beyond the critical angle of attack, lift falls rapidly. At that point, only a reduction in angle of attack restores lift."
+          },
+          {
+            "text": "A given lift requires a higher true airspeed in thin air: at higher altitude and on hot days."
+          }
+        ]
+      },
+      {
+        "title": "Drag",
+        "points": [
+          {
+            "text": "Parasite drag does not contribute to lift, and increases with the square of airspeed.",
+            "sub": [
+              "Form drag: the shape of the aircraft and its components.",
+              "Interference drag: airstreams meeting at junctions such as wing and fuselage.",
+              "Skin friction: air in the boundary layer clinging to the surface. Dirt, frost, and snow increase it."
+            ]
+          },
+          {
+            "text": "Induced drag is a by-product of lift, and decreases with the square of airspeed.",
+            "sub": [
+              "Pressure differences drive air around the wingtips, forming vortices. The resulting downwash inclines the local relative wind and tilts lift rearward.",
+              "Tapered tips and winglets reduce, but do not eliminate, the vortices."
+            ]
+          },
+          {
+            "text": "Total drag is lowest where parasite and induced drag are equal. This is the airspeed of best lift-to-drag ratio."
+          }
+        ]
+      },
+      {
+        "title": "Boundary layer",
+        "points": [
+          {
+            "text": "Flow next to the surface begins laminar, then becomes turbulent farther aft."
+          },
+          {
+            "text": "Laminar flow has less skin friction. Turbulent flow carries more energy and resists separation better."
+          },
+          {
+            "text": "As angle of attack increases, the point of airflow separation moves forward along the wing."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "equilibrium",
+    "title": "Trimmed level flight",
+    "tagline": "Power, attitude, trim: how to make the aircraft fly straight and level by itself.",
+    "points": [
+      {
+        "text": "In steady straight-and-level flight the aircraft is in equilibrium: lift equals weight, thrust equals drag, and no moment pitches, rolls, or yaws it."
+      },
+      {
+        "text": "Each control works about one axis.",
+        "sub": [
+          "Elevator (yoke forward and back): pitch. In level flight it holds the altitude.",
+          "Ailerons (yoke left and right): roll. The yoke sets the rate of roll, and the bank remains when the yoke is centered.",
+          "Rudder (pedals): yaw. It keeps the ball centered. It is not used to turn the aircraft.",
+          "Throttle: thrust. In level flight it sets the airspeed."
+        ]
+      },
+      {
+        "text": "For a given weight and altitude, each power setting gives one airspeed in level flight. In the Cessna 172, about 2300 RPM gives about 100 KIAS. Exact figures vary with the aircraft, its load, and the air, so adjust the power until the airspeed is right."
+      },
+      {
+        "text": "Establish level flight in a fixed order: power, attitude, trim.",
+        "sub": [
+          "Power: set cruise power.",
+          "Attitude: hold the level attitude with the wings level, and wait for the airspeed to stabilize.",
+          "Trim: relieve the remaining control pressure."
+        ]
+      },
+      {
+        "text": "Trim relieves control pressure. It is not used to change the attitude.",
+        "sub": [
+          "Hold the attitude with the yoke first, then trim in the direction of the pressure being held: back pressure, nose-up trim; forward pressure, nose-down trim.",
+          "Control pressure changes with airspeed. Trim approximately, then again once the airspeed has stabilized.",
+          "Trim in effect selects an airspeed. Released, the aircraft pitches to return to its trimmed airspeed."
+        ]
+      },
+      {
+        "text": "At cruise power the Cessna 172 needs little or no rudder. If the ball is off center, apply pedal on the side the ball is on."
+      },
+      {
+        "text": "The test of trim is to release the controls. A trimmed aircraft maintains its pitch attitude. The Cessna 172 has no aileron trim, so a slow roll with the controls released is normal and is corrected with light aileron pressure."
+      },
+      {
+        "text": "Maintain level flight with small, early pressures rather than movements, by outside references, cross-checked with the altimeter and heading indicator. The vertical speed indicator lags."
+      }
+    ]
+  },
+  {
+    "id": "elevator",
+    "title": "Elevator and trim",
+    "tagline": "Pitch control, its secondary effect on airspeed, and trim.",
+    "points": [
+      {
+        "text": "The elevator is the movable surface on the horizontal stabilizer, and controls the aircraft about its lateral axis."
+      },
+      {
+        "text": "Forward yoke deflects the elevator down, raising the tail and lowering the nose."
+      },
+      {
+        "text": "The primary effect of the elevator is pitch. The secondary effect is a change in airspeed.",
+        "sub": [
+          "At constant power, a higher pitch attitude reduces airspeed, and a lower pitch attitude increases it."
+        ]
+      },
+      {
+        "text": "Aerodynamic forces on the elevator create control pressure that the pilot must hold."
+      },
+      {
+        "text": "The trim tab relieves that pressure, allowing the aircraft to hold an attitude without pilot input."
+      },
+      {
+        "text": "As airspeed decreases, the elevator becomes less effective, and more back pressure and nose-up trim are required."
+      },
+      {
+        "text": "Increased airflow over the tail produces a nose-up tendency in an aircraft trimmed for a lower airspeed."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Longitudinal stability",
+        "points": [
+          {
+            "text": "Static stability is the initial tendency after a disturbance: positive returns toward equilibrium, neutral stays in the new condition, negative moves further away."
+          },
+          {
+            "text": "Dynamic stability is the behavior over time: positive oscillations decay, neutral oscillations persist, negative oscillations grow."
+          },
+          {
+            "text": "The center of lift is normally aft of the center of gravity, making the aircraft nose-heavy. The horizontal tail balances this with a downward force."
+          },
+          {
+            "text": "Reducing airspeed or power reduces the downwash and airflow on the tail, so the nose lowers. Speed then builds and the nose rises again, in oscillations that decay in a dynamically stable aircraft."
+          },
+          {
+            "text": "The vertical position of the thrust line relative to the center of gravity also produces a pitching tendency with power changes."
+          }
+        ]
+      },
+      {
+        "title": "Tail configurations",
+        "points": [
+          {
+            "text": "A stabilator is a one-piece, fully moving horizontal tail. An antiservo tab reduces its sensitivity and serves as the trim tab."
+          },
+          {
+            "text": "A T-tail keeps the elevator clear of propeller wash and wing downwash, and requires greater control force at low airspeed.",
+            "sub": [
+              "At high angles of attack, the separated wake of the wing can blanket a T-tail (deep stall). T-tail aircraft have specific stall procedures."
+            ]
+          },
+          {
+            "text": "A canard is a forward surface that produces lift rather than a downward balancing force."
+          },
+          {
+            "text": "A V-tail combines the functions of the stabilizer and fin with ruddervators, and is more prone to Dutch roll."
+          }
+        ]
+      },
+      {
+        "title": "Trim devices",
+        "points": [
+          {
+            "text": "A trim tab moves opposite to the desired movement of the control surface. Trim is labeled nose-up and nose-down to avoid confusion."
+          },
+          {
+            "text": "Balance tabs and antiservo tabs change control forces. Ground-adjustable tabs are set on the ground, such as the rudder tab on the C172."
+          },
+          {
+            "text": "Large aircraft trim with a variable-incidence stabilizer, keeping the full range of elevator travel available."
+          },
+          {
+            "text": "In the C172, the elevator trim wheel moves through mechanical linkages. In large aircraft, controls are commonly powered hydraulically or by fly-by-wire systems."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ailerons",
+    "title": "Ailerons and adverse yaw",
+    "tagline": "Roll control and the yaw it produces.",
+    "figure": {
+      "src": "adverse-yaw.webp",
+      "alt": "Top view of an aircraft rolling right, with a long drag arrow on the left wing, a short drag arrow on the right wing, and a curved arrow showing the nose yawing left.",
+      "caption": "Adverse yaw in a roll to the right. The left wing’s down-going aileron produces more induced drag, yawing the nose to the left.",
+      "key": [
+        {
+          "color": "amber",
+          "label": "Induced drag"
+        },
+        {
+          "color": "sky",
+          "label": "Yaw"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "The ailerons are interconnected and control the aircraft about its longitudinal axis."
+      },
+      {
+        "text": "In a right roll, the left aileron deflects down and the right aileron deflects up."
+      },
+      {
+        "text": "The primary effect of the ailerons is roll. The secondary effect is adverse yaw.",
+        "sub": [
+          "The wing with the down-going aileron produces more lift and therefore more induced drag.",
+          "That drag yaws the nose away from the direction of the turn.",
+          "Uncoordinated flight increases drag.",
+          "Adverse yaw is most pronounced at low airspeed.",
+          "Rudder applied with aileron counteracts it."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Reducing adverse yaw",
+        "points": [
+          {
+            "text": "Adverse yaw is greatest at low airspeed, high angle of attack, and large aileron deflection."
+          },
+          {
+            "text": "Differential ailerons raise one aileron farther than the other is lowered. Frise-type ailerons add drag on the up-going side. Both reduce, but do not eliminate, adverse yaw."
+          },
+          {
+            "text": "Coupled aileron and rudder systems link the two controls mechanically. Flaperons combine the functions of aileron and flap."
+          },
+          {
+            "text": "Spoilers reduce lift on the down-going wing without adverse yaw. On transport aircraft they deploy asymmetrically through the flight controls to assist the ailerons."
+          }
+        ]
+      },
+      {
+        "title": "Why coordination matters near the stall",
+        "points": [
+          {
+            "text": "Without rudder, the aircraft responds poorly and the pilot tends to add more aileron."
+          },
+          {
+            "text": "At high angle of attack, the lowered aileron increases that wing’s angle of attack, which can stall it first and begin a spin."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rudder",
+    "title": "Rudder and coordination",
+    "tagline": "Yaw control and the roll it produces.",
+    "points": [
+      {
+        "text": "The rudder controls the aircraft about its vertical axis. Right rudder yaws the nose to the right."
+      },
+      {
+        "text": "The primary effect of the rudder is yaw. The secondary effect is roll.",
+        "sub": [
+          "Yaw advances one wing, which then produces more lift than the other.",
+          "The aircraft rolls in the direction of the yaw."
+        ]
+      },
+      {
+        "text": "Rudder to counter adverse yaw is required while the ailerons are deflected.",
+        "sub": [
+          "Once the desired bank is established and the ailerons are neutralized, rudder pressure is reduced accordingly."
+        ]
+      },
+      {
+        "text": "The rudder pedals also steer the nosewheel on the ground."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Slips and skids",
+        "points": [
+          {
+            "text": "Slip: the rate of turn is too low for the bank. The ball moves toward the inside of the turn.",
+            "sub": [
+              "Correct by reducing bank or increasing the rate of turn with inside rudder."
+            ]
+          },
+          {
+            "text": "Skid: the rate of turn is too high for the bank. The ball moves toward the outside of the turn.",
+            "sub": [
+              "Correct by increasing bank or reducing the rate of turn with less inside rudder."
+            ]
+          },
+          {
+            "text": "Step on the ball: apply rudder on the side to which the ball has moved."
+          },
+          {
+            "text": "A slip presents the side of the fuselage to the airflow, greatly increasing drag and rate of descent. This is why a deliberate forward slip is a means of losing altitude."
+          }
+        ]
+      },
+      {
+        "title": "Directional and lateral stability",
+        "points": [
+          {
+            "text": "Directional stability comes from having more side area aft of the center of gravity than ahead of it. The vertical fin provides most of it."
+          },
+          {
+            "text": "After a gust the aircraft weathervanes back to its airflow, but does not return to the original heading without pilot input."
+          },
+          {
+            "text": "Lateral stability comes from dihedral, sweepback, keel effect, and weight distribution."
+          }
+        ]
+      },
+      {
+        "title": "Dutch roll and spiral instability",
+        "points": [
+          {
+            "text": "Dutch roll is a coupled yaw and roll oscillation, in which the nose traces a figure eight. In most aircraft it damps out, but it is undesirable."
+          },
+          {
+            "text": "Spiral instability occurs when directional stability is strong relative to dihedral. Bank slowly increases and the nose lowers, developing into a spiral dive if not corrected."
+          },
+          {
+            "text": "Designers accept mild spiral instability in preference to Dutch roll. In a developing spiral, reduce the power and level the wings before raising the nose. Back pressure alone tightens the spiral."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "power",
+    "title": "Power and left-turning tendencies",
+    "tagline": "Why power changes require rudder and pitch corrections.",
+    "figure": {
+      "src": "slipstream.webp",
+      "alt": "Top view of an aircraft with a helical slipstream spiralling from the propeller to the tail, striking the left side of the fin, and a curved arrow showing the nose yawing left.",
+      "caption": "Slipstream effect. The spiraling airflow strikes the left side of the fin, pushing the tail right and yawing the nose left.",
+      "key": [
+        {
+          "color": "sky",
+          "label": "Slipstream and resulting yaw"
+        },
+        {
+          "color": "amber",
+          "label": "Force on the fin"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "The spiraling slipstream from the propeller strikes the left side of the vertical fin, producing left yaw."
+      },
+      {
+        "text": "The C172 propeller rotates clockwise as seen from the cockpit."
+      },
+      {
+        "text": "An increase in power requires right rudder. A decrease in power requires less right rudder, or left rudder."
+      },
+      {
+        "text": "The aircraft is rigged for minimal yaw at cruise. Higher power requires right rudder, and lower power requires left rudder."
+      },
+      {
+        "text": "Increased slipstream over the horizontal stabilizer produces a nose-up pitching tendency. Reduced power produces a nose-down tendency."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The four left-turning tendencies",
+        "points": [
+          {
+            "text": "Torque reaction: the clockwise propeller rolls the airframe to the left.",
+            "sub": [
+              "On the ground this loads the left tire, increasing its friction and contributing to left yaw.",
+              "Designers offset the engine and rig the aircraft to compensate at cruise."
+            ]
+          },
+          {
+            "text": "Spiraling slipstream: strongest at high power and low airspeed, when the spiral is compact.",
+            "sub": [
+              "It weakens as airspeed increases and the spiral elongates."
+            ]
+          },
+          {
+            "text": "Gyroscopic precession: a force on the rotating propeller acts 90° later in the direction of rotation.",
+            "sub": [
+              "Raising the tail of a tailwheel aircraft is a force at the top of the disc, yawing the nose left.",
+              "Nose-up pitch yaws right. Yaw to the right pitches the nose down."
+            ]
+          },
+          {
+            "text": "P-factor (asymmetric loading): at a positive angle of attack, the descending blade on the right side has a higher angle of attack than the ascending blade.",
+            "sub": [
+              "Thrust is centered to the right of the hub, yawing the nose left.",
+              "The effect persists for as long as the propeller disc is inclined to the relative wind, so it is greatest at high power and high angle of attack."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The propeller as a wing",
+        "points": [
+          {
+            "text": "Each blade is a rotating airfoil. Thrust depends on the blade’s angle of attack and shape."
+          },
+          {
+            "text": "Blades are twisted because the tip travels faster than the root. Blade angle is greatest at the hub and smallest at the tip, giving a similar angle of attack along the blade."
+          },
+          {
+            "text": "A propeller marked 74-48 has a 74-inch length and 48-inch geometric pitch. Slip is the difference between geometric and effective pitch."
+          },
+          {
+            "text": "About 80 percent of the shaft power becomes thrust power. The remainder is lost to friction and slip."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "climbs-descents",
+    "title": "Climbs and descents",
+    "tagline": "The roles of pitch and power.",
+    "points": [
+      {
+        "text": "A climb requires excess thrust. Most training climbs use full power.",
+        "sub": [
+          "In a climb, pitch controls airspeed and power determines climb performance."
+        ]
+      },
+      {
+        "text": "In a descent, a component of weight acts along the flight path.",
+        "sub": [
+          "Power controls the rate of descent at a given airspeed.",
+          "Pitch controls airspeed."
+        ]
+      },
+      {
+        "text": "Each phase of flight has a target airspeed. See Reference."
+      },
+      {
+        "text": "A power-on descent maintains a higher airspeed and avoids excessive cooling of the engine."
+      },
+      {
+        "text": "In a power-off glide, the component of weight along the flight path provides the forward force."
+      },
+      {
+        "text": "Bank is limited to 20° in a climbing turn, because turning reduces the lift and performance available for the climb."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Forces in a climb",
+        "points": [
+          {
+            "text": "Lift increases only momentarily during the transition. In a stabilized climb, lift is about the same as, or slightly less than, in level flight."
+          },
+          {
+            "text": "A component of weight acts rearward along the flight path, adding to drag. Without added power, airspeed decreases."
+          },
+          {
+            "text": "Thrust required equals drag plus a share of weight that grows with the climb angle."
+          },
+          {
+            "text": "Climb performance depends on excess power. At the absolute ceiling, no excess remains."
+          }
+        ]
+      },
+      {
+        "title": "Forces in a descent",
+        "points": [
+          {
+            "text": "Reduced angle of attack lowers lift below weight, and the descent begins."
+          },
+          {
+            "text": "A component of weight acts forward along the flight path, so holding airspeed requires reduced power."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flaps",
+    "title": "Wing flaps",
+    "tagline": "Effects on lift, drag, stall speed, and pitch.",
+    "figure": {
+      "src": "flaps.webp",
+      "alt": "Two airfoil cross-sections with airflow streamlines: one clean, and one with an extended Fowler flap deflecting the flow strongly downward.",
+      "caption": "Clean wing, and wing with Fowler flaps extended. The flap adds camber and area, and deflects the airflow further downward.",
+      "key": [
+        {
+          "color": "sky",
+          "label": "Airflow"
+        },
+        {
+          "color": "amber",
+          "label": "Extended flap"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "Flaps increase wing camber and, on the C172’s Fowler-type flaps, wing area."
+      },
+      {
+        "text": "Extending flaps increases the maximum lift of the wing, which reduces the stall speed: 40 KIAS with full flaps against 48 KIAS clean.",
+        "sub": [
+          "With pitch attitude and airspeed unchanged, extending flaps makes the aircraft climb (ballooning).",
+          "In level flight at the same airspeed, the pitch attitude is lower with flaps than without.",
+          "The first 10° adds mostly lift. The last 10° adds mostly drag."
+        ]
+      },
+      {
+        "text": "Flaps also increase drag substantially, particularly at larger settings.",
+        "sub": [
+          "More power and a lower pitch attitude are required to maintain a given flight path.",
+          "Observe the flap operating speed limits to avoid structural damage."
+        ]
+      },
+      {
+        "text": "Pitch effects on the C172:",
+        "sub": [
+          "A brief nose-down tendency on initial extension.",
+          "A nose-up tendency as the changed downwash acts on the horizontal stabilizer.",
+          "A nose-down tendency on retraction."
+        ]
+      },
+      {
+        "text": "Retrim after every change of flap setting."
+      },
+      {
+        "text": "VFE is 110 KIAS up to 10° (not marked on the airspeed indicator) and 85 KIAS beyond (top of the white arc)."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Types of trailing-edge flap",
+        "points": [
+          {
+            "text": "Plain: increases lift and greatly increases drag, and moves the center of pressure aft, creating a nose-down moment."
+          },
+          {
+            "text": "Split: more lift than a plain flap, and more drag."
+          },
+          {
+            "text": "Slotted: air flowing through the slot keeps the flow attached. It is the most common type, and may be double or triple slotted."
+          },
+          {
+            "text": "Fowler: a slotted flap that also slides aft, increasing wing area. Early travel adds lift with little drag. Late travel adds mostly drag."
+          }
+        ]
+      },
+      {
+        "title": "Leading-edge devices",
+        "points": [
+          {
+            "text": "Fixed slots and movable slats direct high-energy air over the wing, delaying separation and allowing a higher angle of attack."
+          },
+          {
+            "text": "Leading-edge flaps increase camber and lift, and offset some of the nose-down moment of trailing-edge flaps."
+          },
+          {
+            "text": "Cuffs improve stall behavior but, being fixed, carry a cruise drag penalty."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stalls",
+    "title": "Stalls and spins",
+    "tagline": "Recognition, the characteristics of the C172, and recovery principles.",
+    "figure": {
+      "src": "stall.webp",
+      "alt": "Three airfoils at increasing angles of attack. Airflow stays attached on the first two and separates into turbulent eddies over the third.",
+      "caption": "Increasing angle of attack, left to right. Beyond the critical angle of attack, airflow separates from the upper surface and lift is greatly reduced.",
+      "key": [
+        {
+          "color": "sky",
+          "label": "Airflow"
+        },
+        {
+          "color": "amber",
+          "label": "Separated, turbulent flow"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "A stall occurs when the critical angle of attack is exceeded. It can occur at any airspeed and attitude."
+      },
+      {
+        "text": "Approaching the stall: reduced control effectiveness, the stall warning, and airframe buffet."
+      },
+      {
+        "text": "In a full stall, airflow has separated from most of the wing and lift is greatly reduced."
+      },
+      {
+        "text": "Because the center of gravity is forward of the center of lift, the nose drops at the stall, which assists the recovery."
+      },
+      {
+        "text": "The C172 wing is designed so that the root stalls before the tip, keeping the ailerons effective into the stall.",
+        "sub": [
+          "Stall characteristics vary between aircraft. Refer to the POH for the type being flown."
+        ]
+      },
+      {
+        "text": "A stall in a turn may develop asymmetrically and roll rapidly.",
+        "sub": [
+          "Uncoordinated flight at the stall can result in a spin."
+        ]
+      },
+      {
+        "text": "Reducing the angle of attack is the first step in every stall recovery."
+      },
+      {
+        "text": "Spin recovery: power idle, ailerons neutral, full opposite rudder, then elevator forward (PARE). Do not use ailerons to stop the rotation. Refer to the POH."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Types of stall",
+        "points": [
+          {
+            "text": "Low-speed: angle of attack is progressively raised as airspeed decreases."
+          },
+          {
+            "text": "High-speed: an abrupt pull, such as during a dive recovery, increases angle of attack sharply."
+          },
+          {
+            "text": "Turning: greater lift is required, so the stall occurs at a higher airspeed."
+          }
+        ]
+      },
+      {
+        "title": "Why airspeed alone is not enough",
+        "points": [
+          {
+            "text": "For a given configuration, a wing stalls at the same critical angle of attack, typically 16° to 20°, regardless of weight, bank, or airspeed. Flap position and wing contamination change that angle."
+          },
+          {
+            "text": "Published stall speeds assume 1 G, coordinated flight, and a stated weight, typically maximum gross."
+          },
+          {
+            "text": "An angle of attack indicator shows the margin directly, within the limits of its calibration, probe heating, flap setting, and wing condition."
+          }
+        ]
+      },
+      {
+        "title": "Wing design",
+        "points": [
+          {
+            "text": "Washout (twist) and stall strips make the root stall first, keeping the ailerons effective."
+          },
+          {
+            "text": "Rectangular wings stall root-first with good warning. Elliptical wings stall more uniformly, with less warning."
+          },
+          {
+            "text": "Swept wings tend to stall at the tips, moving the center of pressure forward and raising the nose further."
+          }
+        ]
+      },
+      {
+        "title": "Center of gravity and recovery",
+        "points": [
+          {
+            "text": "Beyond the aft limit, the elevator may be unable to lower the nose. A spin that was recoverable can become unrecoverable, and a flat spin becomes possible."
+          },
+          {
+            "text": "Stall recovery should not exceed about 2 to 2.5 G. Abrupt pull-ups add load factor and can cause a secondary stall."
+          },
+          {
+            "text": "Airspeed in a stabilized spin is low and load factor is only slightly above 1 G. The pull-out is where loads build, typically to around 2.5 G."
+          }
+        ]
+      },
+      {
+        "title": "Contamination",
+        "points": [
+          {
+            "text": "Frost, snow, ice, and dirt cause separation at a lower angle of attack. As little as 0.8 mm of ice on the upper surface can increase drag and reduce lift by about 25 percent (PHAK)."
+          },
+          {
+            "text": "Light aircraft are especially exposed: they fly low and usually lack ice protection. Never fly into known icing without certified equipment."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dives-slow-flight",
+    "title": "High and low airspeed flight",
+    "tagline": "Handling at both ends of the airspeed range.",
+    "points": [
+      {
+        "text": "Above VNO, operate only in smooth air and limit control deflection."
+      },
+      {
+        "text": "During slow flight, the aircraft is near the critical angle of attack, so abrupt control inputs can cause a stall."
+      },
+      {
+        "text": "Control response is reduced at low airspeed and larger deflections are required."
+      },
+      {
+        "text": "Limit bank to about 15° during slow flight: a turn requires a higher angle of attack and adds drag, and little margin of either remains."
+      },
+      {
+        "text": "Pitch and power are used together to maintain airspeed and altitude.",
+        "sub": [
+          "On airspeed but descending: increase power and raise the nose slightly.",
+          "Above the desired airspeed at the desired altitude: reduce power and raise the nose.",
+          "Below the desired airspeed and climbing: lower the nose."
+        ]
+      },
+      {
+        "text": "At a constant airspeed, power determines whether the aircraft climbs, maintains altitude, or descends. Pitch holds the airspeed."
+      },
+      {
+        "text": "As airspeed decreases in level flight, the pitch attitude must increase: the same lift requires a higher angle of attack."
+      },
+      {
+        "text": "Recovery with flaps extended: full power, flaps 20° immediately, 10° with airspeed increasing, and up above 80 KIAS. Do not exceed 85 KIAS with more than 10° of flaps."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Slow flight",
+        "points": [
+          {
+            "text": "At high angle of attack the propeller is inclined upward, so a component of thrust supports part of the weight."
+          },
+          {
+            "text": "At high airspeed, loads are the main concern. See Load factors and maneuvering speed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "takeoff-landing",
+    "title": "Takeoffs and landings",
+    "tagline": "Rotation, stabilized approaches, and the decision to go around.",
+    "points": [
+      {
+        "text": "A takeoff can be rejected, but a landing must always be completed."
+      },
+      {
+        "text": "During the takeoff roll, reduce rudder as airspeed increases and the tail surfaces become more effective."
+      },
+      {
+        "text": "Rotate only to the takeoff attitude. An excessive pitch attitude risks a tail strike and increases drag, lengthening the takeoff."
+      },
+      {
+        "text": "After rotation, lower the nose slightly to accelerate to VY, then raise it to the climb attitude. Climbing below VY reduces performance and leaves less margin after an engine failure."
+      },
+      {
+        "text": "A flow is done from memory, and the checklist that follows confirms it: flaps up by 300 ft AGL, the climb flow at 500 ft."
+      },
+      {
+        "text": "A stabilized approach maintains a constant glidepath, airspeed, and configuration: 70 KIAS on final, slowed on short final to 61 KIAS, stable before the threshold."
+      },
+      {
+        "text": "Off the glidepath at the right airspeed, correct with power first. Off the airspeed on the glidepath, correct with pitch first."
+      },
+      {
+        "text": "Excess airspeed or height over the threshold means a longer float and a later touchdown. Correct it, never accept it."
+      },
+      {
+        "text": "Aim short of the large aiming point markings, allowing for the float during the flare."
+      },
+      {
+        "text": "The PAPI shows the glidepath: two white and two red lights is on glidepath."
+      },
+      {
+        "text": "Flare at about 15 ft, looking at the far end of the runway, and bring the power smoothly to idle over the flare."
+      },
+      {
+        "text": "Brake only once the nosewheel is down. During rollout, larger rudder inputs may be needed as airspeed decreases."
+      },
+      {
+        "text": "Go around if the approach is high, fast, or unstable, at any stage: full power with right rudder and forward pressure, flaps 20°, then 10° passing 60 KIAS."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Ground effect",
+        "points": [
+          {
+            "text": "Near the surface the ground restricts wingtip vortices and downwash, reducing induced drag. The same lift requires a lower angle of attack and less thrust."
+          },
+          {
+            "text": "Induced drag is reduced by about 25 percent at a height of one quarter of the wingspan, and by about 50 percent at one tenth (PHAK)."
+          },
+          {
+            "text": "Do not attempt to climb out in ground effect at too low an airspeed. On leaving it, drag increases and more angle of attack is required."
+          },
+          {
+            "text": "Leaving ground effect also reduces stability, produces a nose-up moment, and can momentarily increase indicated airspeed."
+          },
+          {
+            "text": "Retract landing gear only after a positive rate of climb is confirmed."
+          },
+          {
+            "text": "On landing, excess airspeed produces a long float in ground effect."
+          }
+        ]
+      },
+      {
+        "title": "Runway preparation",
+        "points": [
+          {
+            "text": "Touch down in the touchdown zone, not on the threshold: a downdraft on short final leaves no margin."
+          },
+          {
+            "text": "Set the heading bug to the runway heading before takeoff, and confirm that the compass agrees with the assigned runway."
+          },
+          {
+            "text": "Review the airport diagram and brief the planned exit before landing."
+          },
+          {
+            "text": "If the condition of an unfamiliar surface is in doubt, such as a remote grass strip, fly a low approach to inspect it before committing to land."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "traffic-pattern",
+    "title": "Traffic pattern operations",
+    "tagline": "Pattern structure and the hazard of the base-to-final turn.",
+    "figure": {
+      "src": "base-final.webp",
+      "alt": "Top view of a runway and extended centerline, with a dashed correct turn onto final and a solid path overshooting the centerline, with an aircraft yawed toward the inside of the turn.",
+      "caption": "Base-to-final overshoot. Adding rudder to tighten the turn yaws the nose inside the flight path, producing a skid close to the ground.",
+      "key": [
+        {
+          "color": "sky",
+          "label": "Correct turn to final"
+        },
+        {
+          "color": "amber",
+          "label": "Overshoot with a skid"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "Takeoffs and landings are normally made into the wind."
+      },
+      {
+        "text": "Use visual references to fly each leg."
+      },
+      {
+        "text": "Pattern altitude is normally 1,000 ft AGL. Set the altimeter and confirm field elevation."
+      },
+      {
+        "text": "Pattern turns are to the left unless published otherwise."
+      },
+      {
+        "text": "Legs: upwind, crosswind, downwind, base, and final."
+      },
+      {
+        "text": "Downwind is flown parallel to the runway, at a distance that permits a stabilized power-off approach."
+      },
+      {
+        "text": "The goal of the pattern is a stabilized final: wings level, on the extended centerline, two white and two red, about 1 to 2 NM from the threshold."
+      },
+      {
+        "text": "Airspeed control is the priority throughout the pattern."
+      },
+      {
+        "text": "A go-around is always an available option."
+      },
+      {
+        "text": "Standard operating procedures define the power, configuration, and airspeed for each phase. Commit them to memory.",
+        "sub": [
+          "Upwind: 75 KIAS, flaps up checked at 300 ft AGL, the climb flow at 500 ft, the crosswind turn at 700 ft or more, past the end of the runway.",
+          "Pattern altitude: level off, 2300 RPM. Downwind: the before landing flow.",
+          "Abeam the touchdown point: 2000 RPM, flaps 10°, altitude held, 80 KIAS.",
+          "At 45° past the touchdown point: 1700 RPM, then the turn to base.",
+          "Base: flaps 20°, 75 KIAS. Final: flaps 30°, 70 KIAS, trimmed. Threshold: 61 KIAS."
+        ]
+      },
+      {
+        "text": "Do not extend the crosswind leg to trim or run checks: a look for traffic with the wings level is enough, and the rest is done on downwind."
+      },
+      {
+        "text": "In the turn to base the nose drops with the power reduced and the bank applied. Apply positive back pressure as you roll in, or the airspeed can exceed 85 KIAS with flaps 20° and the aircraft goes below the glidepath. Forgetting the power reduction gives a high final."
+      },
+      {
+        "text": "Touch-and-go: after the nosewheel is down, flaps fully up and checked visually, full power with right rudder, rotate at 55 KIAS."
+      },
+      {
+        "text": "The base-to-final turn is a critical phase of flight. An overshoot tempts the pilot to tighten the turn, which risks a stall.",
+        "sub": [
+          "Increasing bank without adding back pressure increases the descent rate.",
+          "Adding back pressure in response increases the angle of attack.",
+          "Adding bottom rudder to tighten the turn produces a skid and a rolling tendency into the turn.",
+          "Opposite aileron to stop that roll results in a cross-controlled condition, a precursor to a spin.",
+          "Limit bank to 30° on final and keep the ball centered.",
+          "If overshooting, do not steepen the turn. Correct back to the centerline, or go around."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "Entering the pattern",
+        "points": [
+          {
+            "text": "Enter at pattern altitude. Descending into the pattern places the aircraft where it is hardest to see."
+          },
+          {
+            "text": "The preferred entry is at 45° to the downwind leg, abeam midfield."
+          },
+          {
+            "text": "From the upwind side, cross midfield at least 500 ft above pattern altitude. Where large or turbine aircraft operate, 2,000 ft AGL is preferable.",
+            "sub": [
+              "About 2 miles clear of the pattern, scan for traffic, descend to pattern altitude, and turn to enter at 45° to downwind."
+            ]
+          },
+          {
+            "text": "A midfield crossing at pattern altitude that turns directly onto downwind should be used only when the pattern is not busy."
+          },
+          {
+            "text": "Pattern altitude is published in the Chart Supplement. Where none is published, 1,000 ft AGL is recommended (AC 90-66)."
+          }
+        ]
+      },
+      {
+        "title": "Flying the pattern",
+        "points": [
+          {
+            "text": "Complete the turn to final at least ¼ mile from the runway."
+          },
+          {
+            "text": "After takeoff or a go-around, continue straight ahead beyond the departure end of the runway."
+          },
+          {
+            "text": "If remaining in the pattern, begin the crosswind turn beyond the departure end and within 300 ft of pattern altitude."
+          },
+          {
+            "text": "If departing, continue straight out or make a 45° turn in the direction of the pattern after reaching pattern altitude."
+          },
+          {
+            "text": "At airports with parallel runways, do not overshoot final or cross the departure path of the parallel runway."
+          }
+        ]
+      },
+      {
+        "title": "Wind and pattern indicators",
+        "points": [
+          {
+            "text": "Check the wind indicator even when wind information has been received. The information may be out of date."
+          },
+          {
+            "text": "A wind sock shows direction and approximate strength, and moves back and forth in gusts."
+          },
+          {
+            "text": "A segmented circle may show landing strip and traffic pattern indicators. The short leg of an L-shaped indicator is the base leg, and the long leg is final."
+          },
+          {
+            "text": "The small end of a tetrahedron points in the landing direction. Use it only when the tower is not operating."
+          },
+          {
+            "text": "Traffic patterns are left-hand unless published otherwise."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "load-factors",
+    "additional": true,
+    "title": "Load factors and maneuvering speed",
+    "tagline": "G loads in turns, VA, the V-g diagram, and turn performance.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Load factor",
+        "points": [
+          {
+            "text": "Load factor is the ratio of the load on the wing to the weight of the aircraft. At 3 G, the structure carries three times the aircraft’s weight."
+          },
+          {
+            "text": "In a level turn the load factor depends only on bank:",
+            "sub": [
+              "30°: 1.15 G, stall speed +7%.",
+              "45°: 1.41 G, stall speed +19%.",
+              "60°: 2.0 G, stall speed +41%.",
+              "70°: 2.9 G.",
+              "80°: 5.8 G."
+            ]
+          },
+          {
+            "text": "Stall speed varies with the square root of load factor. An aircraft that stalls at 50 knots stalls at 100 knots at 4 G."
+          },
+          {
+            "text": "A stall at high angle of attack brings the load factor toward zero, and an abrupt nose-down input can make it negative."
+          },
+          {
+            "text": "The simulator gives no sensation of G, so rely on these figures and on the recorded load-factor data for each flight."
+          }
+        ]
+      },
+      {
+        "title": "Limits",
+        "points": [
+          {
+            "text": "Limit load factors under FAR Part 23 certification:",
+            "sub": [
+              "Normal category: +3.8 to −1.52 G. Above 4,000 lb gross weight, the limit is lower.",
+              "Utility category: +4.4 to −1.76 G.",
+              "Acrobatic category: +6.0 to −3.0 G."
+            ]
+          },
+          {
+            "text": "The limit load is the highest load expected in service. Exceeding it may cause permanent deformation."
+          },
+          {
+            "text": "Ultimate load is 1.5 times limit load. This is a certification safety factor and never an operating margin."
+          },
+          {
+            "text": "Limits are lower with flaps extended. Refer to the POH."
+          },
+          {
+            "text": "Overloading multiplies these effects: excess weight is carried at every G the airframe experiences."
+          },
+          {
+            "text": "Structural damage can be progressive and hard to detect. Report any suspected exceedance for inspection."
+          }
+        ]
+      },
+      {
+        "title": "Maneuvering speed",
+        "points": [
+          {
+            "text": "At or below VA, the aircraft will stall before exceeding the limit load in a symmetric pull at design weight."
+          },
+          {
+            "text": "VA decreases as weight decreases, because a lighter aircraft accelerates more for a given force. Refer to the POH table."
+          },
+          {
+            "text": "A stall remains possible at any airspeed, including above VA. Above VA, the limit load can be exceeded before the stall occurs."
+          },
+          {
+            "text": "VA covers a full deflection of one control at a time. It does not protect against simultaneous inputs across axes or rapid reversals, nor guarantee safety in extreme gusts."
+          },
+          {
+            "text": "In rough air, reduce to the POH turbulence penetration speed, normally at or just below VA."
+          },
+          {
+            "text": "VNE and the yellow arc apply to smooth air only."
+          }
+        ]
+      },
+      {
+        "title": "V-g diagram",
+        "points": [
+          {
+            "text": "The V-g diagram plots load factor against airspeed and bounds the safe flight envelope for an aircraft type."
+          },
+          {
+            "text": "The left boundary is the stall curve and the upper and lower boundaries are the limit loads. The right boundary is VNE."
+          },
+          {
+            "text": "The negative side of the envelope is smaller, so its maneuvering speed differs from the positive VA."
+          },
+          {
+            "text": "Chandelles and lazy eights are flown near VA: fast enough to perform, and slow enough to protect the limit load."
+          }
+        ]
+      },
+      {
+        "title": "Rate and radius of turn",
+        "points": [
+          {
+            "text": "Rate of turn (°/s) = 1,091 × tan(bank) ÷ TAS in knots. Time for 360° = 360 ÷ rate."
+          },
+          {
+            "text": "Radius (ft) = V² ÷ (11.26 × tan(bank)), with V in knots true."
+          },
+          {
+            "text": "At constant bank, doubling airspeed halves the rate of turn and quadruples the radius."
+          },
+          {
+            "text": "At 30° bank, 100 KTAS gives about 6.3°/s and a radius of about 1,540 ft. At 60 KTAS the radius is about 550 ft."
+          },
+          {
+            "text": "A standard-rate turn is 3°/s. At 347 KTAS (400 mph) it requires about 44° of bank."
+          },
+          {
+            "text": "In confined terrain, reducing airspeed within safe margins reduces radius more effectively than steepening the bank."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "turns",
+    "additional": true,
+    "title": "Turns: bank, rate, and the ball",
+    "tagline": "What each instrument shows in a turn, how bank behaves on its own, and why the aircraft drifts left.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Bank and rate of turn",
+        "points": [
+          {
+            "text": "Bank is read on the attitude indicator: marks at 10°, 20°, 30°, and 60°, with 90° at the side. On the G1000, the roll pointer and arc at the top of the PFD."
+          },
+          {
+            "text": "The turn coordinator does not show bank. It shows rate of turn, with roll rate added by its tilted gyro. Its wing on the L or R mark is a standard-rate turn: 3° per second, 360° in 2 minutes."
+          },
+          {
+            "text": "The bank needed for standard rate grows with speed, roughly true airspeed ÷ 10 + 7:",
+            "sub": [
+              "80 KTAS: about 12°.",
+              "90 KTAS: about 14°.",
+              "110 KTAS: about 17°.",
+              "450 KTAS: about 52°, which is why jets fly half-rate turns."
+            ]
+          },
+          {
+            "text": "In VFR flying, set bank by the horizon and the attitude indicator: about 30° for normal turns, about 20° climbing, no more than 30° in the traffic pattern, 15° at most in slow flight."
+          },
+          {
+            "text": "Standard rate is for flying by instruments: turns to headings on the checkride, timed turns, and the 180° turn out of inadvertent cloud."
+          }
+        ]
+      },
+      {
+        "title": "How bank behaves with the aileron neutral",
+        "points": [
+          {
+            "text": "Two effects oppose each other in a bank. The outer wing travels faster and makes more lift, steepening the bank. Lateral stability (dihedral) rolls the aircraft away from any sideslip, toward level."
+          },
+          {
+            "text": "Which one wins depends on the bank:",
+            "sub": [
+              "Shallow, below about 20°: the bank slowly decreases toward wings level.",
+              "Medium, about 20° to 45°: the bank stays where you put it.",
+              "Steep, above about 45°: overbanking tendency. Hold a little opposite aileron."
+            ]
+          },
+          {
+            "text": "A steady turn at medium bank is normal, not a spin. A spin needs a stalled wing and autorotation: nose low, a high rate of descent, and the stall warning sounding."
+          },
+          {
+            "text": "Spiral instability is slow in the 172. Released in pitch as well, the nose drops in a turn, speed builds, the bank creeps steeper, and the turn becomes a spiral dive. Level the wings before raising the nose."
+          }
+        ]
+      },
+      {
+        "title": "The ball and sideslip",
+        "points": [
+          {
+            "text": "The ball does not show yaw. It shows whether the aircraft is sliding sideways through the air."
+          },
+          {
+            "text": "Ball on the low side of a turn: a slip, not enough rudder for the bank. Ball on the high side: a skid, too much rudder. Step on the ball: rudder on the side the ball is on."
+          },
+          {
+            "text": "Dihedral responds only to sideslip. It raises the wing the air is coming from. It has no sense of where wings level is."
+          }
+        ]
+      },
+      {
+        "title": "Why the aircraft drifts left",
+        "points": [
+          {
+            "text": "At high power and low airspeed, the spiraling slipstream striking the left side of the fin, P-factor, and engine torque yaw the nose left. The ball moves right."
+          },
+          {
+            "text": "That yaw makes the air arrive slightly from the right, so dihedral raises the right wing: the aircraft rolls left. Banked, it slips toward the low wing, the ball moves toward the low side, and dihedral now opposes further bank. The bank may settle into a steady turn, or keep creeping steeper."
+          },
+          {
+            "text": "The fin is rigged to cancel the yaw at cruise, so the rudder needed changes with power and speed:",
+            "sub": [
+              "Full power, low speed (takeoff, climb, slow flight): lots of right rudder.",
+              "Cruise: close to none.",
+              "Idle, gliding: a little left rudder.",
+              "High speed, low power: left rudder."
+            ]
+          },
+          {
+            "text": "Whenever power or speed changes, re-center the ball."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  {
+    "id": "adm",
+    "additional": true,
+    "title": "Aeronautical decision-making",
+    "tagline": "Hazardous attitudes, risk management, and the models used to apply them.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Hazardous attitudes and antidotes",
+        "points": [
+          {
+            "text": "Anti-authority (“Don’t tell me”): follow the rules. They are usually right."
+          },
+          {
+            "text": "Impulsivity (“Do it quickly”): not so fast. Think first."
+          },
+          {
+            "text": "Invulnerability (“It won’t happen to me”): it could happen to me."
+          },
+          {
+            "text": "Macho (“I can do it”): taking chances is foolish."
+          },
+          {
+            "text": "Resignation (“What’s the use?”): I’m not helpless. I can make a difference."
+          }
+        ]
+      },
+      {
+        "title": "Operational pitfalls",
+        "points": [
+          {
+            "text": "Peer pressure, and the mindset that cannot recognize or adapt to change."
+          },
+          {
+            "text": "Get-there-itis: fixation on the original goal, at the expense of alternatives."
+          },
+          {
+            "text": "Duck-under syndrome: descending below minimums in the belief that there is a margin. Descending below the minimum en route altitude is the same error in cruise."
+          },
+          {
+            "text": "Scud running: pressing on beneath a lowering ceiling to keep visual contact with the ground."
+          },
+          {
+            "text": "Continuing VFR flight into IMC."
+          },
+          {
+            "text": "Getting behind the aircraft: events lead the pilot, with a growing loss of situational awareness."
+          },
+          {
+            "text": "Operating without adequate fuel reserves, or outside the flight envelope."
+          },
+          {
+            "text": "Neglecting planning, preflight, and checklists on the strength of memory and a familiar route."
+          }
+        ]
+      },
+      {
+        "title": "Pilot fitness and stress",
+        "points": [
+          {
+            "text": "IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, Emotion."
+          },
+          {
+            "text": "Stressors are environmental (temperature, noise, lack of oxygen), physiological (fatigue, missed meals), and psychological (emotional or social factors)."
+          },
+          {
+            "text": "Manage stress rather than ignoring it."
+          }
+        ]
+      },
+      {
+        "title": "Risk management",
+        "points": [
+          {
+            "text": "Assess each hazard for likelihood and severity."
+          },
+          {
+            "text": "The pilot in command makes the risk decisions. Do not let a passenger or controller make them for you."
+          },
+          {
+            "text": "Accept no unnecessary risk. If you find yourself thinking it will probably be fine, treat that as a warning."
+          },
+          {
+            "text": "Reassess at each decision point:",
+            "sub": [
+              "Preflight, and before takeoff.",
+              "Hourly or at the midpoint of the flight.",
+              "Before descent.",
+              "Before the final approach fix or entering the traffic pattern."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Models",
+        "points": [
+          {
+            "text": "The 5 Ps:",
+            "sub": [
+              "Plan: weather, route, fuel, and delays, updated throughout the flight.",
+              "Plane: its condition and equipment.",
+              "Pilot: IMSAFE, including fatigue on long flights.",
+              "Passengers: their expectations, and how they can help.",
+              "Programming: when to set up avionics, and when to keep looking outside."
+            ]
+          },
+          {
+            "text": "The 3 Ps, for each decision: Perceive the circumstances, Process their impact on safety, Perform the best action.",
+            "sub": []
+          },
+          {
+            "text": "PAVE identifies hazards: Pilot, Aircraft, enVironment, External pressures.",
+            "sub": []
+          },
+          {
+            "text": "CARE evaluates whether a hazard is a risk: Consequences, Alternatives, Reality, External factors.",
+            "sub": []
+          },
+          {
+            "text": "TEAM chooses a control: Transfer, Eliminate, Accept, Mitigate.",
+            "sub": []
+          },
+          {
+            "text": "DECIDE: Detect, Estimate, Choose, Identify, Do, Evaluate.",
+            "sub": []
+          }
+        ]
+      },
+      {
+        "title": "Practices in flight",
+        "points": [
+          {
+            "text": "Keep an alternate in mind, reviewed about every 20 miles."
+          },
+          {
+            "text": "Use callouts even when alone, and touch the switch or instrument as you call it."
+          },
+          {
+            "text": "Prioritize and sequence. Do not fixate on one problem."
+          },
+          {
+            "text": "Complete checklists and obtain the ATIS well before entering busy airspace. Monitor the CTAF early to build a picture of the traffic."
+          },
+          {
+            "text": "Know why you are being vectored, and follow your position on the chart. If the GPS failed, you should still know where you are."
+          },
+          {
+            "text": "Aviate, navigate, communicate, in that order."
+          },
+          {
+            "text": "Hand-fly when practical to maintain proficiency. Verify each autopilot turn and each flight-plan leg against the chart."
+          },
+          {
+            "text": "Debrief each flight after landing."
+          }
+        ]
+      },
+      {
+        "title": "Passenger briefing: SAFETY",
+        "points": [
+          {
+            "text": "S: Seat belts and shoulder harnesses fastened, and seat position adjusted and locked."
+          },
+          {
+            "text": "A: Air vents and environmental controls, and action in case of discomfort."
+          },
+          {
+            "text": "F: Fire extinguisher location and operation."
+          },
+          {
+            "text": "E: Exits and how to operate them, evacuation plan, survival kit."
+          },
+          {
+            "text": "T: Traffic scanning and reporting, and Talking: a sterile cockpit during taxi, takeoff, climb, and landing."
+          },
+          {
+            "text": "Y: Your questions. Speak up."
+          },
+          {
+            "text": "A passenger is a resource. In the right seat, one can hold a chart or look for traffic."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "radio",
+    "additional": true,
+    "title": "Radio communications",
+    "tagline": "Call structure, non-towered and towered procedures, and lost communications.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Structure of an initial call",
+        "points": [
+          {
+            "text": "Who you are calling, who you are, where you are, what you intend, and what information you have."
+          },
+          {
+            "text": "Example: “Caldwell Ground, Cessna 1079M at general parking, VFR, with information Alpha.”"
+          },
+          {
+            "text": "Read back all clearances and instructions, including runway assignments and hold-short instructions. Wind information need not be read back."
+          },
+          {
+            "text": "Say “unable” if you cannot comply, and “say again” if you did not understand. Write down complex instructions."
+          }
+        ]
+      },
+      {
+        "title": "Non-towered airports",
+        "points": [
+          {
+            "text": "A magenta airport symbol on the sectional identifies a non-towered field. The CTAF is on the chart and in the Chart Supplement."
+          },
+          {
+            "text": "Radio use is not required, but announcing position and intentions is strongly recommended. The CTAF may be UNICOM, MULTICOM, FSS, or the tower frequency when the tower is closed."
+          },
+          {
+            "text": "Inbound calls:",
+            "sub": [
+              "About 10 miles out.",
+              "Each position in the traffic pattern.",
+              "Clear of the runway."
+            ]
+          },
+          {
+            "text": "Outbound calls:",
+            "sub": [
+              "Taxiing.",
+              "Holding short, and before taking the runway.",
+              "Taking off.",
+              "Clear of the traffic pattern."
+            ]
+          },
+          {
+            "text": "Example: “Morris Traffic, Cessna 1079M, ten miles southeast at four thousand five hundred, inbound, full stop runway three six, Morris.”"
+          }
+        ]
+      },
+      {
+        "title": "Towered airports",
+        "points": [
+          {
+            "text": "A blue airport symbol identifies a towered field. Two-way communication is required, and instructions must be followed unless an emergency requires otherwise."
+          },
+          {
+            "text": "Facilities you may work:",
+            "sub": [
+              "Clearance Delivery, at many larger airports.",
+              "Ground: taxi instructions.",
+              "Tower: takeoff and landing clearances.",
+              "Approach and Departure: radar services, including VFR flight following.",
+              "Center: en route services, including flight following."
+            ]
+          },
+          {
+            "text": "ATIS provides recorded airport information, updated about hourly or when conditions change. State its letter on initial contact."
+          }
+        ]
+      },
+      {
+        "title": "Common ATC instructions",
+        "points": [
+          {
+            "text": "Hold short: stop before the runway or point named.",
+            "sub": [
+              "ATC must give an explicit instruction to cross or hold short of each runway, whether active, inactive, or closed.",
+              "Even when cleared, check both directions and the final approach path."
+            ]
+          },
+          {
+            "text": "Line up and wait (LUAW): enter the runway and wait for takeoff clearance.",
+            "sub": [
+              "ATC advises of traffic or anticipated delay.",
+              "If no takeoff clearance is received within 90 seconds, contact ATC immediately (AIM).",
+              "Accidents have occurred when an aircraft waiting on the runway was landed on. Remain vigilant and monitor the frequency."
+            ]
+          },
+          {
+            "text": "“Continue” means continue the approach, without clearance to land."
+          },
+          {
+            "text": "“Traffic holding in position” means an aircraft is on the runway."
+          },
+          {
+            "text": "When a runway is shortened, the clearance includes the word “shortened”, and may state the distance available."
+          },
+          {
+            "text": "If unsure of your way, request progressive taxi instructions."
+          },
+          {
+            "text": "Land and hold short: see Airport markings and signs."
+          }
+        ]
+      },
+      {
+        "title": "Lost communications at a towered airport",
+        "points": [
+          {
+            "text": "Remain outside or above the Class D airspace until the direction of traffic is established."
+          },
+          {
+            "text": "Squawk 7600."
+          },
+          {
+            "text": "Transmit type, position, altitude, and intention to land, in case the transmitter works."
+          },
+          {
+            "text": "Enter the pattern, report position, and watch for light signals."
+          },
+          {
+            "text": "If able to receive only, acknowledge by rocking the wings by day or blinking the landing light by night."
+          },
+          {
+            "text": "When practical, land at a non-towered alternate."
+          }
+        ]
+      },
+      {
+        "title": "ATC light gun signals (14 CFR 91.125)",
+        "points": [
+          {
+            "text": "Steady green: in the air, cleared to land. On the ground, cleared for takeoff."
+          },
+          {
+            "text": "Flashing green: in the air, return for landing. On the ground, cleared to taxi."
+          },
+          {
+            "text": "Steady red: in the air, give way and continue circling. On the ground, stop."
+          },
+          {
+            "text": "Flashing red: in the air, airport unsafe, do not land. On the ground, taxi clear of the runway."
+          },
+          {
+            "text": "Flashing white: on the ground, return to the starting point on the airport."
+          },
+          {
+            "text": "Alternating red and green: exercise extreme caution."
+          }
+        ]
+      },
+      {
+        "title": "Radios, transponders, and surveillance",
+        "points": [
+          {
+            "text": "VHF communication uses 118.0 to 136.975 MHz. It is line of sight, so range increases with altitude."
+          },
+          {
+            "text": "Primary radar is limited by range and terrain. Secondary radar uses the aircraft’s transponder reply."
+          },
+          {
+            "text": "ADS-B Out broadcasts GPS position and trajectory. ADS-B In provides traffic (TIS-B) and weather (FIS-B). Aircraft without ADS-B Out may not appear on an ADS-B In display."
+          },
+          {
+            "text": "Transponder codes: 1200 VFR, 7500 hijack, 7600 lost communications, 7700 emergency."
+          },
+          {
+            "text": "Phraseology: “squawk (code)”, “ident”, “squawk altitude”, “stop altitude squawk”, “squawk VFR”."
+          },
+          {
+            "text": "Traffic advisories give clock position, distance, direction, type, and altitude: “Traffic ten o’clock, five miles, eastbound, Cessna 152, three thousand.”"
+          },
+          {
+            "text": "A pilot deviation is an action that results in a violation of FAA regulations. To avoid one, plan every flight, and allow a margin from airspace boundaries, since GPS and radar positions may differ."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "AIM, Chapter 4, Section 2: Radio communications and phraseology",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "label": "AIM, Chapter 4, Section 3: Airport operations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ]
+  },
+  {
+    "id": "airport-lighting",
+    "additional": true,
+    "title": "Airport lighting",
+    "tagline": "Beacons, glidepath indicators, runway and taxiway lights.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Airport beacons",
+        "points": [
+          {
+            "text": "Flashing white and green: civil land airport."
+          },
+          {
+            "text": "White and yellow: water airport. White, yellow, and green: heliport."
+          },
+          {
+            "text": "Two quick white flashes between green flashes: military airport."
+          },
+          {
+            "text": "A daytime beacon may indicate conditions below basic VFR, but cannot be relied upon to do so."
+          }
+        ]
+      },
+      {
+        "title": "Visual glidepath indicators",
+        "points": [
+          {
+            "text": "PAPI: a single row of four lights, normally on the left of the runway:",
+            "sub": [
+              "Four white: above 3.5°.",
+              "Three white, one red: about 3.2°.",
+              "Two white, two red: on a 3.0° glidepath.",
+              "One white, three red: about 2.8°.",
+              "Four red: below 2.5°. Correct immediately, or go around."
+            ]
+          },
+          {
+            "text": "VASI: two or three bars. On glidepath, near bars are white and far bars are red. The standard glidepath is 3°, with obstacle clearance within 10° of centerline to 4 NM."
+          },
+          {
+            "text": "Tri-color: amber above, green on, red below. A brief amber band may appear between green and red."
+          },
+          {
+            "text": "Pulsating: steady white on glidepath, pulsing white above, steady red slightly below, pulsing red further below."
+          }
+        ]
+      },
+      {
+        "title": "Runway lights",
+        "points": [
+          {
+            "text": "REIL: a pair of synchronized white flashing lights at the runway threshold."
+          },
+          {
+            "text": "Edge lights (HIRL, MIRL, LIRL) are white. On instrument runways, the last 2,000 ft, or half the runway if less, are amber. Runway end lights are red."
+          },
+          {
+            "text": "Centerline lights are white until 3,000 ft remain, alternate red and white for the next 2,000 ft, and are red for the last 1,000 ft."
+          },
+          {
+            "text": "Touchdown zone lights are white bars either side of the centerline, from 100 ft to 3,000 ft beyond the threshold."
+          },
+          {
+            "text": "Land and hold short lights: pulsing white lights across the runway, on when LAHSO is in effect."
+          },
+          {
+            "text": "Runway status lights: red in-pavement lights mean no entry (REL) or no takeoff (THL)."
+          }
+        ]
+      },
+      {
+        "title": "Pilot-controlled lighting",
+        "points": [
+          {
+            "text": "At many non-towered fields, click the microphone on the published frequency: seven times for high intensity, five for medium, three for low, within five seconds (AIM)."
+          }
+        ]
+      },
+      {
+        "title": "Taxiway lights",
+        "points": [
+          {
+            "text": "Edge lights are blue. Centerline lights, where installed, are green."
+          },
+          {
+            "text": "Lead-off lights alternate green and yellow up to the hold position, and are green beyond it."
+          },
+          {
+            "text": "Clearance bar lights are three steady yellow in-pavement lights at holding positions."
+          },
+          {
+            "text": "Runway guard lights are flashing yellow, either elevated or in the pavement."
+          },
+          {
+            "text": "Stop bar lights are a row of red lights across the taxiway at the hold position. Never cross a lit stop bar."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "AIM, Chapter 4, Section 3: Airport operations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ]
+  },
+  {
+    "id": "collision-wake",
+    "additional": true,
+    "title": "Collision avoidance and wake turbulence",
+    "tagline": "Visual scanning, clearing procedures, and vortex avoidance.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Scanning",
+        "points": [
+          {
+            "text": "Scan the whole sky in sectors of about 10°, pausing at least one second on each."
+          },
+          {
+            "text": "Limit time spent looking at instruments and tablets. ADS-B In helps but does not show all traffic."
+          },
+          {
+            "text": "See and be seen: keep the correct lights on, and take particular care where traffic converges, such as at VORs."
+          }
+        ]
+      },
+      {
+        "title": "Clearing procedures",
+        "points": [
+          {
+            "text": "Before taking the runway, scan for traffic on final."
+          },
+          {
+            "text": "In climbs and descents, make gentle banks or S-turns to see beneath and ahead of the nose."
+          },
+          {
+            "text": "Before each maneuver, clear the area and say so aloud: “Clear left, clear right, clear above.”"
+          },
+          {
+            "text": "High-wing pilots should raise the wing before a turn. Low-wing pilots should lower it."
+          },
+          {
+            "text": "Enter the traffic pattern at pattern altitude, not in a descent."
+          }
+        ]
+      },
+      {
+        "title": "Characteristics of wake",
+        "points": [
+          {
+            "text": "Vortices begin at rotation and end at touchdown."
+          },
+          {
+            "text": "Heavy, clean, slow aircraft generate the strongest vortices."
+          },
+          {
+            "text": "Vortices sink several hundred feet per minute and level off below the flight path."
+          },
+          {
+            "text": "Near the ground they spread outward at 2 to 3 knots. A crosswind can hold one in place."
+          },
+          {
+            "text": "A light quartering tailwind is the most hazardous case. It moves vortices forward along the approach and touchdown zone."
+          },
+          {
+            "text": "Helicopters generate strong downwash and vortices, extending at least three rotor diameters."
+          }
+        ]
+      },
+      {
+        "title": "Avoidance",
+        "points": [
+          {
+            "text": "Landing behind a larger aircraft on the same runway: stay above its path and land beyond its touchdown point."
+          },
+          {
+            "text": "Landing behind a departing aircraft: land before its rotation point."
+          },
+          {
+            "text": "Landing on a crossing runway: cross above the larger aircraft’s path."
+          },
+          {
+            "text": "Parallel runways closer than 2,500 ft: stay at or above the larger aircraft’s path and note its touchdown point."
+          },
+          {
+            "text": "Taking off behind a larger aircraft: rotate before its rotation point and climb above its path."
+          },
+          {
+            "text": "Allow at least 2 minutes for vortices to dissipate where your path crosses theirs. A 3-minute interval provides additional margin (AC 90-23)."
+          },
+          {
+            "text": "En route, avoid following within 1,000 ft below another aircraft’s path. Offset laterally to the upwind side."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "instruments",
+    "additional": true,
+    "title": "Flight instruments",
+    "tagline": "Pitot-static, gyroscopic, and magnetic systems, and their failure modes.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Instrument categories",
+        "points": [
+          {
+            "text": "Performance: altimeter, airspeed, vertical speed, heading, turn-and-slip, and angle of attack."
+          },
+          {
+            "text": "Control: attitude indicator."
+          },
+          {
+            "text": "Navigation: course, range, glideslope, and bearing indications from GPS, VOR, NDB, and ILS."
+          },
+          {
+            "text": "GPS needs at least three satellites for a two-dimensional position, and four for three dimensions."
+          }
+        ]
+      },
+      {
+        "title": "Pitot-static instruments",
+        "points": [
+          {
+            "text": "The airspeed indicator compares pitot (dynamic plus static) pressure with static pressure."
+          },
+          {
+            "text": "The altimeter and VSI use static pressure only."
+          },
+          {
+            "text": "The VSI trend is immediate, but the rate lags by several seconds and more in rough air."
+          },
+          {
+            "text": "If an alternate static source is used inside a cabin, the altimeter and airspeed read slightly high, and the VSI shows a momentary climb."
+          }
+        ]
+      },
+      {
+        "title": "Altimeter errors",
+        "points": [
+          {
+            "text": "From high to low pressure, or from hot to cold, look out below: the aircraft is lower than indicated."
+          },
+          {
+            "text": "At a known field elevation with the local setting, an error greater than 75 ft warrants inspection (FAA Instrument Flying Handbook)."
+          },
+          {
+            "text": "Update the altimeter setting en route from nearby stations. Allow a generous margin in mountains, where errors and downdrafts combine."
+          }
+        ]
+      },
+      {
+        "title": "Types of altitude",
+        "points": [
+          {
+            "text": "Indicated: read from the altimeter. True: above mean sea level. Absolute: above the terrain."
+          },
+          {
+            "text": "Pressure: indicated with 29.92 set. Density: pressure altitude corrected for temperature."
+          }
+        ]
+      },
+      {
+        "title": "Types of airspeed",
+        "points": [
+          {
+            "text": "IAS: read from the instrument. Used for POH performance and limits."
+          },
+          {
+            "text": "CAS: IAS corrected for installation and instrument error."
+          },
+          {
+            "text": "TAS: CAS corrected for altitude and temperature. Roughly +2 percent per 1,000 ft. Used for planning."
+          },
+          {
+            "text": "Ground speed: TAS corrected for wind."
+          }
+        ]
+      },
+      {
+        "title": "Airspeed indicator markings",
+        "points": [
+          {
+            "text": "White arc: flap operating range, from VS0 to VFE."
+          },
+          {
+            "text": "Green arc: normal operating range, from VS1 to VNO."
+          },
+          {
+            "text": "Yellow arc: caution range, smooth air only."
+          },
+          {
+            "text": "Red line: VNE."
+          },
+          {
+            "text": "Others: VLO and VLE (gear), VX and VY (climb), VYSE (blue line on twins), VMC (minimum control speed with an engine out). VMC in this sense is distinct from visual meteorological conditions."
+          }
+        ]
+      },
+      {
+        "title": "Blockages",
+        "points": [
+          {
+            "text": "Pitot blocked, drain open: airspeed falls to zero."
+          },
+          {
+            "text": "Pitot and drain blocked, static open: airspeed acts like an altimeter, rising in a climb and falling in a descent."
+          },
+          {
+            "text": "Pitot, drain, and static all blocked: airspeed stays fixed."
+          },
+          {
+            "text": "Static blocked, pitot clear: the altimeter freezes and the VSI reads zero. Airspeed reads low above the altitude of blockage and high below it."
+          },
+          {
+            "text": "Emergency static without an alternate source: breaking the VSI glass admits cabin pressure."
+          },
+          {
+            "text": "Pitot heat may clear moisture-related blockages. Confirm covers are removed and ports clear on preflight."
+          }
+        ]
+      },
+      {
+        "title": "Gyroscopic instruments",
+        "points": [
+          {
+            "text": "Gyroscopes rely on rigidity in space and are subject to precession."
+          },
+          {
+            "text": "Monitor suction. Vacuum-driven attitude and heading indications become unreliable if it is low."
+          },
+          {
+            "text": "Set the heading indicator to the compass before flight and realign about every 15 minutes in straight-and-level flight."
+          },
+          {
+            "text": "Older gyros can tumble beyond their limits. AHRS-based displays do not."
+          },
+          {
+            "text": "During taxi, the turn indicator should show a turn in the correct direction and the ball should move to the outside."
+          },
+          {
+            "text": "A yaw string is a simple and direct coordination indicator."
+          }
+        ]
+      },
+      {
+        "title": "Glass cockpit components",
+        "points": [
+          {
+            "text": "PFD and MFD are the primary and multi-function displays."
+          },
+          {
+            "text": "AHRS provides attitude and heading, with a magnetometer for heading reference."
+          },
+          {
+            "text": "The air data computer derives airspeed and altitude from pitot, static, and temperature inputs."
+          },
+          {
+            "text": "Trend vectors show where airspeed and altitude will be shortly. Include them in the scan."
+          },
+          {
+            "text": "A technically advanced aircraft has a PFD, MFD, a moving-map GPS, and an integrated autopilot (14 CFR 61.1)."
+          }
+        ]
+      },
+      {
+        "title": "Magnetic compass",
+        "points": [
+          {
+            "text": "A magnetic compass is required for VFR and IFR flight."
+          },
+          {
+            "text": "Variation is the difference between true and magnetic north. Deviation is caused by the aircraft itself, shown on the correction card."
+          },
+          {
+            "text": "Turning error: when turning from a northerly heading the compass lags. From a southerly heading it leads."
+          },
+          {
+            "text": "Acceleration error on east and west headings: Accelerate North, Decelerate South (ANDS)."
+          },
+          {
+            "text": "Compass indications are unreliable in banks steeper than about 18°."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "weight-balance",
+    "additional": true,
+    "title": "Weight and balance",
+    "tagline": "Effects of weight and center of gravity position.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Why it matters on every flight",
+        "points": [
+          {
+            "text": "Compute weight and balance as part of each preflight, rather than relying on rules of thumb."
+          },
+          {
+            "text": "Each baggage compartment has its own structural limit, regardless of total weight and center of gravity."
+          }
+        ]
+      },
+      {
+        "title": "Effects of excess weight",
+        "points": [
+          {
+            "text": "Longer takeoff roll and landing distance, and a higher touchdown speed."
+          },
+          {
+            "text": "Reduced climb, cruise speed, and range, with greater fuel consumption."
+          },
+          {
+            "text": "Reduced obstacle clearance, and increased engine and structural wear."
+          },
+          {
+            "text": "Weight is multiplied by load factor, so an overload is amplified in every maneuver and gust."
+          }
+        ]
+      },
+      {
+        "title": "Center of gravity position",
+        "points": [
+          {
+            "text": "Forward CG:",
+            "sub": [
+              "Greater tail down-force, so the wing must produce more lift.",
+              "Higher stall speed, higher elevator forces, and lower cruise speed.",
+              "The forward limit ensures enough elevator to flare at low airspeed."
+            ]
+          },
+          {
+            "text": "Aft CG:",
+            "sub": [
+              "Less tail down-force, so less drag and higher cruise speed.",
+              "Lower stability, and more difficult stall and spin recovery.",
+              "Beyond the aft limit, the aircraft may be uncontrollable or lose positive dynamic stability."
+            ]
+          },
+          {
+            "text": "Fuel burn can shift the center of gravity. If tanks are forward of it, the CG moves aft as fuel is consumed."
+          },
+          {
+            "text": "Center of gravity is commonly expressed as a percentage of the mean aerodynamic chord (MAC)."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "construction",
+    "additional": true,
+    "title": "Aircraft construction",
+    "tagline": "Airframe parts, wing design, landing gear, and materials.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Major components",
+        "points": [
+          {
+            "text": "The principal parts are the fuselage, wings, empennage, landing gear, and powerplant."
+          },
+          {
+            "text": "Aircraft, engines, and propellers each require airworthiness certification."
+          },
+          {
+            "text": "Fuselages are truss, or monocoque and semi-monocoque, in which the skin carries load."
+          },
+          {
+            "text": "The firewall separates the powerplant from the cabin."
+          }
+        ]
+      },
+      {
+        "title": "Wings",
+        "points": [
+          {
+            "text": "Internal structure includes spars, ribs, and stringers. Tanks may be integral or separate."
+          },
+          {
+            "text": "High-, mid-, and low-wing designs are common. The C172 is a semi-cantilever high-wing design, with a strut from the fuselage to the wing."
+          },
+          {
+            "text": "Aspect ratio is span relative to chord. Taper is the decrease in chord or thickness toward the tip. Sweepback is the rearward slant."
+          },
+          {
+            "text": "Low aspect ratio combined with sweep can be demanding, especially at low speed."
+          }
+        ]
+      },
+      {
+        "title": "Landing gear",
+        "points": [
+          {
+            "text": "Conventional (tailwheel) gear allows a larger propeller and suits rough fields, but gives poor forward view and is prone to ground loops, since the CG is behind the main wheels."
+          },
+          {
+            "text": "Tricycle gear permits firm braking without nose-over, improves visibility, and is directionally stable on the ground."
+          },
+          {
+            "text": "Nosewheels are steerable, or castering with differential braking. Floats and skis are alternatives."
+          },
+          {
+            "text": "Brake life is commonly measured in landings."
+          }
+        ]
+      },
+      {
+        "title": "Composite materials",
+        "points": [
+          {
+            "text": "Composites resist corrosion, reduce drag through smooth shapes, and offer good strength for weight."
+          },
+          {
+            "text": "Damage can be invisible. After any suspected impact, have the structure inspected. Whitish areas are a warning sign."
+          },
+          {
+            "text": "Heat weakens resins, which is why composite airframes are often painted white."
+          },
+          {
+            "text": "Paint strippers can destroy composites. Lightning protection mesh is built into the skin and must be restored in repairs."
+          }
+        ]
+      },
+      {
+        "title": "Other aircraft",
+        "points": [
+          {
+            "text": "Light-sport categories include weight-shift control, powered parachutes, balloons, and gliders. Some are controlled by shifting the center of gravity, and each has its own FAA handbook."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+]

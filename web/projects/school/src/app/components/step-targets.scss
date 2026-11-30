@@ -1,0 +1,153 @@
+@use 'tools' as *;
+
+// The sizes are custom properties so that one host can be dense and a short window tighter, with the rules below unchanged.
+// The fluid ones follow the width of the box (cqi), not of the window: the same rows sit in a page, a tablet, and a small floating window.
+:host {
+  display: block;
+  container-type: inline-size;
+  font-weight: 400;
+
+  --label: clamp(16px, 4.4cqi, 20px);
+  --actual: clamp(18px, 5.4cqi, 26px);
+  --row: 9px;
+  --small: #{$text-small};
+
+  // A short window, such as one floating over the sim: tighter, so a step with five targets fits without scrolling.
+  @include short-window {
+    --label: #{$text-compact};
+    --actual: #{$text-lead};
+    --row: 4px;
+    --small: #{$text-label};
+  }
+}
+
+// In a list of steps, where many are on show at once.
+:host(.dense) {
+  --label: #{$text-compact};
+  --actual: #{$text-body};
+  --row: 5px;
+  --small: #{$text-label};
+}
+
+.goals {
+  margin-top: 12px;
+
+  @include short-window {
+    margin-top: 8px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+    column-gap: 10px;
+    align-items: baseline;
+    padding: var(--row) 0;
+    border-top: $rule;
+  }
+
+  // During a recording a target is red until it is met.
+  &.live {
+    .mark,
+    li:not(.met) .actual {
+      color: var(--red);
+    }
+
+    .met .mark {
+      color: var(--green);
+    }
+
+    // Passed only within the relaxed limits: a note on a pass.
+    .noted .mark,
+    .noted .actual {
+      color: var(--amber);
+    }
+  }
+}
+
+.mark {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.label {
+  font-size: var(--label);
+}
+
+.actual {
+  justify-self: end;
+  font-size: var(--actual);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.target {
+  grid-column: 2;
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+.aim-note {
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+// The middle half of the track is the margin, and the needle is the reading.
+.gauge {
+  grid-column: 3;
+  align-self: center;
+  position: relative;
+  width: clamp(90px, 30cqi, 200px);
+  height: 5px;
+  border-radius: $radius-pill;
+  background: linear-gradient(to right, var(--line) 25%, tint(var(--green), 50%, var(--line)) 25% 75%, var(--line) 75%);
+}
+
+.needle {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 15px;
+  margin-left: -2px;
+  border-radius: $radius-xs;
+  background: var(--red);
+  transition: left 0.4s linear;
+
+  .met & {
+    background: var(--text);
+  }
+}
+
+.hold-bar {
+  display: block;
+  height: 8px;
+  margin-top: 12px;
+  background: var(--line);
+  border-radius: $radius-pill;
+  overflow: hidden;
+
+  @include short-window {
+    margin-top: 8px;
+  }
+
+  :host(.dense) & {
+    height: 4px;
+    margin-top: 8px;
+  }
+
+  > span {
+    display: block;
+    height: 100%;
+    background: var(--amber);
+    transition: width 0.9s linear;
+  }
+}
+
+.hold-text {
+  margin-top: 6px;
+  font-size: var(--small);
+
+  @include short-window {
+    margin-top: 4px;
+  }
+}

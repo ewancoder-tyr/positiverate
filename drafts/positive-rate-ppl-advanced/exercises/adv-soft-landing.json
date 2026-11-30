@@ -1,0 +1,242 @@
+{
+  "exerciseId": "adv-soft-landing",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "noseGearOnGround",
+      "label": "Nosewheel on the ground",
+      "unit": ""
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Soft-field final. Flaps thirty, sixty five knots, stabilized."
+        },
+        {
+          "after": "final",
+          "say": "Threshold. Keep a little power on."
+        },
+        {
+          "after": "thr",
+          "say": "Flare, nose high. Touch down as softly as you can."
+        },
+        {
+          "after": "flare",
+          "say": "Main wheels on. Keep the yoke coming back."
+        },
+        {
+          "after": "down",
+          "say": "Hold the nosewheel off as long as the elevator allows."
+        },
+        {
+          "after": "nose",
+          "say": "Yoke full back, no heavy braking. Keep rolling on soft ground."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Soft-field final. Flaps thirty, sixty five knots, stabilized.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 67.5,
+                "tol": 7.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -300
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. Keep a little power on.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare, nose high. Touch down as softly as you can.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 0.2
+          },
+          {
+            "id": "down",
+            "text": "Main wheels on. Keep the yoke coming back.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -75,
+                "tol": 175
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Hold the nosewheel off as long as the elevator allows.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 45
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "Yoke full back, no heavy braking. Keep rolling on soft ground.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Approach 65 kts +10/-5",
+          "field": "airspeedKt",
+          "step": "final",
+          "min": 60,
+          "max": 75,
+          "unit": " kts"
+        },
+        {
+          "id": "sink",
+          "type": "atStep",
+          "label": "Minimum sink at touchdown",
+          "field": "verticalSpeedFpm",
+          "step": "down",
+          "min": -250,
+          "max": 100,
+          "unit": " ft/min"
+        },
+        {
+          "id": "nosewheel",
+          "type": "atStep",
+          "label": "Airspeed when the nosewheel came down",
+          "field": "airspeedKt",
+          "step": "nose",
+          "min": 0,
+          "max": 45,
+          "unit": " kts"
+        },
+        {
+          "id": "cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "step": "down",
+          "min": 0,
+          "max": 5,
+          "unit": " m",
+          "abs": true
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 65,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 2
+  },
+  "allowGround": true
+}

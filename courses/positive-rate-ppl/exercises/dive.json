@@ -1,0 +1,208 @@
+{
+  "exerciseId": "dive",
+  "syllabusVersion": 4,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Dive to 155 KIAS, and the recovery",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "At least five thousand feet above the ground. The dive and recovery take two thousand or more."
+        },
+        {
+          "after": "height",
+          "say": "Reduce power to fifteen hundred RPM."
+        },
+        {
+          "after": "rpm",
+          "say": "Lower the nose smoothly, and a lot, further than feels natural. Keep it down with forward pressure and nose-down trim until one hundred fifty knots."
+        },
+        {
+          "after": "push",
+          "say": "Stabilize at one hundred fifty five knots."
+        },
+        {
+          "after": "stable",
+          "say": "Recover. Throttle idle."
+        },
+        {
+          "after": "idle",
+          "say": "Raise the nose smoothly."
+        },
+        {
+          "after": "raise",
+          "say": "At one hundred knots, add power."
+        },
+        {
+          "after": "power",
+          "say": "Climb at seventy five knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "height",
+            "text": "At least five thousand feet above the ground. The dive and recovery take two thousand or more.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 5000
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "rpm",
+            "text": "Reduce power to fifteen hundred RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1650
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "push",
+            "text": "Lower the nose smoothly, and a lot, further than feels natural. Keep it down with forward pressure and nose-down trim until one hundred fifty knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "stable",
+            "text": "Stabilize at one hundred fifty five knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 155,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "idle",
+            "text": "Recover. Throttle idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "raise",
+            "text": "Raise the nose smoothly.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 120
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "power",
+            "text": "At one hundred knots, add power.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Climb at seventy five knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "vne",
+          "type": "range",
+          "label": "VNE not exceeded",
+          "field": "airspeedKt",
+          "min": 60,
+          "max": "$vne",
+          "unit": " kts"
+        },
+        {
+          "id": "g-limit",
+          "type": "maxAbs",
+          "label": "Load factor in the recovery",
+          "category": "attitude",
+          "field": "loadFactorG",
+          "limit": 2.5,
+          "unit": " G"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 111.5,
+          "tol": 51.5
+        },
+        {
+          "field": "loadFactorG",
+          "op": "<=",
+          "value": 2.5
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 6000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

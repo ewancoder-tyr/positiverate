@@ -1,0 +1,6 @@
+# Positive Rate. Crawling is allowed everywhere; whether a page may be listed is said by each page itself
+# (the robots meta tag, switched by INDEXABLE in web/projects/site/src/app/site.ts).
+User-agent: *
+Allow: /
+
+Sitemap: https://positiverate.typingrealm.org/sitemap.xml

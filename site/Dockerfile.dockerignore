@@ -1,0 +1,23 @@
+# What docker may read from the repository's root when it builds site/Dockerfile: nothing, except what the
+# image is built from. (Docker takes a file named <Dockerfile>.dockerignore before a .dockerignore at the
+# root, so the root stays free for the school.)
+*
+
+!global.json
+!Directory.Build.props
+!Directory.Packages.props
+!.editorconfig
+!CHANGELOG.md
+!src/PositiveRate.Site
+!web/package.json
+!web/package-lock.json
+!web/angular.json
+!web/tsconfig.json
+!web/projects/ui
+!web/projects/site
+
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular

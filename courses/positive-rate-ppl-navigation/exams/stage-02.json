@@ -1,0 +1,509 @@
+{
+  "id": "stage-02",
+  "title": "Exam: local navigation",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on choosing checkpoints, telling one landmark from another, altitude, time and distance, and flying a route by eye. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "best-checkpoint",
+      "topic": "Checkpoints",
+      "text": "You are choosing the end of a leg on the chart. Which of these makes the best checkpoint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of five small ponds scattered over farmland"
+        },
+        {
+          "id": "b",
+          "text": "A long lake with an island near its north end, beside a town",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "A straight road, one of a grid of straight roads"
+        },
+        {
+          "id": "d",
+          "text": "A single farm on open ground"
+        }
+      ],
+      "why": "A checkpoint needs a shape of its own and nothing nearby that could be taken for it. The lake, the island, and the town together can be only one place."
+    },
+    {
+      "id": "lookalike",
+      "topic": "Checkpoints",
+      "text": "The chart shows three lakes of about the same size within four miles of your planned turning point. What does that tell you about the plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: any of the three will do as the turning point"
+        },
+        {
+          "id": "b",
+          "text": "The turning point is easy to find, because there is a lot of water"
+        },
+        {
+          "id": "c",
+          "text": "The turning point is a poor one, and another should be chosen or a second feature added that only one lake has",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "You should fly lower there, to tell them apart"
+        }
+      ],
+      "why": "A checkpoint with lookalikes invites a wrong identification. The time to find that out is on the ground, with the chart."
+    },
+    {
+      "id": "open-water",
+      "topic": "Checkpoints",
+      "text": "A published point on your route lies over open water, with nothing on the surface to mark it. How do you find it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By flying toward the middle of the lake and turning when it feels right"
+        },
+        {
+          "id": "b",
+          "text": "By two landmarks on the shore: the point lies on the line between them",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "By descending until something shows on the water"
+        },
+        {
+          "id": "d",
+          "text": "It can’t be found without GPS"
+        }
+      ],
+      "why": "A point with nothing on it is fixed by features that are there: a headland on one side and a road junction on the other put you on the line between them."
+    },
+    {
+      "id": "which-side",
+      "topic": "Checkpoints",
+      "text": "From the left seat, you plan to pass a small island with the island on your left and not directly underneath. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A checkpoint under the nose is hidden by the aircraft, and one to your left stays in view as you pass",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The rules require passing landmarks on the right"
+        },
+        {
+          "id": "c",
+          "text": "It shortens the route"
+        },
+        {
+          "id": "d",
+          "text": "It keeps the aircraft over land"
+        }
+      ],
+      "why": "You can only confirm what you can see. Passing a little to one side keeps the checkpoint in your side window."
+    },
+    {
+      "id": "expected-lake",
+      "topic": "Identification",
+      "text": "Your lake is due about now, and there is a lake ahead. What makes it your lake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It appeared at about the right time"
+        },
+        {
+          "id": "b",
+          "text": "It is about the right size"
+        },
+        {
+          "id": "c",
+          "text": "The country around it matches the chart: the shoreline, the town, the forest beside it",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "It is the only lake you can see at the moment"
+        }
+      ],
+      "why": "A lake that is due and a lake that is there are easily taken for the same one. The evidence is around it: if the surroundings do not match the chart, it is another lake."
+    },
+    {
+      "id": "prove-wrong",
+      "topic": "Identification",
+      "text": "You believe the town ahead is your checkpoint. Which question is the most useful one to ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What do I see that fits my town?"
+        },
+        {
+          "id": "b",
+          "text": "What should be here if this is my town, that I can’t find?",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "How long until the next checkpoint?"
+        },
+        {
+          "id": "d",
+          "text": "Is the town pretty?"
+        }
+      ],
+      "why": "Anyone who looks for support finds some. A mind that has decided keeps finding it, so look for what would prove the guess wrong."
+    },
+    {
+      "id": "missing-second",
+      "topic": "Identification",
+      "text": "A town comes up on time. The chart shows a lake just east of your town, and you see no lake anywhere near this one. What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chart is out of date"
+        },
+        {
+          "id": "b",
+          "text": "It is your town: the timing settles it"
+        },
+        {
+          "id": "c",
+          "text": "It is probably not your town, and you are off course or early",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "The lake must be hidden by haze, so turn as planned"
+        }
+      ],
+      "why": "Two features that disagree with the chart outweigh one that agrees. Hold the heading and work out where you are before turning."
+    },
+    {
+      "id": "chart-first",
+      "topic": "In flight",
+      "text": "A checkpoint is due in two minutes. In what order do you work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look at the ground for something notable, then search the chart for it"
+        },
+        {
+          "id": "b",
+          "text": "Read from the chart what the checkpoint looks like, then look outside for it",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Wait until the time is up, then look down"
+        },
+        {
+          "id": "d",
+          "text": "Turn first, then identify it"
+        }
+      ],
+      "why": "Going from the chart to the ground, you look for one thing. Going from the ground to the chart, almost anything can be made to fit something."
+    },
+    {
+      "id": "look-ahead",
+      "topic": "In flight",
+      "text": "You are a minute from a checkpoint you have already identified. Where should your attention go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the checkpoint, until it is underneath"
+        },
+        {
+          "id": "b",
+          "text": "On the instruments only"
+        },
+        {
+          "id": "c",
+          "text": "On the chart and the horizon, for the next checkpoint",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "On the clock"
+        }
+      ],
+      "why": "Once a checkpoint is confirmed it has done its work. Finding the next one early is what keeps the turn from being a guess."
+    },
+    {
+      "id": "chart-turned",
+      "topic": "In flight",
+      "text": "You are flying south, and hold the chart with south pointing away from you. What does that give you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Place names that are easier to read"
+        },
+        {
+          "id": "b",
+          "text": "Features on the chart lying the same way as the features outside: what is left on the chart is left of the aircraft",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "A more accurate distance"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: north should always be at the top"
+        }
+      ],
+      "why": "With the chart turned to the course, left on the chart is left outside. The names are upside down, and the picture matches."
+    },
+    {
+      "id": "no-landmarks",
+      "topic": "In flight",
+      "text": "Your next leg is nine miles across farmland with no lake, river, or town on the way, and a small lake at its end. How do you fly it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By following whichever road goes roughly the right way"
+        },
+        {
+          "id": "b",
+          "text": "By aiming at the first lake that comes into view"
+        },
+        {
+          "id": "c",
+          "text": "By holding the planned heading for the planned time, then looking for the lake and the features beside it",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "By climbing until the destination is in sight"
+        }
+      ],
+      "why": "Where there is nothing to look at, the heading and the clock carry you. At the planned time you know where to look, and the features beside the lake confirm it."
+    },
+    {
+      "id": "follow-road",
+      "topic": "In flight",
+      "text": "A highway runs roughly along your course, so you follow it and stop holding the heading. What is the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None: a highway is always a safe line to follow"
+        },
+        {
+          "id": "b",
+          "text": "The highway bends away or meets another that looks the same, and you arrive somewhere you did not plan without noticing",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Flying along a highway is prohibited"
+        },
+        {
+          "id": "d",
+          "text": "The engine runs hotter at low altitude"
+        }
+      ],
+      "why": "A road is a good checkpoint and a poor course. Following one, you stop comparing where you are with where the plan says you should be."
+    },
+    {
+      "id": "late",
+      "topic": "Time and distance",
+      "text": "Your checkpoint was due five minutes after the last one. Seven minutes have passed and you have not seen it. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep flying the heading until something familiar turns up"
+        },
+        {
+          "id": "b",
+          "text": "Turn back at once on the opposite heading"
+        },
+        {
+          "id": "c",
+          "text": "Note the time, hold the heading, and work out from the chart whether you have passed it or drifted to one side, using the larger features around you",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Descend for a closer look at the ground"
+        }
+      ],
+      "why": "Flying on in hope is how a pilot who is unsure becomes a pilot who is lost. The clock and the heading still say roughly where you are: use them with the largest features in sight."
+    },
+    {
+      "id": "leg-time",
+      "topic": "Time and distance",
+      "text": "Your groundspeed is 90 kts, and the next checkpoint is 9 NM away. When should you start to worry if it has not appeared?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After 3 minutes"
+        },
+        {
+          "id": "b",
+          "text": "After about 6 minutes, the time the leg should take",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "After 9 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Only when the fuel is low"
+        }
+      ],
+      "why": "90 kts is 1.5 NM per minute, so 9 NM takes 6 minutes. An estimate is what turns “I don’t see it yet” into information."
+    },
+    {
+      "id": "faster",
+      "topic": "Time and distance",
+      "text": "You planned your legs for 90 kts. Over the first two checkpoints, 6 NM apart, you take 3 minutes. What does that mean for the rest of the route?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: keep the planned times"
+        },
+        {
+          "id": "b",
+          "text": "You are covering the ground at 120 kts, so every checkpoint will come sooner than planned",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "You are covering the ground at 60 kts, so every checkpoint will come later"
+        },
+        {
+          "id": "d",
+          "text": "The clock is wrong"
+        }
+      ],
+      "why": "6 NM in 3 minutes is 2 NM per minute, 120 kts. The times measured in flight replace the planned ones."
+    },
+    {
+      "id": "off-to-one-side",
+      "topic": "In flight",
+      "text": "A checkpoint you planned to pass close on your left appears on time, but two miles off to the left. What has happened, and what do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You are right of your course: turn toward it, then hold a heading a few degrees further left than before",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "You are left of your course: turn right"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: two miles is close enough to ignore"
+        },
+        {
+          "id": "d",
+          "text": "The chart is wrong"
+        }
+      ],
+      "why": "The checkpoint shows the error built up over the leg. Correct back to the course, and change the heading, or the same error builds again."
+    },
+    {
+      "id": "too-high",
+      "topic": "Altitude",
+      "text": "At 10,000 ft above the ground on a clear day, you can’t pick out the village you chose as a checkpoint. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The air is too thin to see through"
+        },
+        {
+          "id": "b",
+          "text": "From that height small features shrink into the pattern of the country, and only large ones stand out",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Villages are not shown on charts"
+        },
+        {
+          "id": "d",
+          "text": "The windshield distorts at altitude"
+        }
+      ],
+      "why": "Height trades detail for area. About 2,000 ft above the ground keeps both a town’s streets and a lake’s outline in view."
+    },
+    {
+      "id": "too-low",
+      "topic": "Altitude",
+      "text": "At 700 ft above the ground, navigation by landmarks becomes harder. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The view is narrow: you see little of the country at a time, and a large feature never shows its whole shape",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The compass reads wrong near the ground"
+        },
+        {
+          "id": "c",
+          "text": "The chart can’t be used below 1,000 ft"
+        },
+        {
+          "id": "d",
+          "text": "The aircraft flies faster"
+        }
+      ],
+      "why": "A lake is recognized by its outline, and from low down there is no outline, only a near shore. There is also less height to glide with and less margin above obstacles."
+    },
+    {
+      "id": "altitude-from-terrain",
+      "topic": "Altitude",
+      "text": "The highest ground along your route is 1,800 ft above sea level. You want to fly about 2,000 ft above it. What do you set as your cruising altitude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,000 ft on the altimeter"
+        },
+        {
+          "id": "b",
+          "text": "1,800 ft on the altimeter"
+        },
+        {
+          "id": "c",
+          "text": "About 3,800 ft on the altimeter",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "About 5,800 ft on the altimeter"
+        }
+      ],
+      "why": "The altimeter reads height above sea level, so the ground’s elevation is added to the height you want above it. 2,000 ft on the altimeter would be 200 ft above that ridge."
+    },
+    {
+      "id": "over-town",
+      "topic": "Altitude",
+      "text": "Your checkpoint is a town, and you would like a closer look to be sure of it. How low may you go over it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As low as you like, if you are quick"
+        },
+        {
+          "id": "b",
+          "text": "500 ft above the rooftops"
+        },
+        {
+          "id": "c",
+          "text": "No lower than 1,000 ft above the highest obstacle within 2,000 ft of the aircraft",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "No lower than 3,000 ft above the ground"
+        }
+      ],
+      "why": "14 CFR 91.119: over a congested area, 1,000 ft above the highest obstacle within a horizontal radius of 2,000 ft. A checkpoint that needs a low pass to identify was a poor choice."
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "exerciseId": "controls",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 32.2,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": [
+      "The sim was paused during this recording. It still counts, but paused time doesn\u0027t go toward logged hours."
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "elevator-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 2073.8076171875,
+      "endS": 2097.57421875,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 24 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "push",
+      "status": "unfinished",
+      "passed": false,
+      "score": 64.4,
+      "startS": 2102.674072265625,
+      "endS": 2112.8740234375,
+      "milestones": [
+        "nose"
+      ],
+      "refs": [
+        {
+          "field": "pitchDeg",
+          "value": -1.1348457336425781,
+          "label": "Start -1"
+        },
+        {
+          "field": "headingDegTrue",
+          "value": 41.4934196472168,
+          "label": "Start 41"
+        }
+      ],
+      "marks": [],
+      "checks": [
+        {
+          "id": "nose",
+          "label": "Smoothly lower the nose until you have to hold forward pressure to keep it there: about a thousand feet per minute down, or more. Then hold that attitude.",
+          "expected": "Done",
+          "actual": "At 10 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "speed",
+          "label": "Hold the attitude. Watch the airspeed, not the vertical speed: it increases, and holding the nose down takes more and more forward pressure.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "level",
+          "label": "Fifteen knots faster. Raise the nose back to the level attitude, and keep some forward pressure: the aircraft is faster than trimmed and wants to pitch up.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "back",
+          "label": "Hold level, and leave the throttle alone. Watch the airspeed come back down by itself, and feel the pressure fade.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "pitch-amount",
+          "label": "Pitch change not excessive",
+          "expected": "Within 12\u00B0",
+          "actual": "3.3\u00B0 from start",
+          "status": "pass",
+          "score": 91.7
+        },
+        {
+          "id": "smooth",
+          "label": "Smoothness",
+          "expected": "Under 3\u00B0/s",
+          "actual": "Fastest 0.6\u00B0/s",
+          "status": "pass",
+          "score": 93.9
+        },
+        {
+          "id": "power",
+          "label": "Constant power",
+          "expected": "Moved under 3%",
+          "actual": "Moved 0%",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "wings",
+          "label": "Bank",
+          "expected": "Under 10\u00B0",
+          "actual": "Up to 2.0\u00B0",
+          "status": "pass",
+          "score": 94.1
+        },
+        {
+          "id": "speed-limits",
+          "label": "Airspeed within limits",
+          "expected": "70 to 128 kts",
+          "actual": "105 to 108 kts",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "heading",
+          "label": "Heading (recorded, not graded)",
+          "expected": "Recorded",
+          "actual": "0.5\u00B0 from start",
+          "status": "not-checked"
+        },
+        {
+          "id": "pressure",
+          "label": "Felt the control pressure change with airspeed",
+          "expected": "Forward pressure needed to hold the nose down grew as the airspeed increased, and was still needed after leveling off until the airspeed decreased.",
+          "actual": "Not measured",
+          "status": "manual"
+        }
+      ],
+      "current": {
+        "stepId": "speed",
+        "heldS": 0,
+        "holdSeconds": 0,
+        "elapsedS": 71.2,
+        "goals": [
+          {
+            "field": "airspeedKt",
+            "op": "rise",
+            "value": 12,
+            "actual": -7.5797576904296875,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "throttleRatio",
+            "op": "within",
+            "value": 0.03,
+            "actual": 0,
+            "met": true,
+            "aim": true,
+            "throughout": true
+          },
+          {
+            "field": "bankDeg",
+            "op": "abs\u003C=",
+            "value": 10,
+            "actual": -4.083441257476807,
+            "met": true,
+            "aim": true,
+            "throughout": true
+          },
+          {
+            "field": "airspeedKt",
+            "op": "\u003E=",
+            "value": 70,
+            "actual": 100.11997985839844,
+            "met": true,
+            "aim": true,
+            "throughout": true
+          },
+          {
+            "field": "airspeedKt",
+            "op": "\u003C=",
+            "value": 128,
+            "actual": 100.11997985839844,
+            "met": true,
+            "aim": true,
+            "throughout": true
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "pull",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "ailerons-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "adverse",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rudder-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "yaw",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 2073.8076171875,
+      "endS": 2184.139892578125,
+      "grade": {
+        "exerciseId": "controls",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 32.2,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": [
+            "The sim was paused during this recording. It still counts, but paused time doesn\u0027t go toward logged hours."
+          ]
+        },
+        "tasks": [
+          {
+            "taskId": "elevator-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 2073.8076171875,
+            "endS": 2097.57421875,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 24 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "push",
+            "status": "unfinished",
+            "passed": false,
+            "score": 64.4,
+            "startS": 2102.674072265625,
+            "endS": 2112.8740234375,
+            "milestones": [
+              "nose"
+            ],
+            "refs": [
+              {
+                "field": "pitchDeg",
+                "value": -1.1348457336425781,
+                "label": "Start -1"
+              },
+              {
+                "field": "headingDegTrue",
+                "value": 41.4934196472168,
+                "label": "Start 41"
+              }
+            ],
+            "marks": [],
+            "checks": [
+              {
+                "id": "nose",
+                "label": "Smoothly lower the nose until you have to hold forward pressure to keep it there: about a thousand feet per minute down, or more. Then hold that attitude.",
+                "expected": "Done",
+                "actual": "At 10 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "speed",
+                "label": "Hold the attitude. Watch the airspeed, not the vertical speed: it increases, and holding the nose down takes more and more forward pressure.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "level",
+                "label": "Fifteen knots faster. Raise the nose back to the level attitude, and keep some forward pressure: the aircraft is faster than trimmed and wants to pitch up.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "back",
+                "label": "Hold level, and leave the throttle alone. Watch the airspeed come back down by itself, and feel the pressure fade.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "pitch-amount",
+                "label": "Pitch change not excessive",
+                "expected": "Within 12\u00B0",
+                "actual": "3.3\u00B0 from start",
+                "status": "pass",
+                "score": 91.7
+              },
+              {
+                "id": "smooth",
+                "label": "Smoothness",
+                "expected": "Under 3\u00B0/s",
+                "actual": "Fastest 0.6\u00B0/s",
+                "status": "pass",
+                "score": 93.9
+              },
+              {
+                "id": "power",
+                "label": "Constant power",
+                "expected": "Moved under 3%",
+                "actual": "Moved 0%",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "wings",
+                "label": "Bank",
+                "expected": "Under 10\u00B0",
+                "actual": "Up to 2.0\u00B0",
+                "status": "pass",
+                "score": 94.1
+              },
+              {
+                "id": "speed-limits",
+                "label": "Airspeed within limits",
+                "expected": "70 to 128 kts",
+                "actual": "105 to 108 kts",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "heading",
+                "label": "Heading (recorded, not graded)",
+                "expected": "Recorded",
+                "actual": "0.5\u00B0 from start",
+                "status": "not-checked"
+              },
+              {
+                "id": "pressure",
+                "label": "Felt the control pressure change with airspeed",
+                "expected": "Forward pressure needed to hold the nose down grew as the airspeed increased, and was still needed after leveling off until the airspeed decreased.",
+                "actual": "Not measured",
+                "status": "manual"
+              }
+            ],
+            "current": {
+              "stepId": "speed",
+              "heldS": 0,
+              "holdSeconds": 0,
+              "elapsedS": 71.2,
+              "goals": [
+                {
+                  "field": "airspeedKt",
+                  "op": "rise",
+                  "value": 12,
+                  "actual": -7.5797576904296875,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "throttleRatio",
+                  "op": "within",
+                  "value": 0.03,
+                  "actual": 0,
+                  "met": true,
+                  "aim": true,
+                  "throughout": true
+                },
+                {
+                  "field": "bankDeg",
+                  "op": "abs\u003C=",
+                  "value": 10,
+                  "actual": -4.083441257476807,
+                  "met": true,
+                  "aim": true,
+                  "throughout": true
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "\u003E=",
+                  "value": 70,
+                  "actual": 100.11997985839844,
+                  "met": true,
+                  "aim": true,
+                  "throughout": true
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "\u003C=",
+                  "value": 128,
+                  "actual": 100.11997985839844,
+                  "met": true,
+                  "aim": true,
+                  "throughout": true
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          },
+          {
+            "taskId": "pull",
+            "status": "not-performed",
+            "passed": false,
+            "score": 0,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [],
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "elevator"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "elevator",
+      "bestTry": 1,
+      "passed": false,
+      "score": 32.2,
+      "tries": 1
+    },
+    {
+      "partId": "ailerons",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "rudder",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "together",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "rocking",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

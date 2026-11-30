@@ -1,0 +1,15 @@
+@use 'tools' as *;
+@use 'readout' as *;
+
+:host {
+  display: contents;
+}
+
+.replay-weather {
+  @include readout-panel;
+  gap: 1px;
+
+  .sep {
+    margin-top: 4px;
+  }
+}

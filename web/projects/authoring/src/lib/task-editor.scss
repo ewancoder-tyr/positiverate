@@ -1,0 +1,81 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.part {
+  display: grid;
+  gap: 8px;
+}
+
+h4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 0 0 2px;
+  font-size: $text-compact;
+
+  span {
+    font-weight: normal;
+  }
+}
+
+// What a step shows and what is said for it, side by side: they are usually the same sentence.
+.lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px 16px;
+
+  label {
+    display: grid;
+    gap: 5px;
+  }
+
+  textarea {
+    @include field;
+    width: 100%;
+    padding: 7px 10px;
+    font: inherit;
+    resize: vertical;
+  }
+}
+
+.graded {
+  margin: 0;
+}
+
+.adders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add {
+  padding: 7px 14px;
+  background: none;
+  border: 1px dashed var(--line);
+  border-radius: $radius-m;
+  font-size: $text-ui;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover,
+  &.on {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+}
+
+.preset {
+  padding: 14px;
+  @include card;
+  border-style: dashed;
+}
+
+.problem {
+  margin: 8px 0 0;
+}

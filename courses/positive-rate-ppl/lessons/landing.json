@@ -1,0 +1,81 @@
+{
+  "id": "landing",
+  "kind": "maneuver",
+  "title": "Normal approach and landing",
+  "tagline": "Stabilized approach at 70 KIAS, stable at 61 KIAS before the threshold.",
+  "briefing": "Today you land. You fly a stable approach at 70 KIAS, slow to 61 KIAS on short final, and flare with the power coming smoothly to idle. The main wheels touch first, and the brakes wait until the nosewheel is down.",
+  "setup": [
+    "Established on a long final with flaps 30°, on the glidepath."
+  ],
+  "sections": [
+    {
+      "title": "Approach",
+      "steps": [
+        "Final: 70 KIAS, flaps 30°, wings level, approximately 400 ft/min.",
+        "Maintain the glidepath with pitch and power: off the path, power first; off the airspeed, pitch first.",
+        "Never accept excess airspeed or three white lights: correct at once.",
+        "Be aligned with the centerline well before short final.",
+        "On short final, slow from 70 to 61 KIAS with the same rate of descent: raise the nose slightly, reduce power slightly.",
+        "Be stable at 61 KIAS before the threshold, not still slowing.",
+        "Cross the threshold at 61 KIAS on a 3° glidepath, trimmed."
+      ]
+    },
+    {
+      "title": "Flare and touchdown",
+      "steps": [
+        "Begin the flare at approximately 15 ft, about half the wingspan.",
+        "Raise the nose until the cowling sits at the far end of the runway, and reduce power smoothly to idle over the flare.",
+        "Keep the eyes on the far end of the runway.",
+        "Continue to increase pitch, holding the aircraft just above the runway.",
+        "Avoid excessive pitch, which risks a tail strike.",
+        "Touch down gently on the main wheels first."
+      ]
+    },
+    {
+      "title": "Rollout",
+      "steps": [
+        "Hold the landing attitude, then ease off the back pressure and lower the nosewheel as the aircraft decelerates.",
+        "Brake only after the nosewheel is on the runway: both brakes, smoothly but firmly.",
+        "Maintain the centerline with rudder until reaching taxi speed. More rudder may be needed as the aircraft slows."
+      ]
+    }
+  ],
+  "standards": [
+    "Short final: on the centerline, airspeed 70 kts ±7, 3° glidepath.",
+    "Stable at 61 kts ±4 for the last 300 m before the threshold, from about 450 m out.",
+    "Threshold: 20 to 65 ft, 61 kts.",
+    "Flare: power to idle smoothly, not cut at once.",
+    "Touchdown: wings level, power idle, flaps 30°, within the touchdown zone, main wheels first, gently.",
+    "From the threshold to taxi speed: within 3 m of the centerline.",
+    "Rollout: no brakes before the nosewheel is down."
+  ],
+  "targets": [
+    "final",
+    "final-descent",
+    "threshold"
+  ],
+  "theory": [
+    "takeoff-landing",
+    "climbs-descents"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Normal landing: 65 to 75 KIAS with the flaps up, 60 to 70 KIAS with flaps 30°. 61 KIAS with flaps 30° is the short-field approach speed. The course flies 70 on final and 61 over the threshold.",
+      "source": "C172S POH, Section 4"
+    }
+  ],
+  "context": {
+    "text": "A good landing comes from a good approach: steady speed, steady descent, and lined up with the runway from a long way out. The PAPI is a row of four lights beside the runway showing your glidepath: two white and two red means on path, more white means high, and more red means low. The flare is the gentle raising of the nose just above the runway that slows the descent for touchdown.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly final at 70 KIAS with flaps 30°, holding the glidepath with pitch and power. On short final slow to 61 and hold it, stable, before the threshold. Flare at about 15 ft, bringing the power smoothly to idle, hold the aircraft off, and touch down on the main wheels. Brake only once the nosewheel is down.",
+    "feel": "On a steady glidepath, the runway keeps the same shape and position in the windshield. In the flare the sink slows, and you keep adding back pressure as the airspeed bleeds off, until the aircraft settles.",
+    "why": "The flare trades airspeed for time. Raising the angle of attack as the airspeed falls keeps lift close to weight until, just above the runway, the wing can no longer carry it. Cut the power at once and the sink comes back before the flare can hold it. Close to the ground induced drag is lower, so extra airspeed turns into float."
+  }
+}

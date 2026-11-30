@@ -1,0 +1,364 @@
+{
+  "exerciseId": "controls",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 0,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "elevator-establish",
+      "status": "unfinished",
+      "passed": false,
+      "score": 0,
+      "startS": 693.9163208007812,
+      "endS": 693.9163208007812,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        }
+      ],
+      "current": {
+        "stepId": "level",
+        "heldS": 0.8,
+        "holdSeconds": 10,
+        "elapsedS": 79,
+        "goals": [
+          {
+            "field": "airspeedKt",
+            "op": "near",
+            "value": 100,
+            "tol": 10,
+            "actual": 90.34052276611328,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "airspeedKt",
+            "op": "steady",
+            "value": 3,
+            "actual": 0.32129669189453125,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "verticalSpeedFpm",
+            "op": "abs\u003C=",
+            "value": 150,
+            "actual": -77.3531265258789,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "bankDeg",
+            "op": "abs\u003C=",
+            "value": 3,
+            "actual": 0.9499937891960144,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "pitchDeg",
+            "op": "steady",
+            "value": 1.5,
+            "actual": 0.16262489557266235,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "push",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pull",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "ailerons-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "adverse",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rudder-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "yaw",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 693.9163208007812,
+      "endS": 772.882568359375,
+      "grade": {
+        "exerciseId": "controls",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 0,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "elevator-establish",
+            "status": "unfinished",
+            "passed": false,
+            "score": 0,
+            "startS": 693.9163208007812,
+            "endS": 693.9163208007812,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              }
+            ],
+            "current": {
+              "stepId": "level",
+              "heldS": 0.8,
+              "holdSeconds": 10,
+              "elapsedS": 79,
+              "goals": [
+                {
+                  "field": "airspeedKt",
+                  "op": "near",
+                  "value": 100,
+                  "tol": 10,
+                  "actual": 90.34052276611328,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "steady",
+                  "value": 3,
+                  "actual": 0.32129669189453125,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "verticalSpeedFpm",
+                  "op": "abs\u003C=",
+                  "value": 150,
+                  "actual": -77.3531265258789,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "bankDeg",
+                  "op": "abs\u003C=",
+                  "value": 3,
+                  "actual": 0.9499937891960144,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "pitchDeg",
+                  "op": "steady",
+                  "value": 1.5,
+                  "actual": 0.16262489557266235,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          },
+          {
+            "taskId": "push",
+            "status": "not-performed",
+            "passed": false,
+            "score": 0,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [],
+            "lapses": 0
+          },
+          {
+            "taskId": "pull",
+            "status": "not-performed",
+            "passed": false,
+            "score": 0,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [],
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "elevator"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "elevator",
+      "bestTry": 1,
+      "passed": false,
+      "score": 0,
+      "tries": 1
+    },
+    {
+      "partId": "ailerons",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "rudder",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "together",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "rocking",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

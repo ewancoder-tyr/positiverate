@@ -1,0 +1,38 @@
+@use 'tools' as *;
+
+.note {
+  margin: 10px 0 18px;
+}
+
+.folder {
+  margin-top: 4px;
+}
+
+// A path is long and has no spaces: it breaks anywhere rather than widening the page.
+.path {
+  overflow-wrap: anywhere;
+}
+
+.voices {
+  margin-bottom: 18px;
+
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 12px;
+  }
+
+  .begin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+
+    input {
+      @include field;
+      padding: 8px 10px;
+      font: inherit;
+    }
+  }
+}

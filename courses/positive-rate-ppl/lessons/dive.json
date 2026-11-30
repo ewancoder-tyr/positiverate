@@ -1,0 +1,62 @@
+{
+  "id": "dive",
+  "kind": "maneuver",
+  "title": "Dive toward the maximum airspeed",
+  "tagline": "Controlled dive to 155 KIAS in smooth air, high above the ground.",
+  "briefing": "Today we go to the other end of the airspeed range: a dive to 155 KIAS in smooth air, with at least 5,000 feet below you. The nose tries harder and harder to rise as the airspeed builds, and you hold it down. The recovery is slow and gentle.",
+  "setup": [
+    "Smooth air only.",
+    "At least 5,000 ft above the ground. The dive and recovery lose about 2,000 ft or more.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Reduce power to about 1500 RPM to protect against propeller overspeed. Not idle: power is what you take off if VNE approaches too quickly.",
+        "Lower the nose smoothly and a lot, more than the 15° often quoted, and hold it there with forward pressure and nose-down trim until 150 KIAS. Fly the airspeed, not a pitch: at about 15° the speed builds too slowly to reach the target.",
+        "Monitor airspeed and RPM. Pitch to stabilize at 155 KIAS, and do not add power.",
+        "Recover: throttle smoothly to idle, and very gently raise the nose to a climb attitude.",
+        "Near 100 KIAS, add power gradually to full, climb at 75 KIAS, and level off. Don't climb back to where you started: the next two lessons begin at about 4,000 ft above the ground, near where this one leaves you."
+      ]
+    }
+  ],
+  "standards": [
+    "Stabilized at 155 kts.",
+    "Airspeed below VNE, 163 kts, throughout.",
+    "Load factor no more than 2.5 G in the recovery."
+  ],
+  "targets": [
+    "va",
+    "vno",
+    "vne",
+    "vy"
+  ],
+  "theory": [
+    "dives-slow-flight",
+    "elevator"
+  ],
+  "instructorNotes": [
+    {
+      "text": "155 KIAS is in the caution range and above VA. Conduct this in smooth air only, and limit control deflections. The course gives VNO as 128 kts; the C172S POH gives 129 KIAS.",
+      "source": "C172S POH, Airspeed Limitations"
+    },
+    {
+      "text": "The 2.5 G is the course limit. The aircraft’s limit load factor is 3.8 G in the normal category with the flaps up.",
+      "source": "C172S POH, Flight Load Factor Limits"
+    }
+  ],
+  "context": {
+    "text": "Most of this course is at low speed. This exercise shows the opposite end: near the top of the airspeed range, small control movements create large forces on the airframe, and turbulence becomes hazardous. The engine must also be protected from the propeller overspeeding. Do everything slowly and smoothly, in calm air.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In smooth air and at least 5,000 ft above the ground, reduce to about 1500 RPM and lower the nose smoothly and a lot, with forward pressure and trim, until the airspeed reaches 150 KIAS. Stabilize at 155 KIAS. Recover with the throttle at idle, raising the nose very gently, then add power near 100 KIAS, climb at 75, and level off.",
+    "feel": "Heavy, stiff controls, a lot of wind noise, and a nose that keeps trying to rise. Small inputs have large effects.",
+    "why": "Dynamic pressure goes with the square of airspeed: at 155 kts it is more than twice what it is at 105. The aircraft is trimmed for a lower airspeed, so it pitches up. The fixed-pitch propeller is driven faster by the airflow, hence the low power setting. 155 KIAS is in the yellow arc, above VNO and below VNE, 163 KIAS. An abrupt pull-out there means a high load factor."
+  }
+}

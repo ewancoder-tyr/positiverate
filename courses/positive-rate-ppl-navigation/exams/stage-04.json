@@ -1,0 +1,509 @@
+{
+  "id": "stage-04",
+  "title": "Visual navigation final exam",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on the whole course: the cold aircraft and the checklists, navigation by landmark, heading, and clock, the cross-country, and flying one alone. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "cold-order",
+      "topic": "Ground operations",
+      "text": "You sit in a cold aircraft with an hour and three quarters allowed for a flight that takes an hour in the air. You are tempted to skip the checklists to save time. What is the sound way to save it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skip the run-up: the engine ran yesterday"
+        },
+        {
+          "id": "b",
+          "text": "Taxi faster"
+        },
+        {
+          "id": "c",
+          "text": "Fly the flows from memory briskly, then read each checklist, and plan the ground time into the flight",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Start the engine before the cockpit is set up"
+        }
+      ],
+      "why": "A flow followed by its checklist takes a minute. The time for the ground belongs in the plan, so that nothing has to be skipped to keep it."
+    },
+    {
+      "id": "mag-rough",
+      "topic": "Ground operations",
+      "text": "At the run-up before a long flight, one magneto gives a large, rough drop. The other is normal, and on both the engine runs smoothly. Do you go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: on both it runs smoothly"
+        },
+        {
+          "id": "b",
+          "text": "Yes, but stay close to airports"
+        },
+        {
+          "id": "c",
+          "text": "Yes, with the mixture leaned for the takeoff"
+        },
+        {
+          "id": "d",
+          "text": "No: one of the two ignition systems is not working properly",
+          "correct": true
+        }
+      ],
+      "why": "Two magnetos are there so that one can fail in flight. Leaving with one already faulty gives that margin away before takeoff."
+    },
+    {
+      "id": "taxi-brief",
+      "topic": "Ground operations",
+      "text": "You have landed at a large airport you have never seen, and roll out on the runway. When should you have worked out which way to turn off and how to reach your parking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Before the flight, from the airport diagram, and once more before the descent",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Now, while rolling"
+        },
+        {
+          "id": "c",
+          "text": "After stopping on the runway"
+        },
+        {
+          "id": "d",
+          "text": "When somebody asks where you are going"
+        }
+      ],
+      "why": "On the runway and the taxiways there is no time to read a diagram for the first time."
+    },
+    {
+      "id": "strobes-clear",
+      "topic": "Ground operations",
+      "text": "After landing at the destination, when do the flaps come up and the strobes go off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "During the rollout, to save time"
+        },
+        {
+          "id": "b",
+          "text": "Once the whole aircraft is past the hold line, clear of the runway",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "At the parking spot"
+        },
+        {
+          "id": "d",
+          "text": "On short final"
+        }
+      ],
+      "why": "On the runway nothing is touched but the flight controls and the brakes. The after-landing flow begins when the aircraft is clear."
+    },
+    {
+      "id": "two-features",
+      "topic": "Navigation by eye",
+      "text": "A town with a river beside it appears ahead two minutes before your checkpoint, a town with a river, is due. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn over it: it matches"
+        },
+        {
+          "id": "b",
+          "text": "Look for the second feature the chart shows at your checkpoint, and keep the heading until the time is up",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Descend to read the name on the station"
+        },
+        {
+          "id": "d",
+          "text": "Assume a tailwind and correct every later estimate"
+        }
+      ],
+      "why": "Early, and matching only in the way that many towns match, is how the wrong checkpoint is taken. The second feature and the clock decide."
+    },
+    {
+      "id": "no-features",
+      "topic": "Navigation by eye",
+      "text": "Twelve miles of your route cross forest with nothing to see. You fly 1.5 NM per minute over the ground. How is the leg flown?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By following the edge of the forest wherever it leads"
+        },
+        {
+          "id": "b",
+          "text": "By climbing until something recognizable comes into view"
+        },
+        {
+          "id": "c",
+          "text": "On the planned heading for eight minutes, and then looking for the checkpoint",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "By circling until a landmark appears"
+        }
+      ],
+      "why": "Heading and time are what carry you where there are no landmarks. 12 NM at 1.5 NM per minute is 8 minutes."
+    },
+    {
+      "id": "chart-to-ground",
+      "topic": "Navigation by eye",
+      "text": "Which way of working finds checkpoints most reliably?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look at the ground, then search the chart for something that matches"
+        },
+        {
+          "id": "b",
+          "text": "Read from the chart what should come next and when, then look outside for it",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Watch the heading indicator only"
+        },
+        {
+          "id": "d",
+          "text": "Wait until something unmistakable appears"
+        }
+      ],
+      "why": "The ground offers a thousand features. The chart says which one matters next, and the clock says when."
+    },
+    {
+      "id": "late-checkpoint",
+      "topic": "Navigation by eye",
+      "text": "A checkpoint planned at 14 minutes has not appeared at 17. The heading has been held. What is the sensible first conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You are probably slower over the ground than planned, or slightly to one side: keep the heading, look to both sides, and compare the large features with the chart",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "You are lost: turn back at once"
+        },
+        {
+          "id": "c",
+          "text": "The chart is wrong"
+        },
+        {
+          "id": "d",
+          "text": "The checkpoint has been passed: turn to the next heading now"
+        }
+      ],
+      "why": "A few minutes’ difference is usually groundspeed. Turning on a guess is what turns a small error into a real one."
+    },
+    {
+      "id": "map-off",
+      "topic": "Navigation by eye",
+      "text": "Why is the moving map left off in this course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving maps are not allowed under visual flight rules"
+        },
+        {
+          "id": "b",
+          "text": "They are too inaccurate to use"
+        },
+        {
+          "id": "c",
+          "text": "So that the chart, the clock, and the view outside are learned well enough to check a moving map, and to replace it",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "They distract from the checklists"
+        }
+      ],
+      "why": "A GPS is a good third source. A pilot who has navigated without it can tell when it is wrong, and carries on when it fails."
+    },
+    {
+      "id": "route-choice",
+      "topic": "Cross-country",
+      "text": "Two routes lead to your destination: 52 NM direct, across a ridge that would need 11,500 ft, and 64 NM around it at 5,500 ft. For a Cessna 172 by eye, which is the better plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The direct one: shorter is always better"
+        },
+        {
+          "id": "b",
+          "text": "The direct one, at 9,500 ft, between the summits"
+        },
+        {
+          "id": "c",
+          "text": "Either: the altitude makes no difference"
+        },
+        {
+          "id": "d",
+          "text": "The one around: it stays where the aircraft climbs well and the ground can be read",
+          "correct": true
+        }
+      ],
+      "why": "Twelve more miles cost six minutes. The high crossing costs a long weak climb, the view of the ground, and the margin if the wind over the ridge is stronger than forecast."
+    },
+    {
+      "id": "downwind-of-ridge",
+      "topic": "Cross-country",
+      "text": "At full power and best climb speed the aircraft is descending, a mile downwind of a ridge you meant to cross. What is happening, and what do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The engine is failing: land straight ahead"
+        },
+        {
+          "id": "b",
+          "text": "You are in the sink on the lee side: turn away toward lower ground, and cross elsewhere with more height or not today",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The altimeter is wrong: continue"
+        },
+        {
+          "id": "d",
+          "text": "The mixture is too lean: go to full rich and continue"
+        }
+      ],
+      "why": "Air pouring down the lee side can sink faster than the aircraft climbs. The way out is away from the ridge."
+    },
+    {
+      "id": "peak-rpm",
+      "topic": "Cross-country",
+      "text": "While leaning in cruise you pull the mixture well past the point where the RPM peaked. The engine turns rough and the RPM sags. What does that tell you, and what cures it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The magnetos are failing: land"
+        },
+        {
+          "id": "b",
+          "text": "The mixture is too rich: lean further"
+        },
+        {
+          "id": "c",
+          "text": "The mixture is now too lean: push it in until the engine is smooth, a touch richer than the peak",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Carburetor ice: descend"
+        }
+      ],
+      "why": "Past the peak there is too little fuel for the air. A small push on the mixture brings the power and the smoothness back."
+    },
+    {
+      "id": "climb-first",
+      "topic": "Cross-country",
+      "text": "Your plan has you at 7,000 ft before a line of hills, and you reach the hills’ foot at 5,800 ft because the climb was begun late. The tops are at 6,000 ft. What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn away and climb in a circle or along the hills until you have the planned altitude, then cross",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Continue straight: 5,800 ft is nearly enough"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose further to climb faster"
+        },
+        {
+          "id": "d",
+          "text": "Cross at the lowest saddle you can see, at 5,800 ft"
+        }
+      ],
+      "why": "The margin was put into the plan for a reason. Raising the nose beyond the best climb speed climbs worse, not better."
+    },
+    {
+      "id": "published-points",
+      "topic": "Cross-country",
+      "text": "Your destination publishes a visual arrival: three named points over landmarks, each with an altitude, leading to the downwind. How do you treat them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As suggestions for bad weather only"
+        },
+        {
+          "id": "b",
+          "text": "Fly them in any order that suits your direction"
+        },
+        {
+          "id": "c",
+          "text": "Ignore them and join on a long straight-in final"
+        },
+        {
+          "id": "d",
+          "text": "Brief them like checkpoints, and fly them in order at their altitudes: the route is there because of what lies beside it",
+          "correct": true
+        }
+      ],
+      "why": "A published arrival keeps traffic apart from terrain, from built-up areas, and from each other. It is planned on the ground with the rest of the route."
+    },
+    {
+      "id": "descent-point",
+      "topic": "Cross-country",
+      "text": "You have 3,000 ft to lose before the pattern and fly 100 kts over the ground. At 500 ft per minute, when do you start down?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Over the airport"
+        },
+        {
+          "id": "b",
+          "text": "About 10 NM before the pattern",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "About 3 NM before the pattern"
+        },
+        {
+          "id": "d",
+          "text": "About 30 NM before the pattern"
+        }
+      ],
+      "why": "3,000 ft takes 6 minutes. At 100 kts, about 1.7 NM per minute, that is 10 NM."
+    },
+    {
+      "id": "time-limit",
+      "topic": "On your own",
+      "text": "You plan a solo cross-country that takes 55 minutes in the air, and you must be parked within 1 hour 15 minutes of sitting down in the cold aircraft. Is the plan sound?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: 20 minutes to spare"
+        },
+        {
+          "id": "b",
+          "text": "Yes, if the taxi is fast"
+        },
+        {
+          "id": "c",
+          "text": "Hardly: the start, taxi, run-up, and taxi in can use all of the 20 minutes, leaving nothing for a late checkpoint",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "No: a flight may never be planned against a time"
+        }
+      ],
+      "why": "The time on the ground is part of the flight. A plan with no slack turns the first small delay into a reason to hurry."
+    },
+    {
+      "id": "fuel-reserve",
+      "topic": "On your own",
+      "text": "Your plan uses 20 gallons for the flight, and the aircraft burns about 9 gallons an hour in cruise. What is the least fuel to have on board at engine start for a day flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 gallons"
+        },
+        {
+          "id": "b",
+          "text": "About 21 gallons"
+        },
+        {
+          "id": "c",
+          "text": "About 29 gallons"
+        },
+        {
+          "id": "d",
+          "text": "About 25 gallons, plus what the start and taxi use",
+          "correct": true
+        }
+      ],
+      "why": "Day VFR asks for the fuel to the destination and 30 minutes more at normal cruise (14 CFR 91.151): here about 4.5 gallons. That is the legal minimum, and more is better."
+    },
+    {
+      "id": "doubt",
+      "topic": "On your own",
+      "text": "Alone, 30 NM from home, nothing outside matches the chart any more. Which first actions make things better and not worse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the heading and altitude, note the time, climb if you can, and work out from the last sure checkpoint how far you can have come",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Turn toward whatever looks familiar"
+        },
+        {
+          "id": "c",
+          "text": "Descend for a closer look"
+        },
+        {
+          "id": "d",
+          "text": "Fly faster to reach the next checkpoint sooner"
+        }
+      ],
+      "why": "The area you can be in grows only as fast as you fly. A held heading, the clock, and height keep it small and readable."
+    },
+    {
+      "id": "own-points",
+      "topic": "On your own",
+      "text": "On a solo cross-country a few points of the route are given to you, and the rest is yours to plan. What do you add between the given points?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: fly direct from one given point to the next"
+        },
+        {
+          "id": "b",
+          "text": "Checkpoints of your own every few minutes, each with a shape of its own, and an altitude for every leg",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "A GPS route through them"
+        },
+        {
+          "id": "d",
+          "text": "Only the frequencies"
+        }
+      ],
+      "why": "The given points say where the route must go. Finding them is your navigation, and it needs the same short legs and sure checkpoints as any route."
+    },
+    {
+      "id": "go-no-go",
+      "topic": "On your own",
+      "text": "On the morning of your solo cross-country the destination reports good weather, and the hills half way have cloud on their tops, below your planned altitude. What is the decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go, and decide at the hills"
+        },
+        {
+          "id": "b",
+          "text": "Go lower, under the cloud, through the hills"
+        },
+        {
+          "id": "c",
+          "text": "Go above the cloud and descend at the destination"
+        },
+        {
+          "id": "d",
+          "text": "Don’t go by that route today: the plan’s altitude over the hills can’t be flown in the clear",
+          "correct": true
+        }
+      ],
+      "why": "The weather has to be good along the whole route. Flying under cloud into rising ground is how visual flights end in terrain."
+    }
+  ]
+}

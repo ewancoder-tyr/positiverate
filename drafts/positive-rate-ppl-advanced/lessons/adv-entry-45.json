@@ -1,0 +1,44 @@
+{
+  "id": "adv-entry-45",
+  "kind": "maneuver",
+  "title": "Pattern entry at 45°",
+  "tagline": "Join downwind at 45° abeam midfield, already at pattern altitude.",
+  "briefing": "Descend to pattern altitude well outside the pattern, and join at 45° abeam midfield. The turn onto downwind ends parallel to the runway.",
+  "setup": [
+    "Start clear of the pattern. Fly to the 45° entry point on the downwind side.",
+    "Set the runway by flying final, or start with Set up on final."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Listen to the weather and the traffic frequency. Choose the runway.",
+        "Descend to pattern altitude at least 2 miles from the pattern.",
+        "Announce your position and intentions.",
+        "Fly toward the midpoint of the downwind leg, at 45° to it.",
+        "Look for traffic on downwind, on crosswind, and on the other 45°.",
+        "Turn onto downwind abeam midfield, at the normal spacing from the runway.",
+        "Hold pattern altitude until abeam the threshold."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "traffic-pattern",
+    "collision-wake"
+  ],
+  "context": {
+    "text": "The standard entry at a non-towered field, and the one other pilots expect.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Reach pattern altitude well outside the pattern. Fly toward the middle of the downwind leg at a 45° angle, and turn onto downwind abeam midfield, parallel to the runway.",
+    "feel": "The runway sits ahead and to one side, and the whole pattern is in view as you approach. The turn onto downwind is shallow.",
+    "why": "Arriving on the 45° at pattern altitude puts you where other pilots look for joining traffic, with the pattern in front of you and no descent into aircraft below. It is the entry the FAA recommends at non-towered airports."
+  }
+}

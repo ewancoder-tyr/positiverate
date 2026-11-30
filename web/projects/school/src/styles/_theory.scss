@@ -1,0 +1,71 @@
+@use 'tools' as *;
+
+// Theory points and figures, on a topic's page and inside a lesson.
+.theory {
+  > li {
+    @include divided(12px 0);
+  }
+
+  ul {
+    margin-top: 6px;
+
+    li {
+      position: relative;
+      margin-top: 4px;
+      padding-left: 18px;
+      font-size: $text-compact;
+      color: var(--muted);
+
+      &::before {
+        content: '–';
+        position: absolute;
+        left: 2px;
+      }
+    }
+  }
+}
+
+.theory-figure {
+  margin: 0 0 22px;
+  @include card;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--panel);
+  }
+
+  figcaption {
+    padding: 12px 14px;
+    font-size: $text-ui;
+    line-height: 1.5;
+    color: var(--text);
+  }
+}
+
+.figure-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: $text-small;
+  color: var(--muted);
+
+  i {
+    @include swatch(14px, 3px);
+
+    &.amber {
+      background: var(--amber);
+    }
+
+    &.sky {
+      background: var(--sky);
+    }
+
+    &.white {
+      background: var(--text);
+    }
+  }
+}

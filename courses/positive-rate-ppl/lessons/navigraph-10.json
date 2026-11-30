@@ -1,0 +1,45 @@
+{
+  "id": "navigraph-10",
+  "kind": "study",
+  "title": "Read and watch: First Solo",
+  "tagline": "Navigraph Academy, lesson 10 of 14. Text only.",
+  "briefing": "Navigraph's first solo: three patterns, two touch-and-goes and a full stop, flown alone and judged on every leg. Nothing new is taught. The check ride here asks for the same, and ends the course.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "traffic-pattern"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 10: First Solo",
+    "links": [
+      {
+        "label": "Lesson",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/qciQ7k/first-solo"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/qciQ7k/first-solo/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "How many patterns are flown, and how the last one ends.",
+      "What is judged on each leg: altitude, the pattern boundaries, the configuration, and the airspeed.",
+      "What is judged at the threshold (61 kts and the height) and at touchdown (the zone, no tail strike, no hard landing)."
+    ],
+    "then": [
+      "solo-check"
+    ]
+  },
+  "context": {
+    "text": "The first solo adds nothing new to fly. It asks for the same pattern three times with nobody to prompt it.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 8: Airport Traffic Patterns",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

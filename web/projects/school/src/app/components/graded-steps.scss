@@ -1,0 +1,109 @@
+@use 'tools' as *;
+
+.graded {
+  @include card(18px, $border: null);
+
+  h2 {
+    margin-bottom: 4px;
+  }
+
+  .opening {
+    margin-top: 4px;
+
+    a {
+      @include text-link;
+    }
+  }
+}
+
+.graded-list {
+  margin-top: 12px;
+
+  li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 9px 10px;
+    border-radius: $radius-m;
+
+    app-step-targets {
+      color: var(--muted);
+    }
+  }
+
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: $rule-bold;
+    border-radius: 50%;
+    font: #{$text-label} var(--mono);
+    color: var(--muted);
+  }
+
+  .phase-heading {
+    display: block;
+    padding: 12px 10px 2px;
+
+    .eyebrow {
+      color: var(--amber);
+    }
+  }
+
+  app-step-targets {
+    margin-top: 2px;
+  }
+}
+
+.whole-task {
+  margin-top: 10px;
+
+  app-step-targets {
+    margin-top: 2px;
+  }
+}
+
+.part-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+  padding-bottom: 14px;
+  border-bottom: $rule;
+}
+
+.part-tab {
+  padding: 7px 12px;
+  background: none;
+  border: $rule-bold;
+  border-radius: $radius-pill;
+  font-size: $text-compact;
+  font-weight: 600;
+  color: var(--muted);
+
+  &:hover {
+    color: var(--text);
+  }
+
+  .mono {
+    margin-right: 4px;
+    color: var(--amber);
+  }
+
+  .pass {
+    color: var(--green);
+  }
+
+  // The part being flown.
+  &.here {
+    border-color: var(--amber);
+  }
+
+  &.open {
+    background: tint(var(--amber), 16%, var(--panel));
+    border-color: var(--amber);
+    color: var(--text);
+  }
+}

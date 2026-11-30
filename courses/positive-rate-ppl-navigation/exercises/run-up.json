@@ -1,0 +1,631 @@
+{
+  "exerciseId": "run-up",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "ignitionKey",
+      "label": "Ignition switch (0 off, 1 left, 2 right, 3 both, 4 start)",
+      "unit": ""
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "indicatedAltitudeFt",
+      "label": "Altimeter reading",
+      "unit": "ft"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "True altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "checks",
+      "title": "Before-takeoff checks",
+      "tasks": [
+        "checks"
+      ],
+      "brief": {
+        "do": "Stopped short of the runway with the parking brake set: move the yoke to each limit, set the altimeter and compare it with the field elevation, set the heading indicator, then fuel, mixture, and trim.",
+        "feel": "Unhurried. Nothing here is flying skill: it is looking at each thing long enough to see it.",
+        "why": "A correctly set altimeter reads the field elevation while you stand on the field. If it is more than 75 ft off, either the setting is wrong or the instrument is, and the ground is the place to find out."
+      }
+    },
+    {
+      "id": "runup",
+      "title": "The magneto check",
+      "tasks": [
+        "runup"
+      ],
+      "brief": {
+        "do": "Bring the engine to about 1800 RPM. Switch to the right magneto, read the drop, back to both. The same with the left. Check the engine instruments, close the throttle for a moment, then set 1000 RPM.",
+        "feel": "On one magneto the engine sounds a little flatter and the needle falls by a needle’s width or two. At idle it should tick over evenly.",
+        "why": "Each magneto fires one plug per cylinder. One plug burns the mixture more slowly than two, so the RPM falls a little. No more than 150 RPM on either, and no more than 50 between them, says both are healthy. No drop at all says the switch is not grounding that magneto."
+      }
+    },
+    {
+      "id": "line-up",
+      "title": "Lights, and line up",
+      "tasks": [
+        "line-up"
+      ],
+      "brief": {
+        "do": "Set flaps 10°, brief the departure, look along the runway and up the final approach, switch on the strobes and the landing light, and line up on the centerline.",
+        "feel": "The last quiet moment before the takeoff. Say the briefing aloud.",
+        "why": "Strobes and the landing light tell everyone that this aircraft is on a runway. The briefing decides, before the power goes in, what you do if the engine fails: there is no time to decide it afterwards."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "checks",
+      "title": "Before-takeoff checks",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Parking brake set."
+        },
+        {
+          "after": "brake",
+          "say": "Flight controls. Yoke fully back."
+        },
+        {
+          "after": "back",
+          "say": "Fully forward."
+        },
+        {
+          "after": "forward",
+          "say": "Fully left. The left aileron is up."
+        },
+        {
+          "after": "left",
+          "say": "Fully right. The right aileron is up."
+        },
+        {
+          "after": "right",
+          "say": "Set the altimeter. It reads the field elevation, within seventy five feet."
+        },
+        {
+          "after": "altimeter",
+          "say": "Heading indicator set to the compass."
+        },
+        {
+          "after": "gyro",
+          "say": "Fuel selector both. Mixture rich."
+        },
+        {
+          "after": "fuel",
+          "say": "Trim set for takeoff."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "brake",
+            "text": "Parking brake set.",
+            "conditions": [
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 450
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "back",
+            "text": "Flight controls. Yoke fully back.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": ">=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "forward",
+            "text": "Fully forward.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": "<=",
+                "value": -0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "left",
+            "text": "Fully left. The left aileron is up.",
+            "conditions": [
+              {
+                "field": "yokeRollRatio",
+                "op": "<=",
+                "value": -0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "right",
+            "text": "Fully right. The right aileron is up.",
+            "conditions": [
+              {
+                "field": "yokeRollRatio",
+                "op": ">=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "altimeter",
+            "text": "Set the altimeter. It reads the field elevation, within seventy five feet.",
+            "conditions": [
+              {
+                "field": "indicatedAltitudeFt",
+                "op": "apart<=",
+                "value": 75,
+                "pair": "altitudeFtMsl"
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "gyro",
+            "text": "Heading indicator set to the compass.",
+            "conditions": [],
+            "holdSeconds": 5,
+            "manual": true
+          },
+          {
+            "id": "fuel",
+            "text": "Fuel selector both. Mixture rich.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 4,
+                "tol": 0.1
+              },
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "trim",
+            "text": "Trim set for takeoff.",
+            "conditions": [],
+            "holdSeconds": 3,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "direction",
+          "type": "manual",
+          "label": "Free and correct",
+          "text": "Watched the elevator and both ailerons move the right way"
+        },
+        {
+          "id": "elevation",
+          "type": "manual",
+          "label": "Field elevation",
+          "text": "Looked up the field elevation and compared the altimeter with it"
+        }
+      ],
+      "charts": [
+        "indicatedAltitudeFt",
+        "altitudeFtMsl"
+      ]
+    },
+    {
+      "id": "runup",
+      "title": "Run-up",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Parking brake set. About eighteen hundred RPM. Look outside: the aircraft must not move."
+        },
+        {
+          "after": "rpm",
+          "say": "Right magneto. Note the drop."
+        },
+        {
+          "after": "right",
+          "say": "Both."
+        },
+        {
+          "after": "both",
+          "say": "Left magneto. Note the drop."
+        },
+        {
+          "after": "left",
+          "say": "Both."
+        },
+        {
+          "after": "both2",
+          "say": "Engine instruments in the green. Ammeter charging."
+        },
+        {
+          "after": "gauges",
+          "say": "Throttle to idle. The engine keeps running."
+        },
+        {
+          "after": "idle",
+          "say": "Back to one thousand RPM."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "rpm",
+            "text": "Parking brake set. About eighteen hundred RPM. Look outside: the aircraft must not move.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 1800,
+                "tol": 100
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "right",
+            "text": "Right magneto. Note the drop.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 2,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "both",
+            "text": "Both.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "left",
+            "text": "Left magneto. Note the drop.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 1,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "both2",
+            "text": "Both.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "gauges",
+            "text": "Engine instruments in the green. Ammeter charging.",
+            "conditions": [
+              {
+                "field": "oilPressurePsi",
+                "op": ">=",
+                "value": 50
+              },
+              {
+                "field": "lowVoltage",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "idle",
+            "text": "Throttle to idle. The engine keeps running.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "thousand",
+            "text": "Back to one thousand RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "right-drop",
+          "type": "atStep",
+          "label": "Right magneto: a drop of no more than 150 RPM",
+          "field": "engineRpm",
+          "min": -150,
+          "max": 0,
+          "unit": " RPM",
+          "fromStep": "rpm",
+          "step": "right"
+        },
+        {
+          "id": "left-drop",
+          "type": "atStep",
+          "label": "Left magneto: a drop of no more than 150 RPM",
+          "field": "engineRpm",
+          "min": -150,
+          "max": 0,
+          "unit": " RPM",
+          "fromStep": "both",
+          "step": "left"
+        },
+        {
+          "id": "difference",
+          "type": "atStep",
+          "label": "No more than 50 RPM between the two magnetos",
+          "field": "engineRpm",
+          "min": 0,
+          "max": 50,
+          "unit": " RPM",
+          "fromStep": "right",
+          "step": "left",
+          "abs": true
+        },
+        {
+          "id": "still",
+          "type": "range",
+          "label": "Held still on the brakes",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 1,
+          "unit": " kts",
+          "fromStep": "rpm",
+          "step": "idle"
+        }
+      ],
+      "charts": [
+        "engineRpm",
+        "ignitionKey",
+        "groundSpeedKt"
+      ]
+    },
+    {
+      "id": "line-up",
+      "title": "Lights, and line up",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Flaps ten."
+        },
+        {
+          "after": "flaps",
+          "say": "Brief the departure: the runway, the pattern, and what you do if the engine fails."
+        },
+        {
+          "after": "brief",
+          "say": "Look along the runway and up the final approach. Both clear."
+        },
+        {
+          "after": "final",
+          "say": "Strobes on. Landing light on."
+        },
+        {
+          "after": "lights",
+          "say": "Release the parking brake. Line up on the centerline."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "flaps",
+            "text": "Flaps ten.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.333,
+                "tol": 0.06
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "brief",
+            "text": "Brief the departure: the runway, the pattern, and what you do if the engine fails.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "final",
+            "text": "Look along the runway and up the final approach. Both clear.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "manual": true
+          },
+          {
+            "id": "lights",
+            "text": "Strobes on. Landing light on.",
+            "conditions": [
+              {
+                "field": "strobesOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "landingLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "lined",
+            "text": "Release the parking brake. Line up on the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 12
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "strobesOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "landingLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "strobes",
+          "type": "atStep",
+          "label": "Strobes on entering the runway",
+          "field": "strobesOn",
+          "min": 1,
+          "max": 1,
+          "step": "lined"
+        },
+        {
+          "id": "landing-light",
+          "type": "atStep",
+          "label": "Landing light on entering the runway",
+          "field": "landingLightOn",
+          "min": 1,
+          "max": 1,
+          "step": "lined"
+        },
+        {
+          "id": "takeoff-flaps",
+          "type": "atStep",
+          "label": "Flaps 10° for takeoff",
+          "field": "flapRatio",
+          "min": 0.27,
+          "max": 0.4,
+          "step": "lined"
+        },
+        {
+          "id": "looked",
+          "type": "manual",
+          "label": "Runway and final",
+          "text": "Looked along the runway and up the final approach before crossing the hold line"
+        }
+      ],
+      "charts": [
+        "centerlineOffsetM",
+        "groundSpeedKt"
+      ]
+    }
+  ]
+}

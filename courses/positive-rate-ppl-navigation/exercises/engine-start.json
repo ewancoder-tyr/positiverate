@@ -1,0 +1,440 @@
+{
+  "exerciseId": "engine-start",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "startPlace": {
+    "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
+    "latitudeDeg": 47.487151,
+    "longitudeDeg": 9.562412,
+    "headingDegTrue": 277.4
+  },
+  "focus": [
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "oilPressurePsi",
+      "label": "Oil pressure",
+      "unit": "psi"
+    },
+    {
+      "field": "mixtureRatio",
+      "label": "Mixture (rich is 1)",
+      "unit": "ratio"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    }
+  ],
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "before-start",
+      "title": "Before start",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cold and dark. Parking brake set."
+        },
+        {
+          "after": "cold",
+          "say": "Every switch off: lights, avionics master, fuel pump."
+        },
+        {
+          "after": "off",
+          "say": "Circuit breakers in. Fuel shutoff valve in."
+        },
+        {
+          "after": "breakers",
+          "say": "Fuel selector both."
+        },
+        {
+          "after": "fuel",
+          "say": "Throttle open a quarter inch."
+        },
+        {
+          "after": "throttle",
+          "say": "Mixture idle cutoff."
+        },
+        {
+          "after": "mixture",
+          "say": "Beacon on."
+        },
+        {
+          "after": "beacon",
+          "say": "Look all around the propeller. Call: clear prop."
+        },
+        {
+          "after": "clear",
+          "say": "Master switch on."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "cold",
+            "text": "Cold and dark. Parking brake set.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 50
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "off",
+            "text": "Every switch off: lights, avionics master, fuel pump.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "fuelPumpOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "breakers",
+            "text": "Circuit breakers in. Fuel shutoff valve in.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "fuel",
+            "text": "Fuel selector both.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 4,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "throttle",
+            "text": "Throttle open a quarter inch.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "near",
+                "value": 0.12,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "mixture",
+            "text": "Mixture idle cutoff.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "beacon",
+            "text": "Beacon on.",
+            "conditions": [
+              {
+                "field": "beaconOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "clear",
+            "text": "Look all around the propeller. Call: clear prop.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "manual": true
+          },
+          {
+            "id": "master",
+            "text": "Master switch on.",
+            "conditions": [
+              {
+                "field": "batteryOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "generatorOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "clear-call",
+          "type": "manual",
+          "label": "Clear prop",
+          "text": "Looked all around the propeller and called “Clear prop” before the master switch went on"
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Prime. Fuel pump on."
+        },
+        {
+          "after": "pump",
+          "say": "Mixture rich, until the fuel flow is steady."
+        },
+        {
+          "after": "prime",
+          "say": "Mixture idle cutoff. Fuel pump off."
+        },
+        {
+          "after": "primed",
+          "say": "Ignition start. As it fires, release the key and push the mixture to rich."
+        },
+        {
+          "after": "fired",
+          "say": "Check the oil pressure."
+        },
+        {
+          "after": "oil",
+          "say": "Set one thousand RPM."
+        },
+        {
+          "after": "idle",
+          "say": "Ammeter charging. Low voltage light out."
+        },
+        {
+          "after": "charging",
+          "say": "Avionics master on."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "pump",
+            "text": "Prime. Fuel pump on.",
+            "conditions": [
+              {
+                "field": "fuelPumpOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "prime",
+            "text": "Mixture rich, until the fuel flow is steady.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "primed",
+            "text": "Mixture idle cutoff. Fuel pump off.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "fuelPumpOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "fired",
+            "text": "Ignition start. As it fires, release the key and push the mixture to rich.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 500
+              },
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "oil",
+            "text": "Check the oil pressure.",
+            "conditions": [
+              {
+                "field": "oilPressurePsi",
+                "op": ">=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "idle",
+            "text": "Set one thousand RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "charging",
+            "text": "Ammeter charging. Low voltage light out.",
+            "conditions": [
+              {
+                "field": "lowVoltage",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "avionics",
+            "text": "Avionics master on.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "avionics-off",
+          "type": "range",
+          "label": "Avionics off until the engine runs",
+          "field": "avionicsOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "pump",
+          "step": "oil"
+        },
+        {
+          "id": "oil-time",
+          "type": "maxDuration",
+          "label": "Oil pressure checked within 30 seconds of the start",
+          "fromStep": "fired",
+          "step": "oil",
+          "limit": 30,
+          "ideal": 10
+        },
+        {
+          "id": "rpm",
+          "type": "band",
+          "label": "Idle after start",
+          "field": "engineRpm",
+          "category": "speed",
+          "target": 1000,
+          "limit": 200,
+          "unit": " RPM",
+          "step": "idle"
+        }
+      ]
+    }
+  ]
+}

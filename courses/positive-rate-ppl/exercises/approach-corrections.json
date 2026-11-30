@@ -1,0 +1,681 @@
+{
+  "exerciseId": "approach-corrections",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "glidepathDeg",
+      "label": "Glidepath",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "path",
+      "title": "High and low on the glidepath",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish the approach: {final:words} knots, flaps thirty, two white and two red."
+        },
+        {
+          "after": "on",
+          "say": "Go above the path: a little more power, and the nose held for seventy knots, until three or four white."
+        },
+        {
+          "after": "high",
+          "say": "Back to two white, two red: power back, and the nose lowered to keep seventy."
+        },
+        {
+          "after": "back-high",
+          "say": "High up only, go slightly below the path: a little less power, the nose for seventy, until three red."
+        },
+        {
+          "after": "low",
+          "say": "Back to two white, two red at once: power in, and the nose raised to keep seventy."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "on",
+            "text": "Establish the approach: {final:words} knots, flaps thirty, two white and two red.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "high",
+            "text": "Go above the path: a little more power, and the nose held for seventy knots, until three or four white.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": ">=",
+                "value": 3.4
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "back-high",
+            "text": "Back to two white, two red: power back, and the nose lowered to keep seventy.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "low",
+            "text": "High up only, go slightly below the path: a little less power, the nose for seventy, until three red.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": "<=",
+                "value": 2.7
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "back-low",
+            "text": "Back to two white, two red at once: power in, and the nose raised to keep seventy.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.3
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {final} kts throughout",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$final",
+          "limit": 7,
+          "unit": " kts",
+          "fromStep": "on"
+        },
+        {
+          "id": "back",
+          "type": "band",
+          "label": "Back on the glidepath",
+          "field": "glidepathDeg",
+          "category": "attitude",
+          "target": 3,
+          "limit": 0.4,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": "$final",
+          "tol": 7
+        }
+      ],
+      "charts": [
+        "glidepathDeg",
+        "airspeedKt",
+        "throttleRatio",
+        "pitchDeg"
+      ]
+    },
+    {
+      "id": "speed",
+      "title": "Fast and slow on the glidepath",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish the approach: {final:words} knots, flaps thirty, two white and two red."
+        },
+        {
+          "after": "on",
+          "say": "Let the airspeed build to about eighty knots on the path: a little more power, and the nose slightly lower."
+        },
+        {
+          "after": "fast",
+          "say": "Correct: raise the nose to slow to seventy first, then reduce the power to stay on the path."
+        },
+        {
+          "after": "slowed",
+          "say": "Now let it slow to sixty five on the path: a little less power, and the nose slightly higher."
+        },
+        {
+          "after": "slow",
+          "say": "Correct: lower the nose to seventy first, then add power to stay on the path."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "on",
+            "text": "Establish the approach: {final:words} knots, flaps thirty, two white and two red.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "fast",
+            "text": "Let the airspeed build to about eighty knots on the path: a little more power, and the nose slightly lower.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 78
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.5
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "slowed",
+            "text": "Correct: raise the nose to slow to seventy first, then reduce the power to stay on the path.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.4
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "slow",
+            "text": "Now let it slow to sixty five on the path: a little less power, and the nose slightly higher.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 66
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.5
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "speeded",
+            "text": "Correct: lower the nose to seventy first, then add power to stay on the path.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.4
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "glidepath",
+          "type": "band",
+          "label": "Glidepath held throughout",
+          "field": "glidepathDeg",
+          "category": "attitude",
+          "target": 3,
+          "limit": 0.7,
+          "unit": "°",
+          "fromStep": "on"
+        },
+        {
+          "id": "back",
+          "type": "band",
+          "label": "Back on {final} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$final",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "limits",
+          "type": "range",
+          "label": "Airspeed within 60 to {vfe} kts",
+          "field": "airspeedKt",
+          "min": 60,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "on"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "glidepathDeg",
+          "op": "near",
+          "value": 3,
+          "tol": 0.7
+        },
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 72.5,
+          "tol": 12.5
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "glidepathDeg",
+        "throttleRatio",
+        "pitchDeg"
+      ]
+    },
+    {
+      "id": "centerline",
+      "title": "Off the centerline and back",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish the approach: {final:words} knots, flaps thirty, two white and two red."
+        },
+        {
+          "after": "on",
+          "say": "Drift left of the centerline, about fifty meters: a gentle bank, then wings level. Keep the path and seventy knots."
+        },
+        {
+          "after": "left",
+          "say": "Back to the centerline: a gentle bank toward it, then wings level, lined up with the runway."
+        },
+        {
+          "after": "back-left",
+          "say": "Now drift right, about fifty meters, the same way."
+        },
+        {
+          "after": "right",
+          "say": "Back to the centerline, lined up with the runway, well before short final."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "on",
+            "text": "Establish the approach: {final:words} knots, flaps thirty, two white and two red.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 400
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "left",
+            "text": "Drift left of the centerline, about fifty meters: a gentle bank, then wings level. Keep the path and seventy knots.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "<=",
+                "value": -40
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "back-left",
+            "text": "Back to the centerline: a gentle bank toward it, then wings level, lined up with the runway.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "right",
+            "text": "Now drift right, about fifty meters, the same way.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": ">=",
+                "value": 40
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "back-right",
+            "text": "Back to the centerline, lined up with the runway, well before short final.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -900
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Gentle banks, 20° at most",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 20,
+          "unit": "°",
+          "fromStep": "on"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {final} kts throughout",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$final",
+          "limit": 7,
+          "unit": " kts",
+          "fromStep": "on"
+        },
+        {
+          "id": "glidepath",
+          "type": "band",
+          "label": "Glidepath held throughout",
+          "field": "glidepathDeg",
+          "category": "attitude",
+          "target": 3,
+          "limit": 1,
+          "unit": "°",
+          "fromStep": "on"
+        },
+        {
+          "id": "early",
+          "type": "atStep",
+          "label": "Lined up before short final",
+          "field": "runwayAlongM",
+          "min": -20000,
+          "max": -900,
+          "unit": " m from threshold",
+          "step": "back-right"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 20
+        },
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": "$final",
+          "tol": 7
+        },
+        {
+          "field": "glidepathDeg",
+          "op": "near",
+          "value": 3,
+          "tol": 1
+        }
+      ],
+      "charts": [
+        "centerlineOffsetM",
+        "bankDeg",
+        "glidepathDeg",
+        "airspeedKt"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "path",
+      "title": "High and low on the glidepath",
+      "tasks": [
+        "path"
+      ],
+      "brief": {
+        "do": "On a long final at 70 KIAS with flaps 30°, settle on two white and two red. Go high until three or four white show, and come back. High up only, go slightly low until three red show, and come back at once. The airspeed stays at 70 throughout: power moves the path, pitch keeps the airspeed.",
+        "feel": "The lights change one at a time, so the indication moves well before the runway looks wrong. A small change of power, with the nose moved just enough to keep the airspeed, is all it takes.",
+        "why": "At a fixed airspeed, power decides the flight path. Each of the four lights shows white above a set angle and red below it, and the angles are staggered: two and two is the 3° path, four white is above about 3.5°, four red below about 2.5°, where obstacle clearance is no longer assured."
+      }
+    },
+    {
+      "id": "speed",
+      "title": "Fast and slow on the glidepath",
+      "tasks": [
+        "speed"
+      ],
+      "brief": {
+        "do": "On the path at 70 KIAS, let the airspeed build to about 80, then correct: nose up to slow to 70 first, then less power to stay on the path. Then let it slow to 65 and correct: nose down to 70 first, then more power. The PAPI stays two and two throughout.",
+        "feel": "Raising the nose slows the aircraft and for a moment flattens the descent, so the power has to follow, or the lights go white.",
+        "why": "On the path, pitch is what changes the airspeed, and power then has to be set for the new drag to keep the path. Excess speed over the threshold is a longer float and a later touchdown, so it is never accepted, only corrected."
+      }
+    },
+    {
+      "id": "centerline",
+      "title": "Off the centerline and back",
+      "tasks": [
+        "centerline"
+      ],
+      "brief": {
+        "do": "On the path at 70 KIAS, drift about 50 m left of the centerline with a gentle bank, then come back and line up with the runway, wings level. Then the same to the right, and be lined up well before short final, at least 900 m from the threshold.",
+        "feel": "The runway slides sideways in the windshield and its shape becomes lopsided. Lined up, the centerline points straight at you and the runway is symmetrical.",
+        "why": "A correction made far out needs only a few degrees of bank. Left until short final, the same offset takes a steep bank close to the ground, the start of an unstable approach. Turns cost lift, so the path and the airspeed need minding while banked."
+      }
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 5
+  }
+}

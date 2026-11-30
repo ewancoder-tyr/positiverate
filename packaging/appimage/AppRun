@@ -1,0 +1,17 @@
+#!/bin/sh
+# Starts Positive Rate from inside the AppImage. The image can't be written, so the school is told so and keeps everything that
+# changes in the user's own folders: flights and settings in the data folder, courses added, updated, or given a voice in the
+# courses folder there (the ones in the image are only read), and an optional settings file of the user's own.
+set -eu
+
+here="$(dirname "$(readlink -f "$0")")"
+data="${XDG_DATA_HOME:-$HOME/.local/share}/positiverate"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/positiverate"
+
+exec "$here/usr/lib/positiverate/positiverate" \
+  "--Storage:DataDir=$data/data" \
+  "--Courses:DirReadOnly=true" \
+  "--Courses:ExtraDir=$data/courses" \
+  "--Host:SettingsFile=$config/appsettings.json" \
+  "--Host:QuitButton=true" \
+  "$@"

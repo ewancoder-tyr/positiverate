@@ -1,0 +1,143 @@
+@use 'tools' as *;
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: $rule;
+  border-radius: $radius-s;
+  font-size: $text-label;
+  color: var(--muted);
+  white-space: nowrap;
+
+  &.effect {
+    color: var(--sky);
+    border-color: tint(var(--sky), 45%, var(--line));
+  }
+}
+
+// A fix, as on a chart: a diamond with a number in it. `fix-states` (tools) colors it by progress.
+.fix {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  font-size: $text-label;
+  color: var(--muted);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    transform: rotate(45deg);
+    border: $rule-bold;
+    background: var(--bg);
+  }
+
+  &.big {
+    width: 36px;
+    height: 36px;
+    margin-top: 2px;
+    font-size: $text-ui;
+    color: var(--amber);
+
+    &::before {
+      border-color: var(--amber);
+    }
+  }
+}
+
+// A progress bar: <div class="bar"><i [style.width.%]></i></div>
+.bar {
+  height: 10px;
+  margin-bottom: 8px;
+  background: var(--bg);
+  border-radius: $radius-pill;
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--green);
+  }
+}
+
+.result {
+  @include outcome;
+  white-space: nowrap;
+}
+
+.link-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+
+  i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  &.on {
+    color: var(--text);
+
+    i {
+      background: var(--green);
+    }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+
+  @include below(phone) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > div {
+    @include card(12px 14px, $border: null);
+  }
+
+  b {
+    display: block;
+    margin-top: 2px;
+    font-size: $text-display;
+  }
+
+  // Totals as the foot of a logbook page: ruled columns, the heading over each figure, no boxes.
+  &.ruled {
+    gap: 0;
+    border-top: $rule-bold;
+    border-bottom: $rule;
+
+    > div {
+      padding: 8px 14px 10px;
+      background: none;
+      border-left: $rule;
+      border-radius: 0;
+
+      &:first-child {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      @include below(phone) {
+        &:nth-child(3) {
+          border-left: 0;
+          padding-left: 0;
+        }
+
+        &:nth-child(n + 3) {
+          border-top: $rule;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "adv-vatsim-flow",
+  "kind": "ground",
+  "title": "VATSIM flight, start to finish",
+  "tagline": "Plan and start an online flight in the correct order.",
+  "briefing": "Work through the sequence from weather to clearance.",
+  "setup": [
+    "A planned VFR flight of about 30 minutes."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "vatsim",
+    "radio"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Read the VATSIM Code of Conduct and the callsign guidance.",
+        "Check weather at departure and arrival.",
+        "Create the flight plan and prefile it.",
+        "Download charts from SkyVector.",
+        "Connect, and confirm you are not on top of another aircraft.",
+        "Start the aircraft and tune the ATIS.",
+        "Call for clearance using the 5 Ws.",
+        "Read back all instructions, except wind."
+      ]
+    }
+  ],
+  "context": {
+    "text": "Doing this in order keeps you ahead of the workload on a busy network.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  }
+}

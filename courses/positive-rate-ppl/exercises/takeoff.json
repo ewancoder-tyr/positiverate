@@ -1,0 +1,430 @@
+{
+  "exerciseId": "takeoff",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Flaps ten. Line up on the centerline.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "lined",
+          "say": "Full power, smoothly. Right rudder: hold the centerline, eyes on the far end of the runway."
+        },
+        {
+          "after": "power",
+          "say": "Airspeed alive. Less rudder as it builds."
+        },
+        {
+          "after": "full",
+          "say": "At fifty five knots, rotate gently to the takeoff attitude."
+        },
+        {
+          "after": "rot",
+          "say": "Lower the nose slightly. Accelerate to seventy five knots."
+        },
+        {
+          "after": "accel",
+          "say": "{vy:Words} knots: raise the nose to the climb attitude, and trim."
+        },
+        {
+          "after": "climb",
+          "say": "Look back: still on the extended centerline?",
+          "phase": "Upwind"
+        },
+        {
+          "after": "ann:h300",
+          "say": "Three hundred feet. Flaps up.",
+          "phase": "Upwind"
+        },
+        {
+          "after": "ann:h500",
+          "say": "Five hundred feet. Climb flow: throttle full, mixture rich, engine instruments.",
+          "phase": "Upwind"
+        },
+        {
+          "after": "h500",
+          "say": "Climb at {vy:words} knots to one thousand feet.",
+          "phase": "Upwind"
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lined",
+            "text": "Flaps ten. Line up on the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 12
+              },
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.333,
+                "tol": 0.06
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "power",
+            "text": "Full power, smoothly. Right rudder: hold the centerline, eyes on the far end of the runway.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "full",
+            "text": "Airspeed alive. Less rudder as it builds.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "rot",
+            "text": "At fifty five knots, rotate gently to the takeoff attitude.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1,
+            "measure": true,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "accel",
+            "text": "Lower the nose slightly. Accelerate to seventy five knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 72
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "{vy:Words} knots: raise the nose to the climb attitude, and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "lookback",
+            "text": "Look back: still on the extended centerline?",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 50
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "h300",
+            "text": "Three hundred feet. Flaps up.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 300
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 270
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "h500",
+            "text": "Five hundred feet. Climb flow: throttle full, mixture rich, engine instruments.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              }
+            ]
+          },
+          {
+            "id": "h1000",
+            "text": "Climb at {vy:words} knots to one thousand feet.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 7
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 250
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "centerline",
+          "type": "maxAbs",
+          "label": "Centerline maintained during takeoff roll",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 10,
+          "unit": " m",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered from liftoff to 300 ft",
+          "field": "slipDeg",
+          "fromStep": "rot",
+          "step": "h300",
+          "limit": 2,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "lookback-track",
+          "type": "atStep",
+          "label": "Extended centerline when looking back",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 50,
+          "unit": " m",
+          "step": "lookback",
+          "abs": true
+        },
+        {
+          "id": "climb-speed",
+          "type": "band",
+          "label": "Climb at {vy} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$vy",
+          "limit": 7,
+          "unit": " kts",
+          "fromStep": "climb"
+        },
+        {
+          "id": "speed-500",
+          "type": "atStep",
+          "label": "Airspeed at 500 ft",
+          "field": "airspeedKt",
+          "min": "$glide",
+          "max": 82,
+          "unit": " kts",
+          "step": "h500"
+        },
+        {
+          "id": "speed-1000",
+          "type": "atStep",
+          "label": "Airspeed at 1,000 ft",
+          "field": "airspeedKt",
+          "min": "$glide",
+          "max": 82,
+          "unit": " kts",
+          "step": "h1000"
+        },
+        {
+          "id": "track",
+          "type": "atStep",
+          "label": "Extended centerline at 1,000 ft",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 250,
+          "unit": " m",
+          "step": "h1000",
+          "abs": true
+        },
+        {
+          "id": "climb-track",
+          "type": "maxAbs",
+          "label": "Extended centerline held in the climb",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 250,
+          "unit": " m",
+          "fromStep": "rot"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 250
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true
+}

@@ -1,0 +1,69 @@
+{
+  "id": "adv-soft-takeoff",
+  "kind": "maneuver",
+  "title": "Soft-field takeoff and climb",
+  "tagline": "Keep rolling, nosewheel up early, lift off at the lowest speed, accelerate in ground effect.",
+  "briefing": "Flaps 10°, yoke full back, and roll onto the runway without stopping. Add full power smoothly, lift the nosewheel early, let the aircraft fly off as slowly as it will, then stay in ground effect while accelerating before climbing at Vy.",
+  "setup": [
+    "A runway with room to spare.",
+    "Wind checked: windsock or ATIS."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Flaps 10°. Yoke fully back while taxiing.",
+        "Roll onto the runway without stopping, and apply full power smoothly.",
+        "As the nosewheel lifts, ease the back pressure to hold it just off the surface.",
+        "Let the aircraft lift off at the lowest possible airspeed.",
+        "Lower the nose and stay in ground effect, below about 20 ft, while accelerating to 62 KIAS.",
+        "Climb at Vy, {vy} KIAS (74 KIAS in the POH). Retract the flaps once a positive climb is established.",
+        "At 500 ft AGL, complete the climb flow."
+      ]
+    }
+  ],
+  "standards": [
+    "Lift-off at the lowest possible airspeed.",
+    "Stay in ground effect while accelerating.",
+    "Vy {vy} kts +10/−5 in the climb."
+  ],
+  "targets": [
+    "vy"
+  ],
+  "theory": [
+    "takeoff-landing"
+  ],
+  "trials": [
+    {
+      "change": "Lift the nosewheel early and hold it off.",
+      "watch": "The aircraft lifts off below normal rotation speed."
+    },
+    {
+      "change": "Stay below 20 ft while accelerating.",
+      "watch": "Ground effect keeps it flying until it reaches climb speed."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area IV, Task C: soft-field takeoff and climb.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    }
+  ],
+  "context": {
+    "text": "For grass, mud, sand, or snow: get the weight off the wheels as early as possible and never stop rolling.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "With flaps 10° and the yoke held fully back, roll onto the runway without stopping and add full power smoothly. Lift the nosewheel early and hold it just off the surface. Let the aircraft fly off as slowly as it will, then level off just above the runway to accelerate before climbing at {vy} KIAS.",
+    "feel": "The nose comes up early and wants to keep coming, so the back pressure has to be eased to hold the attitude. The aircraft leaves the ground slow and soft on the controls, and must be held down in ground effect.",
+    "why": "A soft surface drags on the wheels, so the wing takes the weight as early as possible. In ground effect induced drag is low enough to fly below the normal lift-off airspeed, but not to climb. Climb before the airspeed has built and the aircraft settles back onto the surface."
+  }
+}

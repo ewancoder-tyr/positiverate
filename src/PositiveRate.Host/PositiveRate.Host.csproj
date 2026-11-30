@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>positiverate</AssemblyName>
+  </PropertyGroup>
+  <!-- A release is trimmed (packaging/build-release.sh publishes with PublishTrimmed): what .NET, ASP.NET, and the packages hold that
+       the school never calls is left out of the download. Our own assemblies are kept whole, because the school reads its JSON, the
+       kinds of check, and the engine's description by reflection, which trimming cannot follow; for the same reason the warnings of
+       the trim analysis are off, and the release build proves the trimmed program on the fixture flights instead. -->
+  <PropertyGroup Condition="'$(PublishTrimmed)' == 'true'">
+    <TrimMode>full</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PublishTrimmed)' == 'true'">
+    <TrimmerRootAssembly Include="PositiveRate.Protocol;PositiveRate.Connector;PositiveRate.Recording;PositiveRate.Replay;PositiveRate.Grader;PositiveRate.Exams;PositiveRate.Courses;PositiveRate.Authoring;PositiveRate.Server" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PositiveRate.Server/PositiveRate.Server.csproj" />
+    <ProjectReference Include="../PositiveRate.Connector/PositiveRate.Connector.csproj" />
+  </ItemGroup>
+</Project>

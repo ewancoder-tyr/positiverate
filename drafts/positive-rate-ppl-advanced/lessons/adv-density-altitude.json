@@ -1,0 +1,43 @@
+{
+  "id": "adv-density-altitude",
+  "kind": "effect",
+  "title": "Density altitude takeoff",
+  "tagline": "Fly the same takeoff at sea level and at a high, hot field, and compare.",
+  "briefing": "Fly one attempt at a sea-level field and one at a high field such as KLXV, with the same weight. Lean as the POH directs at high elevation. Compare lift-off distance on the attempts chart.",
+  "setup": [
+    "Attempt 1: sea-level airport.",
+    "Attempt 2: high-elevation airport such as KLXV, ideally with a hot day set in the weather.",
+    "Same weight in both.",
+    "Long runway."
+  ],
+  "trials": [
+    {
+      "change": "Take off from a sea-level airport.",
+      "watch": "Lift-off after roughly 900 to 1,000 ft of ground roll at maximum weight."
+    },
+    {
+      "change": "Take off at the same weight from a high airport on a hot day, leaned as the POH directs.",
+      "watch": "A much longer ground roll and a shallow climb, at the same indicated airspeeds."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "atmosphere",
+    "takeoff-landing"
+  ],
+  "context": {
+    "text": "Density altitude is invisible until the runway runs out. Two attempts, side by side, make it concrete.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Compute the density altitude and the expected ground roll. Take off at a sea-level airport, then again at the same weight at a high airport on a hot day, and compare where the aircraft lifted off.",
+    "feel": "At the high airport the aircraft accelerates sluggishly and uses far more runway. It lifts off at the same indicated airspeed, but the ground is passing much faster, and the climb is shallow.",
+    "why": "Thin air gives the engine less power, the propeller less thrust, and the wing less lift at a given true airspeed. The aircraft must reach a higher true airspeed for the same indicated airspeed, with less thrust to get there. Rule of thumb: density altitude rises about 120 ft for each 1 °C above standard temperature."
+  }
+}

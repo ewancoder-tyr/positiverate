@@ -1,0 +1,8 @@
+// Only assembles: what the site shares with the school (the shared library's styles/global),
+// then the site's rules for running text (styles/_prose.scss), then the fonts.
+@use 'global';
+@use 'styles/prose';
+
+@import '@fontsource/b612/400.css';
+@import '@fontsource/b612/700.css';
+@import '@fontsource/b612-mono/400.css';

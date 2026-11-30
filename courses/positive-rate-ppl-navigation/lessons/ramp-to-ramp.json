@@ -1,0 +1,85 @@
+{
+  "id": "ramp-to-ramp",
+  "kind": "maneuver",
+  "title": "A complete flight, ramp to ramp",
+  "tagline": "Start up, taxi, run up, fly one pattern, taxi in, and shut down, with every checklist.",
+  "briefing": "Today you fly a whole flight: from a cold aircraft on its parking spot, around the pattern once, and back to the same spot with everything switched off. I name each phase and nothing more. The items are yours, from the flow and the checklist, and each light and switch is judged at the moment it matters.",
+  "setup": [
+    "Parked on the ramp, cold and dark. In X-Plane, untick “Start with engines running”.",
+    "The airport diagram studied: the taxi route to the runway in use, the exit you expect to take, and the way back.",
+    "The pattern looked up: its direction and its altitude.",
+    "The Quick checklist open on the Checklists page, or printed."
+  ],
+  "diagram": "pattern",
+  "sections": [
+    {
+      "title": "Start, taxi, and run-up",
+      "steps": [
+        "Start the engine by the checklist: avionics off, beacon on, clear prop.",
+        "Brief the taxi route. Taxi light on, brake check, taxi to the hold line.",
+        "Run-up and before-takeoff checks. Brief the departure.",
+        "Flaps 10°, strobes and landing light on, line up."
+      ]
+    },
+    {
+      "title": "One pattern",
+      "steps": [
+        "Take off, and fly the pattern to the standard of the solo.",
+        "Before-landing flow on downwind: fuel selector both, mixture rich, landing light on.",
+        "Land in the touchdown zone, on the centerline, to a full stop."
+      ]
+    },
+    {
+      "title": "Taxi in and shut down",
+      "steps": [
+        "Clear the runway, stop, and complete the after-landing flow.",
+        "Taxi back to the spot you started from.",
+        "Shut down by the checklist, and secure the aircraft."
+      ]
+    }
+  ],
+  "standards": [
+    "Avionics off through the start. Beacon on for it.",
+    "Taxi light on while taxiing, strobes off until the runway, strobes and landing light on entering it.",
+    "Taxi speed of 15 knots or less.",
+    "Pattern altitude ±150 ft.",
+    "Touchdown within the touchdown zone, on the centerline.",
+    "Strobes off while taxiing in. The engine stopped with the mixture."
+  ],
+  "targets": [
+    "vr",
+    "vy",
+    "pattern-abeam",
+    "pattern-base",
+    "final",
+    "threshold"
+  ],
+  "theory": [
+    "ground-procedures",
+    "airport-ops"
+  ],
+  "commonMistakes": [
+    "Rushing the ground work to get to the flying.",
+    "Forgetting the strobes and the landing light at the hold line, and the strobes again after landing.",
+    "Skipping the checklist because the flow felt complete.",
+    "Parking somewhere else because it was nearer."
+  ],
+  "context": {
+    "text": "A real flight is mostly procedure. The flying between takeoff and landing is the part already practiced, and what joins it into a flight is the work on either side: starting, finding the way to the runway, checking the engine, and putting the aircraft away. Flown once from ramp to ramp, the separate lessons become one habit, which is what a cross-country flight relies on.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "AIM 4-3-23: Use of Aircraft Lights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Start the engine, taxi to the runway, run up, and line up. Take off, fly one pattern, and land. Clear the runway, complete the after-landing flow, taxi back to your parking spot, shut down, and secure the aircraft.",
+    "feel": "Longer and busier on the ground than any lesson so far, with a short, familiar flight in the middle. The instructor says little.",
+    "why": "Each checklist sits at a point where the aircraft changes state: engine running, ready for takeoff, configured to land, clear of the runway, parked. Doing them in order on every flight is what makes a missed item stand out."
+  }
+}

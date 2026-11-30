@@ -1,0 +1,34 @@
+{
+  "id": "milestone-04",
+  "kind": "milestone",
+  "title": "You can fly slowly, and use the flaps",
+  "tagline": "Stage 4 complete: Slow flight and flaps.",
+  "briefing": "Close to the stall the aircraft is still fully under control, as long as every input is gentle and pitch and power work together. You can now hold an airspeed while climbing, descending, or level, lower the flaps without losing your altitude, and get back to cruise without overspeeding them. That is the approach and the go-around, flown at altitude.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Enter slow flight at 65 KIAS with the altitude held, and say why the nose is high.",
+      "Turn in slow flight at 15° of bank, both ways, coordinated.",
+      "Hold one airspeed while descending, level, and climbing, with pitch and power together.",
+      "Recover from slow flight to cruise without gaining height.",
+      "Say what flaps add to the wing, why they lower the stall speed, and what they cost.",
+      "Extend the flaps in stages and counter the lift, the drag, and the pitch change.",
+      "Recover with the flaps down: full power, flaps 20°, 10°, and up above 80 KIAS, never above 85 KIAS with more than 10°.",
+      "Stall in the landing configuration and go around: full power, flaps 20° at once, climb at 60 KIAS, the rest above 65 KIAS.",
+      "Say why the flaps are never raised all at once at low airspeed, and recover when they were.",
+      "Name VFE, VSO, and VS1, their values, and where each is marked.",
+      "Fly straight with a wing held low, and lose height in a forward slip without gaining airspeed.",
+      "Fly a 45° steep turn to the practical test standard.",
+      "Explain why the aircraft stalls at a higher airspeed under load, and recover from an accelerated stall.",
+      "Go around from a trimmed approach, holding the nose down against the trim."
+    ]
+  },
+  "exam": "stage-04",
+  "context": {
+    "text": "Close to the stall the aircraft is still fully under control, as long as every input is gentle and pitch and power work together. You can now hold an airspeed while climbing, descending, or level, lower the flaps without losing your altitude, and get back to cruise without overspeeding them. That is the approach and the go-around, flown at altitude.",
+    "readMore": []
+  }
+}

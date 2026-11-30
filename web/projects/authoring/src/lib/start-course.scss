@@ -1,0 +1,25 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.ways {
+  @include segmented;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+}
+
+input,
+select {
+  @include field;
+  padding: 8px 10px;
+  font: inherit;
+}

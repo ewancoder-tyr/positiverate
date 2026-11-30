@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../PositiveRate.Protocol/PositiveRate.Protocol.csproj" />
+    <ProjectReference Include="../PositiveRate.Grader/PositiveRate.Grader.csproj" />
+    <ProjectReference Include="../PositiveRate.Exams/PositiveRate.Exams.csproj" />
+    <ProjectReference Include="../PositiveRate.Courses/PositiveRate.Courses.csproj" />
+    <ProjectReference Include="../PositiveRate.Recording/PositiveRate.Recording.csproj" />
+    <ProjectReference Include="../PositiveRate.Replay/PositiveRate.Replay.csproj" />
+    <ProjectReference Include="../PositiveRate.Authoring/PositiveRate.Authoring.csproj" />
+    <Using Include="PositiveRate.Courses" />
+    <Using Include="PositiveRate.Recording" />
+    <Using Include="PositiveRate.Replay" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <EmbeddedResource Include="Profiles/default-profiles.json" LogicalName="default-profiles.json" />
+    <EmbeddedResource Include="Engine/fields.json" LogicalName="fields.json" />
+    <EmbeddedResource Include="Engine/help.json" LogicalName="help.json" />
+    <EmbeddedResource Include="Engine/hints.json" LogicalName="hints.json" />
+  </ItemGroup>
+</Project>

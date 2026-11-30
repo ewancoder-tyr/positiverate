@@ -1,0 +1,182 @@
+@use 'tools' as *;
+
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  @include text-link;
+}
+
+.eyebrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 6px;
+}
+
+.wip {
+  padding: 1px 7px;
+  border: 1px solid var(--red);
+  border-radius: $radius-s;
+  color: var(--red);
+}
+
+.meta {
+  margin: 6px 0 0;
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-bottom: 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--green);
+  border-radius: $radius-s;
+  background: tint(var(--green), 8%);
+
+  &.refused {
+    border-left-color: var(--red);
+    background: tint(var(--red), 10%);
+    // What the reader says is long and names files: it breaks anywhere rather than widening the page.
+    overflow-wrap: anywhere;
+  }
+}
+
+// What is done with the whole course stays in reach while a long syllabus is scrolled.
+.tools {
+  position: sticky;
+  top: $topbar-height;
+  z-index: $layer-raised;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  background: var(--bg);
+
+  @include below(phone) {
+    position: static;
+  }
+}
+
+.said {
+  margin: 0 0 8px;
+}
+
+.problem {
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 22px 0 12px;
+
+  span {
+    font-weight: normal;
+  }
+}
+
+.save {
+  display: flex;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  height: 100%;
+  padding: 12px 14px;
+  @include card;
+  color: var(--text);
+  text-decoration: none;
+
+  &.absent {
+    background: none;
+    border-style: dashed;
+  }
+
+  .go {
+    margin-top: 4px;
+    color: var(--amber);
+  }
+}
+
+a.tile:hover {
+  border-color: var(--amber);
+}
+
+.exams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+
+  a {
+    @include text-link(var(--text));
+  }
+}
+
+.new-exam {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+
+  input {
+    @include field;
+    min-width: 0;
+    flex: 1;
+    padding: 4px 8px;
+    font-size: $text-small;
+  }
+
+  a {
+    color: var(--amber);
+    white-space: nowrap;
+
+    &.off {
+      opacity: 0.45;
+    }
+  }
+}
+
+.advanced {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+
+  summary {
+    @include label;
+    cursor: pointer;
+  }
+
+  app-draft-files {
+    margin-top: 12px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.quiet,
+.remove {
+  @include link-button(var(--muted));
+  font-size: $text-small;
+}

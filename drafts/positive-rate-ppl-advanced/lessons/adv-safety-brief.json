@@ -1,0 +1,36 @@
+{
+  "id": "adv-safety-brief",
+  "kind": "ground",
+  "title": "Passenger briefing: SAFETY",
+  "tagline": "Give a complete passenger briefing, aloud.",
+  "briefing": "Rehearse the SAFETY briefing until it is natural.",
+  "setup": [
+    "Imagine a first-time passenger."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "adm"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "S: seat belts, shoulder harnesses, and seat position.",
+        "A: air vents, environmental controls, and what to do if unwell.",
+        "F: fire extinguisher location and use.",
+        "E: exits, evacuation plan, and survival kit.",
+        "T: traffic spotting, and sterile cockpit expectations.",
+        "Y: invite questions."
+      ]
+    }
+  ],
+  "context": {
+    "text": "A well-briefed passenger helps. An unbriefed passenger distracts.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

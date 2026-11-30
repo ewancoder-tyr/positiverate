@@ -1,0 +1,86 @@
+{
+  "id": "slow-flight-flaps",
+  "kind": "maneuver",
+  "title": "Slow flight with flaps",
+  "tagline": "Hold altitude and 65 KIAS while the flaps go down in stages, turn with flaps 30°, and recover.",
+  "briefing": "Today you practice configuring for landing. You hold altitude and 65 KIAS while the flaps go down one stage at a time, steadying the aircraft after each. With flaps 30°, as on final, you turn each way, then return to cruise with the flaps coming up in stages.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon.",
+    "An altitude that keeps the whole lesson no lower than 1,500 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Flap extension",
+      "steps": [
+        "Establish slow flight with the flaps up: 65 KIAS, trimmed.",
+        "Confirm the airspeed is within the flap operating range.",
+        "Add power as you set flaps 10°, lower the nose to hold the altitude, and retrim.",
+        "More power with flaps 20°. Stabilize in the same way.",
+        "More power with flaps 30°. Stabilize in the same way.",
+        "Hold 65 KIAS, the altitude, and the heading."
+      ]
+    },
+    {
+      "title": "Turns with flaps 30°",
+      "steps": [
+        "Clear the area in the direction of the turn.",
+        "Roll gently to 15° of bank with coordinated controls.",
+        "Add power as required to hold 65 KIAS and the altitude.",
+        "Hold the bank for 20 seconds, about 90° of turn, then roll wings level."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Pick a landmark.",
+        "Full power, with right rudder and forward pressure.",
+        "Flaps 20° immediately, to reduce drag.",
+        "Flaps 10° once the airspeed is increasing.",
+        "Flaps up above 80 KIAS.",
+        "At cruise airspeed, reduce to about 2300 RPM and retrim."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 65 kts ±7 wherever it is held.",
+    "Extension: altitude ±150 ft from the start, heading ±10° in the 20 seconds held with flaps 30°.",
+    "Turns: aim for bank 15° ±5° (a moment out to ±7° still passes), altitude ±100 ft, about 90° each way.",
+    "Recovery: altitude ±150 ft, heading ±15°, and never above 85 KIAS with more than 10° of flaps.",
+    "Ball centered."
+  ],
+  "targets": [
+    "slow-flight",
+    "vfe",
+    "vso",
+    "bank"
+  ],
+  "theory": [
+    "flaps",
+    "dives-slow-flight"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The course flies slow flight at 65 KIAS. The practical test asks for less: an airspeed at which any further increase in angle of attack or load factor, or reduction in power, would bring the stall warning, held +10/−0 kts, with altitude ±100 ft, heading ±10°, and bank ±10°.",
+      "source": "FAA Private Pilot ACS, Slow Flight"
+    },
+    {
+      "text": "The recovery uses the course figure of 80 KIAS for the last stage of flaps. The balked landing procedure retracts to 20° immediately, climbs at 60 KIAS, holds 10° until obstacles are cleared, and retracts fully after a safe altitude and 65 KIAS. Use the POH of the aircraft being flown.",
+      "source": "C172S POH, Section 4, Balked Landing"
+    }
+  ],
+  "context": {
+    "text": "This is the aircraft as it is on final approach: slow, flaps down, a lot of drag, and a lot of power needed to stay level. \"Dirty\" means flaps down. The recovery at the end is the same sequence as a go-around, practiced here with height to spare.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From slow flight with the flaps up, set flaps 10°, 20°, and 30°, adding power with each stage, then stabilizing with a lower nose and trim. Hold 65 KIAS with flaps 30°, and turn at 15° each way. Recover: full power, flaps 20° at once, 10° with the airspeed increasing, up above 80 KIAS.",
+    "feel": "Each stage of flaps lifts the aircraft, and without power added at once it slows quickly. With flaps 30° the nose is lower and the power higher than they were clean. In the recovery it takes a hard push.",
+    "why": "Flaps add lift and drag. The lift lets the wing carry the weight at a smaller angle of attack, the drag has to be paid for with power. In the recovery the flaps come up in stages, the draggy last stage first, so the aircraft is never left without the lift it still needs."
+  }
+}

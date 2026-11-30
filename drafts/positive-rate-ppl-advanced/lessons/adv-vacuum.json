@@ -1,0 +1,45 @@
+{
+  "id": "adv-vacuum",
+  "kind": "maneuver",
+  "title": "Vacuum failure, partial panel",
+  "tagline": "Hold heading and altitude without the attitude and heading indicators.",
+  "briefing": "After a vacuum failure, cross-check the turn coordinator, altimeter, airspeed, and compass, and fly by the outside view.",
+  "setup": [
+    "Set this failure yourself, in X-Plane’s failure settings.",
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL.",
+    "Steam gauges. G1000 aircraft can practice AHRS failure instead."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Set the failure in X-Plane’s failure settings. Fail the vacuum system.",
+        "Check the suction gauge, and identify the attitude and heading indicators as unreliable.",
+        "Cover or disregard them.",
+        "Turn at standard rate with the turn coordinator. Time the turn: 3° per second.",
+        "Roll wings level and let the compass settle before reading it.",
+        "Hold level flight for 30 seconds using the turn coordinator, altimeter, and airspeed indicator."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "context": {
+    "text": "Vacuum failures are silent, and the gyro keeps looking believable as it fails. Steam gauge only.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fail the vacuum system in X-Plane and check the suction gauge. Ignore the attitude and heading indicators. Make a standard-rate turn on the turn coordinator, roll level, and hold level flight for 30 seconds.",
+    "feel": "The attitude indicator slowly leans over and still looks believable, so the eye keeps going back to it. Covering the two failed instruments helps.",
+    "why": "In a steam-gauge Cessna 172 the attitude and heading indicators are spun by air from an engine-driven vacuum pump. When the pump fails the gyros run down slowly. The turn coordinator is electric and keeps working. With it, the altimeter, the airspeed indicator, and the compass, the aircraft can still be flown."
+  }
+}

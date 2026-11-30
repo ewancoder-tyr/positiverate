@@ -1,0 +1,16 @@
+@use 'tools' as *;
+
+app-lesson-in-brief {
+  display: block;
+  margin: 28px 0;
+}
+
+// Above everything it shows or hides, so what it does is seen at once.
+.analyze-toggle {
+  margin: 14px 0 6px;
+  font-size: $text-compact;
+}
+
+.chart-help {
+  margin-bottom: 18px;
+}

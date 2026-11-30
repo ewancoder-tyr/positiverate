@@ -1,0 +1,509 @@
+{
+  "id": "stage-06",
+  "title": "Stage 6 exam: the traffic pattern",
+  "version": 2,
+  "passPercent": 80,
+  "intro": "Twenty questions on the traffic pattern, its numbers, its usual mistakes, and the touch-and-go, with two questions from earlier stages that their exams did not ask. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "flare-look",
+      "topic": "Review: stage 5",
+      "text": "Where do you look in the flare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the far end of the runway, with the edges in the corner of the eye",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Just ahead of the nose, to judge the height"
+        },
+        {
+          "id": "c",
+          "text": "At the airspeed indicator"
+        },
+        {
+          "id": "d",
+          "text": "At the PAPI"
+        }
+      ],
+      "why": "Looking close ahead makes the ground rush by and the flare comes too early or too hard. Far end, and the edges judge the height."
+    },
+    {
+      "id": "secondary-stall",
+      "topic": "Review: stage 3",
+      "text": "You have lowered the nose out of a stall, and the aircraft is descending. You pull firmly back to stop the descent before the airspeed has built up. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wing stalls again, lower than the first time",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The aircraft levels off with little height lost"
+        },
+        {
+          "id": "c",
+          "text": "The airspeed builds faster"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, once the stall warning has stopped"
+        }
+      ],
+      "why": "Pulling back raises the angle of attack, and at low airspeed it passes the critical angle again: a secondary stall, closer to the ground. Let the airspeed build, then raise the nose smoothly. The height lost is the price of a clean recovery."
+    },
+    {
+      "id": "pattern-goal",
+      "topic": "The pattern",
+      "text": "What is the whole traffic pattern built to deliver?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stable final: wings level, on the extended centerline, on the glidepath, 1 to 2 NM from the threshold",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The shortest possible time in the air"
+        },
+        {
+          "id": "c",
+          "text": "A landing at the slowest possible airspeed"
+        },
+        {
+          "id": "d",
+          "text": "Room to complete the checklists"
+        }
+      ],
+      "why": "Every power, flap, and airspeed step leads to one state: a stable final. A good final makes a good landing."
+    },
+    {
+      "id": "direction",
+      "topic": "The pattern",
+      "text": "Unless published otherwise, which way are the turns of a traffic pattern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Left",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Right"
+        },
+        {
+          "id": "c",
+          "text": "Toward the wind"
+        },
+        {
+          "id": "d",
+          "text": "Away from the nearest town"
+        }
+      ],
+      "why": "A standard pattern is left-hand. Some runways have right traffic, published in the chart supplement."
+    },
+    {
+      "id": "altitude",
+      "topic": "The pattern",
+      "text": "What is the usual pattern altitude for a C172?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,000 ft above the airport elevation",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "1,000 ft on the altimeter"
+        },
+        {
+          "id": "c",
+          "text": "500 ft above the ground"
+        },
+        {
+          "id": "d",
+          "text": "1,500 ft above the airport elevation"
+        }
+      ],
+      "why": "Pattern altitude is above the field: add the airport elevation to 1,000 ft to get the altimeter reading."
+    },
+    {
+      "id": "into-wind",
+      "topic": "The pattern",
+      "text": "Why do aircraft take off and land into the wind?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The groundspeed is lower, so the takeoff and landing rolls are shorter",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The engine cools better"
+        },
+        {
+          "id": "c",
+          "text": "The crosswind is smaller"
+        },
+        {
+          "id": "d",
+          "text": "The PAPI only works into the wind"
+        }
+      ],
+      "why": "Airspeed is what flies the aircraft. Into the wind, a given airspeed is a smaller groundspeed, so less runway is needed."
+    },
+    {
+      "id": "crosswind-turn",
+      "topic": "The pattern",
+      "text": "When do you begin the turn to crosswind after takeoff?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 700 ft AGL or more, past the departure end of the runway",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At 300 ft AGL, with the flaps up"
+        },
+        {
+          "id": "c",
+          "text": "As soon as the climb flow is done at 500 ft"
+        },
+        {
+          "id": "d",
+          "text": "Only at pattern altitude"
+        }
+      ],
+      "why": "Climbing straight out on the extended centerline to about 700 ft keeps the aircraft where other traffic expects it, with height for a problem."
+    },
+    {
+      "id": "too-wide",
+      "topic": "The pattern",
+      "text": "Why should you not stay on the crosswind leg to trim and run the checks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the pattern too wide. A wings-level look for traffic is enough, and the rest is done on downwind",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Trimming in a turn is not possible"
+        },
+        {
+          "id": "c",
+          "text": "The checks must be done before the crosswind turn"
+        },
+        {
+          "id": "d",
+          "text": "Crosswind is the leg with the most traffic"
+        }
+      ],
+      "why": "A crosswind leg flown too long puts downwind too far from the runway, making a long, slow pattern and a long final."
+    },
+    {
+      "id": "downwind-distance",
+      "topic": "The pattern",
+      "text": "How far from the runway is downwind flown?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parallel to it, by a landmark, close enough to glide to the runway and far enough for a base leg and a stable final",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "As close as possible, to keep the runway in sight"
+        },
+        {
+          "id": "c",
+          "text": "As far as needed to finish every check"
+        },
+        {
+          "id": "d",
+          "text": "Exactly over the runway's edge lights"
+        }
+      ],
+      "why": "Too close makes base cramped and final steep. Too wide makes a long, slow pattern that may leave you unable to reach the runway without power."
+    },
+    {
+      "id": "before-landing",
+      "topic": "The pattern",
+      "text": "What is the before landing flow on downwind?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fuel selector both, mixture rich, landing and taxi lights on, autopilot off",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flaps 30°, carburetor heat off, throttle idle"
+        },
+        {
+          "id": "c",
+          "text": "Magnetos checked, flaps up, trim neutral"
+        },
+        {
+          "id": "d",
+          "text": "Fuel pump off, mixture lean, lights off"
+        }
+      ],
+      "why": "Both tanks keep one from running dry, rich gives best power and cooling down low, the lights make you visible."
+    },
+    {
+      "id": "abeam",
+      "topic": "The pattern",
+      "text": "Abeam the touchdown point on downwind, what do you set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2000 RPM and flaps 10°, holding the altitude while slowing to 80 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "2300 RPM, no flaps, and 85 KIAS"
+        },
+        {
+          "id": "c",
+          "text": "1700 RPM and flaps 20°, starting the descent at 75 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "Flaps 30° and 1700 RPM, descending at 70 KIAS"
+        }
+      ],
+      "why": "Abeam the touchdown point the aircraft slows, level, to a known state before the descent begins."
+    },
+    {
+      "id": "vfe-10",
+      "topic": "The pattern",
+      "text": "What is the highest airspeed for flaps 10° in the C172?",
+      "options": [
+        {
+          "id": "a",
+          "text": "110 KIAS, not marked on the airspeed indicator",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "85 KIAS, the top of the white arc"
+        },
+        {
+          "id": "c",
+          "text": "128 KIAS, the top of the green arc"
+        },
+        {
+          "id": "d",
+          "text": "100 KIAS, VA"
+        }
+      ],
+      "why": "VFE is 110 KIAS up to 10° and 85 KIAS beyond. Only the 85 is marked, as the top of the white arc."
+    },
+    {
+      "id": "h45",
+      "topic": "The pattern",
+      "text": "When do you turn base?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At about 45° past the touchdown point, after reducing to 1700 RPM",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "As soon as you are abeam the threshold"
+        },
+        {
+          "id": "c",
+          "text": "When the runway disappears behind the wing"
+        },
+        {
+          "id": "d",
+          "text": "When the airspeed reaches 75 KIAS"
+        }
+      ],
+      "why": "Seen at 45° behind, the touchdown point is as far behind you as the runway is to the side, which gives a base leg of the right length."
+    },
+    {
+      "id": "nose-drop",
+      "topic": "The pattern",
+      "text": "In the turn to base with the power reduced, what does the nose do, and what do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It drops and the airspeed rises: apply positive back pressure as you roll in, and trim",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It rises: push forward"
+        },
+        {
+          "id": "c",
+          "text": "It stays where it was: nothing"
+        },
+        {
+          "id": "d",
+          "text": "It yaws right: left rudder"
+        }
+      ],
+      "why": "Reduced power leaves the aircraft nose-heavy, and the bank adds to it. Above 85 KIAS with flaps 20° the flaps are over their limit, and the aircraft sinks below the glidepath."
+    },
+    {
+      "id": "power-left",
+      "topic": "The pattern",
+      "text": "You forgot to reduce the power turning base. What will you see on final?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too high: four white on the PAPI",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Too low: four red"
+        },
+        {
+          "id": "c",
+          "text": "Too slow, with the stall warning"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the flaps make up for it"
+        }
+      ],
+      "why": "Without the reduction the aircraft keeps its altitude and arrives high. Reduce the power as you begin the base turn, and learn the attitude that goes with it."
+    },
+    {
+      "id": "base-config",
+      "topic": "The pattern",
+      "text": "What are the flap setting and airspeed on base?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flaps 20°, 75 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flaps 10°, 80 KIAS"
+        },
+        {
+          "id": "c",
+          "text": "Flaps 30°, 70 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "Flaps 30°, 61 KIAS"
+        }
+      ],
+      "why": "Each leg has its own step: 80 with 10° abeam, 75 with 20° on base, 70 with 30° on final, 61 over the threshold."
+    },
+    {
+      "id": "overshoot",
+      "topic": "The pattern",
+      "text": "You turn final late and will overshoot the centerline. What is the safe technique?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the bank at 30° or less, stay coordinated, let it overshoot, then return gently to the centerline, or go around",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Steepen the bank to 45° and add inside rudder"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose to stop the descent while steepening the bank"
+        },
+        {
+          "id": "d",
+          "text": "Hold 20° of bank and skid onto the centerline with rudder and opposite aileron"
+        }
+      ],
+      "why": "More bank, back pressure, and inside rudder is the skidding turn that stalls the inner wing and spins the aircraft near the ground."
+    },
+    {
+      "id": "skid-spin",
+      "topic": "The pattern",
+      "text": "Why does inside rudder in an overshot turn to final lead to a spin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It yaws and rolls the aircraft into the turn. Opposite aileron to stop the roll lowers the inner aileron and stalls the inner wing first",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It makes the outer wing stall"
+        },
+        {
+          "id": "c",
+          "text": "It slows the aircraft only a little, so it is safe"
+        },
+        {
+          "id": "d",
+          "text": "Rudder has no effect at low airspeed"
+        }
+      ],
+      "why": "Cross-controlled, low, and slow: the inner wing reaches the critical angle first, drops, and the aircraft spins with no height to recover."
+    },
+    {
+      "id": "touch-go",
+      "topic": "The pattern",
+      "text": "During a touch-and-go, what do you do once the nosewheel is down?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flaps fully up and checked visually, full power with right rudder, rotate at 55 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Hold full back pressure, flaps 10°, and slowly add power to 2000 RPM"
+        },
+        {
+          "id": "c",
+          "text": "Keep flaps 30°, add full power, and rotate at 70 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "Brake firmly, then decide whether to continue"
+        }
+      ],
+      "why": "Landing flaps are mostly drag and make a poor climb, so they come off first. The approach trim with full power will push the nose up: be ready for it."
+    },
+    {
+      "id": "upwind",
+      "topic": "The pattern",
+      "text": "What is a leg flown in the same direction as landing traffic called, when it is not the departure leg?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The upwind leg",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The crosswind leg"
+        },
+        {
+          "id": "c",
+          "text": "The base leg"
+        },
+        {
+          "id": "d",
+          "text": "The overhead"
+        }
+      ],
+      "why": "Any leg flown in the landing direction is upwind. The departure leg flown straight out after takeoff is often called upwind too."
+    }
+  ]
+}

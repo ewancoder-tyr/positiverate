@@ -1,0 +1,1823 @@
+{
+  "exerciseId": "crosswind-landing",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "weather": {
+    "windKt": 8,
+    "windFromRunwayDeg": 270
+  },
+  "focus": [
+    {
+      "field": "runwayHeadingOffDeg",
+      "label": "Nose off the runway heading (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "runwayDriftKt",
+      "label": "Drift across the runway (right is positive)",
+      "unit": "kts"
+    },
+    {
+      "field": "bankIntoWindDeg",
+      "label": "Bank into the wind",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "crosswindKt",
+      "label": "Crosswind (from the right is positive)",
+      "unit": "kts"
+    },
+    {
+      "field": "rollIntoWindRatio",
+      "label": "Aileron into the wind",
+      "unit": "ratio"
+    }
+  ],
+  "parts": [
+    {
+      "id": "moderate",
+      "title": "A crosswind of 8 knots",
+      "tasks": [
+        "moderate"
+      ],
+      "weather": {
+        "windKt": 8,
+        "windFromRunwayDeg": 270
+      },
+      "brief": {
+        "do": "On final with flaps 20° at 70 KIAS, point the nose into the wind so the aircraft tracks the centerline. On short final lower the upwind wing and hold the nose along the runway with opposite rudder. Keep the wing down through the flare, touch down on the upwind main wheel, and add aileron into the wind as you slow.",
+        "feel": "On final the runway sits off to one side of the nose. In the sideslip the aircraft is banked and yet flies straight, with the controls crossed and the ball off center.",
+        "why": "The air mass carries the aircraft sideways. The crab cancels that by pointing part of the airspeed upwind. Tires cannot take a touchdown sideways, so before the wheels meet the runway the bank takes over the drift and the rudder aligns the nose. Once down, the wind still lifts the upwind wing, more so as the ailerons lose their grip at low speed."
+      }
+    },
+    {
+      "id": "maximum",
+      "title": "The maximum demonstrated crosswind: 15 knots",
+      "tasks": [
+        "maximum"
+      ],
+      "weather": {
+        "windKt": 15,
+        "windFromRunwayDeg": 270
+      },
+      "brief": {
+        "do": "The same landing in a crosswind of 15 knots. Expect about 12° of crab on final, and a clearly lowered wing with a lot of opposite rudder in the sideslip. If the rudder runs out before the nose is along the runway, go around.",
+        "feel": "The crab is large enough that you look at the runway through the side of the windshield. In the sideslip the rudder pedal is well forward and the aircraft sinks faster, so it takes a little more power.",
+        "why": "15 knots is the strongest crosswind in which the Cessna 172S was shown to be controllable during its certification. It is not a limit, but beyond it nobody has proven that the rudder can hold the nose straight. A sideslip is drag, so the descent steepens unless power is added."
+      }
+    },
+    {
+      "id": "turbulence",
+      "title": "Calm wind, in turbulence",
+      "tasks": [
+        "turbulence"
+      ],
+      "weather": {
+        "turbulence": 0.025
+      },
+      "brief": {
+        "do": "No crosswind this time, only turbulence. Fly final at 70 KIAS with flaps 20° and power, correct with small quick inputs, and keep the wings level and the nose along the runway down to touchdown. Main wheels first, then keep flying the aircraft until it has stopped.",
+        "feel": "The wings rock, the nose wanders, and the airspeed needle swings several knots. Each bump needs a small correction and then a release, not a fight with the yoke.",
+        "why": "Turbulence on its own is the first half of the next part: a gust changes the airspeed and the attitude at once. A little extra speed and power on final keep the controls effective and a margin over the stall when a gust dies, and a firm, deliberate touchdown stops the aircraft from floating while the air is still moving it about."
+      }
+    },
+    {
+      "id": "rough",
+      "title": "15 knots across, in turbulence",
+      "tasks": [
+        "rough"
+      ],
+      "weather": {
+        "windKt": 15,
+        "windFromRunwayDeg": 270,
+        "turbulence": 0.025
+      },
+      "brief": {
+        "do": "The 15 knot crosswind again, now in turbulence. Hold 70 KIAS to the threshold, correct the wing and the nose with small quick inputs, and accept a little wandering. Keep flying the aircraft until it has stopped.",
+        "feel": "The wings rock, the airspeed needle swings several knots, and the sideslip needs remaking every second. It is work until the aircraft is slow.",
+        "why": "A gust changes the airspeed and the drift at once, so a correction that was right a second ago is wrong now. A little extra airspeed keeps the controls effective and a margin over the stall when a gust dies. The limits of this part are wider for that reason."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "moderate",
+      "title": "A crosswind of 8 knots",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Final. Flaps twenty, {final:words} knots. Crab into the wind and track the centerline.",
+          "phase": "Final"
+        },
+        {
+          "after": "ann:slip",
+          "say": "Short final. Wing low into the wind, opposite rudder: nose along the runway.",
+          "phase": "Short final"
+        },
+        {
+          "after": "ann:flare",
+          "say": "Flare. Keep the wing down.",
+          "phase": "Landing"
+        },
+        {
+          "after": "flare",
+          "say": "Upwind wheel first."
+        },
+        {
+          "after": "down",
+          "say": "Lower the nosewheel. Aileron into the wind."
+        },
+        {
+          "after": "nose",
+          "say": "More aileron into the wind as you slow. Brake."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Final. Flaps twenty, {final:words} knots. Crab into the wind and track the centerline.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 72.5,
+                "tol": 11
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -900
+              }
+            ]
+          },
+          {
+            "id": "slip",
+            "text": "Short final. Wing low into the wind, opposite rudder: nose along the runway.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -600
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "bankIntoWindDeg",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 67.5,
+                "tol": 7.5
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare. Keep the wing down.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 8
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Upwind wheel first.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "downwindGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Lower the nosewheel. Aileron into the wind.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "rollIntoWindRatio",
+                "op": ">=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "More aileron into the wind as you slow. Brake.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "rollIntoWindRatio",
+                "op": ">=",
+                "value": 0.4
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Final at {final} kts +10/−5, established",
+          "field": "airspeedKt",
+          "step": "final",
+          "min": 65,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "final-cl",
+          "type": "maxAbs",
+          "label": "Centerline tracked on final",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 30,
+          "unit": " m",
+          "step": "final"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "step": "slip",
+          "min": 60,
+          "max": 75,
+          "unit": " kts"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "On the centerline at the threshold",
+          "field": "centerlineOffsetM",
+          "step": "slip",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "thr-aligned",
+          "type": "atStep",
+          "label": "Nose along the runway by the threshold",
+          "field": "runwayHeadingOffDeg",
+          "step": "slip",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "thr-wing",
+          "type": "atStep",
+          "label": "Upwind wing low at the threshold",
+          "field": "bankIntoWindDeg",
+          "step": "slip",
+          "min": 1,
+          "max": 25,
+          "unit": "°"
+        },
+        {
+          "id": "flare-drift",
+          "type": "maxAbs",
+          "label": "No side drift from the flare to touchdown",
+          "field": "runwayDriftKt",
+          "category": "heading",
+          "limit": 3,
+          "unit": " kts",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "flare-aligned",
+          "type": "maxAbs",
+          "label": "No crab from the flare to touchdown",
+          "field": "runwayHeadingOffDeg",
+          "category": "heading",
+          "limit": 5,
+          "unit": "°",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "upwind-first",
+          "type": "range",
+          "label": "Upwind main wheel first",
+          "field": "downwindGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Nosewheel held off at touchdown",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "On the centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "step": "down",
+          "min": 0,
+          "max": 5,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "step": "down",
+          "min": 100,
+          "max": 450,
+          "unit": " m past the threshold"
+        },
+        {
+          "id": "rollout-aileron",
+          "type": "range",
+          "label": "Aileron never away from the wind in the rollout",
+          "field": "rollIntoWindRatio",
+          "min": 0,
+          "max": 1,
+          "fromStep": "nose",
+          "step": "roll"
+        },
+        {
+          "id": "rollout-aileron-end",
+          "type": "atStep",
+          "label": "Aileron well into the wind as the aircraft slows",
+          "field": "rollIntoWindRatio",
+          "step": "roll",
+          "min": 0.4,
+          "max": 1
+        },
+        {
+          "id": "rollout-cl",
+          "type": "maxAbs",
+          "label": "Centerline held in the rollout",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 10,
+          "unit": " m",
+          "fromStep": "down",
+          "step": "roll"
+        },
+        {
+          "id": "wind",
+          "type": "atStep",
+          "label": "Crosswind at touchdown",
+          "field": "crosswindKt",
+          "step": "down",
+          "min": 0,
+          "max": 40,
+          "unit": " kts",
+          "abs": true,
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 45
+        }
+      ],
+      "charts": [
+        "runwayHeadingOffDeg",
+        "runwayDriftKt",
+        "bankIntoWindDeg",
+        "centerlineOffsetM",
+        "airspeedKt",
+        "crosswindKt"
+      ]
+    },
+    {
+      "id": "maximum",
+      "title": "The maximum demonstrated crosswind: 15 knots",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Final. Flaps twenty, {final:words} knots. Crab into the wind and track the centerline.",
+          "phase": "Final"
+        },
+        {
+          "after": "ann:slip",
+          "say": "Short final. Wing low into the wind, opposite rudder: nose along the runway.",
+          "phase": "Short final"
+        },
+        {
+          "after": "ann:flare",
+          "say": "Flare. Keep the wing down.",
+          "phase": "Landing"
+        },
+        {
+          "after": "flare",
+          "say": "Upwind wheel first."
+        },
+        {
+          "after": "down",
+          "say": "Lower the nosewheel. Aileron into the wind."
+        },
+        {
+          "after": "nose",
+          "say": "More aileron into the wind as you slow. Brake."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Final. Flaps twenty, {final:words} knots. Crab into the wind and track the centerline.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 72.5,
+                "tol": 11
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -900
+              }
+            ]
+          },
+          {
+            "id": "slip",
+            "text": "Short final. Wing low into the wind, opposite rudder: nose along the runway.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -600
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "bankIntoWindDeg",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 67.5,
+                "tol": 7.5
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare. Keep the wing down.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 8
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Upwind wheel first.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "downwindGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Lower the nosewheel. Aileron into the wind.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "rollIntoWindRatio",
+                "op": ">=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "More aileron into the wind as you slow. Brake.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "rollIntoWindRatio",
+                "op": ">=",
+                "value": 0.4
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Final at {final} kts +10/−5, established",
+          "field": "airspeedKt",
+          "step": "final",
+          "min": 65,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "final-cl",
+          "type": "maxAbs",
+          "label": "Centerline tracked on final",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 30,
+          "unit": " m",
+          "step": "final"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "step": "slip",
+          "min": 60,
+          "max": 75,
+          "unit": " kts"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "On the centerline at the threshold",
+          "field": "centerlineOffsetM",
+          "step": "slip",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "thr-aligned",
+          "type": "atStep",
+          "label": "Nose along the runway by the threshold",
+          "field": "runwayHeadingOffDeg",
+          "step": "slip",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "thr-wing",
+          "type": "atStep",
+          "label": "Upwind wing low at the threshold",
+          "field": "bankIntoWindDeg",
+          "step": "slip",
+          "min": 1,
+          "max": 25,
+          "unit": "°"
+        },
+        {
+          "id": "flare-drift",
+          "type": "maxAbs",
+          "label": "No side drift from the flare to touchdown",
+          "field": "runwayDriftKt",
+          "category": "heading",
+          "limit": 3,
+          "unit": " kts",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "flare-aligned",
+          "type": "maxAbs",
+          "label": "No crab from the flare to touchdown",
+          "field": "runwayHeadingOffDeg",
+          "category": "heading",
+          "limit": 5,
+          "unit": "°",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "upwind-first",
+          "type": "range",
+          "label": "Upwind main wheel first",
+          "field": "downwindGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Nosewheel held off at touchdown",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "On the centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "step": "down",
+          "min": 0,
+          "max": 5,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "step": "down",
+          "min": 100,
+          "max": 450,
+          "unit": " m past the threshold"
+        },
+        {
+          "id": "rollout-aileron",
+          "type": "range",
+          "label": "Aileron never away from the wind in the rollout",
+          "field": "rollIntoWindRatio",
+          "min": 0,
+          "max": 1,
+          "fromStep": "nose",
+          "step": "roll"
+        },
+        {
+          "id": "rollout-aileron-end",
+          "type": "atStep",
+          "label": "Aileron well into the wind as the aircraft slows",
+          "field": "rollIntoWindRatio",
+          "step": "roll",
+          "min": 0.4,
+          "max": 1
+        },
+        {
+          "id": "rollout-cl",
+          "type": "maxAbs",
+          "label": "Centerline held in the rollout",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 10,
+          "unit": " m",
+          "fromStep": "down",
+          "step": "roll"
+        },
+        {
+          "id": "wind",
+          "type": "atStep",
+          "label": "Crosswind at touchdown",
+          "field": "crosswindKt",
+          "step": "down",
+          "min": 0,
+          "max": 40,
+          "unit": " kts",
+          "abs": true,
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 45
+        }
+      ],
+      "charts": [
+        "runwayHeadingOffDeg",
+        "runwayDriftKt",
+        "bankIntoWindDeg",
+        "centerlineOffsetM",
+        "airspeedKt",
+        "crosswindKt"
+      ]
+    },
+    {
+      "id": "turbulence",
+      "title": "Calm wind, in turbulence",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Final in rough air. Flaps twenty, {final:words} knots. Small corrections.",
+          "phase": "Final"
+        },
+        {
+          "after": "ann:slip",
+          "say": "Short final. Wings level, nose along the runway.",
+          "phase": "Short final"
+        },
+        {
+          "after": "ann:flare",
+          "say": "Flare.",
+          "phase": "Landing"
+        },
+        {
+          "after": "flare",
+          "say": "Main wheels first. Hold the nose off."
+        },
+        {
+          "after": "down",
+          "say": "Lower the nosewheel."
+        },
+        {
+          "after": "nose",
+          "say": "Now brake, both, smoothly. Keep the centerline with rudder down to taxi speed."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Final in rough air. Flaps twenty, {final:words} knots. Small corrections.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 72.5,
+                "tol": 11
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -900
+              }
+            ]
+          },
+          {
+            "id": "slip",
+            "text": "Short final. Wings level, nose along the runway.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -600
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 10
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 8
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Main wheels first. Hold the nose off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Lower the nosewheel.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3
+          },
+          {
+            "id": "roll",
+            "text": "Now brake, both, smoothly. Keep the centerline with rudder down to taxi speed.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Final at {final} kts +10/−5, established",
+          "field": "airspeedKt",
+          "step": "final",
+          "min": 65,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "final-cl",
+          "type": "maxAbs",
+          "label": "Centerline tracked on final",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 30,
+          "unit": " m",
+          "step": "final"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "step": "slip",
+          "min": 60,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "On the centerline at the threshold",
+          "field": "centerlineOffsetM",
+          "step": "slip",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "thr-aligned",
+          "type": "atStep",
+          "label": "Nose along the runway by the threshold",
+          "field": "runwayHeadingOffDeg",
+          "step": "slip",
+          "min": 0,
+          "max": 8,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "thr-wings",
+          "type": "atStep",
+          "label": "Wings level at the threshold",
+          "field": "bankDeg",
+          "step": "slip",
+          "min": 0,
+          "max": 8,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "flare-drift",
+          "type": "maxAbs",
+          "label": "No side drift from the flare to touchdown",
+          "field": "runwayDriftKt",
+          "category": "heading",
+          "limit": 5,
+          "unit": " kts",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "flare-aligned",
+          "type": "maxAbs",
+          "label": "No crab from the flare to touchdown",
+          "field": "runwayHeadingOffDeg",
+          "category": "heading",
+          "limit": 8,
+          "unit": "°",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Nosewheel held off at touchdown",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "On the centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "step": "down",
+          "min": 0,
+          "max": 8,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "touchdown-wings",
+          "type": "atStep",
+          "label": "Wings level at touchdown",
+          "field": "bankDeg",
+          "step": "down",
+          "min": 0,
+          "max": 8,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "step": "down",
+          "min": 100,
+          "max": 450,
+          "unit": " m past the threshold"
+        },
+        {
+          "id": "rollout-cl",
+          "type": "maxAbs",
+          "label": "Centerline held in the rollout",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 10,
+          "unit": " m",
+          "fromStep": "down",
+          "step": "roll"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 45
+        }
+      ],
+      "charts": [
+        "runwayHeadingOffDeg",
+        "runwayDriftKt",
+        "bankDeg",
+        "centerlineOffsetM",
+        "airspeedKt"
+      ]
+    },
+    {
+      "id": "rough",
+      "title": "15 knots across, in turbulence",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Final in rough air. Flaps twenty, {final:words} knots. Small corrections.",
+          "phase": "Final"
+        },
+        {
+          "after": "ann:slip",
+          "say": "Short final. Wing low into the wind, opposite rudder: nose along the runway.",
+          "phase": "Short final"
+        },
+        {
+          "after": "ann:flare",
+          "say": "Flare. Keep the wing down.",
+          "phase": "Landing"
+        },
+        {
+          "after": "flare",
+          "say": "Upwind wheel first."
+        },
+        {
+          "after": "down",
+          "say": "Lower the nosewheel. Aileron into the wind."
+        },
+        {
+          "after": "nose",
+          "say": "More aileron into the wind as you slow. Brake."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Final in rough air. Flaps twenty, {final:words} knots. Small corrections.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 72.5,
+                "tol": 11
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -900
+              }
+            ]
+          },
+          {
+            "id": "slip",
+            "text": "Short final. Wing low into the wind, opposite rudder: nose along the runway.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -600
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "bankIntoWindDeg",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 10
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare. Keep the wing down.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 8
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ],
+            "aims": [
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Upwind wheel first.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "downwindGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Lower the nosewheel. Aileron into the wind.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "rollIntoWindRatio",
+                "op": ">=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "More aileron into the wind as you slow. Brake.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "rollIntoWindRatio",
+                "op": ">=",
+                "value": 0.4
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Final at {final} kts +10/−5, established",
+          "field": "airspeedKt",
+          "step": "final",
+          "min": 65,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "final-cl",
+          "type": "maxAbs",
+          "label": "Centerline tracked on final",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 30,
+          "unit": " m",
+          "step": "final"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "step": "slip",
+          "min": 60,
+          "max": 80,
+          "unit": " kts"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "On the centerline at the threshold",
+          "field": "centerlineOffsetM",
+          "step": "slip",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "thr-aligned",
+          "type": "atStep",
+          "label": "Nose along the runway by the threshold",
+          "field": "runwayHeadingOffDeg",
+          "step": "slip",
+          "min": 0,
+          "max": 8,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "thr-wing",
+          "type": "atStep",
+          "label": "Upwind wing low at the threshold",
+          "field": "bankIntoWindDeg",
+          "step": "slip",
+          "min": 1,
+          "max": 25,
+          "unit": "°"
+        },
+        {
+          "id": "flare-drift",
+          "type": "maxAbs",
+          "label": "No side drift from the flare to touchdown",
+          "field": "runwayDriftKt",
+          "category": "heading",
+          "limit": 5,
+          "unit": " kts",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "flare-aligned",
+          "type": "maxAbs",
+          "label": "No crab from the flare to touchdown",
+          "field": "runwayHeadingOffDeg",
+          "category": "heading",
+          "limit": 8,
+          "unit": "°",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "upwind-first",
+          "type": "range",
+          "label": "Upwind main wheel first",
+          "field": "downwindGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Nosewheel held off at touchdown",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "On the centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "step": "down",
+          "min": 0,
+          "max": 8,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "step": "down",
+          "min": 100,
+          "max": 450,
+          "unit": " m past the threshold"
+        },
+        {
+          "id": "rollout-aileron",
+          "type": "range",
+          "label": "Aileron never away from the wind in the rollout",
+          "field": "rollIntoWindRatio",
+          "min": 0,
+          "max": 1,
+          "fromStep": "nose",
+          "step": "roll"
+        },
+        {
+          "id": "rollout-aileron-end",
+          "type": "atStep",
+          "label": "Aileron well into the wind as the aircraft slows",
+          "field": "rollIntoWindRatio",
+          "step": "roll",
+          "min": 0.4,
+          "max": 1
+        },
+        {
+          "id": "rollout-cl",
+          "type": "maxAbs",
+          "label": "Centerline held in the rollout",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 10,
+          "unit": " m",
+          "fromStep": "down",
+          "step": "roll"
+        },
+        {
+          "id": "wind",
+          "type": "atStep",
+          "label": "Crosswind at touchdown",
+          "field": "crosswindKt",
+          "step": "down",
+          "min": 0,
+          "max": 40,
+          "unit": " kts",
+          "abs": true,
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 45
+        }
+      ],
+      "charts": [
+        "runwayHeadingOffDeg",
+        "runwayDriftKt",
+        "bankIntoWindDeg",
+        "centerlineOffsetM",
+        "airspeedKt",
+        "crosswindKt"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0.67,
+    "place": "final",
+    "distanceNm": 3
+  },
+  "allowGround": true
+}

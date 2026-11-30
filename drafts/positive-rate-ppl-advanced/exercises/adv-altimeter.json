@@ -1,0 +1,97 @@
+{
+  "exerciseId": "adv-altimeter",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Altimeter check",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Set the local altimeter setting. Compare with field elevation."
+        },
+        {
+          "after": "local",
+          "say": "Set twenty nine ninety two."
+        },
+        {
+          "after": "std",
+          "say": "Read pressure altitude. Compute density altitude."
+        },
+        {
+          "after": "pa",
+          "say": "Reset the local altimeter setting."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "local",
+            "text": "Set the local altimeter setting. Compare with field elevation.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "std",
+            "text": "Set twenty nine ninety two.",
+            "conditions": [
+              {
+                "field": "altimeterSettingInHg",
+                "op": "near",
+                "value": 29.92,
+                "tol": 0.02
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "pa",
+            "text": "Read pressure altitude. Compute density altitude.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "back",
+            "text": "Reset the local altimeter setting.",
+            "conditions": [
+              {
+                "field": "altimeterSettingInHg",
+                "op": "abs>=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "err",
+          "type": "manual",
+          "label": "Altimeter error",
+          "text": "Within 75 ft of field elevation"
+        },
+        {
+          "id": "da",
+          "type": "manual",
+          "label": "Density altitude",
+          "text": "Computed from pressure altitude and temperature"
+        }
+      ]
+    }
+  ],
+  "allowGround": true
+}

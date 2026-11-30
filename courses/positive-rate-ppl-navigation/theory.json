@@ -1,0 +1,742 @@
+[
+  {
+    "id": "systems",
+    "title": "Fuel, electrical, and ignition",
+    "tagline": "What feeds the engine, what makes the electricity, and what makes the spark in a Cessna 172S.",
+    "points": [
+      {
+        "text": "Three systems keep the engine running, and each one is independent of the others: fuel reaches it by gravity and a pump it drives itself, the spark comes from magnetos it drives itself, and the electrical system only starts it."
+      },
+      {
+        "text": "So a running engine does not stop when the master switch goes off, and it does not stop when the battery is flat. It stops when the fuel or the spark is taken away."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The engine",
+        "points": [
+          {
+            "text": "The Cessna 172S has a Lycoming IO-360-L2A: four cylinders, horizontally opposed, air-cooled, fuel-injected, rated at 180 horsepower. It turns a fixed-pitch propeller, so the tachometer is the power gauge."
+          },
+          {
+            "text": "It burns aviation gasoline (avgas). Grade 100LL is dyed blue."
+          },
+          {
+            "text": "Oil is moved by a pump the engine drives. The oil pressure gauge is the first instrument to look at after every start: no pressure within 30 seconds (60 seconds in very cold weather) means shut down. Source: C172S POH, Section 4."
+          }
+        ]
+      },
+      {
+        "title": "Fuel",
+        "points": [
+          {
+            "text": "The fuel is in two wing tanks. Because the wings are above the engine, it flows down by gravity: through the fuel selector, a small reservoir, the electric auxiliary pump, and the fuel shutoff valve to the pump the engine drives, and from there to the injectors."
+          },
+          {
+            "text": "The fuel selector has three positions.",
+            "sub": [
+              "BOTH: both tanks feed. The setting for takeoff, climb, and landing.",
+              "LEFT or RIGHT: one tank feeds. On the ground it also stops fuel from crossfeeding from one tank into the other on a sloping ramp, which is why the aircraft is parked that way."
+            ]
+          },
+          {
+            "text": "The fuel shutoff valve is a knob that stays pushed in. Pulled out, it cuts off all fuel to the engine: it is for an emergency."
+          },
+          {
+            "text": "The electric auxiliary pump primes the engine before a cold start, and stands in if the engine-driven pump fails. It is off in normal flight."
+          },
+          {
+            "text": "The mixture control sets how much fuel goes with the air. Pulled fully out, idle cutoff, it stops the fuel at the engine: this is how the engine is shut down."
+          }
+        ]
+      },
+      {
+        "title": "Electrical",
+        "points": [
+          {
+            "text": "A 24-volt battery and a 28-volt alternator, which the engine drives by a belt. The battery turns the starter. Once the engine runs, the alternator carries every load and recharges the battery."
+          },
+          {
+            "text": "The master switch is a split rocker: BAT connects the battery, ALT brings the alternator on line. Both halves go on together."
+          },
+          {
+            "text": "What the electrical system powers: the starter, the lights, the radios and avionics, the flap motor, the fuel pump, the pitot heat, and the turn coordinator."
+          },
+          {
+            "text": "The avionics master switch feeds the radios. It is off for every engine start and shutdown, so that the voltage swings of the starter never reach them."
+          },
+          {
+            "text": "Circuit breakers protect each circuit. One that has popped is a finding: it is not pushed back in without knowing why."
+          },
+          {
+            "text": "The ammeter shows current into the battery (charging) or out of it (discharging). The red VOLTS light of the annunciator panel comes on when the system voltage is low: with the engine running it means the alternator is not charging."
+          },
+          {
+            "text": "The annunciator panel also warns of low oil pressure, low fuel, and low vacuum. With the master on and the engine stopped, the oil pressure, vacuum, and volts warnings are all lit, and that is correct."
+          }
+        ]
+      },
+      {
+        "title": "Glass cockpit: the standby battery",
+        "points": [
+          {
+            "text": "A G1000 aircraft has a second, small battery. Armed, it keeps the essential bus alive if the main battery and the alternator are lost: the primary flight display, one radio, and the standby instruments’ lighting."
+          },
+          {
+            "text": "Before start it is tested and armed, and the primary display comes alive on it alone. Its ammeter then reads a discharge and the main bus stays near zero volts, which shows that the standby battery, and nothing else, is feeding the essential bus."
+          },
+          {
+            "text": "A steam-gauge 172 has none: those checklist lines are skipped."
+          }
+        ]
+      },
+      {
+        "title": "Ignition",
+        "points": [
+          {
+            "text": "Two magnetos, each driven by the engine and each making its own electricity. Each fires one of the two spark plugs in every cylinder. Either one alone keeps the engine running, with slightly less power."
+          },
+          {
+            "text": "The key has five positions: OFF, R, L, BOTH, START. OFF grounds both magnetos through a wire called the P-lead. R and L each leave one magneto working, for the check before takeoff."
+          },
+          {
+            "text": "START engages the starter motor, which turns the engine until it fires. The key springs back to BOTH when released."
+          },
+          {
+            "text": "A magneto needs no battery, and a broken P-lead leaves it live with the key off and out. Every propeller is treated as if it could fire."
+          }
+        ]
+      },
+      {
+        "title": "Vacuum",
+        "points": [
+          {
+            "text": "On a steam-gauge 172S two engine-driven vacuum pumps spin the gyros of the attitude indicator and the heading indicator. They only come up to speed once the engine runs. The turn coordinator is electric."
+          },
+          {
+            "text": "The heading indicator has no sense of north of its own, and friction in its gyro makes it drift. Set it to the magnetic compass before takeoff, and check it against the compass about every 15 minutes in flight (PHAK, Chapter 8)."
+          },
+          {
+            "text": "Set it only while the compass reads steady: stopped on the ground, or in straight, level, unaccelerated flight. In a turn or a change of speed the compass itself is wrong. The run-up is the place on the ground: the gyro has had a few minutes to come up to speed."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "PHAK, Chapter 7: Aircraft Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "PHAK, Chapter 8: Flight Instruments",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "ground-procedures",
+    "title": "Flows, checklists, and the lights",
+    "tagline": "How the work on the ground is ordered, what each light tells other people, and what the run-up proves.",
+    "points": [
+      {
+        "text": "A flow is a path your hand follows across the panel from memory. The checklist is read afterwards, to catch what the flow missed."
+      },
+      {
+        "text": "Each checklist stands where the aircraft changes state: before the engine runs, before it moves, before it enters a runway, after it leaves one, and when it is parked."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Checklists",
+        "points": [
+          {
+            "text": "The checklists of the POH are the manufacturer’s, and they are the ones that count. Shorter ones are made from them for use in the cockpit."
+          },
+          {
+            "text": "On the ground a checklist is read with the aircraft stopped. While it moves, your eyes are outside."
+          },
+          {
+            "text": "A checklist that was interrupted is started again from the top."
+          }
+        ]
+      },
+      {
+        "title": "What each light says",
+        "points": [
+          {
+            "text": "Beacon: an engine is running, or about to. On before the start, off after the propeller has stopped."
+          },
+          {
+            "text": "Taxi light: this aircraft is moving, or about to. On when you begin to taxi, off when you stop and give way."
+          },
+          {
+            "text": "Navigation lights: red on the left wingtip, green on the right, white on the tail. Required from sunset to sunrise (14 CFR 91.209)."
+          },
+          {
+            "text": "Strobes and landing light: this aircraft is on a runway or in the air. On as you enter the runway, off as soon as you are clear of it. Strobes on the ramp blind everyone near you."
+          },
+          {
+            "text": "The landing light also makes you easier to see in flight: the FAA asks pilots to keep it on below 10,000 ft, and especially within 10 miles of an airport (AIM 4-3-23)."
+          }
+        ]
+      },
+      {
+        "title": "Taxi",
+        "points": [
+          {
+            "text": "Brief the route from the airport diagram before the brakes come off: where you are, each taxiway in order, and where you stop."
+          },
+          {
+            "text": "Test the brakes as soon as the aircraft rolls."
+          },
+          {
+            "text": "Taxi no faster than a brisk walk on the ramp, and on a taxiway only as fast as lets you stop at once. This course grades a limit of 15 knots."
+          },
+          {
+            "text": "For the run-up, stop short of the hold line and turn the aircraft so that the propeller blast goes where nothing is: not at an aircraft, a person, or an open hangar behind you. In a strong wind, point the nose into it, which also cools the engine."
+          }
+        ]
+      },
+      {
+        "title": "The altimeter",
+        "points": [
+          {
+            "text": "Set the reported altimeter setting (ATIS, AWOS, or the tower). The altimeter should then read the field elevation. More than 75 ft off, its accuracy is questionable (AIM 7-2-3)."
+          },
+          {
+            "text": "With no setting to be had, turn the knob until the altimeter reads the field elevation."
+          },
+          {
+            "text": "Doing both is a cross-check that costs five seconds, and catches a mis-set or mis-heard pressure."
+          }
+        ]
+      },
+      {
+        "title": "The run-up",
+        "points": [
+          {
+            "text": "At 1800 RPM each magneto is switched off in turn. The RPM falls a little, because one plug per cylinder burns the mixture more slowly than two."
+          },
+          {
+            "text": "Cessna 172S: no more than 150 RPM of drop on either magneto, and no more than 50 RPM of difference between the two (POH, Section 4)."
+          },
+          {
+            "text": "No drop at all is a fault, not a good result: that magneto is not being grounded, and it will stay live with the key off."
+          },
+          {
+            "text": "A rough-running magneto with a large drop is often a fouled plug."
+          },
+          {
+            "text": "The throttle is then closed for a moment: an engine that quits at idle on the ground would quit in the flare."
+          },
+          {
+            "text": "If any of it is outside the limits, the flight ends there."
+          }
+        ]
+      },
+      {
+        "title": "Shutting down",
+        "points": [
+          {
+            "text": "Avionics and electrical equipment off first."
+          },
+          {
+            "text": "The engine is stopped with the mixture at idle cutoff, not with the key: it burns the last fuel in the cylinders, so none is left to fire if the propeller is moved by hand."
+          },
+          {
+            "text": "Then magnetos off, the key out, and the master off. A master switch left on is a flat battery the next morning."
+          },
+          {
+            "text": "Fuel selector to LEFT or RIGHT for parking."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "AIM 4-3-23: Use of Aircraft Lights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ]
+  },
+  {
+    "id": "navigation",
+    "title": "Navigation by landmarks",
+    "tagline": "Finding the way with a chart, a clock, and the view outside.",
+    "points": [
+      {
+        "text": "Heading and time say roughly where you are. A landmark says exactly, and cancels the error built up since the last one."
+      },
+      {
+        "text": "A landmark is identified by what is around it, not by being expected."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Two methods, used together",
+        "points": [
+          {
+            "text": "Pilotage is navigation by landmarks: you compare what is outside with the chart."
+          },
+          {
+            "text": "Dead reckoning is navigation by calculation: a heading held for a time at a known groundspeed puts the aircraft at a predictable place."
+          },
+          {
+            "text": "Neither is used alone. Dead reckoning says where to look and when. Pilotage confirms it and corrects the error."
+          },
+          {
+            "text": "A GPS or a moving map is a third source. It is cross-checked against the other two. In these lessons it stays off, so that the other two are learned."
+          }
+        ]
+      },
+      {
+        "title": "Choosing checkpoints",
+        "points": [
+          {
+            "text": "A good checkpoint is prominent, has a shape of its own, and can’t be taken for a neighbor: a large lake, an island, a peninsula, a town set against a hill, an airport, a highway interchange."
+          },
+          {
+            "text": "A poor checkpoint is one of many alike: a pond among ponds, a straight road on a grid, a single tower."
+          },
+          {
+            "text": "Lakes and coastlines stand out from far away. Compare the shape of the shore with the chart."
+          },
+          {
+            "text": "Plan to pass a checkpoint a little to one side, where it can be seen from your seat: on your left from the left seat."
+          },
+          {
+            "text": "A point with nothing on it, such as one over open water, is fixed by two landmarks: it lies on the line between them."
+          },
+          {
+            "text": "Keep the legs short: 10 NM or less, four to five minutes."
+          }
+        ]
+      },
+      {
+        "title": "Seeing what is there",
+        "points": [
+          {
+            "text": "Confirmation bias: having decided what a feature is, we look for evidence that supports it, find some, and take it as proof. Where there are many lakes, the lake that is due is easily found too early."
+          },
+          {
+            "text": "Identify a checkpoint by at least two features that agree with the chart. The country around a lake is the evidence: the shoreline, a town, the outline of a forest."
+          },
+          {
+            "text": "Look for what would prove the guess wrong. If the chart shows a road beside your lake and there is none, it is not your lake."
+          },
+          {
+            "text": "Read from the chart to the ground: first what the checkpoint should look like, then the look outside."
+          }
+        ]
+      },
+      {
+        "title": "Altitude",
+        "points": [
+          {
+            "text": "Too high, and small features disappear. Too low, and the view is narrow: a large feature never shows its whole shape."
+          },
+          {
+            "text": "About 2,000 ft above the ground suits navigation by eye, and anything from 1,500 to 3,000 ft works. This is the course’s figure, not a rule."
+          },
+          {
+            "text": "The chart gives the height of the ground: spot elevations, and on a sectional the Maximum Elevation Figure (MEF) of each quadrangle, the highest terrain or obstacle there in thousands and hundreds of feet above sea level. 4⁵ means 4,500 ft."
+          },
+          {
+            "text": "The altimeter reads height above sea level. The altitude to fly is the height you want above the ground plus the elevation of that ground."
+          },
+          {
+            "text": "Minimum safe altitudes, 14 CFR 91.119:",
+            "sub": [
+              "Anywhere: high enough to make an emergency landing without undue hazard to people or property on the surface.",
+              "Over a congested area: 1,000 ft above the highest obstacle within 2,000 ft horizontally.",
+              "Elsewhere: 500 ft above the surface. Over open water or sparsely populated areas, 500 ft from any person, vessel, vehicle, or structure."
+            ]
+          },
+          {
+            "text": "More than 3,000 ft above the ground, the cruising altitude depends on the magnetic course: 0° to 179°, odd thousands plus 500 ft; 180° to 359°, even thousands plus 500 ft. 14 CFR 91.159."
+          }
+        ]
+      },
+      {
+        "title": "Time and distance",
+        "points": [
+          {
+            "text": "Groundspeed in knots, divided by 60, is nautical miles per minute. At 90 kts it is 1.5 NM per minute, at 120 kts it is 2."
+          },
+          {
+            "text": "Time for a leg = distance ÷ miles per minute. A 9 NM leg at 90 kts takes 6 minutes."
+          },
+          {
+            "text": "Measured in flight: 6 NM between two checkpoints in 3 minutes is 120 kts over the ground. The remaining legs are timed with that figure."
+          },
+          {
+            "text": "A leg without landmarks is flown by the heading indicator and the clock: set the heading bug to the course, hold it, and at the planned time look for the checkpoint."
+          }
+        ]
+      },
+      {
+        "title": "In flight",
+        "points": [
+          {
+            "text": "Turn the chart so that the course points away from you. Left on the chart is then left outside."
+          },
+          {
+            "text": "Work in a cycle: clock, chart, ground. The clock says which checkpoint is due, the chart says what it looks like, and only then do you look for it."
+          },
+          {
+            "text": "Begin looking for the next checkpoint before you reach the one you are flying to."
+          },
+          {
+            "text": "Hold the heading and the altitude. A heading that wanders 10° makes every estimate worthless."
+          },
+          {
+            "text": "A checkpoint that is late or off to one side is information: correct the heading, and revise the next estimate."
+          },
+          {
+            "text": "Private Pilot ACS: arrive at each checkpoint within 5 minutes of the estimate, stay within 3 NM of the planned route, and hold altitude within 200 ft and heading within 15°."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "14 CFR 91.119: Minimum safe altitudes",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.119"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  {
+    "id": "cross-country",
+    "title": "Cross-country: terrain, mixture, and the arrival",
+    "tagline": "What a flight to another airport adds to navigation by eye.",
+    "points": [
+      {
+        "text": "The altitude of a leg is decided on the ground, from the terrain under it, and reached before that terrain rises."
+      },
+      {
+        "text": "High ground is gone around, not climbed over, when crossing it would leave no margin."
+      },
+      {
+        "text": "The mixture is set for the altitude: leaned in cruise, leaned again after a climb, enriched for the descent."
+      },
+      {
+        "text": "An unfamiliar airport is briefed before it is in sight: its pattern altitude, its arrival, and where you park."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Terrain on the chart",
+        "points": [
+          {
+            "text": "The large figures in each quadrangle of a sectional are Maximum Elevation Figures: the highest terrain or obstacle there, in thousands and hundreds of feet above sea level. 13⁸ means 13,800 ft."
+          },
+          {
+            "text": "Other charts print a minimum safe altitude in the same place, with the clearance already added. Read the chart’s legend to know which you have."
+          },
+          {
+            "text": "A figure for a whole quadrangle is set by its highest peak. A route along the edge of the mountains, or through a wide valley, can be flown far lower, with the spot elevations and contours beside the route as the guide."
+          },
+          {
+            "text": "Going over the top has costs:",
+            "sub": [
+              "The climb is slow, and slower the higher you go. The Cessna 172S handbook gives a service ceiling of 14,000 ft.",
+              "Required crew use oxygen after 30 minutes above 12,500 ft, and at all times above 14,000 ft (14 CFR 91.211).",
+              "Small features disappear from that height, and navigation by eye with them."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "An altitude for every leg",
+        "points": [
+          {
+            "text": "Take the highest ground and obstacle near the leg and add a margin. This course plans 1,000 ft, and 2,000 ft over mountains."
+          },
+          {
+            "text": "Between peaks, the altitude comes from the ground you fly over: the valley floor or the pass. The ridges beside you may be higher than you are, so keep all the room from them you can."
+          },
+          {
+            "text": "Write each altitude beside its leg. In flight there is no time to work it out again."
+          },
+          {
+            "text": "Start a climb early. The new altitude is reached before the ground rises, not while it does."
+          },
+          {
+            "text": "More than 3,000 ft above the ground, the VFR cruising altitudes of 14 CFR 91.159 apply."
+          }
+        ]
+      },
+      {
+        "title": "Mountains",
+        "points": [
+          {
+            "text": "The weather has to be good: among mountains, cloud or poor visibility leaves nowhere to go."
+          },
+          {
+            "text": "The wind has to be light. Air flowing over a ridge sinks on the downwind (lee) side and turns rough. The sink can be more than the aircraft can climb. With more than about 30 kts at ridge height, the AIM’s advice is not to go."
+          },
+          {
+            "text": "Approach a ridge at an angle, about 45°, so that a turn toward lower ground is short. Cross with ample height."
+          },
+          {
+            "text": "Fly around a mountain, not along the line on the chart. The line is a plan, and the ground is what you avoid."
+          },
+          {
+            "text": "In a valley, fly to one side, not down the middle: the whole width is then there for a turn."
+          },
+          {
+            "text": "Don’t turn back inside a valley unless you know it is wide enough. A turn takes room, and more of it the faster and higher you fly. Climbing above the ridges first makes the turn safe."
+          },
+          {
+            "text": "Valleys look alike. Confirm the one you enter by its heading, by the time, and by a second feature, as you would a checkpoint. A wrong valley may rise faster than the aircraft climbs, or end."
+          },
+          {
+            "text": "High ground means thin air: the engine makes less power and the wing needs more true airspeed, so every climb is weaker than at home."
+          }
+        ]
+      },
+      {
+        "title": "Leaning the mixture",
+        "points": [
+          {
+            "text": "The engine burns fuel and air in proportion. Higher up the air is thinner, and at full rich the engine gets more fuel than that air can burn: it loses power, wastes fuel, and fouls its spark plugs."
+          },
+          {
+            "text": "Leaning by the tachometer, with a fixed-pitch propeller:",
+            "sub": [
+              "In level cruise, pull the mixture back slowly.",
+              "The RPM rises a little, peaks, and begins to fall.",
+              "Push the mixture in a touch from the peak, and leave it."
+            ]
+          },
+          {
+            "text": "A touch richer than the peak, because the extra fuel cools the cylinders. Well lean of the peak the engine runs rough and loses power."
+          },
+          {
+            "text": "The setting is good for one altitude. After a climb, lean again. Before a descent, enrich part of the way, and more as you go down: denser air needs the fuel back."
+          },
+          {
+            "text": "Before landing the mixture is full rich, so that full power is there for a go-around. At a high field, where full rich would cost power, it is leaned for maximum RPM instead."
+          },
+          {
+            "text": "The Cessna 172S handbook leans by the EGT gauge: 50 °F rich of peak EGT is its recommended lean, at 75% power or less, at any altitude. Above 3,000 ft it calls for leaning to maximum RPM for the takeoff and climb as well. Follow the POH of the aircraft you fly."
+          }
+        ]
+      },
+      {
+        "title": "The descent",
+        "points": [
+          {
+            "text": "Work back from the destination. Altitude to lose ÷ 500 ft per minute gives the minutes, and minutes × miles per minute gives the distance."
+          },
+          {
+            "text": "From 6,500 ft to a pattern at 2,500 ft is 4,000 ft: 8 minutes, or 16 NM at 120 kts over the ground."
+          },
+          {
+            "text": "Too late, and you arrive over the airport high and fast. Too early, and you fly the last miles low, over ground you planned to be above."
+          },
+          {
+            "text": "Before the descent, the descent checklist: the mixture enriched, and the altimeter set to the destination’s setting. A setting from the departure airport can be wrong by hundreds of feet an hour later."
+          }
+        ]
+      },
+      {
+        "title": "The arrival",
+        "points": [
+          {
+            "text": "A pattern is 1,000 ft above the airport unless another altitude is published. Terrain, noise, or other traffic can put it higher or lower. The Chart Supplement gives it."
+          },
+          {
+            "text": "Some airports publish a visual arrival: named points over landmarks, flown in order, each with an altitude. They are briefed like checkpoints, and flown exactly: the route exists because of what lies on either side of it."
+          },
+          {
+            "text": "From the airport diagram, before the flight: where you park, which way you turn off the runway, and the taxi route."
+          },
+          {
+            "text": "Brief the arrival once on the ground and again before the descent."
+          }
+        ]
+      },
+      {
+        "title": "Lights",
+        "points": [
+          {
+            "text": "The landing light makes you visible. The FAA encourages it within 10 miles of an airport and wherever traffic is expected (AIM, Operation Lights On)."
+          },
+          {
+            "text": "On the long legs between airports this course switches the landing and taxi lights off, which spares the bulbs, and on again for the arrival."
+          }
+        ]
+      },
+      {
+        "title": "A flight alone",
+        "points": [
+          {
+            "text": "Toward the private certificate, a cross-country flight has a landing more than 50 NM in a straight line from the departure point (14 CFR 61.1)."
+          },
+          {
+            "text": "Day VFR fuel: enough to reach the destination, and 30 minutes more at normal cruise (14 CFR 91.151)."
+          },
+          {
+            "text": "A time for the whole flight counts the ground too: the start, the taxi, the run-up, and the taxi in are easily 15 minutes."
+          },
+          {
+            "text": "When the estimates stop working, the plan still says where you were last sure of your position. Hold the heading, note the time, climb if you can, and read from the chart what should be in sight."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "AIM, Chapter 7: Mountain Flying, and Chapter 4: Operation Lights On",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "14 CFR 91.211: Supplemental oxygen",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.211"
+      }
+    ]
+  },
+  {
+    "id": "airport-ops",
+    "additional": true,
+    "title": "Airport markings and signs",
+    "tagline": "Taxiway names, surface markings, signs, and how a runway incursion is prevented.",
+    "points": [],
+    "sections": [
+      {
+        "title": "The airport diagram",
+        "points": [
+          {
+            "text": "Runways are numbered by their magnetic direction, rounded to the nearest 10° with the last zero dropped. Parallel runways add L, C, or R."
+          },
+          {
+            "text": "Taxiways are named by letters, spoken as in the phonetic alphabet: Alpha, Bravo, November. A short connector may add a number: Alpha 2."
+          },
+          {
+            "text": "Parking areas are ramps or aprons, often named too."
+          },
+          {
+            "text": "A taxi route is the list of names in the order you use them, ending at a runway’s hold line: “Runway 10, taxi via November, Alpha.”"
+          }
+        ]
+      },
+      {
+        "title": "Runway markings",
+        "points": [
+          {
+            "text": "Displaced threshold: a white bar with white arrows leading to it. The pavement before it may be used for taxi, takeoff, and rollout, but not for landing."
+          },
+          {
+            "text": "Relocated threshold: the pavement ahead of it is closed to landing, commonly because of construction. Check NOTAMs for what remains available."
+          },
+          {
+            "text": "Runway distance remaining signs show the thousands of feet left, in white on black."
+          },
+          {
+            "text": "Closed runways are marked with yellow Xs. Check NOTAMs and ATIS, because temporary closures may have no markings."
+          }
+        ]
+      },
+      {
+        "title": "Hold positions",
+        "points": [
+          {
+            "text": "Runway holding position markings are two solid and two dashed yellow lines across the taxiway.",
+            "sub": [
+              "Do not cross from the solid side without clearance.",
+              "After landing, you are clear of the runway only when the entire aircraft is past the markings, on the solid side."
+            ]
+          },
+          {
+            "text": "At a non-towered airport, cross only after confirming no aircraft on the runway or on final."
+          },
+          {
+            "text": "Enhanced centerline dashes on either side of the taxiway warn of a runway about 150 ft ahead."
+          },
+          {
+            "text": "A taxiway-to-taxiway hold is a dashed yellow line."
+          },
+          {
+            "text": "An ILS critical area hold is marked by a white “ILS” on a red sign, and by a yellow ladder on the pavement."
+          }
+        ]
+      },
+      {
+        "title": "Signs",
+        "points": [
+          {
+            "text": "Mandatory instruction: white on red. Runway number, hold position, or no entry."
+          },
+          {
+            "text": "Location: yellow on black, with a yellow border. Shows where you are."
+          },
+          {
+            "text": "Direction: black on yellow, with arrows. Shows intersecting taxiways."
+          },
+          {
+            "text": "Destination: black on yellow, with arrows. Points to runways, ramps, and facilities."
+          },
+          {
+            "text": "Information: black on yellow."
+          },
+          {
+            "text": "Runway distance remaining: white on black."
+          },
+          {
+            "text": "Signs are normally to the left of the taxiway, before the intersection."
+          },
+          {
+            "text": "A sign reading 18-36 means Runway 18’s threshold is to the left and Runway 36’s to the right."
+          }
+        ]
+      },
+      {
+        "title": "Runway incursion prevention",
+        "points": [
+          {
+            "text": "Review the airport diagram, hot spots, and NOTAMs before taxi."
+          },
+          {
+            "text": "Read back all instructions. Write down complex taxi routes."
+          },
+          {
+            "text": "Check for traffic before crossing anything, and use lights to be seen."
+          },
+          {
+            "text": "Complete checklists only when stopped. Avoid nonessential conversation during taxi."
+          },
+          {
+            "text": "Runway confusion, taking off from the wrong runway or from a taxiway, has caused fatal accidents. Verify the runway and heading before takeoff."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "AIM, Chapter 2, Section 3: Airport Marking Aids and Signs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_3.html"
+      },
+      {
+        "label": "AIM, Chapter 4, Section 3: Airport Operations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ]
+  }
+]

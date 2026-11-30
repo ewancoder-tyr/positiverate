@@ -1,0 +1,80 @@
+{
+  "id": "nav-log",
+  "kind": "ground",
+  "title": "The navigation log",
+  "tagline": "Turn each leg into a heading to fly, a time to expect, and the fuel it will burn.",
+  "briefing": "For each leg of the route planned in the previous lesson, calculate the magnetic heading, the groundspeed, the time, and the fuel. The finished log is the reference for the flight: what the clock and the compass should say at every checkpoint.",
+  "setup": [
+    "The route and checkpoints from the previous lesson.",
+    "The winds aloft forecast for your area, or the wind set in the simulator.",
+    "A flight computer (E6B) or its electronic equivalent, and the POH cruise performance table."
+  ],
+  "standards": [],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "navigation",
+    "vfr-weather"
+  ],
+  "sections": [
+    {
+      "title": "Direction",
+      "steps": [
+        "Write the true course of each leg.",
+        "From the wind at your altitude, find the wind correction angle and apply it: this is the true heading.",
+        "Apply the magnetic variation from the nearest isogonic line: subtract east, add west. This is the magnetic heading.",
+        "Apply the compass deviation, if the aircraft has a deviation card."
+      ]
+    },
+    {
+      "title": "Time",
+      "steps": [
+        "Take the true airspeed for your altitude and power from the POH cruise table.",
+        "Find the groundspeed of each leg from the wind.",
+        "Time for each leg = distance ÷ groundspeed. Write it in minutes, and keep a running total.",
+        "Add the time and distance to climb, from the POH."
+      ]
+    },
+    {
+      "title": "Fuel",
+      "steps": [
+        "Fuel for each leg = time × fuel flow from the POH cruise table.",
+        "Add the fuel for start, taxi, takeoff, and climb.",
+        "Add the reserve: 30 minutes at cruise by day, 45 minutes at night.",
+        "Compare the total with the fuel on board."
+      ]
+    },
+    {
+      "title": "Before you go",
+      "steps": [
+        "Confirm the takeoff and landing distances against the runways you will use.",
+        "Decide what you will do if the weather closes in or a runway is closed: an alternative for each half of the route.",
+        "Leave a blank column beside the estimated times, for the actual times in flight."
+      ]
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Preflight action for a flight away from the vicinity of an airport: weather reports and forecasts, fuel requirements, alternatives, known traffic delays, runway lengths, and takeoff and landing distance data.",
+      "source": "14 CFR 91.103"
+    },
+    {
+      "text": "Day VFR fuel: enough to fly to the first point of intended landing and, at normal cruising speed, for at least 30 minutes after that.",
+      "source": "14 CFR 91.151"
+    }
+  ],
+  "context": {
+    "text": "The log looks like paperwork and works like an instrument. Once it says “heading 247, nine minutes, the reservoir”, the flight is a matter of holding 247 and looking for a reservoir at nine minutes. When what you see disagrees with the log, the difference tells you the real wind. A moving map can do the sums, but only a pilot who has done them by hand can tell when the map is wrong.",
+    "readMore": [
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge Ch. 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "14 CFR (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-14"
+      }
+    ]
+  }
+}

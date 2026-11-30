@@ -1,0 +1,78 @@
+{
+  "id": "flare",
+  "kind": "maneuver",
+  "title": "The flare, by feel",
+  "tagline": "From floating along the runway to a touch with power to the flare to idle: the range of the flare, felt one end at a time.",
+  "briefing": "Today is about the last few feet. First you fly along the runway in ground effect without touching, then touch with the power still in, then fly the normal flare with the power coming smoothly to idle. Each ends in a touch-and-go.",
+  "setup": [
+    "On final with flaps 30°, to a long runway."
+  ],
+  "sections": [
+    {
+      "title": "Along the runway",
+      "steps": [
+        "Descend to about 15 ft over the runway.",
+        "Hold the height, reduce the power slowly, and note the setting.",
+        "Full power and climb out at 75 KIAS."
+      ]
+    },
+    {
+      "title": "A touch with power",
+      "steps": [
+        "Flare to a foot or two above the runway, with a little power.",
+        "Keep raising the nose as the airspeed falls.",
+        "Ease the power back a little and let the main wheels settle."
+      ]
+    },
+    {
+      "title": "The flare to idle",
+      "steps": [
+        "Cross the threshold at 61 KIAS.",
+        "At about 15 ft, raise the nose until the cowling sits at the far end of the runway.",
+        "Bring the power smoothly to idle over the flare.",
+        "Touch down on the main wheels in the touchdown zone."
+      ]
+    },
+    {
+      "title": "Touch-and-go",
+      "steps": [
+        "Flaps up.",
+        "Full power, on the centerline.",
+        "Rotate at 55 KIAS."
+      ]
+    }
+  ],
+  "standards": [
+    "Along the runway: within 20 m of the centerline, airspeed above 56 kts.",
+    "Touchdown: main wheels first, wings level, within 10 m of the centerline.",
+    "A touch with power: gentle, sinking 120 ft/min or less as the wheels touch, at 55 kts or slower, the power still in.",
+    "The flare to idle: sinking 150 ft/min or less as the wheels touch, power idle at touchdown, in the touchdown zone."
+  ],
+  "targets": [
+    "threshold",
+    "vr"
+  ],
+  "theory": [
+    "takeoff-landing"
+  ],
+  "instructorNotes": [
+    {
+      "text": "A deliberately hard landing is not practiced on the runway. How fast the aircraft sinks when the power is cut at once can be seen safely at altitude, in the landing configuration.",
+      "source": "Course note"
+    }
+  ],
+  "context": {
+    "text": "Ground effect is the cushion of air under the wing in the last few feet above the runway. A touch-and-go is a landing followed at once by a takeoff, without stopping: flaps up, full power, and rotate.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly along the runway at about 15 ft with power, then climb out. Hold it a foot or two off with power and let it settle onto the main wheels. Then the normal flare from 61 KIAS, the power smoothly to idle. Each touch ends in a touch-and-go.",
+    "feel": "With power the aircraft hangs in the last few feet. Without it, it sinks, and the nose has to keep rising to hold it off.",
+    "why": "Power and the flare together decide the sink in the last few feet. Feeling both ends of the range, a float that never touches and a touch with the power still in, shows where the normal landing sits between them."
+  }
+}

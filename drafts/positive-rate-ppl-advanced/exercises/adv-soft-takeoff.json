@@ -1,0 +1,255 @@
+{
+  "exerciseId": "adv-soft-takeoff",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightFtAgl",
+      "label": "Height above ground",
+      "unit": "ft"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    },
+    {
+      "field": "noseGearOnGround",
+      "label": "Nosewheel on the ground",
+      "unit": ""
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Soft-field takeoff. Flaps ten, yoke full back. Taxi onto the runway without stopping."
+        },
+        {
+          "after": "lined",
+          "say": "Full power smoothly, without stopping. Keep the yoke back."
+        },
+        {
+          "after": "power",
+          "say": "Nosewheel off the ground. Hold it just off."
+        },
+        {
+          "after": "nose",
+          "say": "Let it fly off at the lowest speed it will."
+        },
+        {
+          "after": "off",
+          "say": "Stay in ground effect, below twenty feet, and accelerate to sixty two knots."
+        },
+        {
+          "after": "ge",
+          "say": "Climb at {vy:words} knots. Flaps up after a positive climb."
+        },
+        {
+          "after": "climb",
+          "say": "Five hundred feet. Climb flow."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lined",
+            "text": "Soft-field takeoff. Flaps ten, yoke full back. Taxi onto the runway without stopping.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.33,
+                "tol": 0.12
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "power",
+            "text": "Full power smoothly, without stopping. Keep the yoke back.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "nose",
+            "text": "Nosewheel off the ground. Hold it just off.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "off",
+            "text": "Let it fly off at the lowest speed it will.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 40,
+                "tol": 10
+              }
+            ]
+          },
+          {
+            "id": "ge",
+            "text": "Stay in ground effect, below twenty feet, and accelerate to sixty two knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": "<=",
+                "value": 25
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Climb at {vy:words} knots. Flaps up after a positive climb.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 77.5,
+                "tol": 7.5
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "h500",
+            "text": "Five hundred feet. Climb flow.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "liftoff",
+          "type": "atStep",
+          "label": "Lift-off at the lowest possible airspeed",
+          "field": "airspeedKt",
+          "step": "off",
+          "min": 30,
+          "max": 50,
+          "unit": " kts"
+        },
+        {
+          "id": "ge-check",
+          "type": "atStep",
+          "label": "Still in ground effect when accelerated",
+          "field": "heightFtAgl",
+          "step": "ge",
+          "min": 0,
+          "max": 25,
+          "unit": " ft"
+        },
+        {
+          "id": "vy",
+          "type": "range",
+          "label": "Vy {vy} kts +10/-5 in the climb",
+          "field": "airspeedKt",
+          "step": "climb",
+          "min": 70,
+          "max": 85,
+          "unit": " kts"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0.33,
+    "place": "runway"
+  },
+  "allowGround": true
+}

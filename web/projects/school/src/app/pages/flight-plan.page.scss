@@ -1,0 +1,129 @@
+@use 'tools' as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 32px;
+  align-items: end;
+
+  @include below(tablet) {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  h1 {
+    margin-top: 6px;
+  }
+}
+
+.stage-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 36px;
+
+  a {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    @include card(18px 20px);
+
+    @include below(phone) {
+      gap: 12px;
+      padding: 14px;
+    }
+
+    &:hover {
+      background: var(--panel-2);
+      border-color: var(--muted);
+
+      .stage-go {
+        color: var(--amber);
+      }
+    }
+  }
+
+  // A stage not yet reached has a plain fix: the amber of `.fix.big` is for the current one.
+  .fix.big {
+    color: var(--muted);
+
+    &::before {
+      border-color: var(--line);
+    }
+  }
+
+  li {
+    @include fix-states('.fix.big');
+
+    &.current a {
+      border-color: var(--amber);
+    }
+
+    &.complete .stage-top .mono {
+      color: var(--green);
+    }
+  }
+
+  .bar {
+    height: 6px;
+    margin: 4px 0 2px;
+  }
+}
+
+.stage-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+
+  b {
+    font-size: $text-title;
+    line-height: 1.3;
+  }
+}
+
+.stage-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--muted);
+
+  > span {
+    padding: 1px 8px;
+    border: $rule;
+    border-radius: $radius-s;
+
+    &.done {
+      border-color: tint(var(--green), 45%, var(--line));
+      color: var(--green);
+    }
+  }
+}
+
+.stage-go {
+  align-self: center;
+  font-size: $text-title;
+  color: var(--muted);
+
+  @include below(phone) {
+    display: none;
+  }
+}
+
+.plan-later {
+  margin: 22px 0 6px;
+}
+
+.stage-standing {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}

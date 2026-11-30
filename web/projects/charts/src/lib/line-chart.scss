@@ -1,0 +1,203 @@
+@use 'tools' as *;
+
+// Lines one pixel wide that must not blur.
+@mixin crisp-line($color) {
+  stroke: $color;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  min-height: 26px;
+  font-size: $text-ui;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.unit {
+  margin-left: 8px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font-size: $text-label;
+  color: var(--muted);
+
+  b {
+    font-weight: 400;
+    color: var(--text);
+  }
+}
+
+// On a phone the range would push the header onto a third line, and the time axis already gives it.
+.range {
+  @include below(narrow) {
+    display: none;
+  }
+}
+
+.reset {
+  padding: 2px 10px;
+  @include outline-button($radius-s);
+  font: #{$text-label} var(--sans);
+  color: var(--text);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+
+  i {
+    @include swatch(14px, 3px);
+  }
+}
+
+// A sideways drag selects a stretch, so only up and down are left to the page on a touch screen.
+.chart-box {
+  position: relative;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &.selecting {
+    cursor: col-resize;
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.grid {
+  @include crisp-line(var(--line));
+  opacity: 0.6;
+
+  &.upright {
+    opacity: 0.3;
+  }
+}
+
+.frame {
+  fill: none;
+  @include crisp-line(var(--muted));
+  opacity: 0.55;
+}
+
+.tick {
+  fill: var(--muted);
+  font: #{$text-tiny} var(--mono);
+}
+
+.ref {
+  stroke: var(--amber);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  opacity: 0.75;
+}
+
+.ref-label {
+  fill: var(--text);
+  font: #{$text-tiny} var(--sans);
+  // An outline in the panel's color keeps the label readable over the lines.
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.mark-label {
+  fill: var(--muted);
+  font: #{$text-tiny} var(--sans);
+}
+
+.mark-line {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.series {
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.end-label {
+  fill: var(--text);
+  font: #{$text-tiny} var(--sans);
+}
+
+.selection {
+  fill: var(--sky);
+  fill-opacity: 0.14;
+  @include crisp-line(var(--sky));
+  stroke-opacity: 0.6;
+}
+
+.crosshair {
+  @include crisp-line(var(--muted));
+}
+
+.dot {
+  fill: var(--sky);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.tip {
+  position: absolute;
+  padding: 4px 9px;
+  background: var(--bg);
+  border: $rule;
+  border-radius: $radius-s;
+  font-size: $text-label;
+  line-height: 1.45;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+
+  b {
+    font-size: $text-small;
+    color: var(--text);
+  }
+
+  i {
+    @include swatch(10px, 2px, $lift: 4px);
+  }
+
+  .when {
+    display: block;
+  }
+
+  .who {
+    margin-left: 8px;
+    font-family: var(--sans);
+  }
+}

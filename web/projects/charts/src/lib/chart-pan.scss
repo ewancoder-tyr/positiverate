@@ -1,0 +1,36 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+  position: relative;
+  height: 6px;
+  border-radius: $radius-pill;
+}
+
+:host(.zoomed) {
+  background: var(--panel-2);
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  min-width: 12px;
+  height: 100%;
+  border-radius: $radius-pill;
+  background: var(--muted);
+  opacity: 0.55;
+  cursor: grab;
+  touch-action: none;
+
+  &:hover,
+  &:active {
+    opacity: 0.9;
+  }
+
+  // A strip this thin is hard to catch, so the handle also answers a little above and below itself.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+}

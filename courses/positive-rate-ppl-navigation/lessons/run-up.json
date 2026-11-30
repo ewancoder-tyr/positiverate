@@ -1,0 +1,93 @@
+{
+  "id": "run-up",
+  "kind": "maneuver",
+  "title": "Run-up and before-takeoff checks",
+  "tagline": "Controls, altimeter, magnetos, and the lights for the runway.",
+  "briefing": "Today you prove the aircraft before takeoff, stopped short of the runway. First the controls and the altimeter, then the engine at 1800 RPM on each magneto in turn, then the lights and the line-up. This is the last place where a fault costs nothing: anything outside its limits, and we taxi back.",
+  "setup": [
+    "Stopped short of the runway with the engine running, after the Taxi lesson. Parking brake set.",
+    "The field elevation looked up, and the altimeter setting if the airport reports one.",
+    "The Checklists page open: Before take-off, Line up."
+  ],
+  "sections": [
+    {
+      "title": "Checks",
+      "steps": [
+        "Parking brake: set.",
+        "Flight controls: to each limit, watching the surface move the right way.",
+        "Altimeter: set the reported setting, and compare with the field elevation. Within 75 ft.",
+        "Heading indicator: set to the compass.",
+        "Fuel selector: both. Mixture: rich. Trim: takeoff."
+      ]
+    },
+    {
+      "title": "Run-up",
+      "steps": [
+        "Throttle: 1800 RPM. Look outside: the aircraft must not creep.",
+        "Magnetos: right, both, left, both. Each drop no more than 150 RPM, and no more than 50 RPM between them.",
+        "Engine instruments: green. Ammeter: charging. Vacuum: green.",
+        "Throttle: idle for a moment, then 1000 RPM."
+      ]
+    },
+    {
+      "title": "Line up",
+      "steps": [
+        "Flaps: 10°.",
+        "Departure briefing, aloud.",
+        "Runway and final: clear.",
+        "Strobes and landing light: on.",
+        "Parking brake: released. Line up on the centerline."
+      ]
+    }
+  ],
+  "standards": [
+    "Altimeter within 75 ft of the field elevation.",
+    "Each magneto drop 150 RPM or less, and 50 RPM or less between them.",
+    "No movement during the run-up.",
+    "Strobes and landing light on, and flaps 10°, entering the runway."
+  ],
+  "theory": [
+    "ground-procedures",
+    "systems"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Magneto check at 1800 RPM: the drop should not exceed 150 RPM on either magneto, or 50 RPM between them.",
+      "source": "C172S POH, Section 4"
+    },
+    {
+      "text": "An altimeter that reads more than 75 ft from a known field elevation at the reported setting is of questionable accuracy.",
+      "source": "AIM 7-2-3"
+    },
+    {
+      "text": "Flaps 10° for takeoff is how this course flies the pattern. The C172S POH allows a normal takeoff with flaps up to 10°.",
+      "source": "Course setting; C172S POH, Section 4"
+    }
+  ],
+  "commonMistakes": [
+    "Turning the key one click too far, to off. If the engine dies, let it stop: turning it back on at 1800 RPM backfires.",
+    "Reading the drop before the needle has settled.",
+    "Being pleased with no drop at all. It means that magneto is not being switched off.",
+    "Looking at the tachometer through the whole run-up while the aircraft creeps toward the runway.",
+    "Lining up with the strobes off, the item that is forgotten most."
+  ],
+  "context": {
+    "text": "The run-up asks one question: will this engine give full power for the next two minutes? Each magneto is tried alone, because in flight you would never know one had failed until the other did. The altimeter check asks another: does the instrument that will keep you above the ground agree with the ground you are standing on?",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "AIM 4-3-23: Use of Aircraft Lights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Check the controls and set the altimeter against the field elevation. At 1800 RPM switch to the right magneto, back to both, the left, back to both, and read each drop. Check the gauges, close the throttle for a moment, set 1000 RPM. Then flaps 10°, the briefing, strobes and landing light on, and line up.",
+    "feel": "The engine sounds a little flatter on one magneto and comes back as you return to both. The aircraft leans on its brakes at 1800 RPM.",
+    "why": "One plug per cylinder burns the mixture more slowly than two, so the RPM falls a little on one magneto. A large drop or rough running points to a fouled plug or a failing magneto. No drop means the switch does not ground it. Strobes and the landing light mark an aircraft that is on a runway."
+  },
+  "targets": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "adv-trimmed-climb",
+  "kind": "effect",
+  "title": "Trimmed for a climb, hands off",
+  "tagline": "Trim at full power and let go: the aircraft holds its trimmed airspeed on its own.",
+  "briefing": "Today you trim for a climb at full power and let go of the yoke. Push the nose down, release it, and watch the aircraft return to its trimmed airspeed by itself. Your feet keep the wings level.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 4,000 ft AGL."
+  ],
+  "standards": [
+    "Stall warning never sounds.",
+    "Airspeed 55 to 130 kts throughout.",
+    "Bank within 20°, held with rudder only."
+  ],
+  "targets": [
+    "vy"
+  ],
+  "theory": [
+    "elevator",
+    "power",
+    "rudder"
+  ],
+  "trials": [
+    {
+      "change": "At full power and 75 kts, trim until no yoke pressure is needed, then release the yoke.",
+      "watch": "Airspeed stays near 75 kts with nobody holding the yoke."
+    },
+    {
+      "change": "Push the nose down briefly, then let go.",
+      "watch": "The nose rises on its own and the airspeed returns to the trimmed speed."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "This is speed stability: the aircraft seeks the airspeed it is trimmed for. It is not a guarantee against stalling. Trimmed close to the stall, or with power changes and turbulence, the swings can reach the stall warning: take over below 60 kts. A spin needs a stall plus yaw.",
+      "source": "FAA Pilot’s Handbook of Aeronautical Knowledge, ch. 5 (longitudinal stability); Airplane Flying Handbook, ch. 4 (stalls and spins)"
+    }
+  ],
+  "context": {
+    "text": "Trim sets the airspeed the aircraft wants to fly. Let go, and it keeps that speed by itself, which is why a trimmed aircraft is so much easier and safer to fly. Keep the wings level with rudder alone while you watch.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At full power and 75 kts, trim until the yoke needs no pressure, and let go of it. Keep the wings level with rudder alone. Push the nose down briefly and let go again.",
+    "feel": "The aircraft holds 75 kts by itself. After the push, the nose comes back up on its own, and the airspeed returns after a swing or two.",
+    "why": "Trim sets an airspeed, not an attitude, and it does so at any power setting. Above the trimmed airspeed the tail’s down-force grows and raises the nose. Below it, the nose drops."
+  }
+}

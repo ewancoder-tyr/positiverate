@@ -1,0 +1,42 @@
+{
+  "id": "adv-low-approach",
+  "kind": "maneuver",
+  "title": "Low approach to inspect a runway",
+  "tagline": "Fly the length of a doubtful runway to inspect it before landing.",
+  "briefing": "Today you look before you land. You fly a low pass along the runway to check it for obstacles and animals, climb out, and come back around for the landing.",
+  "setup": [
+    "Runway at least 5,000 ft long, with a clear overrun."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Fly a normal approach, on speed.",
+        "Level off at 100 ft above the runway and add power to hold airspeed.",
+        "Fly the length of the runway. Inspect the surface, the edges, and the far end.",
+        "Say aloud what you see: surface, obstacles, wind.",
+        "Full power. Climb at 75 KIAS and retract the flaps in stages.",
+        "Rejoin the pattern for the landing."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "takeoff-landing",
+    "adm"
+  ],
+  "context": {
+    "text": "For a grass strip or any runway in doubtful condition, one low pass shows the surface before you commit to landing on it.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly down to 100 ft above the runway and hold that height along its length, slightly to one side if you need to see the surface. Look for anything that would stop a landing, then apply full power and climb out.",
+    "feel": "Busy. The aircraft is in the approach configuration, close to the ground, and your attention is wanted outside. Hold the airspeed and height first, and look second.",
+    "why": "An unfamiliar strip can hide ruts, animals, standing water, or wires. A pass at a safe height and a normal approach airspeed shows them while a go-around is still easy. The climb-out is a normal go-around."
+  }
+}

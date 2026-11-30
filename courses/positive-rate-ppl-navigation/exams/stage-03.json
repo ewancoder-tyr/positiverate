@@ -1,0 +1,509 @@
+{
+  "id": "stage-03",
+  "title": "Exam: cross-country",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on planning around high ground, an altitude for every leg, mountain flying, the mixture, the descent, and the arrival at an airport you have never seen. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "over-or-around",
+      "topic": "Terrain and altitude",
+      "text": "The straight line to your destination crosses a range where the chart’s figure for the quadrangle is 13⁸. Along the edge of the range the figures are 5⁹ and lower. How do you plan the flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Straight across at 14,500 ft, since a direct route is always the safest"
+        },
+        {
+          "id": "b",
+          "text": "Along the edge of the range and through a wide valley, at altitudes the aircraft reaches easily",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Straight across at 10,500 ft, staying between the peaks by eye"
+        },
+        {
+          "id": "d",
+          "text": "Straight across at whatever altitude the aircraft reaches on the day"
+        }
+      ],
+      "why": "Near 14,000 ft a Cessna 172 has almost no climb left, the crew needs oxygen, and the ground is too far away to navigate by. The longer route at a moderate altitude keeps a margin in all three."
+    },
+    {
+      "id": "figure-meaning",
+      "topic": "Terrain and altitude",
+      "text": "A quadrangle of your sectional shows a large 6 with a small 4 beside it. What does it tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The highest terrain or obstacle in that quadrangle is about 6,400 ft above sea level",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The lowest altitude you may legally fly there is 6,400 ft"
+        },
+        {
+          "id": "c",
+          "text": "The ground there is 6,400 ft high everywhere"
+        },
+        {
+          "id": "d",
+          "text": "The airspace there begins at 6,400 ft"
+        }
+      ],
+      "why": "It is the Maximum Elevation Figure: the highest point in the quadrangle. It includes no clearance, and most of the ground there is lower."
+    },
+    {
+      "id": "leg-altitude",
+      "topic": "Terrain and altitude",
+      "text": "A leg of your route crosses a pass. The ground on the pass is 5,000 ft high, and the ridges on either side reach 6,000 ft. You plan the leg at 7,000 ft. What is that altitude based on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The field elevation of the departure airport"
+        },
+        {
+          "id": "b",
+          "text": "A round number that is easy to remember"
+        },
+        {
+          "id": "c",
+          "text": "Half way between the pass and the ridges"
+        },
+        {
+          "id": "d",
+          "text": "The ground on and beside the leg, with a margin above the higher of them",
+          "correct": true
+        }
+      ],
+      "why": "An altitude that clears the ridges beside the leg as well as the pass under it still clears the ground if you drift off the line."
+    },
+    {
+      "id": "when-to-climb",
+      "topic": "Terrain and altitude",
+      "text": "The next leg is planned 2,500 ft higher than the one you are flying, because the ground rises at its start. When do you begin the climb?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the rising ground is clearly in sight ahead"
+        },
+        {
+          "id": "b",
+          "text": "Over the checkpoint that begins the higher leg"
+        },
+        {
+          "id": "c",
+          "text": "Early enough to be level at the new altitude before the ground rises",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Whenever the engine instruments allow"
+        }
+      ],
+      "why": "At altitude a light aircraft may climb only a few hundred feet a minute. A climb begun at the foot of the hill is a race against it."
+    },
+    {
+      "id": "written-altitudes",
+      "topic": "Terrain and altitude",
+      "text": "Why is the altitude of each leg written beside it on the chart or the plan before the flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In flight there is no time, and no spare attention, to work it out again",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A written altitude is required for every visual flight"
+        },
+        {
+          "id": "c",
+          "text": "The altimeter can’t be trusted near mountains"
+        },
+        {
+          "id": "d",
+          "text": "So that the autopilot can be programmed"
+        }
+      ],
+      "why": "The busy moments of a flight are the turns and the altitude changes. Whatever was decided on the ground is then only read, not thought out."
+    },
+    {
+      "id": "lee-side",
+      "topic": "Mountains",
+      "text": "You are flying toward a ridge from its downwind side, 500 ft above it, in a 30 kt wind blowing across it toward you. What should you expect close to the ridge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rising air that carries you over"
+        },
+        {
+          "id": "b",
+          "text": "Smooth air, because the ridge shelters you"
+        },
+        {
+          "id": "c",
+          "text": "A tailwind that shortens the crossing"
+        },
+        {
+          "id": "d",
+          "text": "Sinking, rough air that may be more than the aircraft can climb against",
+          "correct": true
+        }
+      ],
+      "why": "Air that has crossed a ridge flows down its lee side. A light aircraft at full power may still descend in it. Cross with far more height, or not on that day."
+    },
+    {
+      "id": "ridge-angle",
+      "topic": "Mountains",
+      "text": "Why is a ridge approached at an angle of about 45° and not head on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the crossing shorter"
+        },
+        {
+          "id": "b",
+          "text": "A turn away toward lower ground is then only a small turn",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The engine cools better"
+        },
+        {
+          "id": "d",
+          "text": "The ridge is easier to see from the side window"
+        }
+      ],
+      "why": "If the sink near the ridge is more than expected, you need to be going away from it within seconds. From 45° that takes a 90° turn, from head on a half circle."
+    },
+    {
+      "id": "valley-turn",
+      "topic": "Mountains",
+      "text": "You are flying up a narrowing valley, below the ridges, and begin to doubt that it is the right one. What is the safest course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn around at once, steeply, before it narrows further"
+        },
+        {
+          "id": "b",
+          "text": "Descend for a closer look at the valley floor"
+        },
+        {
+          "id": "c",
+          "text": "Climb above the ridges while the valley is still wide enough to fly straight, then turn",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Slow down and continue to the end to make sure"
+        }
+      ],
+      "why": "A turn needs width, and a valley may not have it. Height is what makes the turn safe. If the valley is certainly too narrow and too steep to outclimb, the turn can’t wait, which is why the valley is confirmed before it is entered."
+    },
+    {
+      "id": "which-valley",
+      "topic": "Mountains",
+      "text": "Two valleys open side by side from the plain, and your route follows one of them. What makes you sure of yours before you enter it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its heading, the time since the last checkpoint, and a feature at its mouth that the chart shows",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It is the wider of the two"
+        },
+        {
+          "id": "c",
+          "text": "It is the first one you reach"
+        },
+        {
+          "id": "d",
+          "text": "It looks like the one in the photographs"
+        }
+      ],
+      "why": "A valley is a checkpoint like any other: identified by two things that agree with the chart, and not by being expected."
+    },
+    {
+      "id": "mountain-weather",
+      "topic": "Mountains",
+      "text": "The forecast for a route through mountains gives broken cloud at about ridge height and 35 kts of wind aloft. The same forecast over flat country would be flyable. Why is it not flyable here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The engine can’t run in cloud"
+        },
+        {
+          "id": "b",
+          "text": "Cloud hides the ridges and closes the passes, and that wind brings strong sink and turbulence",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Mountain airports are closed in wind"
+        },
+        {
+          "id": "d",
+          "text": "The compass does not work near mountains"
+        }
+      ],
+      "why": "Among mountains the escape routes are the valleys and the passes. Cloud takes them away, and wind over the ridges adds sink that a light aircraft can’t climb against."
+    },
+    {
+      "id": "around-not-along",
+      "topic": "Mountains",
+      "text": "Your planned line passes 1 NM from a peak that is higher than your altitude. Abeam the peak the air turns rough. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the line exactly: the plan was checked on the ground"
+        },
+        {
+          "id": "b",
+          "text": "Move away from the peak, and rejoin the route beyond it",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Slow to the stall warning"
+        },
+        {
+          "id": "d",
+          "text": "Descend into smoother air closer to the slope"
+        }
+      ],
+      "why": "The line is a plan, and the ground is what you avoid. Distance from a peak costs a minute and buys calm air and room."
+    },
+    {
+      "id": "why-lean",
+      "topic": "Mixture",
+      "text": "You level off at 6,500 ft with the mixture still full rich. What is the engine doing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Running lean, because the air is thin"
+        },
+        {
+          "id": "b",
+          "text": "Running normally: the mixture only matters on the ground"
+        },
+        {
+          "id": "c",
+          "text": "Running hot, because rich mixtures burn hotter"
+        },
+        {
+          "id": "d",
+          "text": "Getting more fuel than the thin air can burn: less power, more fuel used, and plugs that foul",
+          "correct": true
+        }
+      ],
+      "why": "The mixture control sets fuel for a given air density. At altitude there is less air, so full rich is too rich."
+    },
+    {
+      "id": "lean-how",
+      "topic": "Mixture",
+      "text": "You lean in cruise by the tachometer. The RPM rises, stops rising, and begins to fall. Where do you leave the mixture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A touch richer than where the RPM peaked",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Exactly where the RPM began to fall"
+        },
+        {
+          "id": "c",
+          "text": "As far back as the engine will still run"
+        },
+        {
+          "id": "d",
+          "text": "Back at full rich: the peak shows it was right before"
+        }
+      ],
+      "why": "At the peak the engine makes the most of its air. A little extra fuel from there keeps the cylinders cooler."
+    },
+    {
+      "id": "relean",
+      "topic": "Mixture",
+      "text": "You leaned at 4,500 ft, and have now climbed to 7,500 ft for the next leg. What about the mixture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: a mixture is set once per flight"
+        },
+        {
+          "id": "b",
+          "text": "Push it to full rich and leave it there"
+        },
+        {
+          "id": "c",
+          "text": "Lean again: the air is thinner, and the old setting is now too rich",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Lean only if the engine runs rough"
+        }
+      ],
+      "why": "Each altitude has its own setting. The peak moves with the air density."
+    },
+    {
+      "id": "descent-mixture",
+      "topic": "Mixture",
+      "text": "You begin a long descent from 7,500 ft to a pattern at 2,000 ft with the mixture leaned for cruise, and do not touch it. What may happen as you add power to level off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The engine floods"
+        },
+        {
+          "id": "b",
+          "text": "The mixture is now too lean for the denser air: the engine may hesitate, run rough, and run hot",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Nothing: lean mixtures suit low altitudes"
+        },
+        {
+          "id": "d",
+          "text": "The propeller overspeeds"
+        }
+      ],
+      "why": "Denser air needs more fuel. The mixture goes in part of the way before the descent, and to full rich before a landing at a low field."
+    },
+    {
+      "id": "top-of-descent",
+      "topic": "The descent",
+      "text": "You cruise at 6,500 ft, and the pattern at your destination is flown at 2,500 ft. You plan to descend at 500 ft per minute, at 120 kts over the ground. About how far out do you begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 NM"
+        },
+        {
+          "id": "b",
+          "text": "8 NM"
+        },
+        {
+          "id": "c",
+          "text": "16 NM",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "40 NM"
+        }
+      ],
+      "why": "4,000 ft at 500 ft per minute is 8 minutes. At 2 NM per minute that is 16 NM, and a little more to arrive level."
+    },
+    {
+      "id": "late-descent",
+      "topic": "The descent",
+      "text": "You were busy with the chart and began the descent five minutes late. What does the arrival now look like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Over the airport still thousands of feet above the pattern, with a steep, fast descent or a circle to lose the height",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Exactly as planned, a little later"
+        },
+        {
+          "id": "c",
+          "text": "Low and slow, well short of the airport"
+        },
+        {
+          "id": "d",
+          "text": "The same, as long as the power is at idle"
+        }
+      ],
+      "why": "Height that was not lost on the way must be lost at the airport, where there is least time for it. Leaving early for a moment to circle down is better than diving into the pattern."
+    },
+    {
+      "id": "altimeter-arrival",
+      "topic": "The descent",
+      "text": "You set the altimeter before takeoff, an hour ago and 70 NM away. Why is it set again before the descent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The altimeter drifts as its battery runs down"
+        },
+        {
+          "id": "b",
+          "text": "Pressure differs from place to place and hour to hour, and the pattern altitude is flown by the destination’s setting",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "It needs resetting after every climb"
+        },
+        {
+          "id": "d",
+          "text": "It is not: one setting is good for a whole flight"
+        }
+      ],
+      "why": "An old or distant setting can put the altimeter wrong by hundreds of feet, in a pattern flown with ground close below."
+    },
+    {
+      "id": "pattern-altitude",
+      "topic": "The arrival",
+      "text": "Your destination lies in a valley, and its published pattern altitude is 1,500 ft above the field. At home you fly 1,000 ft. Which do you fly there, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,000 ft, as trained: a pattern is always 1,000 ft"
+        },
+        {
+          "id": "b",
+          "text": "Whatever height the aircraft ahead is flying"
+        },
+        {
+          "id": "c",
+          "text": "1,250 ft, as a compromise"
+        },
+        {
+          "id": "d",
+          "text": "The published 1,500 ft: it is set for the terrain around that airport, and everybody else flies it too",
+          "correct": true
+        }
+      ],
+      "why": "The standard 1,000 ft holds only where nothing else is published. The destination’s own figure is found before the flight, not in the pattern."
+    },
+    {
+      "id": "lights",
+      "topic": "The arrival",
+      "text": "When is the landing light on during a cross-country by day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Never by day"
+        },
+        {
+          "id": "b",
+          "text": "Near airports and wherever traffic is expected, at both ends of the flight. It can be off on the long legs between",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Only on final approach"
+        },
+        {
+          "id": "d",
+          "text": "Only on the ground"
+        }
+      ],
+      "why": "The light is there to be seen by other pilots, and they are where the airports are. The FAA encourages it within 10 miles of an airport."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Positive Rate
+GenericName=Flight school
+Comment=A flight school for X-Plane 12
+Exec=positiverate
+Icon=positiverate
+Terminal=false
+Categories=Education;Simulation;

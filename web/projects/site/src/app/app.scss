@@ -1,0 +1,12 @@
+@use 'tools' as *;
+
+// The same column as every page of the school.
+main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 32px $gutter 80px;
+
+  @include below(phone) {
+    padding: 24px $gutter-phone 64px;
+  }
+}

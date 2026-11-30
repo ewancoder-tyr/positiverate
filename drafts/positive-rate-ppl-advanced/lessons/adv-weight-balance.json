@@ -1,0 +1,39 @@
+{
+  "id": "adv-weight-balance",
+  "kind": "ground",
+  "title": "Weight and balance calculation",
+  "tagline": "Compute weight, moment, and CG, and plot against the envelope.",
+  "briefing": "Compute a load from the POH and confirm it is within limits at takeoff and landing.",
+  "setup": [
+    "POH for your aircraft.",
+    "Sample load: two people, baggage, full fuel."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "weight-balance"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "List each item: basic empty weight, occupants, baggage, fuel.",
+        "Compute the moment for each item.",
+        "Sum weight and moment.",
+        "Divide total moment by total weight for the CG.",
+        "Plot on the POH envelope.",
+        "Repeat at landing weight, after fuel burn.",
+        "Confirm each baggage area is within its own limit.",
+        "If out of limits, change the load and recompute."
+      ]
+    }
+  ],
+  "context": {
+    "text": "The numbers show the problem while you can still leave a bag behind.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

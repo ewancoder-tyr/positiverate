@@ -1,0 +1,53 @@
+@use 'tools' as *;
+
+.stages {
+  max-width: none;
+  margin-top: 20px;
+  @include card(4px 18px);
+
+  li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    @include divided(12px 0, $flush: false);
+
+    @include below(phone) {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+  }
+
+  p {
+    max-width: none;
+    margin-top: 2px;
+    font-size: $text-compact;
+    color: var(--muted);
+  }
+}
+
+.number {
+  font-family: var(--mono);
+  color: var(--amber);
+}
+
+.stage-title {
+  font-weight: 700;
+}
+
+.exam {
+  font-size: $text-small;
+  white-space: nowrap;
+  color: var(--green);
+
+  &.none {
+    color: var(--muted);
+  }
+
+  @include below(phone) {
+    grid-column: 2;
+  }
+}
+
+.plan-shot {
+  margin-top: 24px;
+}

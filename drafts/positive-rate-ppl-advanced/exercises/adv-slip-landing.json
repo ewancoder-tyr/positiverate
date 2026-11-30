@@ -1,0 +1,150 @@
+{
+  "exerciseId": "adv-slip-landing",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "glidepathDeg",
+      "label": "Glidepath",
+      "unit": "°"
+    },
+    {
+      "field": "betaDeg",
+      "label": "Sideslip",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Slip to landing",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish above the glidepath, power idle."
+        },
+        {
+          "after": "high",
+          "say": "Slip. Maintain the extended centerline."
+        },
+        {
+          "after": "slip",
+          "say": "Remove the slip by five hundred feet."
+        },
+        {
+          "after": "out",
+          "say": "Touch down and roll out."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "high",
+            "text": "Establish above the glidepath, power idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "slip",
+            "text": "Slip. Maintain the extended centerline.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs>=",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Remove the slip by five hundred feet.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1100,
+                "tol": 900
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Touch down and roll out.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "out-h",
+          "type": "atStep",
+          "label": "Slip removed by",
+          "field": "heightAboveRunwayFt",
+          "min": 200,
+          "max": 2000,
+          "unit": " ft",
+          "step": "out"
+        },
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed in the slip",
+          "field": "airspeedKt",
+          "min": 58,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "high"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 71.5,
+          "tol": 13.5
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0,
+    "place": "final",
+    "distanceNm": 2
+  },
+  "allowGround": true
+}

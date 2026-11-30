@@ -1,0 +1,403 @@
+{
+  "exerciseId": "controls",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 97.1,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "elevator-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "push",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pull",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "ailerons-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "adverse",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rudder-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "yaw",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 1423.2413330078125,
+      "endS": 1448.546630859375,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 25 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "together",
+      "status": "complete",
+      "passed": true,
+      "score": 97.1,
+      "startS": 1453.713134765625,
+      "endS": 1522.21337890625,
+      "milestones": [
+        "landmark",
+        "r0",
+        "h0",
+        "r1",
+        "h1",
+        "wings"
+      ],
+      "refs": [
+        {
+          "field": "headingDegTrue",
+          "value": 182.9768524169922,
+          "label": "Start 183"
+        }
+      ],
+      "marks": [],
+      "checks": [
+        {
+          "id": "landmark",
+          "label": "Pick a point ahead to watch the nose against.",
+          "expected": "Confirm it yourself",
+          "actual": "Not measured",
+          "status": "manual"
+        },
+        {
+          "id": "r0",
+          "label": "Roll right to fifteen degrees of bank, aileron and rudder together. Watch the ball.",
+          "expected": "Done",
+          "actual": "At 21 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "h0",
+          "label": "Hold the bank. Yoke back to neutral, and ease the rudder off with it. Keep only what the ball asks for. Eyes outside, with only a glance at the instruments.",
+          "expected": "Done",
+          "actual": "At 36 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "r1",
+          "label": "Roll left through level to fifteen degrees of bank, aileron and rudder together.",
+          "expected": "Done",
+          "actual": "At 58 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "h1",
+          "label": "Hold the bank. Yoke to neutral, rudder off with it, ball centered. Eyes outside, with only a glance at the instruments.",
+          "expected": "Done",
+          "actual": "At 63 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "wings",
+          "label": "Roll wings level, rudder with it.",
+          "expected": "Done",
+          "actual": "At 69 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "ball",
+          "label": "Ball centered",
+          "expected": "Under 1.5\u00B0",
+          "actual": "Up to 0.9\u00B0",
+          "status": "pass",
+          "score": 82.6
+        },
+        {
+          "id": "heading",
+          "label": "Heading wander (recorded, not graded)",
+          "expected": "Recorded",
+          "actual": "101.8\u00B0 from start",
+          "status": "not-checked"
+        }
+      ],
+      "lapses": 1
+    },
+    {
+      "taskId": "rocking-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 1423.2413330078125,
+      "endS": 1522.21337890625,
+      "grade": {
+        "exerciseId": "controls",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": true,
+        "score": 97.1,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "together-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 1423.2413330078125,
+            "endS": 1448.546630859375,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 25 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "together",
+            "status": "complete",
+            "passed": true,
+            "score": 97.1,
+            "startS": 1453.713134765625,
+            "endS": 1522.21337890625,
+            "milestones": [
+              "landmark",
+              "r0",
+              "h0",
+              "r1",
+              "h1",
+              "wings"
+            ],
+            "refs": [
+              {
+                "field": "headingDegTrue",
+                "value": 182.9768524169922,
+                "label": "Start 183"
+              }
+            ],
+            "marks": [],
+            "checks": [
+              {
+                "id": "landmark",
+                "label": "Pick a point ahead to watch the nose against.",
+                "expected": "Confirm it yourself",
+                "actual": "Not measured",
+                "status": "manual"
+              },
+              {
+                "id": "r0",
+                "label": "Roll right to fifteen degrees of bank, aileron and rudder together. Watch the ball.",
+                "expected": "Done",
+                "actual": "At 21 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "h0",
+                "label": "Hold the bank. Yoke back to neutral, and ease the rudder off with it. Keep only what the ball asks for. Eyes outside, with only a glance at the instruments.",
+                "expected": "Done",
+                "actual": "At 36 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "r1",
+                "label": "Roll left through level to fifteen degrees of bank, aileron and rudder together.",
+                "expected": "Done",
+                "actual": "At 58 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "h1",
+                "label": "Hold the bank. Yoke to neutral, rudder off with it, ball centered. Eyes outside, with only a glance at the instruments.",
+                "expected": "Done",
+                "actual": "At 63 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "wings",
+                "label": "Roll wings level, rudder with it.",
+                "expected": "Done",
+                "actual": "At 69 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "ball",
+                "label": "Ball centered",
+                "expected": "Under 1.5\u00B0",
+                "actual": "Up to 0.9\u00B0",
+                "status": "pass",
+                "score": 82.6
+              },
+              {
+                "id": "heading",
+                "label": "Heading wander (recorded, not graded)",
+                "expected": "Recorded",
+                "actual": "101.8\u00B0 from start",
+                "status": "not-checked"
+              }
+            ],
+            "lapses": 1
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "together"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "elevator",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "ailerons",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "rudder",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "together",
+      "bestTry": 1,
+      "passed": true,
+      "score": 97.1,
+      "tries": 1
+    },
+    {
+      "partId": "rocking",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

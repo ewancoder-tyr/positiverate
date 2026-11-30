@@ -1,0 +1,65 @@
+@use 'tools' as *;
+
+.from-notes {
+  @include card(12px 14px, $border: null, $radius: $radius-m);
+
+  .eyebrow {
+    margin-bottom: 4px;
+  }
+}
+
+.task h2 .mono {
+  margin-right: 6px;
+  color: var(--amber);
+}
+
+// Every lesson is one column (`.lesson-page`).
+.lesson-col {
+  margin-top: 28px;
+
+  // During a recording the page is the in-flight view, from the top.
+  &:has(> app-lesson-flight) {
+    margin-top: 0;
+  }
+
+  .ex-head {
+    margin-bottom: 26px;
+  }
+
+  .briefing {
+    margin-top: 18px;
+    padding-left: 14px;
+    border-left: 3px solid var(--line);
+    line-height: 1.5;
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 4px;
+    }
+  }
+}
+
+.done-mark {
+  color: var(--green);
+}
+
+.flying-title {
+  margin-bottom: 18px;
+  font-size: $text-compact;
+}
+
+// Mark as done, at the foot.
+.more {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: $rule;
+  font-size: $text-compact;
+
+  button {
+    @include link-button(var(--muted));
+
+    &:hover:not(:disabled) {
+      color: var(--amber);
+    }
+  }
+}

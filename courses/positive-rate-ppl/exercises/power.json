@@ -1,0 +1,313 @@
+{
+  "exerciseId": "power",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pitch",
+      "title": "Power moves the nose",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Increase power. Hold the controls neutral."
+        },
+        {
+          "after": "more",
+          "say": "Observe the pitch up and left yaw.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "up",
+          "say": "Reduce power below the initial setting."
+        },
+        {
+          "after": "less",
+          "say": "Watch the nose go down and the descent begin."
+        },
+        {
+          "after": "down",
+          "say": "Set cruise power. Level off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "more",
+            "text": "Increase power. Hold the controls neutral.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "rise",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "up",
+            "text": "Observe the pitch up and left yaw.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 10
+          },
+          {
+            "id": "less",
+            "text": "Reduce power below the initial setting.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "drop",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "down",
+            "text": "Watch the nose go down and the descent begin.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -100
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 10
+          },
+          {
+            "id": "restored",
+            "text": "Set cruise power. Level off.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "throttleRatio",
+        "pitchDeg",
+        "verticalSpeedFpm"
+      ]
+    },
+    {
+      "id": "rudder",
+      "title": "Rudder with power",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark straight ahead. Full power, smoothly, with right rudder as it comes in. Keep the nose on the landmark and the ball centered, holding the level attitude with forward pressure."
+        },
+        {
+          "after": "full",
+          "say": "Reduce the power to about fifteen hundred RPM, easing off the right rudder as it comes back, a little left rudder if the ball asks for it. Nose on the landmark."
+        },
+        {
+          "after": "low",
+          "say": "Full power again, and the right rudder goes in with it. Ball centered."
+        },
+        {
+          "after": "full-again",
+          "say": "Set cruise power, about twenty three hundred RPM, and ease off the rudder. Level flight."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "full",
+            "text": "Pick a landmark straight ahead. Full power, smoothly, with right rudder as it comes in. Keep the nose on the landmark and the ball centered, holding the level attitude with forward pressure.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "low",
+            "text": "Reduce the power to about fifteen hundred RPM, easing off the right rudder as it comes back, a little left rudder if the ball asks for it. Nose on the landmark.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1700
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "full-again",
+            "text": "Full power again, and the right rudder goes in with it. Ball centered.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "cruise",
+            "text": "Set cruise power, about twenty three hundred RPM, and ease off the rudder. Level flight.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 2,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "throttleRatio",
+        "slipDeg",
+        "engineRpm"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "pitch",
+      "title": "Power moves the nose",
+      "entry": "level",
+      "tasks": [
+        "pitch"
+      ],
+      "brief": {
+        "do": "From trimmed cruise, add power and hold the controls where they are. Watch the nose. Then reduce the power below cruise and watch again.",
+        "feel": "More power: the nose rises and swings left, and a climb begins. Less power: the nose lowers and a descent begins. To stay level you would have to push, then pull.",
+        "why": "The aircraft is trimmed for an airspeed, so extra thrust makes it climb rather than accelerate. More power also sends more air over the tail, which pushes it down harder."
+      }
+    },
+    {
+      "id": "rudder",
+      "title": "Rudder with power",
+      "entry": "level",
+      "tasks": [
+        "rudder"
+      ],
+      "brief": {
+        "do": "With the nose on a landmark, go to full power, then to about 1500 RPM, then to full power again. Each time move the rudder with the throttle so the ball never leaves the center: more right rudder with more power, less with less.",
+        "feel": "Throttle and right foot move together. At full power the right foot is clearly needed. At low power it comes off, and the ball may ask for a little left.",
+        "why": "The propeller’s spiraling slipstream strikes the left side of the fin and yaws the nose left. The aircraft is built to fly straight at cruise power, so above it the nose goes left and below it right. Torque and P-factor add to it at high power and low airspeed."
+      }
+    }
+  ]
+}

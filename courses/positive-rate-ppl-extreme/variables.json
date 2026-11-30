@@ -1,0 +1,143 @@
+[
+  {
+    "id": "vso",
+    "value": 40,
+    "label": "Vso",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Stall speed with full flaps, at maximum weight. Bottom of the white arc.",
+    "spoken": "V S O"
+  },
+  {
+    "id": "vs1",
+    "value": 48,
+    "label": "Vs1",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Stall speed with the flaps up, at maximum weight. Bottom of the green arc.",
+    "spoken": "V S one"
+  },
+  {
+    "id": "liftoff",
+    "value": 51,
+    "label": "Short-field lift-off",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Figure 5-5",
+    "note": "Flaps 10°, at 2,550 lb."
+  },
+  {
+    "id": "obstacle",
+    "value": 56,
+    "label": "Short-field climb to 50 ft",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 4, Short Field Takeoff",
+    "note": "Flaps 10°, until the obstacle is cleared."
+  },
+  {
+    "id": "short-approach",
+    "value": 61,
+    "label": "Short-field approach",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 4, Short Field Landing",
+    "note": "Flaps 30°, until the flare."
+  },
+  {
+    "id": "glide-flaps",
+    "value": 65,
+    "label": "Engine failure after takeoff, flaps down",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 3"
+  },
+  {
+    "id": "glide",
+    "value": 68,
+    "label": "Best glide",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 3, Maximum Glide",
+    "note": "The most distance for the height, at maximum weight.",
+    "spoken": "best glide"
+  },
+  {
+    "id": "glide-up",
+    "value": 70,
+    "label": "Engine failure after takeoff, flaps up",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 3"
+  },
+  {
+    "id": "final",
+    "value": 70,
+    "label": "Crosswind final",
+    "unit": "kts",
+    "source": "Course figure, within the POH’s 65 to 75 KIAS with the flaps up and 60 to 70 KIAS with the flaps down"
+  },
+  {
+    "id": "vy",
+    "value": 75,
+    "label": "Vy",
+    "unit": "kts",
+    "source": "Course figure. C172S POH, Revision 5 (19 July 2004): 74 KIAS at sea level, 72 KIAS at 10,000 ft",
+    "note": "Best rate of climb.",
+    "spoken": "V Y"
+  },
+  {
+    "id": "vfe",
+    "value": 85,
+    "label": "Vfe, beyond 10°",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Maximum speed with more than 10° of flaps. Top of the white arc.",
+    "spoken": "V F E"
+  },
+  {
+    "id": "va-light",
+    "value": 90,
+    "label": "Va at 1,900 lb",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Maneuvering speed, and the most for rough air, when light."
+  },
+  {
+    "id": "va",
+    "value": 105,
+    "label": "Va at 2,550 lb",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Maneuvering speed, and the most for rough air, at maximum weight.",
+    "spoken": "V A"
+  },
+  {
+    "id": "vfe-10",
+    "value": 110,
+    "label": "Vfe, to 10°",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Maximum speed with up to 10° of flaps."
+  },
+  {
+    "id": "vno",
+    "value": 129,
+    "label": "Vno",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Maximum structural cruising speed. Top of the green arc.",
+    "spoken": "V N O"
+  },
+  {
+    "id": "vne",
+    "value": 163,
+    "label": "Vne",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 2",
+    "note": "Never exceed. Red line.",
+    "spoken": "V N E"
+  },
+  {
+    "id": "max-crosswind",
+    "value": 15,
+    "label": "Maximum demonstrated crosswind",
+    "unit": "kts",
+    "source": "C172S POH, Revision 5 (19 July 2004), Section 4",
+    "note": "Demonstrated in certification. Not a limitation."
+  }
+]

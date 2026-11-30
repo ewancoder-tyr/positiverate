@@ -1,0 +1,13 @@
+// Nothing here writes a rule, so a component can load it at no cost:
+//
+//   @use 'tools' as *;
+//
+// Colors, fonts, and the page width are not here. They are CSS custom properties (global/_tokens.scss),
+// because the charts, the overlay, and the replay read them while the app runs.
+@forward 'scale';
+@forward 'breakpoints';
+@forward 'color';
+@forward 'text';
+@forward 'surfaces';
+@forward 'controls';
+@forward 'marks';

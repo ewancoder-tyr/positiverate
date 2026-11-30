@@ -1,0 +1,61 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  gap: 10px;
+}
+
+p {
+  margin: 0;
+}
+
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+
+  select {
+    @include field;
+    max-width: 100%;
+    padding: 7px 10px;
+    font: inherit;
+  }
+}
+
+// A wide table scrolls in its own box, never the page.
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 10px 6px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: $rule;
+}
+
+th {
+  font-size: $text-small;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.pass {
+  color: var(--green);
+}
+
+.fail {
+  color: var(--red);
+}
+
+// A check whose outcome is another than before is the reason to look.
+.changed td:first-child {
+  font-weight: bold;
+}

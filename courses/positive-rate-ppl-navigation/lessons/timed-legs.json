@@ -1,0 +1,72 @@
+{
+  "id": "timed-legs",
+  "kind": "maneuver",
+  "title": "Heading, time, and distance",
+  "tagline": "Fly a box of four timed legs, and see where it ends.",
+  "briefing": "Today you fly four legs of ninety seconds each, with a ninety degree right turn between them, holding the heading and the altitude against the clock. This is the leg of your route that has no landmarks: across it, a heading held for a known time is all that says where you are.",
+  "setup": [
+    "Level cruise, trimmed.",
+    "Over a landmark you can recognize again: a lake, a town, an airport.",
+    "A timer, or the clock on the panel."
+  ],
+  "sections": [
+    {
+      "title": "The box",
+      "steps": [
+        "Cross the landmark on a cardinal heading, and start the clock.",
+        "Hold the heading and the altitude for 90 seconds.",
+        "Turn right 90°, roll out on the new heading, and restart the clock.",
+        "Fly four legs."
+      ]
+    },
+    {
+      "title": "Afterwards",
+      "steps": [
+        "At the end of the fourth leg, find the landmark you started over.",
+        "Note which way and how far the box has moved. In still air it closes. Any miss is the wind, acting for the whole time you flew.",
+        "From your groundspeed, work out the length of one leg: at 100 kts, 90 seconds is 2.5 NM."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±200 ft.",
+    "Heading ±15° on each leg.",
+    "Airspeed ±10 kts."
+  ],
+  "targets": [
+    "level",
+    "bank"
+  ],
+  "theory": [
+    "navigation"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Practical test tolerances for navigation: altitude ±200 ft and heading ±15°.",
+      "source": "FAA Private Pilot ACS, Pilotage and Dead Reckoning"
+    }
+  ],
+  "commonMistakes": [
+    "Chasing the heading with the ailerons. Level the wings, then correct a few degrees at a time.",
+    "Looking at the clock and losing the altitude. Trim first.",
+    "Turning back toward the landmark on the last leg. Fly the heading: where the box ends is the result you came for."
+  ],
+  "context": {
+    "text": "Aircraft crossed oceans on a heading and a stopwatch long before satellite navigation, and the method still works. An aircraft flown accurately is in a predictable place. This lesson takes away the chart and leaves the heading and the clock, so you can see how much of navigation is flying straight.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From level cruise over a landmark, hold a heading and an altitude for 90 seconds, then turn right 90°. Do it four times, to fly a box. Then look for the landmark you started over.",
+    "feel": "Ninety seconds on one heading feels long, and the urge to do something is strong.",
+    "why": "The aircraft moves through the air, and the air moves over the ground. Heading and airspeed describe the first motion only, so the box is carried downwind by the wind’s speed for the time flown: 15 kts of wind for six minutes is a mile and a half."
+  }
+}

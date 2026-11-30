@@ -1,0 +1,120 @@
+{
+  "exerciseId": "ground-check",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Check outside views and head tracking."
+        },
+        {
+          "after": "views",
+          "say": "Flight controls: free and correct."
+        },
+        {
+          "after": "controls",
+          "say": "Start the engine."
+        },
+        {
+          "after": "running",
+          "say": "Release the brakes and begin the taxi."
+        },
+        {
+          "after": "moving",
+          "say": "Test the brakes. Stop."
+        },
+        {
+          "after": "stopped",
+          "say": "Continue the taxi, maintaining directional control."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "views",
+            "text": "Check outside views and head tracking.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "controls",
+            "text": "Flight controls: free and correct.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "running",
+            "text": "Start the engine.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "moving",
+            "text": "Release the brakes and begin the taxi.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "stopped",
+            "text": "Test the brakes. Stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "taxi",
+            "text": "Continue the taxi, maintaining directional control.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 15
+          }
+        ]
+      },
+      "checks": []
+    }
+  ],
+  "allowGround": true
+}

@@ -1,0 +1,50 @@
+{
+  "id": "navigraph-09",
+  "kind": "study",
+  "title": "Read and watch: Traffic Pattern",
+  "tagline": "Navigraph Academy, lesson 9 of 14. Text and video.",
+  "briefing": "The standard traffic pattern: its legs, its height, and the power, airspeed, and flap setting on each leg. The lessons here fly each leg at altitude first, then the turn to final with its overshoot and undershoot, then the whole pattern and the touch-and-go.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "traffic-pattern"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 9: Traffic Pattern",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/ma5hZb/traffic-pattern"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/ma5hZb/traffic-pattern/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "What the pattern is for: a stable final, and where it should be.",
+      "The names of the legs, the direction of a standard pattern, and its height.",
+      "The pattern numbers: power, flaps, and airspeed on each leg. Learn them by heart.",
+      "The usual mistakes: too wide, the nose dropping in the base turn, the power left in, and an overshoot of final tightened into a stall.",
+      "The order of a touch-and-go."
+    ],
+    "then": [
+      "pattern-legs",
+      "final-turn",
+      "traffic-pattern",
+      "touch-and-go"
+    ]
+  },
+  "context": {
+    "text": "The pattern puts the takeoff, the climb, level flight, the descent, and the landing into six minutes, and it is how every flight at an airport without a tower begins and ends.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 8: Airport Traffic Patterns",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

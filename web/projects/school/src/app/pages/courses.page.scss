@@ -1,0 +1,265 @@
+@use 'tools' as *;
+
+// Search and sort, over both lists: yours and the catalog's.
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search {
+  flex: 1 1 240px;
+  max-width: 420px;
+  padding: 8px 12px;
+  font: inherit;
+  @include field;
+}
+
+.sort {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  select {
+    padding: 6px 8px;
+    font: inherit;
+    @include field;
+  }
+}
+
+.mine {
+  display: grid;
+  gap: 8px;
+}
+
+.course-list {
+  display: grid;
+  gap: 12px;
+}
+
+// The course being taken is outlined, as the current stage is on the flight plan.
+.course {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  @include card(18px 20px);
+
+  &.active {
+    border-color: var(--amber);
+  }
+}
+
+// An unfinished course is greyed, and everything on it still works.
+.unfinished {
+  @include stood-back;
+
+  .course-progress {
+    color: var(--muted);
+  }
+
+  .course-progress i {
+    background: var(--muted);
+  }
+}
+
+.course-head {
+  h3 {
+    @include title;
+  }
+
+
+  @include spread(12px);
+  align-items: baseline;
+  width: 100%;
+}
+
+.taking {
+  color: var(--amber);
+}
+
+.course-progress {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 4px;
+}
+
+// Takes the place of the progress bar on a completed course.
+.completed {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 4px;
+  padding: 8px 14px 8px 8px;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+  border-radius: $radius-l;
+
+  &:hover {
+    border-color: var(--amber);
+  }
+
+  .seal {
+    flex: none;
+    width: 96px;
+  }
+
+  .said {
+    display: grid;
+    gap: 3px;
+
+    b {
+      color: var(--amber);
+    }
+  }
+
+  .level {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--green);
+
+    .captain {
+      color: var(--amber);
+    }
+  }
+
+  .open {
+    margin-left: auto;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+}
+
+.course-actions {
+  @include spread(12px);
+  align-items: center;
+  width: 100%;
+}
+
+// Exporting and removing are the rare things to do with a course: quiet links, never buttons beside the way forward.
+.quiet-actions {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.remove,
+.quiet {
+  @include link-button(var(--muted));
+  font-size: $text-small;
+}
+
+// The one thing on this page that needs the student's action, so it is red.
+.duplicate {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  background: tint(var(--red), 10%, var(--panel));
+  border: $rule;
+  border-color: var(--red);
+  border-radius: $radius-m;
+
+  p b {
+    color: var(--red);
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    align-items: baseline;
+    padding: 4px 0;
+  }
+}
+
+// A path is long and has no spaces: it breaks anywhere rather than widening the page.
+.path {
+  overflow-wrap: anywhere;
+}
+
+// Not courses, so they don't look like the cards in the lists.
+.advanced {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: $rule;
+
+  > summary {
+    width: max-content;
+    cursor: pointer;
+    @include label($text-small);
+  }
+
+  > section {
+    margin-top: 16px;
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.install,
+.make {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.refused {
+  margin-top: 24px;
+}
+
+.refused,
+.hidden-courses {
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    align-items: baseline;
+    padding: 4px 0;
+  }
+}
+
+.folders {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    align-items: baseline;
+
+    @include below(phone) {
+      grid-template-columns: 1fr;
+      gap: 2px;
+
+      dd {
+        margin-bottom: 8px;
+      }
+    }
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: $text-small;
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    align-items: baseline;
+    margin: 0;
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "navigraph-02",
+  "kind": "study",
+  "title": "Read and watch: Effects of the Controls",
+  "tagline": "Navigraph Academy, lesson 2 of 14. Text and video.",
+  "briefing": "How a wing makes lift, the three axes the aircraft turns about, and what each control does first and what follows a moment later. The theory is theirs to teach: read and watch it there. The lesson after this one is the practice, one control to a part, with the recording to prove what you saw, and it ends with their wing-rocking exercise. Navigraph's flight begins in an aircraft already trimmed for level flight. Here you bring it to level flight yourself, or let Set up hand it to you there.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "lift",
+    "elevator",
+    "ailerons",
+    "rudder"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 2: Effects of the Controls",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/SvxIoi/effects-of-the-controls"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/SvxIoi/effects-of-the-controls/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "Where lift comes from, and what the center of gravity has to do with the tail and the elevator.",
+      "The three axes, and the control that works about each.",
+      "The primary and the secondary effect of the elevator, the ailerons, and the rudder.",
+      "What adverse yaw is, which way it goes, which control answers it, and when that control comes off again.",
+      "The wing-rocking exercise: what the point on the horizon tells you."
+    ],
+    "then": [
+      "controls",
+      "adv-yaw-disturbance"
+    ]
+  },
+  "context": {
+    "text": "Every maneuver is a combination of these three controls. Knowing what each does by itself, including the part nobody asked for, is what lets you fly coordinated later.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 6: Flight Controls",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

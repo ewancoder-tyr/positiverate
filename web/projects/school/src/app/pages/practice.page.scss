@@ -1,0 +1,78 @@
+@use 'tools' as *;
+
+.skill {
+  margin-bottom: 24px;
+}
+
+.summary {
+  margin: 12px 0 0;
+}
+
+.lesson {
+  margin-top: 24px;
+  scroll-margin-top: 20px;
+}
+
+.lesson-head {
+  align-items: flex-start;
+  margin-bottom: 8px;
+  @include spread(16px);
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 2px 0 0;
+  }
+
+  .primary {
+    flex: none;
+  }
+}
+
+.drills li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  padding: 9px 0;
+  border-top: $rule;
+}
+
+.drill-title {
+  flex: 1 1 140px;
+}
+
+// Latest, form, and best, in that order: the best is the number to beat.
+.numbers {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  b {
+    min-width: 2ch;
+    margin-right: 6px;
+    font-size: $text-lead;
+    text-align: right;
+    color: var(--text);
+  }
+}
+
+.best {
+  color: var(--amber);
+
+  &.high {
+    color: var(--green);
+  }
+
+  &.none {
+    color: var(--muted);
+  }
+}
+
+.how {
+  max-width: 720px;
+}

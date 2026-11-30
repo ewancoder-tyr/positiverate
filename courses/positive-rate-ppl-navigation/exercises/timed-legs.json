@@ -1,0 +1,303 @@
+{
+  "exerciseId": "timed-legs",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "entry": "level",
+  "weather": null,
+  "focus": [
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Four timed legs",
+      "how": [
+        "Start the clock as each leg begins.",
+        "Hold the heading with small, shallow corrections, and the altitude with trim.",
+        "At ninety seconds, turn right 90° and roll out on the new heading."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Start the clock. Hold heading and altitude for ninety seconds: the first leg."
+        },
+        {
+          "after": "leg1",
+          "say": "Turn right ninety degrees."
+        },
+        {
+          "after": "turn1",
+          "say": "Restart the clock. Hold heading and altitude for ninety seconds: the second leg."
+        },
+        {
+          "after": "leg2",
+          "say": "Turn right ninety degrees."
+        },
+        {
+          "after": "turn2",
+          "say": "Restart the clock. Hold heading and altitude for ninety seconds: the third leg."
+        },
+        {
+          "after": "leg3",
+          "say": "Turn right ninety degrees."
+        },
+        {
+          "after": "turn3",
+          "say": "Restart the clock. Hold heading and altitude for ninety seconds: the fourth leg."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "leg1",
+            "text": "Start the clock. Hold heading and altitude for ninety seconds: the first leg.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 20
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 90,
+            "measure": true
+          },
+          {
+            "id": "turn1",
+            "text": "Turn right ninety degrees.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 15,
+                "other": "leg1"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "leg2",
+            "text": "Restart the clock. Hold heading and altitude for ninety seconds: the second leg.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 20
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 90,
+            "measure": true
+          },
+          {
+            "id": "turn2",
+            "text": "Turn right ninety degrees.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 15,
+                "other": "leg2"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "leg3",
+            "text": "Restart the clock. Hold heading and altitude for ninety seconds: the third leg.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 20
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 90,
+            "measure": true
+          },
+          {
+            "id": "turn3",
+            "text": "Turn right ninety degrees.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 15,
+                "other": "leg3"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "leg4",
+            "text": "Restart the clock. Hold heading and altitude for ninety seconds: the fourth leg.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 20
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 90,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 200,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "hdg-leg1",
+          "type": "deviation",
+          "label": "Heading, leg 1",
+          "field": "headingDegMag",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true,
+          "step": "leg1"
+        },
+        {
+          "id": "hdg-leg2",
+          "type": "deviation",
+          "label": "Heading, leg 2",
+          "field": "headingDegMag",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true,
+          "step": "leg2"
+        },
+        {
+          "id": "hdg-leg3",
+          "type": "deviation",
+          "label": "Heading, leg 3",
+          "field": "headingDegMag",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true,
+          "step": "leg3"
+        },
+        {
+          "id": "hdg-leg4",
+          "type": "deviation",
+          "label": "Heading, leg 4",
+          "field": "headingDegMag",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true,
+          "step": "leg4"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "drift",
+          "type": "manual",
+          "label": "The landmark",
+          "text": "Found the landmark afterwards, and saw which way the box had moved"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

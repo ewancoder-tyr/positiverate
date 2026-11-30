@@ -1,0 +1,40 @@
+{
+  "id": "adv-altimeter",
+  "kind": "effect",
+  "title": "Altimeter and pressure altitude",
+  "tagline": "Read field elevation, pressure altitude, and compute density altitude.",
+  "briefing": "On the ground, confirm the altimeter reads field elevation with the local setting, within 75 ft. Then set 29.92 to read pressure altitude, and compute density altitude.",
+  "setup": [
+    "Parked, engine running or master on."
+  ],
+  "trials": [
+    {
+      "change": "Set the local altimeter setting.",
+      "watch": "The altimeter reads the field elevation, within 75 ft."
+    },
+    {
+      "change": "Set 29.92.",
+      "watch": "The altimeter reads pressure altitude: about 1,000 ft different for each inch of mercury."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments",
+    "atmosphere"
+  ],
+  "context": {
+    "text": "A two-minute check that catches instrument errors and gives you the number performance depends on.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "On the ground, set the local altimeter setting and compare the reading with the field elevation. Then set 29.92 and read the pressure altitude, work out the density altitude, and set the local setting again.",
+    "feel": "One turn of a knob, and the altitude shown moves by about 10 ft for every 0.01 inHg.",
+    "why": "The altimeter is a barometer that shows pressure as height. The setting tells it what the pressure is at sea level today. With the correct setting it should read the field elevation within 75 ft: more than that and the instrument is in doubt. Set to 29.92 it reads pressure altitude, the starting point for every performance figure."
+  }
+}

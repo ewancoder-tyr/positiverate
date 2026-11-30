@@ -1,0 +1,218 @@
+{
+  "exerciseId": "adv-banked-straight",
+  "syllabusVersion": 6,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedal",
+      "unit": "ratio"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Ball (slip)",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": " ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Airspeed",
+      "unit": " kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "right",
+      "title": "Full right rudder, heading held with the bank",
+      "how": [],
+      "notice": [
+        {
+          "id": "airspeed",
+          "text": "With the power untouched, the airspeed decreased: the sideslip adds drag.",
+          "check": "airspeed-lost"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Full right rudder. Bank left to stop the turn."
+        },
+        {
+          "after": "rudder",
+          "say": "Hold full right rudder. Keep the nose on your point with the bank, and hold the altitude. Watch the airspeed decrease. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "hold",
+          "say": "Roll wings level, rudder neutral."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "rudder",
+            "text": "Full right rudder. Bank left to stop the turn.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": ">=",
+                "value": 0.8
+              },
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 10,
+                "other": "clear"
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 200,
+                "other": "clear"
+              }
+            ]
+          },
+          {
+            "id": "hold",
+            "text": "Hold full right rudder. Keep the nose on your point with the bank, and hold the altitude. Watch the airspeed decrease. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": ">=",
+                "value": 0.8
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 15,
+                "other": "clear"
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level, rudder neutral.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "betaDeg",
+                "op": "abs<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "full-rudder",
+          "type": "range",
+          "label": "Full right rudder held",
+          "field": "rudderPedalRatio",
+          "min": 0.8,
+          "percent": true,
+          "step": "hold"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading held with the bank",
+          "category": "heading",
+          "field": "headingDegMag",
+          "fromStep": "clear",
+          "step": "hold",
+          "angle": true,
+          "limit": 10,
+          "unit": "°"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "fromStep": "clear",
+          "step": "hold",
+          "limit": 200,
+          "unit": " ft"
+        },
+        {
+          "id": "airspeed-lost",
+          "type": "maxLoss",
+          "label": "Airspeed lost in the sideslip, power untouched",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 30,
+          "unit": " kts",
+          "fromStep": "clear",
+          "step": "hold",
+          "info": true
+        }
+      ],
+      "charts": [
+        "rudderPedalRatio",
+        "headingDegMag",
+        "bankDeg",
+        "slipDeg",
+        "altitudeFtMsl",
+        "airspeedKt"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

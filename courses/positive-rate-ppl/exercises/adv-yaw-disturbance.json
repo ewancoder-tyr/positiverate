@@ -1,0 +1,123 @@
+{
+  "exerciseId": "adv-yaw-disturbance",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "betaDeg",
+      "label": "Sideslip",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "yawRateDegS",
+      "label": "Rate of turn",
+      "unit": "°/s"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Rudder pulse",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Apply a brief rudder input, then release."
+        },
+        {
+          "after": "pulse",
+          "say": "Release the rudder. Observe the sideslip decay."
+        },
+        {
+          "after": "settle",
+          "say": "Note how many yaw swings occurred."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "pulse",
+            "text": "Apply a brief rudder input, then release.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs>=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 0.3
+          },
+          {
+            "id": "settle",
+            "text": "Release the rudder. Observe the sideslip decay.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 4
+          },
+          {
+            "id": "notice",
+            "text": "Note how many yaw swings occurred.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "roll",
+          "type": "manual",
+          "label": "Roll followed yaw",
+          "text": "The wings rocked with the yaw"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank stayed moderate",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 30,
+          "unit": "°"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 30
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

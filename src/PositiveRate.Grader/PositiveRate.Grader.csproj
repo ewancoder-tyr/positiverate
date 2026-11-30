@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="../PositiveRate.Protocol/PositiveRate.Protocol.csproj" /></ItemGroup>
+</Project>

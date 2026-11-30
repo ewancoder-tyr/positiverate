@@ -1,0 +1,42 @@
+{
+  "id": "adv-wake-landing",
+  "kind": "maneuver",
+  "title": "Wake-aware landing",
+  "tagline": "Stay above an imagined heavy’s path, and land beyond its touchdown point.",
+  "briefing": "Assume a heavy aircraft landed ahead, touching down 1,500 ft beyond the threshold. Stay above its path and land past that point.",
+  "setup": [
+    "Runway at least 6,000 ft long.",
+    "Treat 1,500 ft beyond the threshold as the heavy’s touchdown point."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Note where the larger aircraft touched down. Here: 1,500 ft past the threshold.",
+        "Confirm the runway is long enough for a touchdown beyond that point.",
+        "Fly the final approach slightly above the normal glidepath: three white on the PAPI.",
+        "Aim to touch down beyond the other aircraft’s touchdown point.",
+        "Land and roll out normally."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "collision-wake",
+    "takeoff-landing"
+  ],
+  "context": {
+    "text": "Vortices sink and stop at touchdown. Staying above and landing beyond avoids them.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Imagine a heavy aircraft has just landed and touched down 1,500 ft past the threshold. Fly your approach slightly above the normal path, three white on the PAPI, and touch down beyond that point.",
+    "feel": "The approach looks a little high all the way down, and the touchdown is deliberately long. Check there is enough runway left before you start.",
+    "why": "Vortices stop when the wing stops making lift, at touchdown, and until then they trail behind the aircraft and sink below its path. Staying above the path and landing beyond the touchdown point keeps you out of them. A light quartering tailwind is the worst case: it can hold a vortex over the runway."
+  }
+}

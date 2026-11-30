@@ -1,0 +1,223 @@
+name: Deploy
+
+# Every push to main is checked, built and deployed. A pull request is only checked.
+#
+# A deployment is a release when the push names a new version in packaging/VERSION: the downloads are then built
+# here and published as the GitHub release v<version>, and the deployed site offers them (docs/releasing.md).
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+env:
+  REGISTRY: ghcr.io
+
+# A newer push waits for the deployment in progress instead of racing it.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check-server:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: dotnet build PositiveRate.slnx --nologo
+
+      - name: Test
+        run: dotnet test PositiveRate.slnx --nologo --no-build
+
+  check-web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npx ng test --watch=false
+
+      - name: Build the school
+        run: npx ng build
+
+      - name: Build the website
+        run: npm run build:site
+
+  # Publishes the version packaging/VERSION names, unless it is published already: most pushes end here at once.
+  release:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    needs: [check-server, check-web]
+
+    permissions:
+      contents: write
+
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read the version
+        id: version
+        run: |
+          version="$(tr -d '[:space:]' < packaging/VERSION)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup .NET
+        if: steps.version.outputs.published != 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Setup Node.js
+        if: steps.version.outputs.published != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install the audio tools
+        if: steps.version.outputs.published != 'true'
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends lame ffmpeg
+
+      # Piper, its voice, the AppImage tools, and every line spoken before: a build only speaks what is new.
+      - name: Restore the build's downloads and spoken lines
+        if: steps.version.outputs.published != 'true'
+        uses: actions/cache@v4
+        with:
+          path: tools/release-cache
+          key: release-cache-${{ github.run_id }}
+          restore-keys: release-cache-
+
+      # Recorded voices are not in git: the shipped courses come from the catalog, where they are published.
+      - name: Build the downloads
+        if: steps.version.outputs.published != 'true'
+        run: packaging/build-release.sh
+        env:
+          COURSES_FROM_CATALOG: https://positiverate.typingrealm.org/catalog/
+
+      # The notes are the version's section of the changelog. The source archive of the GPL part goes up with
+      # the downloads: they may not be passed on without it.
+      - name: Publish the release
+        if: steps.version.outputs.published != 'true'
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          name="$(jq -r .name release/release.json)"
+          awk -v heading="## $name" 'index($0, heading) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > release/notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "$name" --notes-file release/notes.md \
+            release/positiverate-* release/SHA256SUMS release/release.json
+
+  build:
+    runs-on: ubuntu-latest
+    needs: release
+
+    permissions:
+      contents: read
+      packages: write
+
+    strategy:
+      matrix:
+        include:
+          - image: positiverate-site
+            context: .
+            file: site/Dockerfile
+            # What /api/health answers as the version.
+            build-args: SITE_VERSION=${{ github.sha }}
+          # Mirrors the release's files to the server at deployment (site/downloads/Dockerfile).
+          - image: positiverate-downloads
+            context: site/downloads
+            file: site/downloads/Dockerfile
+            build-contexts: release=release
+            build-args: RELEASE_ADDRESS=${{ github.server_url }}/${{ github.repository }}/releases/download/v${{ needs.release.outputs.version }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # The site's Download page is made from the release's list, and the mirror from its checksums.
+      - name: Fetch the release's list
+        run: |
+          gh release download "v${{ needs.release.outputs.version }}" --pattern release.json --pattern SHA256SUMS --dir release
+          node site/release-page.mjs release/release.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Login to GitHub Container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The server deploys the tag sha-<branch>-<commit>; compose.yml takes it as TAG.
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.image }}
+          tags: |
+            type=ref,event=branch
+            type=sha,format=long,prefix=sha-{{branch}}-
+
+      - name: Build and push the Docker image
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          build-contexts: ${{ matrix.build-contexts }}
+          build-args: ${{ matrix.build-args }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions: {}
+
+    steps:
+      - name: Deploy to production
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.SSH_KEY }}
+          passphrase: ${{ secrets.SSH_KEY_PASSPHRASE }}
+          fingerprint: ${{ secrets.SSH_FINGERPRINT }}
+          username: tyr-deploy
+          script: positiverate prod ${{ github.sha }}

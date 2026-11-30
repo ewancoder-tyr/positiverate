@@ -1,0 +1,378 @@
+{
+  "exerciseId": "level-offs",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine RPM",
+      "unit": "rpm"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "tasks": [
+    {
+      "id": "from-climb",
+      "title": "Level off from a climb",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your altitude."
+        },
+        {
+          "after": "begin",
+          "say": "Full power, and climb at {vy:words} knots. You will level off four hundred feet above."
+        },
+        {
+          "after": "climb",
+          "say": "Level off four hundred feet above where you began. Lead it by about a tenth of your climb rate: lower the nose to the level attitude."
+        },
+        {
+          "after": "level",
+          "say": "Hold the altitude, and let the airspeed build."
+        },
+        {
+          "after": "hold",
+          "say": "Cruise power, about twenty three hundred RPM, and trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "begin",
+            "text": "Note your altitude.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "climb",
+            "text": "Full power, and climb at {vy:words} knots. You will level off four hundred feet above.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "level",
+            "text": "Level off four hundred feet above where you began. Lead it by about a tenth of your climb rate: lower the nose to the level attitude.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 400,
+                "tol": 75,
+                "other": "begin"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "hold",
+            "text": "Hold the altitude, and let the airspeed build.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 400,
+                "tol": 75,
+                "other": "begin"
+              }
+            ],
+            "holdSeconds": 10,
+            "measure": true
+          },
+          {
+            "id": "cruise",
+            "text": "Cruise power, about twenty three hundred RPM, and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "past",
+          "type": "overshoot",
+          "label": "Leveled without overshooting",
+          "field": "altitudeFtMsl",
+          "fromStep": "climb",
+          "step": "hold",
+          "relativeTo": "begin",
+          "target": 400,
+          "beyond": 1,
+          "limit": 80,
+          "ideal": 10,
+          "unit": " ft",
+          "category": "altitude"
+        },
+        {
+          "id": "held",
+          "type": "band",
+          "label": "Altitude in the hold",
+          "field": "altitudeFtMsl",
+          "step": "hold",
+          "relativeTo": "begin",
+          "target": 400,
+          "limit": 50,
+          "ideal": 10,
+          "unit": " ft",
+          "category": "altitude"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "verticalSpeedFpm",
+        "pitchDeg",
+        "airspeedKt",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "from-descent",
+      "title": "Level off from a descent",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your altitude."
+        },
+        {
+          "after": "begin",
+          "say": "Power back to about seventeen hundred RPM, and descend at about five hundred feet per minute. You will level off four hundred feet below."
+        },
+        {
+          "after": "descend",
+          "say": "Level off four hundred feet below where you began. Power in as the nose comes up, and lead it by about fifty feet."
+        },
+        {
+          "after": "level",
+          "say": "Hold the altitude, and let the airspeed settle."
+        },
+        {
+          "after": "hold",
+          "say": "Cruise power, about twenty three hundred RPM, and trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "begin",
+            "text": "Note your altitude.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "descend",
+            "text": "Power back to about seventeen hundred RPM, and descend at about five hundred feet per minute. You will level off four hundred feet below.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 200
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "level",
+            "text": "Level off four hundred feet below where you began. Power in as the nose comes up, and lead it by about fifty feet.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -400,
+                "tol": 75,
+                "other": "begin"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "hold",
+            "text": "Hold the altitude, and let the airspeed settle.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -400,
+                "tol": 75,
+                "other": "begin"
+              }
+            ],
+            "holdSeconds": 10,
+            "measure": true
+          },
+          {
+            "id": "cruise",
+            "text": "Cruise power, about twenty three hundred RPM, and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "past",
+          "type": "overshoot",
+          "label": "Leveled without going below",
+          "field": "altitudeFtMsl",
+          "fromStep": "descend",
+          "step": "hold",
+          "relativeTo": "begin",
+          "target": -400,
+          "beyond": -1,
+          "limit": 80,
+          "ideal": 10,
+          "unit": " ft",
+          "category": "altitude"
+        },
+        {
+          "id": "held",
+          "type": "band",
+          "label": "Altitude in the hold",
+          "field": "altitudeFtMsl",
+          "step": "hold",
+          "relativeTo": "begin",
+          "target": -400,
+          "limit": 50,
+          "ideal": 10,
+          "unit": " ft",
+          "category": "altitude"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "verticalSpeedFpm",
+        "pitchDeg",
+        "airspeedKt",
+        "engineRpm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "from-climb",
+      "title": "Level off from a climb",
+      "tasks": [
+        "from-climb"
+      ],
+      "brief": {
+        "do": "Climb at 75 knots and level off 400 feet above where you began, then hold it 10 seconds and set cruise power.",
+        "feel": "The nose comes down to the level attitude before the altitude, not on it, and the climb dies away just as the needle reaches it. Climb power stays in until the airspeed has built.",
+        "why": "The aircraft has momentum upward: a level-off begun on the altitude ends above it. About 10% of the vertical speed is a common lead, 50 feet for 500 ft/min."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "from-descent",
+      "title": "Level off from a descent",
+      "tasks": [
+        "from-descent"
+      ],
+      "brief": {
+        "do": "Descend at about 500 feet a minute and level off 400 feet below where you began, then hold it 10 seconds at cruise.",
+        "feel": "Power comes in as the nose comes up, together, a little before the altitude. Too late, and it sinks through; power without the nose, and it speeds up instead.",
+        "why": "In a descent the nose is lower and the power less than for level flight. Both have to change at the level-off, and the lead is the same 10% of the vertical speed."
+      },
+      "entry": "level"
+    }
+  ]
+}

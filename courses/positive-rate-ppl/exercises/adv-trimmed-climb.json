@@ -1,0 +1,226 @@
+{
+  "exerciseId": "adv-trimmed-climb",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "climb-vy",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Trim until the yoke needs no pressure."
+        },
+        {
+          "after": "climb",
+          "say": "Release the yoke. Keep the wings level with gentle rudder only. Watch the airspeed stay near the speed you trimmed for. Take over if it drops below sixty knots."
+        },
+        {
+          "after": "hands",
+          "say": "Push the nose down a little, briefly, then let go again."
+        },
+        {
+          "after": "push",
+          "say": "Hands off, rudder only. Watch the nose rise and the airspeed return to the trimmed speed, perhaps after a few swings."
+        },
+        {
+          "after": "settle",
+          "say": "Take the controls. Reduce to cruise power, level off, and retrim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "climb",
+            "text": "Trim until the yoke needs no pressure.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 8
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 8
+          },
+          {
+            "id": "hands",
+            "text": "Release the yoke. Keep the wings level with gentle rudder only. Watch the airspeed stay near the speed you trimmed for. Take over if it drops below sixty knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 15,
+            "minSeconds": 30
+          },
+          {
+            "id": "push",
+            "text": "Push the nose down a little, briefly, then let go again.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "rise",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "settle",
+            "text": "Hands off, rudder only. Watch the nose rise and the airspeed return to the trimmed speed, perhaps after a few swings.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 75,
+                "tol": 8
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 10,
+            "minSeconds": 20
+          },
+          {
+            "id": "cruise",
+            "text": "Take the controls. Reduce to cruise power, level off, and retrim.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.85
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "no-stall",
+          "type": "maxAbs",
+          "label": "Stall warning never sounded",
+          "field": "stallWarning",
+          "limit": 0.5
+        },
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 55,
+          "max": 130,
+          "unit": " kts"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Wings kept nearly level with rudder",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 20,
+          "unit": "°"
+        },
+        {
+          "id": "trimmed",
+          "type": "manual",
+          "label": "Trimmed before letting go",
+          "text": "No yoke pressure was needed to hold the climb before releasing it."
+        }
+      ],
+      "throughout": [
+        {
+          "field": "stallWarning",
+          "op": "<=",
+          "value": 0
+        },
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 92.5,
+          "tol": 37.5
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 20
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

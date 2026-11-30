@@ -1,0 +1,392 @@
+{
+  "exerciseId": "stall-landing",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flaps",
+      "unit": "ratio"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "approach",
+      "title": "The approach, flaps thirty",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "We practice the flare gone wrong, up here where it is safe. Power to about fifteen hundred RPM. Hold the altitude and slow below eighty five knots, then flaps in stages to thirty."
+        },
+        {
+          "after": "slow",
+          "say": "Establish an approach descent at sixty five knots, flaps thirty, and trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "slow",
+            "text": "We practice the flare gone wrong, up here where it is safe. Power to about fifteen hundred RPM. Hold the altitude and slow below eighty five knots, then flaps in stages to thirty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "approach",
+            "text": "Establish an approach descent at sixty five knots, flaps thirty, and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "airspeedKt",
+        "flapRatio"
+      ]
+    },
+    {
+      "id": "stall",
+      "title": "Stall and go-around",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Now the flare. Power to idle, and raise the nose smoothly to the landing attitude, then higher."
+        },
+        {
+          "after": "idle",
+          "say": "Keep raising the nose, wings level, until the stall warning."
+        },
+        {
+          "after": "warning",
+          "say": "Keep it coming, until the stall breaks and the nose drops."
+        },
+        {
+          "after": "break",
+          "say": "Ease the nose just below the horizon. Full power, right rudder."
+        },
+        {
+          "after": "out",
+          "say": "Flaps twenty, at once."
+        },
+        {
+          "after": "up20",
+          "say": "Climb at sixty knots."
+        },
+        {
+          "after": "climb",
+          "say": "Above sixty five knots, climbing: flaps ten."
+        },
+        {
+          "after": "up10",
+          "say": "Flaps up, and climb at {vy:words} knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Now the flare. Power to idle, and raise the nose smoothly to the landing attitude, then higher.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "warning",
+            "text": "Keep raising the nose, wings level, until the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "abs<=",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "id": "break",
+            "text": "Keep it coming, until the stall breaks and the nose drops.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "abs<=",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "text": "Ease the nose just below the horizon. Full power, right rudder.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "abs<=",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "id": "up20",
+            "text": "Flaps twenty, at once.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": "abs<=",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Climb at sixty knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": "abs<=",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "id": "up10",
+            "text": "Above sixty five knots, climbing: flaps ten.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.4
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 63
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "up0",
+            "text": "Flaps up, and climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "maxLoss",
+          "label": "Altitude lost from idle power",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 300,
+          "unit": " ft",
+          "fromStep": "idle"
+        },
+        {
+          "id": "wings-max",
+          "type": "maxAbs",
+          "label": "Bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 20,
+          "unit": "°"
+        },
+        {
+          "id": "secondary",
+          "type": "maxAbs",
+          "label": "No second stall in the go-around",
+          "field": "stallWarning",
+          "category": "attitude",
+          "limit": 0.5,
+          "unit": "",
+          "fromStep": "out"
+        },
+        {
+          "id": "vfe",
+          "type": "maxAbs",
+          "label": "Below the white arc's top with flaps beyond ten",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 85,
+          "unit": " kts",
+          "fromStep": "idle",
+          "step": "up10"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 300
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 20
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "flapRatio",
+        "pitchDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 90,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "landing",
+      "title": "Stall in the landing configuration",
+      "tasks": [
+        "approach",
+        "stall"
+      ],
+      "brief": {
+        "do": "Slow below 85 KIAS, flaps in stages to 30°, and descend at 65 KIAS, trimmed. Power to idle and raise the nose past the landing attitude to the warning and the break. Ease the nose just below the horizon, full power with right rudder, flaps 20° at once, climb at 60 KIAS, then flaps 10° above 65 KIAS and flaps up.",
+        "feel": "With full flaps the nose is low, the stall comes slower, and the full power pitches the nose up hard against the nose-up trim: push.",
+        "why": "This is the stall of a landing flared too high or an approach let get slow. The go-around takes away the flaps' drag first and keeps their lift, so the aircraft can climb without sinking as they come up."
+      }
+    }
+  ]
+}

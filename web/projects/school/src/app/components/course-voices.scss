@@ -1,0 +1,32 @@
+@use 'tools' as *;
+
+.voices {
+  display: grid;
+  gap: 6px;
+}
+
+.heading {
+  margin-bottom: 2px;
+}
+
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+// A voice that is not here yet can be heard and downloaded, not chosen.
+.to-download .toggle {
+  color: var(--muted);
+}
+
+.listen {
+  @include link-button(var(--muted));
+  font-size: $text-small;
+}
+
+.get {
+  @include link-button(var(--amber));
+  font-size: $text-small;
+}

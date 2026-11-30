@@ -1,0 +1,60 @@
+{
+  "id": "taxi-patterns",
+  "kind": "maneuver",
+  "title": "Taxi patterns",
+  "tagline": "Steer the aircraft exactly where you mean it to go: a line, a figure eight, a square, and a turn in the least space.",
+  "briefing": "Practice for your feet. You taxi along a line, around a figure eight and a square, and turn around in the least space. Each is scored on how exactly you steered.",
+  "setup": [
+    "Engine running, on an empty apron, a quiet taxiway, or a closed or uncontrolled runway. Not where other traffic taxis.",
+    "About 60 by 60 meters of clear pavement for the figure eight and the square.",
+    "Flaps up, and the yoke held for the wind."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Heels on the floor, the balls of your feet on the pedals. The toes go up to the brakes only when you mean to brake.",
+        "Set the taxi speed with the throttle and leave it there. Use the brakes to stop, not to hold a speed against power.",
+        "Look far ahead, to where you want to be. Press a pedal, wait for the nose to answer, and take the pressure out before the nose arrives.",
+        "In a turn, set the pedal and hold it. Tighten the turn with a little inside brake, never with a locked wheel.",
+        "To turn around in little space: full pedal, a short burst of power, and light inside brake, with the inside wheel kept rolling.",
+        "Straighten the nosewheel before you stop."
+      ]
+    }
+  ],
+  "standards": [
+    "Line: heading within 3°, speed 10 ±2 knots, for 30 seconds.",
+    "Figure eight: each circle closes within 6 meters of where it began, at 6 ±2 knots.",
+    "Square: each side within 5° of its heading, and the square closes within 10 meters.",
+    "Turn around: within 14 meters of where the turn began. About 6.5 meters is the best a Cessna 172 does."
+  ],
+  "targets": [],
+  "theory": [
+    "rudder"
+  ],
+  "commonMistakes": [
+    "Chasing the line with large, late pedal movements.",
+    "Riding the brakes against power.",
+    "Letting the speed change in a turn, which changes its radius.",
+    "Pivoting on a locked wheel."
+  ],
+  "instructorNotes": [
+    {
+      "text": "The limits and the figure of 6.5 meters are worked out from the published minimum turning radius of the C172S (27 ft 5.5 in to the wingtip).",
+      "source": "Instructor"
+    }
+  ],
+  "context": {
+    "text": "Most of what the rudder pedals teach on the ground comes back in the air and on the runway: small pressures, made early, with your eyes far ahead. A pilot who taxis exactly keeps the centerline on takeoff and after touchdown.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook, chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Taxi each pattern on the instructor’s call: straight along a line, a figure eight, a square, and a turn around in the least space, left and right.",
+    "feel": "The nose answers the pedals a moment late. Precision comes from small pressures made early and released early, with the speed kept steady by the throttle.",
+    "why": "The pedals steer the nosewheel through springs, about 10° each way. A toe brake swings it further, to about 30°, and turns the aircraft about the braked wheel. Radius on the ground is nosewheel angle; speed only changes how fast you go round."
+  }
+}

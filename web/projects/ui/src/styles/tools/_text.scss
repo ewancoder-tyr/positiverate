@@ -1,0 +1,35 @@
+@use 'scale' as *;
+
+// A small uppercase label: eyebrows, table heads, headings of a box.
+@mixin label($size: $text-label, $color: var(--muted)) {
+  font-size: $size;
+  letter-spacing: $tracking-label;
+  text-transform: uppercase;
+  color: $color;
+}
+
+// A link in running text.
+@mixin text-link($color: var(--amber)) {
+  color: $color;
+  text-decoration: underline;
+}
+
+// The school's name as it stands at the head of a page: "Positive <b>Rate</b>", the second word in amber.
+@mixin brand-mark {
+  font-size: $text-lead;
+  white-space: nowrap;
+
+  b {
+    color: var(--amber);
+  }
+}
+
+// A heading drawn as a heading inside a page (an h2's look) one level further down, such as a card's title under its list's heading.
+@mixin title {
+  margin: 0;
+  font-size: $text-title;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}

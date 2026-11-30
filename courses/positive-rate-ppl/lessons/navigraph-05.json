@@ -1,0 +1,56 @@
+{
+  "id": "navigraph-05",
+  "kind": "study",
+  "title": "Read and watch: Stalls and Dive to Max Speed",
+  "tagline": "Navigraph Academy, lesson 5 of 14. Text and video.",
+  "briefing": "Both ends of the speed range: what a stall is, how it announces itself, how to recover before and after it develops, and a dive toward the maximum airspeed with a gentle recovery. The lessons here take the stall in steps: flying on the warning, the stall and its recovery, pulling past the critical angle, and the stall in a turn with a wing dropping, and then the dive.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "stalls",
+    "dives-slow-flight"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 5: Stalls & Dive to Max Speed",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/AEeKLn/stalls-dive-to-max-speed"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/AEeKLn/stalls-dive-to-max-speed/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "The critical angle of attack, and why a stall is about angle and not airspeed.",
+      "The signs of an approaching stall, in the order they arrive.",
+      "What raising the nose does once the warning is sounding.",
+      "The recovery at the warning, and from a developed stall: what comes first, and when the power goes in.",
+      "Why the aircraft lowers its own nose in a stall, and why its ailerons still work.",
+      "Which wing drops in a turning stall, why the power comes off in that recovery, and what aileron does to the dropped wing.",
+      "The airspeed limits VA, VNO, and VNE, and where each is found on the airspeed indicator.",
+      "Why the dive is flown with some power, and recovered with the power off and a gentle pull."
+    ],
+    "then": [
+      "stall-horn",
+      "stall-recovery",
+      "stall-deep",
+      "stall-turning",
+      "stall-ailerons",
+      "dive"
+    ]
+  },
+  "context": {
+    "text": "A pilot who recognizes the stall early and recovers by reflex has room to practice everything else. The limits at the fast end matter for the same reason: they are only exceeded by surprise.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

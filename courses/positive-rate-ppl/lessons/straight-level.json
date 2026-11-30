@@ -1,0 +1,45 @@
+{
+  "id": "straight-level",
+  "kind": "maneuver",
+  "title": "Straight-and-level flight",
+  "tagline": "Maintain altitude, heading, and airspeed, trimmed.",
+  "briefing": "Today you hold level flight to a standard. Set the attitude and the power, trim, and keep the altitude, the heading, and the airspeed where they are, with your eyes mostly outside.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Set cruise power and establish the level-flight attitude.",
+        "Trim to relieve control pressure.",
+        "Maintain altitude, heading, and airspeed by outside references, cross-checked with the instruments."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft.",
+    "Heading ±5°.",
+    "Airspeed ±10 kts."
+  ],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "elevator",
+    "lift"
+  ],
+  "context": {
+    "text": "Staying at one height, on one heading, at one speed sounds simple, but the aircraft is always being nudged by air and small inputs. This is your first full exercise: set the power, put the nose in the right place, trim, then make small corrections. Heading is the compass direction the nose points. Tolerances such as ±100 ft are how far you may drift and still meet the standard.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Set cruise power, put the nose on the level picture, trim, then hold altitude, heading, and airspeed with small corrections, looking mostly outside.",
+    "feel": "When it is going well there is little to do: early, small corrections, made with pressure rather than movement. Chasing the instruments makes it worse.",
+    "why": "The four forces are in balance. Every deviation starts as a change of attitude: nose up or down changes altitude and airspeed, and a wing down changes heading. Correct the attitude and the rest follows."
+  }
+}

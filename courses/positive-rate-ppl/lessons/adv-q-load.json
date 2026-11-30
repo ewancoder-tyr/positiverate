@@ -1,0 +1,58 @@
+{
+  "id": "adv-q-load",
+  "kind": "drill",
+  "title": "Load factors and turn math",
+  "tagline": "G, stall speed, rate, and radius.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "load-factors"
+  ],
+  "drill": [
+    {
+      "q": "Load factor at 30°, 45°, 60°?",
+      "a": "1.15 G, 1.41 G, 2.0 G."
+    },
+    {
+      "q": "Stall speed multiplier at 2 G?",
+      "a": "√2, about 1.41 times."
+    },
+    {
+      "q": "C172 limit load factors, flaps up?",
+      "a": "+3.8 G and −1.52 G in the Normal category. Refer to the POH."
+    },
+    {
+      "q": "Can you stall above VA?",
+      "a": "Yes, at any airspeed. Above VA the limit load can be exceeded before the stall."
+    },
+    {
+      "q": "What does VA not protect against?",
+      "a": "Multiple simultaneous control inputs, rapid reversals, and extreme gusts."
+    },
+    {
+      "q": "Rate of turn formula?",
+      "a": "1,091 × tan(bank) ÷ TAS (knots), in degrees per second."
+    },
+    {
+      "q": "Radius of turn formula?",
+      "a": "V² ÷ (11.26 × tan(bank)), in feet, V in knots."
+    },
+    {
+      "q": "Double the airspeed at constant bank. What happens to radius?",
+      "a": "It quadruples."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "cross-country-plan",
+  "kind": "ground",
+  "title": "Terrain, altitudes, and the arrival",
+  "tagline": "Plan a flight to another airport: a route around high ground, an altitude for every leg, the descent, and the arrival.",
+  "briefing": "A flight to another airport is planned in more detail than a local route. Today you draw the route around the high ground, give every leg an altitude, work out where the descent begins, and brief an airport you have never seen. The cross-country lesson flies this plan.",
+  "setup": [
+    "A VFR chart of the area: a sectional on paper, or a free viewer such as SkyVector.",
+    "The destination’s entry in the Chart Supplement, or its airport diagram.",
+    "A destination 30 NM or more from your home airport, with higher ground on the way if your area has any.",
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "cross-country",
+    "navigation"
+  ],
+  "sections": [
+    {
+      "title": "The route",
+      "steps": [
+        "Read the heights along the straight line to the destination: the spot elevations, and on a sectional the Maximum Elevation Figure of each quadrangle.",
+        "Where the ground is higher than you can cross with a good margin, draw the route around it: along the edge of the high ground, or through a wide valley that leads where you are going.",
+        "Choose checkpoints as on the local route, each with a shape of its own. Name them yourself if the chart does not.",
+        "Where a leg passes close to a hill, add a point to bend the leg around it.",
+        "Look along every valley on the route for others that open beside it, and write down what tells yours apart.",
+        "Read the destination’s published arrival, if it has one, and end the route at its first point."
+      ]
+    },
+    {
+      "title": "An altitude for every leg",
+      "steps": [
+        "For each leg, find the highest ground and obstacle near it, and add at least 1,000 ft. Over mountains add 2,000 ft.",
+        "Where a leg runs between peaks, read the height of the valley floor and of the ridges beside it. The altitude is taken from the ground you fly over, with all the room you can keep from the ground beside you.",
+        "More than 3,000 ft above the ground, apply the VFR cruising altitude rule for the leg’s magnetic course.",
+        "Write each altitude beside its leg, as the altimeter will show it.",
+        "Mark where each climb begins. Start it early enough to be at the new altitude before the ground rises."
+      ]
+    },
+    {
+      "title": "Time and the descent",
+      "steps": [
+        "Write the distance and the time of each leg, from your cruise groundspeed in miles per minute.",
+        "Find the destination’s pattern altitude: the published one, or 1,000 ft above the field elevation.",
+        "Take the altitude to lose from the last cruising altitude to the pattern altitude. At 500 ft per minute, every 1,000 ft takes two minutes.",
+        "Turn those minutes into miles, and mark the top of the descent that far before the pattern, plus 2 NM to arrive level.",
+        "Check the descent against the ground under it. In a valley the descent follows the valley floor down, in steps."
+      ]
+    },
+    {
+      "title": "The destination",
+      "steps": [
+        "Field elevation, and the pattern altitude as an altimeter reading.",
+        "Runways: direction, length, and which have right-hand patterns.",
+        "The published arrival, point by point, with the altitude at each. Without one: the pattern entry from your direction of arrival.",
+        "From the airport diagram: where you will park, which way you turn off the runway, and the taxi route.",
+        "Frequencies: weather, CTAF or tower, and ground."
+      ]
+    },
+    {
+      "title": "Go or no go",
+      "steps": [
+        "The weather along the whole route, and at the destination. Among mountains: good visibility, ceilings well above the ridges, and light winds aloft.",
+        "The point on the route beyond which continuing is shorter than returning.",
+        "An airport to use if the destination can’t be reached."
+      ]
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Over a congested area, 1,000 ft above the highest obstacle within 2,000 ft horizontally. Elsewhere, 500 ft above the surface.",
+      "source": "14 CFR 91.119"
+    },
+    {
+      "text": "The margins of 1,000 ft, and 2,000 ft over mountains, are the course’s figures for planning. They match what the instrument rules require, which is a sound guide for a visual flight too.",
+      "source": "Course figure. 14 CFR 91.177 for the instrument rule"
+    },
+    {
+      "text": "In mountainous terrain: cross ridges and passes with ample height, approach a ridge at an angle that allows a turn toward lower ground, and expect downdrafts on the lee side. With winds aloft above about 30 kts at ridge height, don’t go.",
+      "source": "AIM, Mountain Flying"
+    },
+    {
+      "text": "Required flight crew use oxygen after 30 minutes above 12,500 ft cabin pressure altitude, and at all times above 14,000 ft.",
+      "source": "14 CFR 91.211"
+    },
+    {
+      "text": "A descent of 500 ft per minute is the course’s figure for planning: comfortable for ears and easy to hold.",
+      "source": "Course figure"
+    }
+  ],
+  "context": {
+    "text": "High ground is far easier to avoid on a chart than through the windshield. A light aircraft climbs slowly, and more slowly the higher it is, so the altitude for a leg has to be reached before the ground rises, not while it does. The last ten miles are the other reason to plan: a descent, a new airport to find, a runway to choose. Whatever can be decided beforehand should be, and written where you can see it.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "AIM, Chapter 7: Mountain Flying",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "FAA Chart Supplement",
+        "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/"
+      },
+      {
+        "label": "SkyVector: free sectional charts and route planning",
+        "url": "https://skyvector.com"
+      }
+    ]
+  }
+}

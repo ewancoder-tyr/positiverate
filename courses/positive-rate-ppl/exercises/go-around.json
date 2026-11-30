@@ -1,0 +1,604 @@
+{
+  "exerciseId": "go-around",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flap lever",
+      "unit": "ratio"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "from-200",
+      "title": "Go-around from 200 feet",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Continue the approach, flaps down, on the PAPI, to two hundred feet."
+        },
+        {
+          "after": "approach",
+          "say": "Go around. Full power, right rudder, forward pressure."
+        },
+        {
+          "after": "full",
+          "say": "Flaps twenty. Check airspeed."
+        },
+        {
+          "after": "f20",
+          "say": "Passing sixty knots, flaps ten. Positive rate of climb."
+        },
+        {
+          "after": "f10",
+          "say": "Climb at {vy:words} knots."
+        },
+        {
+          "after": "ann:clean",
+          "say": "Three hundred feet: flaps up. Retrim."
+        },
+        {
+          "after": "ann:flow",
+          "say": "Five hundred feet. Climb flow.",
+          "phase": "Climb out"
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "approach",
+            "text": "Continue the approach, flaps down, on the PAPI, to two hundred feet.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 220
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -900
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "full",
+            "text": "Go around. Full power, right rudder, forward pressure.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "lost<=",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "id": "f20",
+            "text": "Flaps twenty. Check airspeed.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 1,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "lost<=",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "id": "f10",
+            "text": "Passing sixty knots, flaps ten. Positive rate of climb.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.4
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 1,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "lost<=",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "id": "accel",
+            "text": "Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "clean",
+            "text": "Three hundred feet: flaps up. Retrim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 280
+              }
+            ]
+          },
+          {
+            "id": "flow",
+            "text": "Five hundred feet. Climb flow.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "alt-loss",
+          "type": "maxLoss",
+          "label": "Altitude loss",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 150,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "limits",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 55,
+          "max": 100,
+          "unit": " kts",
+          "fromStep": "approach"
+        },
+        {
+          "id": "go-cl",
+          "type": "maxAbs",
+          "label": "Within limits of the centerline",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 60,
+          "unit": " m"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 77.5,
+          "tol": 22.5
+        },
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "title": "Go-around from the flare, full flaps",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Continue the approach, flaps thirty, on the PAPI, down into the flare over the runway."
+        },
+        {
+          "after": "approach",
+          "say": "Go around. Full power, right rudder, and push: do not let it balloon."
+        },
+        {
+          "after": "full",
+          "say": "Flaps twenty. Check airspeed."
+        },
+        {
+          "after": "f20",
+          "say": "Passing sixty knots, flaps ten. Positive rate of climb."
+        },
+        {
+          "after": "f10",
+          "say": "Climb at {vy:words} knots."
+        },
+        {
+          "after": "ann:clean",
+          "say": "Three hundred feet: flaps up. Retrim."
+        },
+        {
+          "after": "ann:flow",
+          "say": "Five hundred feet. Climb flow.",
+          "phase": "Climb out"
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "approach",
+            "text": "Continue the approach, flaps thirty, on the PAPI, down into the flare over the runway.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 20
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -100
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "full",
+            "text": "Go around. Full power, right rudder, and push: do not let it balloon.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "lost<=",
+                "value": 15
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "f20",
+            "text": "Flaps twenty. Check airspeed.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 1,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "lost<=",
+                "value": 15
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 55
+              }
+            ]
+          },
+          {
+            "id": "f10",
+            "text": "Passing sixty knots, flaps ten. Positive rate of climb.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.4
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 1,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "lost<=",
+                "value": 15
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "accel",
+            "text": "Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "clean",
+            "text": "Three hundred feet: flaps up. Retrim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 280
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "flow",
+            "text": "Five hundred feet. Climb flow.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 55
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "alt-loss",
+          "type": "maxLoss",
+          "label": "Height lost after the power came in",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 15,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "no-touch",
+          "type": "range",
+          "label": "Wheels kept off the runway",
+          "field": "onGround",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "limits",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 55,
+          "max": 100,
+          "unit": " kts",
+          "fromStep": "approach"
+        },
+        {
+          "id": "go-cl",
+          "type": "maxAbs",
+          "label": "Within limits of the centerline",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 60,
+          "unit": " m"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "onGround",
+          "op": "<=",
+          "value": 0
+        },
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 60
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 1.5
+  },
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "from-200",
+      "title": "Go-around from 200 feet",
+      "tasks": [
+        "from-200"
+      ],
+      "brief": {
+        "do": "Continue the approach with flaps down to 200 ft. Go around: full power with right rudder and forward pressure, flaps 20°, check the airspeed, flaps 10° passing 60 KIAS with a positive rate of climb, climb at 75, flaps up at 300 ft, climb flow at 500 ft.",
+        "feel": "A strong nose-up push and a yaw to the left as the power comes in, needing a firm hand and right rudder. Each stage of flaps retracted brings a slight sink.",
+        "why": "The aircraft is trimmed for a slow approach with full flaps, so full power on that trim pitches the nose up toward a stall. The last stage of flaps is mostly drag, so it comes off first; the rest comes off as the airspeed grows, because it is still holding the aircraft up."
+      }
+    },
+    {
+      "id": "low",
+      "title": "Go-around from the flare, full flaps",
+      "tasks": [
+        "low"
+      ],
+      "brief": {
+        "do": "Fly the approach down into the flare, 20 ft or less over the runway. Go around from there without touching: full power, right rudder, a firm push against the balloon, flaps 20°, then 10° passing 60 KIAS, climb at 75, flaps up at 300 ft, climb flow at 500 ft.",
+        "feel": "The nose rises hard the moment the power comes in, with the aircraft slow and a few feet up. It takes a firm push to hold the attitude while it accelerates in ground effect.",
+        "why": "This is the hardest go-around: full flaps, low airspeed, nose-up trim, no height to lose. A balloon here costs airspeed close to the stall, and taking all the flaps at once would let it sink onto the runway. It is the one to be ready for on every landing."
+      }
+    }
+  ]
+}

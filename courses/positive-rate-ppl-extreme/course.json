@@ -1,0 +1,69 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "Extreme conditions",
+      "summary": "A short field, an engine failure after takeoff, and a crosswind landing up to the maximum demonstrated crosswind, in turbulence.",
+      "sections": [
+        {
+          "id": "performance",
+          "title": "Short fields and a failed engine",
+          "summary": "The shortest takeoff and landing the aircraft can make, then the engine stopping on the climb-out: landing ahead, and the turn back.",
+          "theory": [
+            "short-field",
+            "engine-failure"
+          ],
+          "lessons": [
+            "faa-handbook",
+            "short-field",
+            "engine-failure"
+          ]
+        },
+        {
+          "id": "wind",
+          "title": "Crosswind and rough air",
+          "summary": "Landing across the wind, up to the maximum demonstrated crosswind, then the same in turbulence.",
+          "theory": [
+            "crosswind",
+            "turbulence"
+          ],
+          "lessons": [
+            "crosswind-landing",
+            "q-extreme",
+            "milestone-01"
+          ]
+        }
+      ]
+    }
+  ],
+  "intro": "Three lessons at the edge of the aircraft’s performance and of your own. This course follows C172 PPL: First Solo and assumes you can fly everything in it: the takeoff, the stabilized approach, the landing, and the go-around.",
+  "later": "Not in this course: crosswind takeoffs, soft fields, and night flying.",
+  "links": [
+    {
+      "label": "Airplane Flying Handbook",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+    },
+    {
+      "label": "Pilot’s Handbook of Aeronautical Knowledge (PHAK)",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "label": "Private Pilot Airplane ACS (FAA-S-ACS-6C)",
+      "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+    }
+  ],
+  "welcome": {
+    "goal": "to short fields, engine failures, and crosswinds in a Cessna 172",
+    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You read three chapters of the FAA’s Airplane Flying Handbook, then fly a short-field takeoff and landing, an engine failure after takeoff, and crosswind landings up to 15 knots, the last one in turbulence. A short exam ends it.",
+    "after": [
+      {
+        "title": "The rest of the syllabus",
+        "text": "C172 PPL: Visual navigation goes on with ground operations, then with routes flown by landmark, heading, and clock, as far as a solo cross-country."
+      },
+      {
+        "title": "Your own conditions",
+        "text": "Fly the same lessons in the weather of the day: a real crosswind is never as steady as the one set here."
+      }
+    ]
+  }
+}

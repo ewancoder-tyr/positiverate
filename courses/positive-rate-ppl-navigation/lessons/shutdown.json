@@ -1,0 +1,76 @@
+{
+  "id": "shutdown",
+  "kind": "maneuver",
+  "title": "Taxi in and shut down",
+  "tagline": "Clear of the runway, the after-landing flow, parking, and securing the aircraft.",
+  "briefing": "Today starts where a landing ends: rolling out on the runway. You taxi clear, stop, and only then touch the flaps and the strobes. Then you taxi to parking and shut the engine down in order, so that the aircraft is left safe for the next person who walks up to its propeller.",
+  "setup": [
+    "On the runway with the engine running, as after a landing. Set up places you there.",
+    "The airport diagram open: which exit you take, and the way to parking.",
+    "The Checklists page open: After landing, Securing airplane."
+  ],
+  "sections": [
+    {
+      "title": "After landing",
+      "steps": [
+        "Taxi off the runway until the whole aircraft is past the hold line. Stop.",
+        "Flaps: up. Strobes: off.",
+        "Taxi light: on. Taxi to parking."
+      ]
+    },
+    {
+      "title": "Securing the aircraft",
+      "steps": [
+        "Parking brake: set. Throttle: idle.",
+        "Electrical equipment: off. Taxi, landing, navigation, and strobe lights.",
+        "Avionics master: off.",
+        "Mixture: idle cutoff. The engine stops.",
+        "Magnetos: off. Key out.",
+        "Beacon: off. Master switch: off.",
+        "Fuel selector: left or right."
+      ]
+    }
+  ],
+  "standards": [
+    "Taxi speed of 15 knots or less.",
+    "Strobes off from the after-landing flow to parking.",
+    "Avionics off before the engine stops.",
+    "The engine stopped with the mixture, with the magnetos still on both and the beacon still on."
+  ],
+  "theory": [
+    "ground-procedures",
+    "airport-ops"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Securing the airplane: avionics and electrical equipment off, mixture to idle cutoff, ignition off, master off, fuel selector left or right to prevent crossfeeding.",
+      "source": "C172S POH, Section 4"
+    },
+    {
+      "text": "A glass-cockpit 172 also switches its standby battery off, after the master. Left armed, it drains.",
+      "source": "C172S NAV III POH, Section 4"
+    }
+  ],
+  "commonMistakes": [
+    "Raising the flaps during the landing roll. Hands stay on the yoke and throttle until the aircraft is stopped clear of the runway.",
+    "Stopping with the tail still over the hold line.",
+    "Taxiing all the way in with the strobes flashing.",
+    "Stopping the engine with the key. The mixture is the way: it leaves no fuel in the cylinders.",
+    "Leaving the master switch on."
+  ],
+  "context": {
+    "text": "A landing is not finished at the touchdown. More aircraft are bent between the runway and the parking spot than pilots like to admit, usually while the pilot was tidying the cockpit instead of looking outside. The order of the shutdown has one aim: an aircraft that cannot start by itself, and will start for the next pilot.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Taxi clear of the runway and stop. Flaps up, strobes off, taxi light on, and taxi to parking. Parking brake set, throttle idle, lights and avionics off, mixture to idle cutoff, magnetos off, beacon and master off, fuel selector to one tank.",
+    "feel": "The engine runs on for a second after the mixture comes out, then stops cleanly. The gyros wind down for minutes afterwards.",
+    "why": "Until the whole aircraft is past the hold line you are still on a runway, and strobes belong to the runway. Idle cutoff starves the engine, so no fuel is left to fire if the propeller is moved. The beacon stays on until the propeller has stopped because that is what it tells people. One tank selected stops fuel from crossfeeding on a sloping ramp."
+  },
+  "targets": []
+}

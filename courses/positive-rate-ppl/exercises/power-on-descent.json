@@ -1,0 +1,652 @@
+{
+  "exerciseId": "power-on-descent",
+  "syllabusVersion": 9,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "descent",
+      "title": "Descent at cruise airspeed",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Reduce power to about eighteen hundred RPM."
+        },
+        {
+          "after": "rpm",
+          "say": "Lower the nose to keep cruise airspeed, and let the descent settle. Adjust the power for about five hundred feet per minute."
+        },
+        {
+          "after": "settle",
+          "say": "Hold that airspeed and that rate of descent for twenty seconds. Trim off the pressure. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "rpm",
+            "text": "Reduce power to about eighteen hundred RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2100
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "settle",
+            "text": "Lower the nose to keep cruise airspeed, and let the descent settle. Adjust the power for about five hundred feet per minute.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -650,
+                "tol": 350
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "steady",
+                "value": 150
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "desc",
+            "text": "Hold that airspeed and that rate of descent for twenty seconds. Trim off the pressure. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -650,
+                "tol": 350
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "steady",
+                "value": 300
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "rate",
+          "type": "spread",
+          "label": "Steady rate of descent",
+          "field": "verticalSpeedFpm",
+          "category": "altitude",
+          "limit": 400,
+          "unit": " ft/min",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "deviation",
+          "label": "Airspeed held in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "engineRpm",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "pitch-power",
+      "title": "Pitch and power, one at a time",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish a steady descent at about eighteen hundred RPM, and trim."
+        },
+        {
+          "after": "descending",
+          "say": "Pitch only: lower the nose a little and leave the power alone. Watch the airspeed rise and the descent steepen."
+        },
+        {
+          "after": "lower",
+          "say": "Raise the nose back to where it was. The airspeed and the rate come back."
+        },
+        {
+          "after": "raise",
+          "say": "Power only: reduce the power a little, and hold the airspeed with pitch. The descent steepens at the same airspeed."
+        },
+        {
+          "after": "less",
+          "say": "Add the power back, holding the airspeed with pitch. The descent becomes shallower."
+        },
+        {
+          "after": "more",
+          "say": "Set cruise power and level off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "descending",
+            "text": "Establish a steady descent at about eighteen hundred RPM, and trim.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "lower",
+            "text": "Pitch only: lower the nose a little and leave the power alone. Watch the airspeed rise and the descent steepen.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "raise",
+            "text": "Raise the nose back to where it was. The airspeed and the rate come back.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "less",
+            "text": "Power only: reduce the power a little, and hold the airspeed with pitch. The descent steepens at the same airspeed.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "drop",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "more",
+            "text": "Add the power back, holding the airspeed with pitch. The descent becomes shallower.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "rise",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "leveled",
+            "text": "Set cruise power and level off.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "pitchDeg",
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "turn-left",
+      "title": "Descending turn left, 30°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Look left and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll left to thirty degrees, aileron and rudder together, and lower the nose slightly. Hold the bank, the airspeed, and the descent, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level and continue the descent."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Look left and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Roll left to thirty degrees, aileron and rudder together, and lower the nose slightly. Hold the bank, the airspeed, and the descent, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -30,
+                "tol": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -650,
+                "tol": 350
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level and continue the descent.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 30,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "deviation",
+          "label": "Airspeed held in the turn",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-right",
+      "title": "Descending turn right, 30°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish a cruise descent, about five hundred feet per minute down, and let it settle."
+        },
+        {
+          "after": "desc",
+          "say": "Look right and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll right to thirty degrees, aileron and rudder together, and lower the nose slightly. Hold the bank, the airspeed, and the descent, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level and continue the descent."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "desc",
+            "text": "Establish a cruise descent, about five hundred feet per minute down, and let it settle.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -650,
+                "tol": 350
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "steady",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Look right and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Roll right to thirty degrees, aileron and rudder together, and lower the nose slightly. Hold the bank, the airspeed, and the descent, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 30,
+                "tol": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -650,
+                "tol": 350
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level and continue the descent.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 30,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "deviation",
+          "label": "Airspeed held in the turn",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "level-off",
+      "title": "Level off",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Increase to cruise power, about twenty three hundred RPM."
+        },
+        {
+          "after": "power-up",
+          "say": "Raise the nose to the level attitude, hold the altitude, and retrim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power-up",
+            "text": "Increase to cruise power, about twenty three hundred RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 2200
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "leveled",
+            "text": "Raise the nose to the level attitude, hold the altitude, and retrim.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "engineRpm"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "descent",
+      "title": "The descent, at cruise airspeed",
+      "entry": "level",
+      "tasks": [
+        "descent"
+      ],
+      "brief": {
+        "do": "Pick a landmark ahead. Reduce the power to about 1800 RPM, let the nose lower to keep the cruise airspeed, and let the descent settle. Adjust the power for about 500 ft/min, hold the airspeed and the rate for 20 seconds, and trim.",
+        "feel": "Very little changes: the same airspeed, the nose slightly lower, slightly less right rudder.",
+        "why": "With less thrust than drag, the weight makes up the difference once the aircraft points slightly downhill. At 105 kts, 500 ft/min is a slope of less than 3°. Keeping some power on keeps the engine warm."
+      }
+    },
+    {
+      "id": "pitch-power",
+      "title": "Pitch and power, one at a time",
+      "tasks": [
+        "pitch-power"
+      ],
+      "brief": {
+        "do": "In a steady descent, change one thing at a time. First the pitch alone, down and back. Then the power alone, less and more, holding the airspeed with pitch.",
+        "feel": "A pitch change shows on the airspeed within seconds and on the vertical speed with it. A power change with the airspeed held changes only the rate of descent.",
+        "why": "At a fixed power, pitch decides the airspeed. At a fixed airspeed, power decides the rate. So: too fast and too steep, raise the nose. Too slow and too shallow, lower it. The right airspeed but too steep, add power and raise the nose a little."
+      }
+    },
+    {
+      "id": "turns",
+      "title": "Turns in the descent",
+      "tasks": [
+        "turn-left",
+        "turn-right"
+      ],
+      "brief": {
+        "do": "In the cruise descent, clear the turn and roll to 30°, left and then right, lowering the nose slightly. Hold the airspeed, the rate of descent, and the ball.",
+        "feel": "Much like a level turn, except that the nose wants to drop further and the rate of descent tends to grow.",
+        "why": "Banking takes away part of the upward lift, which in a descent shows as a higher rate. The extra angle of attack for the turn adds drag, so the airspeed decays unless the nose is lowered or power is added."
+      },
+      "entry": "cruise-descent"
+    },
+    {
+      "id": "level-off",
+      "title": "Level off from the descent",
+      "tasks": [
+        "level-off"
+      ],
+      "brief": {
+        "do": "From the descent, bring the power up smoothly to the cruise setting, raise the nose to the level attitude, and retrim. A little more right rudder comes back with the power.",
+        "feel": "The nose rises by itself as the power comes in. Little is left to do but stop it at the level attitude.",
+        "why": "The descent was trimmed at cruise airspeed, so cruise power alone nearly restores level flight."
+      },
+      "entry": "cruise-descent"
+    }
+  ]
+}

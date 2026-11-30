@@ -1,0 +1,31 @@
+{
+  "id": "mock-level-10",
+  "kind": "maneuver",
+  "title": "Mock: level for ten seconds",
+  "tagline": "A mock exercise: level flight for 10 seconds.",
+  "briefing": "A mock exercise of the Test course. It is here to try the school, not to teach.",
+  "setup": [
+    "In the air, in level flight."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Hold straight-and-level flight for 10 seconds."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft."
+  ],
+  "targets": [],
+  "theory": [],
+  "context": {
+    "text": "A mock exercise of the Test course.",
+    "readMore": []
+  },
+  "inBrief": {
+    "do": "Hold straight-and-level flight for 10 seconds.",
+    "feel": "Nothing to learn here: this is a mock exercise.",
+    "why": "It exists to try the school with a second course."
+  }
+}

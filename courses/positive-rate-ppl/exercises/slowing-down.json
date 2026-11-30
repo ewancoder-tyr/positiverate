@@ -1,0 +1,106 @@
+{
+  "exerciseId": "slowing-down",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "yokePitchRatio",
+      "label": "Yoke, pitch",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Reduce airspeed below eighty knots, maintaining altitude."
+        },
+        {
+          "after": "slow",
+          "say": "Note the increased back pressure."
+        },
+        {
+          "after": "more",
+          "say": "Note the reduced control response."
+        },
+        {
+          "after": "soft",
+          "say": "Increase power. Return to cruise."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "slow",
+            "text": "Reduce airspeed below eighty knots, maintaining altitude.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 80
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "more",
+            "text": "Note the increased back pressure.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 2,
+            "minSeconds": 10
+          },
+          {
+            "id": "soft",
+            "text": "Note the reduced control response.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "back",
+            "text": "Increase power. Return to cruise.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": []
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

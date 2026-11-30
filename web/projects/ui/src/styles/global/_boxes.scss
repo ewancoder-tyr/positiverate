@@ -1,0 +1,37 @@
+@use '../tools' as *;
+
+.panel {
+  margin-bottom: 18px;
+  @include card(20px);
+
+  h2 {
+    margin-bottom: 14px;
+  }
+}
+
+// One task of a debrief.
+.debrief {
+  margin-top: 28px;
+  @include card(20px);
+
+  > header {
+    @include spread(14px);
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+}
+
+.debrief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+// One column that may shrink: a chart is as wide as its box, never the other way round.
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}

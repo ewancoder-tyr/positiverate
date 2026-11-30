@@ -1,0 +1,22 @@
+// Only assembles the global stylesheet. The order matters: a later file wins over an earlier one.
+// Rules shared with the public website are the shared library's (projects/ui/src/styles/global);
+// the school's own are in styles/ beside this file.
+@use 'global/tokens';
+@use 'global/reset';
+@use 'global/text';
+@use 'global/lists';
+@use 'global/buttons';
+@use 'styles/parts';
+@use 'global/navigation';
+@use 'styles/lesson-lists';
+@use 'global/boxes';
+@use 'global/tables';
+@use 'styles/lesson-layout';
+@use 'styles/theory';
+@use 'styles/flight';
+@use 'global/print';
+
+@import '@fontsource/b612/400.css';
+@import '@fontsource/b612/700.css';
+@import '@fontsource/b612-mono/400.css';
+@import '@fontsource/b612-mono/700.css';

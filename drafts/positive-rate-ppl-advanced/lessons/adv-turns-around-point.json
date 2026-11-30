@@ -1,0 +1,73 @@
+{
+  "id": "adv-turns-around-point",
+  "kind": "maneuver",
+  "title": "Turns around a point",
+  "tagline": "Two full turns at a constant distance from a point on the ground.",
+  "briefing": "Enter downwind, 600 to 1,000 ft AGL, a quarter to half a mile from a point. Turn around it at a constant distance: steepest bank downwind, where groundspeed is highest, and shallowest upwind.",
+  "setup": [
+    "An area with fields and roads, clear of people, buildings, and towers.",
+    "A steady wind: press Set the weather for 10 kts from the north, or fly in the wind you have.",
+    "600 to 1,000 ft AGL, with a landing site within gliding distance."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Descend to 600 to 1,000 ft AGL, at about 95 KIAS.",
+        "Clear the area. Check for obstacles and people, and pick a landing site within gliding distance.",
+        "Choose a small, clear point: a road junction, a lone tree, a field corner.",
+        "Enter downwind, a quarter to half a mile from the point."
+      ]
+    },
+    {
+      "title": "The turns",
+      "steps": [
+        "Abeam the point, roll into the steepest bank of the maneuver.",
+        "Reduce the bank as the aircraft turns into the wind, and steepen it again as the wind comes behind.",
+        "Hold altitude, airspeed, and a centered ball. Look at the point, the instruments, and for traffic in turn.",
+        "Complete two turns and roll out on the entry heading."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft.",
+    "Airspeed ±10 kts.",
+    "Bank no more than 45°.",
+    "Constant distance from the point."
+  ],
+  "targets": [],
+  "theory": [
+    "turns"
+  ],
+  "trials": [
+    {
+      "change": "Turn around the point twice.",
+      "watch": "The bank is steepest downwind and shallowest upwind."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area V, Task B: ground reference maneuvers.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    }
+  ],
+  "context": {
+    "text": "The same wind correction as S-turns, for a full circle. It is also how you would circle a spot on the ground, for example to look at a field.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At about 800 ft above the ground, enter downwind abeam a point on the ground and fly two full circles around it at a constant distance, changing the bank all the way round.",
+    "feel": "The point seems to hold still off the wingtip only if the bank keeps changing. Leave the bank constant and the circle drifts downwind.",
+    "why": "As in S-turns, a constant radius over the ground needs a rate of turn that matches the groundspeed: the steepest bank heading directly downwind, the shallowest heading directly upwind."
+  }
+}

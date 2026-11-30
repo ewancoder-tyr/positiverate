@@ -1,0 +1,383 @@
+{
+  "exerciseId": "leaning",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "mixtureRatio",
+      "label": "Mixture (1 is full rich)",
+      "unit": "ratio"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "egtGaugeUnits",
+      "label": "EGT",
+      "unit": "units"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "lean",
+      "title": "Lean in cruise",
+      "how": [
+        "Pull the mixture back slowly, a little at a time.",
+        "Watch the tachometer: the RPM rises, stops, and begins to fall.",
+        "From the peak, push the mixture in a touch."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Lean the mixture slowly, and watch the RPM rise."
+        },
+        {
+          "after": "lean",
+          "say": "Keep leaning until the RPM peaks. Then enrich a touch, and leave it."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lean",
+            "text": "Lean the mixture slowly, and watch the RPM rise.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "rise",
+                "value": 15
+              },
+              {
+                "field": "mixtureRatio",
+                "op": "drop",
+                "value": 0.02
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "set",
+            "text": "Keep leaning until the RPM peaks. Then enrich a touch, and leave it.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "steady",
+                "value": 30
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 225
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true,
+            "minSeconds": 20,
+            "aims": [
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.95
+              }
+            ]
+          }
+        ]
+      },
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 150
+        }
+      ],
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 150,
+          "unit": " ft"
+        },
+        {
+          "id": "leaned",
+          "type": "range",
+          "label": "Mixture leaned for cruise",
+          "field": "mixtureRatio",
+          "min": 0,
+          "max": 0.95,
+          "step": "set"
+        },
+        {
+          "id": "rich-of-peak",
+          "type": "manual",
+          "label": "Rich of peak",
+          "text": "Found the peak RPM, and set the mixture a touch richer than it"
+        },
+        {
+          "id": "smooth",
+          "type": "manual",
+          "label": "Smooth engine",
+          "text": "The engine ran smooth at the setting you left"
+        }
+      ]
+    },
+    {
+      "id": "relean",
+      "title": "Climb, and lean again",
+      "how": [
+        "Full power and right rudder, pitch for 75 KIAS.",
+        "Level off, cruise power, trim.",
+        "Then the mixture: the peak has moved."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Climb one thousand feet: full power, {vy:words} knots."
+        },
+        {
+          "after": "climb",
+          "say": "Level off, set cruise power, and trim."
+        },
+        {
+          "after": "level",
+          "say": "Lean again for this altitude."
+        },
+        {
+          "after": "relean",
+          "say": "Enrich a touch from the peak, and hold your altitude."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "climb",
+            "text": "Climb one thousand feet: full power, {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "rise",
+                "value": 900
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "level",
+            "text": "Level off, set cruise power, and trim.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              }
+            ],
+            "holdSeconds": 8
+          },
+          {
+            "id": "relean",
+            "text": "Lean again for this altitude.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "drop",
+                "value": 0.02
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "cruise",
+            "text": "Enrich a touch from the peak, and hold your altitude.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "steady",
+                "value": 30
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 225
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude after the level-off",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 150,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "smooth",
+          "type": "manual",
+          "label": "Smooth engine",
+          "text": "Leaned to the new peak, a touch rich of it, with the engine smooth"
+        }
+      ]
+    },
+    {
+      "id": "enrich",
+      "title": "Enrich, and descend",
+      "how": [
+        "Mixture in part of the way before the nose goes down.",
+        "Reduce the power and descend at about 500 feet per minute.",
+        "Level off with cruise power."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Enrich the mixture part of the way, for the descent."
+        },
+        {
+          "after": "enrich",
+          "say": "Descend one thousand feet."
+        },
+        {
+          "after": "down",
+          "say": "Level off, set cruise power, and trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "enrich",
+            "text": "Enrich the mixture part of the way, for the descent.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "rise",
+                "value": 0.03
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "down",
+            "text": "Descend one thousand feet.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "drop",
+                "value": 900
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "level",
+            "text": "Level off, set cruise power, and trim.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "enriched",
+          "type": "manual",
+          "label": "Mixture for the descent",
+          "text": "Enriched before the descent began, and the engine ran smooth at the lower altitude"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4500,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "lean",
+      "title": "Lean in cruise",
+      "entry": "level",
+      "tasks": [
+        "lean"
+      ],
+      "brief": {
+        "do": "In level cruise with the mixture rich, pull the mixture back slowly until the RPM stops rising and begins to fall. Push it in a touch from there, and leave it.",
+        "feel": "The RPM creeps up by a needle’s width or two, then sags. Further back the engine turns rough. A small push smooths it.",
+        "why": "Thin air can’t burn all the fuel a full-rich mixture carries. The RPM peaks where the engine makes the most power from the air it gets. A little richer than that runs cooler."
+      }
+    },
+    {
+      "id": "relean",
+      "title": "Climb, and lean again",
+      "entry": "level",
+      "tasks": [
+        "relean"
+      ],
+      "brief": {
+        "do": "Climb 1,000 ft at full power and 75 KIAS, level off, and set cruise power. Then lean again to the new peak, and a touch richer.",
+        "feel": "The setting that was right 1,000 ft lower is a little rich now. The lever ends up slightly further back.",
+        "why": "The air thins with every foot, so each altitude has its own mixture. A setting is good only for the height it was made at."
+      }
+    },
+    {
+      "id": "enrich",
+      "title": "Enrich, and descend",
+      "entry": "level",
+      "tasks": [
+        "enrich"
+      ],
+      "brief": {
+        "do": "Push the mixture in part of the way, then descend 1,000 ft and level off.",
+        "feel": "Nothing dramatic: the engine stays smooth all the way down, which is the point.",
+        "why": "Lower down the air is denser, and a mixture leaned for cruise becomes too lean there. Too lean at high power overheats the engine, and it may hesitate when you add power."
+      }
+    }
+  ]
+}

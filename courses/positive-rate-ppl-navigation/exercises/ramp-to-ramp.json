@@ -1,0 +1,821 @@
+{
+  "exerciseId": "ramp-to-ramp",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "startPlace": {
+    "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
+    "latitudeDeg": 47.487151,
+    "longitudeDeg": 9.562412,
+    "headingDegTrue": 277.4
+  },
+  "focus": [
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "out",
+      "title": "Start, taxi, and run-up",
+      "tasks": [
+        "out"
+      ],
+      "brief": {
+        "do": "From a cold aircraft: start the engine, taxi to the runway, run the engine up, complete the before-takeoff checks, and line up. The instructor names each phase and nothing more: the items are yours, from the flow and the checklist.",
+        "feel": "Quieter than the lessons before. Nobody calls the beacon, the taxi light, or the strobes.",
+        "why": "Each light and each switch is graded where it matters: avionics off through the start, the beacon on for it, the taxi light on while moving, strobes off until the runway and on when you enter it."
+      }
+    },
+    {
+      "id": "pattern",
+      "title": "One pattern",
+      "tasks": [
+        "pattern"
+      ],
+      "brief": {
+        "do": "Take off, fly one pattern as you flew it for the solo, with the before-landing flow on downwind, and land to a full stop.",
+        "feel": "Familiar. The pattern numbers are the ones you know.",
+        "why": "The flight in the middle is the part already learned. It is here so that the work on the ground has a flight to belong to."
+      }
+    },
+    {
+      "id": "in",
+      "title": "Taxi in and shut down",
+      "tasks": [
+        "in"
+      ],
+      "brief": {
+        "do": "Clear the runway and stop, complete the after-landing flow, taxi back to the spot you started from, shut the engine down, and secure the aircraft.",
+        "feel": "The flight is not over at the touchdown. It is over when the master is off and the fuel selector is on one tank.",
+        "why": "Flaps and strobes wait until the whole aircraft is past the hold line, because until then you are still on a runway. The engine is stopped with the mixture so that no fuel is left in the cylinders."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "out",
+      "title": "Start, taxi, and run-up",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cold and dark, on your parking spot. Parking brake set.",
+          "phase": "Ramp"
+        },
+        {
+          "after": "cold",
+          "say": "Start the engine, by the checklist."
+        },
+        {
+          "after": "fired",
+          "say": "After start: one thousand RPM, avionics on."
+        },
+        {
+          "after": "ready",
+          "say": "Taxi to the runway.",
+          "phase": "Taxi out"
+        },
+        {
+          "after": "taxi",
+          "say": "Hold short, and run the engine up.",
+          "phase": "Run-up"
+        },
+        {
+          "after": "runup",
+          "say": "Magnetos, one at a time."
+        },
+        {
+          "after": "one",
+          "say": "Both, the idle check, and one thousand RPM."
+        },
+        {
+          "after": "checked",
+          "say": "Before takeoff checks complete. Line up.",
+          "phase": "Line up"
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "cold",
+            "text": "Cold and dark, on your parking spot. Parking brake set.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 50
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "fired",
+            "text": "Start the engine, by the checklist.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 500
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "beaconOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "ready",
+            "text": "After start: one thousand RPM, avionics on.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              },
+              {
+                "field": "avionicsOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "taxi",
+            "text": "Taxi to the runway.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "runup",
+            "text": "Hold short, and run the engine up.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 1800,
+                "tol": 100
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "one",
+            "text": "Magnetos, one at a time.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "ignitionKey",
+                "op": "<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "checked",
+            "text": "Both, the idle check, and one thousand RPM.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              },
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1150
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "lined",
+            "text": "Before takeoff checks complete. Line up.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 12
+              },
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.333,
+                "tol": 0.06
+              },
+              {
+                "field": "strobesOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "landingLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "avionics-off",
+          "type": "range",
+          "label": "Avionics off until the engine runs",
+          "field": "avionicsOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "cold",
+          "step": "fired"
+        },
+        {
+          "id": "beacon",
+          "type": "atStep",
+          "label": "Beacon on for the start",
+          "field": "beaconOn",
+          "min": 1,
+          "max": 1,
+          "step": "fired"
+        },
+        {
+          "id": "taxi-light",
+          "type": "atStep",
+          "label": "Taxi light on while taxiing",
+          "field": "taxiLightOn",
+          "min": 1,
+          "max": 1,
+          "step": "taxi"
+        },
+        {
+          "id": "taxi-speed",
+          "type": "range",
+          "label": "Taxi speed of 15 kts or less",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 15,
+          "unit": " kts",
+          "category": "speed",
+          "fromStep": "ready",
+          "step": "runup"
+        },
+        {
+          "id": "strobes-ramp",
+          "type": "range",
+          "label": "Strobes off until the runway",
+          "field": "strobesOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "cold",
+          "step": "runup"
+        },
+        {
+          "id": "strobes",
+          "type": "atStep",
+          "label": "Strobes on entering the runway",
+          "field": "strobesOn",
+          "min": 1,
+          "max": 1,
+          "step": "lined"
+        },
+        {
+          "id": "landing-light",
+          "type": "atStep",
+          "label": "Landing light on entering the runway",
+          "field": "landingLightOn",
+          "min": 1,
+          "max": 1,
+          "step": "lined"
+        },
+        {
+          "id": "magnetos",
+          "type": "manual",
+          "label": "Run-up",
+          "text": "Checked both magnetos, with each drop and the engine instruments within limits"
+        },
+        {
+          "id": "lists",
+          "type": "manual",
+          "label": "Flows and checklists",
+          "text": "Read the checklist after each flow: before start, after start, before takeoff"
+        }
+      ],
+      "charts": [
+        "engineRpm",
+        "groundSpeedKt",
+        "centerlineOffsetM"
+      ]
+    },
+    {
+      "id": "pattern",
+      "title": "One pattern",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Takeoff. Climb at {vy:words} knots.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "up",
+          "say": "Pattern altitude. Level off, and fly the pattern.",
+          "phase": "Pattern"
+        },
+        {
+          "after": "level",
+          "say": "Downwind. Before landing: fuel selector both, mixture rich, landing light on."
+        },
+        {
+          "after": "flow",
+          "say": "Final. {final:Words} knots, flaps thirty.",
+          "phase": "Final"
+        },
+        {
+          "after": "final",
+          "say": "Touchdown on the markings.",
+          "phase": "Landing"
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "up",
+            "text": "Takeoff. Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "level",
+            "text": "Pattern altitude. Level off, and fly the pattern.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 180
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true
+          },
+          {
+            "id": "flow",
+            "text": "Downwind. Before landing: fuel selector both, mixture rich, landing light on.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 4,
+                "tol": 0.1
+              },
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "landingLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "final",
+            "text": "Final. {final:Words} knots, flaps thirty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 10
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "down",
+            "text": "Touchdown on the markings.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "pattern-alt",
+          "type": "atStep",
+          "label": "Pattern altitude",
+          "field": "heightAboveRunwayFt",
+          "min": 850,
+          "max": 1150,
+          "unit": " ft",
+          "step": "level"
+        },
+        {
+          "id": "landing-light",
+          "type": "atStep",
+          "label": "Landing light on for the landing",
+          "field": "landingLightOn",
+          "min": 1,
+          "max": 1,
+          "step": "down"
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "min": 100,
+          "max": 450,
+          "unit": " m past threshold",
+          "step": "down"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        }
+      ],
+      "charts": [
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "centerlineOffsetM"
+      ]
+    },
+    {
+      "id": "in",
+      "title": "Taxi in and shut down",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the runway, and stop.",
+          "phase": "Taxi in"
+        },
+        {
+          "after": "clear",
+          "say": "After landing flow."
+        },
+        {
+          "after": "clean",
+          "say": "Taxi back to your parking spot."
+        },
+        {
+          "after": "taxi",
+          "say": "Stop on your spot. Parking brake set."
+        },
+        {
+          "after": "parked",
+          "say": "Shut down, by the checklist.",
+          "phase": "Shutdown"
+        },
+        {
+          "after": "stopped",
+          "say": "Secure the aircraft."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the runway, and stop.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 45
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "clean",
+            "text": "After landing flow.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "taxi",
+            "text": "Taxi back to your parking spot.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "parked",
+            "text": "Stop on your spot. Parking brake set.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "stopped",
+            "text": "Shut down, by the checklist.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 50
+              },
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "dark",
+            "text": "Secure the aircraft.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "fuelSelector",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "fuelSelector",
+                "op": "<=",
+                "value": 3
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "taxi-speed",
+          "type": "range",
+          "label": "Taxi speed of 15 kts or less",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 15,
+          "unit": " kts",
+          "category": "speed",
+          "fromStep": "clean",
+          "step": "parked"
+        },
+        {
+          "id": "strobes",
+          "type": "range",
+          "label": "Strobes off while taxiing in",
+          "field": "strobesOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "clean",
+          "step": "parked"
+        },
+        {
+          "id": "avionics",
+          "type": "atStep",
+          "label": "Avionics off before the engine stopped",
+          "field": "avionicsOn",
+          "min": 0,
+          "max": 0,
+          "step": "stopped"
+        },
+        {
+          "id": "by-mixture",
+          "type": "atStep",
+          "label": "Engine stopped with the mixture, magnetos still on both",
+          "field": "ignitionKey",
+          "min": 3,
+          "max": 3,
+          "step": "stopped"
+        },
+        {
+          "id": "spot",
+          "type": "manual",
+          "label": "Parking spot",
+          "text": "Parked on the spot the flight started from"
+        },
+        {
+          "id": "lists",
+          "type": "manual",
+          "label": "Flows and checklists",
+          "text": "Read the After landing and Securing checklists after each flow"
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "centerlineOffsetM",
+        "engineRpm"
+      ]
+    }
+  ]
+}

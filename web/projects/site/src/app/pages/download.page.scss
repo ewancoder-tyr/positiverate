@@ -1,0 +1,66 @@
+@use 'tools' as *;
+
+// Running text is styles/_prose.scss; here only the download cards, one per system, and the school alone below them.
+:host {
+  display: block;
+}
+
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+
+  .system {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border: $rule;
+    border-radius: $radius-m;
+    background: var(--panel);
+
+    h2 {
+      margin: 0;
+    }
+
+    p {
+      margin: auto 0 0;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: baseline;
+    padding: 0;
+    margin: 12px 0 14px;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin: 0;
+  }
+
+  .with {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
+.other {
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  ul {
+    margin-top: 8px;
+  }
+}
+
+.changelog .other {
+  margin-top: 20px;
+}

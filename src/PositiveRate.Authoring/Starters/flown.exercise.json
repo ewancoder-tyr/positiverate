@@ -1,0 +1,68 @@
+{
+  "exerciseId": "",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Hold this altitude for thirty seconds."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "hold",
+            "text": "Hold this altitude for thirty seconds.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

@@ -1,0 +1,177 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+textarea,
+select,
+input[type='text'] {
+  @include field;
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.number {
+  max-width: 180px;
+}
+
+.kind {
+  display: grid;
+  gap: 4px;
+
+  select {
+    max-width: 260px;
+  }
+}
+
+.object {
+  display: grid;
+  gap: 10px;
+}
+
+.property {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: start;
+
+  &.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include below(phone) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.name {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+// A name with help behind it says so with a dotted line: the help shows on hover.
+.helped {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  width: 100%;
+
+  &.entry {
+    grid-template-columns: minmax(80px, 200px) minmax(0, 1fr) auto;
+  }
+}
+
+.key {
+  padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+details {
+  min-width: 0;
+
+  > app-value-form {
+    margin-top: 8px;
+    padding-left: 12px;
+    border-left: $rule;
+  }
+}
+
+summary {
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.order {
+  display: flex;
+  gap: 2px;
+}
+
+.less {
+  // Its own box, so the dotted line of a name with help does not run under it.
+  display: inline-block;
+  @include link-button(var(--muted));
+  padding: 4px 6px;
+  text-decoration: none;
+}
+
+.more {
+  @include field;
+  width: auto;
+  justify-self: start;
+  padding: 5px 12px;
+  font-size: $text-small;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.new-key {
+  display: flex;
+  gap: 8px;
+
+  input {
+    max-width: 200px;
+  }
+}
+
+// A condition is one row that reads as a sentence: the reading, how it is compared, the value. What the comparison means is said under it.
+.condition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+
+  .reading {
+    flex: 0 1 280px;
+  }
+
+  .op {
+    flex: 0 0 auto;
+    width: 124px;
+  }
+
+  .with {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+
+    .number {
+      width: 96px;
+    }
+  }
+
+  .more {
+    padding: 5px 6px;
+  }
+
+  .says {
+    flex: 1 1 220px;
+  }
+}
+
+.at {
+  display: inline-block;
+  min-width: 18px;
+  color: var(--muted);
+}

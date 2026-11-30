@@ -1,0 +1,38 @@
+{
+  "id": "adv-weather-brief",
+  "kind": "ground",
+  "title": "Route weather briefing",
+  "tagline": "Brief the whole route, not only the endpoints.",
+  "briefing": "Obtain the weather along the route, including icing and thunderstorms.",
+  "setup": [
+    "A planned cross-country route."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "vfr-weather"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Obtain a standard briefing from 1800wxbrief.",
+        "Decode each METAR on the route.",
+        "Read each TAF for the time window of the flight.",
+        "Check SIGMETs and AIRMETs.",
+        "Check icing and thunderstorms along the entire route.",
+        "Check winds aloft.",
+        "Search NOTAMs for departure, destination, and alternates.",
+        "Decide: go, no-go, or change the plan."
+      ]
+    }
+  ],
+  "context": {
+    "text": "Most weather accidents happen en route, in conditions that were visible on the briefing.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

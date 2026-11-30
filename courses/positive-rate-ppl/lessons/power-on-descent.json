@@ -1,0 +1,75 @@
+{
+  "id": "power-on-descent",
+  "kind": "maneuver",
+  "title": "Cruise descents",
+  "tagline": "Descend at cruise airspeed and a steady rate, about 500 ft/min, straight and in 30° turns.",
+  "briefing": "Today you practice the descent of every arrival: down from cruise at cruise airspeed, at about 500 feet per minute. You see that pitch holds the airspeed and power sets the rate, turn in the descent at 30° of bank, and level off on an altitude.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Reduce power to about 1800 RPM.",
+        "Left rudder as required.",
+        "Lower the nose to keep cruise airspeed, and let the descent settle.",
+        "Adjust the power for about 500 ft/min: less power descends faster at the same airspeed. The setting and the rate vary with the aircraft, its weight, and the altitude, so anything steady between 300 and 1,000 ft/min is accepted.",
+        "Hold the airspeed and the rate for 20 seconds, and trim to relieve control pressure."
+      ]
+    },
+    {
+      "title": "Pitch and power",
+      "steps": [
+        "Change the pitch attitude only: airspeed and vertical speed both change.",
+        "Reduce power, adjusting pitch to hold airspeed: the rate of descent increases.",
+        "Increase power, adjusting pitch to hold airspeed: the rate of descent decreases."
+      ]
+    },
+    {
+      "title": "Turns in the descent",
+      "steps": [
+        "Clear the area in the direction of turn.",
+        "Establish a 30° bank with coordinated controls.",
+        "Lower the pitch attitude as required to maintain airspeed.",
+        "Hold the bank for 15 seconds, about 90° of turn, then roll wings level."
+      ]
+    },
+    {
+      "title": "Level-off",
+      "steps": [
+        "Increase to cruise power.",
+        "Pitch for level flight.",
+        "Retrim."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed within 10 kts through the descent and in the turns.",
+    "Rate of descent steady, moving less than 400 ft/min between its lowest and highest, between 300 and 1,000 ft/min.",
+    "Turns: aim for bank 30° ±5° (a moment out to ±7° still passes), at least 90° each way.",
+    "Ball centered."
+  ],
+  "targets": [
+    "power-on-descent",
+    "bank"
+  ],
+  "theory": [
+    "climbs-descents"
+  ],
+  "context": {
+    "text": "This is the everyday way to come down from cruise altitude: reduce power slightly, lower the nose, and keep your speed. A steady 500 ft per minute is comfortable for passengers, and keeping some power on prevents the engine cooling too quickly. The vertical speed indicator, or VSI, shows the rate, but it lags slightly behind what the aircraft is doing.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Reduce power to about 1800 RPM, let the nose lower to keep cruise airspeed, and let the descent settle. Adjust the power for about 500 ft/min, hold the airspeed and the rate for 20 seconds, and trim. Change pitch and power one at a time to see what each does. Turn at 30° each way. To level off, set cruise power, pitch level, and retrim.",
+    "feel": "Very little changes: the same airspeed, the nose slightly lower, slightly less right rudder.",
+    "why": "With less thrust than drag, the aircraft makes up the difference with weight, by pointing slightly downhill. At 105 kts, 500 ft/min is a slope of less than 3°."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "touch-and-go",
+  "kind": "maneuver",
+  "title": "Touch and go",
+  "tagline": "Land, reconfigure, and take off without stopping.",
+  "briefing": "Today you land and take off again without stopping. Let the nosewheel come down, reconfigure, check that enough runway remains, and go.",
+  "setup": [
+    "Stabilized on final, with adequate runway available."
+  ],
+  "sections": [
+    {
+      "intro": "After nosewheel contact:",
+      "steps": [
+        "Retract the flaps fully, to 0°.",
+        "Glance at the flap to see it moving.",
+        "Apply full power, with right rudder for the centerline.",
+        "Rotate at 55 KIAS and climb at 75 KIAS: the flaps are already up."
+      ]
+    }
+  ],
+  "standards": [
+    "Touchdown within the touchdown zone, on the centerline.",
+    "Flaps up before the power goes on.",
+    "Rotation at 50 to 63 kts."
+  ],
+  "targets": [
+    "vr"
+  ],
+  "theory": [
+    "takeoff-landing",
+    "traffic-pattern"
+  ],
+  "context": {
+    "text": "A touch and go is a landing followed immediately by another takeoff, without stopping. It lets you practice more landings in less time. Land properly first, and only then reconfigure the aircraft and add power. If there is not enough runway left, stop instead.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Land normally and lower the nosewheel. Then flaps fully up, with a glance to see them move, full power with right rudder, and rotate at 55 KIAS.",
+    "feel": "Hurried: the aircraft is still rolling fast, and you reconfigure by touch with your eyes outside. On liftoff the nose pushes up, because the trim is still set for the approach.",
+    "why": "Landing flaps are mostly drag and make a poor climb, so they come up before the power goes on. Approach trim with full power pitches the nose up. The roll uses up runway, so confirm there is enough left before continuing."
+  }
+}

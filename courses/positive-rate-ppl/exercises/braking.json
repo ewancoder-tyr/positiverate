@@ -1,0 +1,477 @@
+{
+  "exerciseId": "braking",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "leftBrakeRatio",
+      "label": "Left toe brake",
+      "unit": ""
+    },
+    {
+      "field": "rightBrakeRatio",
+      "label": "Right toe brake",
+      "unit": ""
+    },
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedal",
+      "unit": ""
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": ""
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 0,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "parked"
+  },
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "gentle",
+      "title": "A gentle, even stop",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "On a runway or a long straight taxiway, accelerate straight ahead to 20 knots."
+        },
+        {
+          "after": "roll",
+          "say": "Throttle idle. Both brakes, gently and evenly, to a smooth stop: lose no more than 3 knots a second."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "roll",
+            "text": "On a runway or a long straight taxiway, accelerate straight ahead to 20 knots.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "brake",
+            "text": "Throttle idle. Both brakes, gently and evenly, to a smooth stop: lose no more than 3 knots a second.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 3
+              },
+              {
+                "field": "leftBrakeRatio",
+                "op": "apart<=",
+                "value": 0.15,
+                "pair": "rightBrakeRatio"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "straight",
+          "type": "deviation",
+          "label": "Stayed straight while braking",
+          "field": "headingDegMag",
+          "fromStep": "roll",
+          "step": "brake",
+          "angle": true,
+          "limit": 3,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "even",
+          "type": "maxDiff",
+          "label": "Both brakes pressed evenly",
+          "field": "leftBrakeRatio",
+          "other": "rightBrakeRatio",
+          "fromStep": "roll",
+          "step": "brake",
+          "limit": 0.15
+        },
+        {
+          "id": "smooth",
+          "type": "maxRate",
+          "label": "Slowed gently",
+          "field": "groundSpeedKt",
+          "fromStep": "roll",
+          "step": "brake",
+          "limit": 3,
+          "ideal": 1.5,
+          "unit": " kts/s",
+          "category": "smoothness"
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "leftBrakeRatio",
+        "rightBrakeRatio",
+        "rudderPedalRatio",
+        "throttleRatio"
+      ]
+    },
+    {
+      "id": "firm",
+      "title": "A firm stop, straight",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "On a runway, accelerate straight ahead to 30 knots."
+        },
+        {
+          "after": "roll",
+          "say": "Throttle idle, yoke back. Brake firmly and evenly: stand still within 11 seconds."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "roll",
+            "text": "On a runway, accelerate straight ahead to 30 knots.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "brake",
+            "text": "Throttle idle, yoke back. Brake firmly and evenly: stand still within 11 seconds.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 4
+              },
+              {
+                "field": "leftBrakeRatio",
+                "op": "apart<=",
+                "value": 0.2,
+                "pair": "rightBrakeRatio"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "straight",
+          "type": "deviation",
+          "label": "Stayed straight while braking",
+          "field": "headingDegMag",
+          "fromStep": "roll",
+          "step": "brake",
+          "angle": true,
+          "limit": 4,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "even",
+          "type": "maxDiff",
+          "label": "Both brakes pressed evenly",
+          "field": "leftBrakeRatio",
+          "other": "rightBrakeRatio",
+          "fromStep": "roll",
+          "step": "brake",
+          "limit": 0.2
+        },
+        {
+          "id": "prompt",
+          "type": "maxDuration",
+          "label": "Stopped promptly",
+          "fromStep": "roll",
+          "step": "brake",
+          "limit": 11,
+          "ideal": 7
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "leftBrakeRatio",
+        "rightBrakeRatio",
+        "rudderPedalRatio",
+        "throttleRatio"
+      ]
+    },
+    {
+      "id": "one-side",
+      "title": "One brake at a time",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Taxi straight at about 10 knots, with open pavement on both sides."
+        },
+        {
+          "after": "roll",
+          "say": "Pedals centered. Left brake only, lightly: turn 30 degrees left."
+        },
+        {
+          "after": "left",
+          "say": "Feet off both brakes, and roll straight."
+        },
+        {
+          "after": "release",
+          "say": "Right brake only, lightly: turn back onto the first heading."
+        },
+        {
+          "after": "right",
+          "say": "Both brakes, evenly, to a stop."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "roll",
+            "text": "Taxi straight at about 10 knots, with open pavement on both sides.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "near",
+                "value": 10,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "left",
+            "text": "Pedals centered. Left brake only, lightly: turn 30 degrees left.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs<=",
+                "value": 0.2
+              }
+            ]
+          },
+          {
+            "id": "release",
+            "text": "Feet off both brakes, and roll straight.",
+            "conditions": [
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "aims": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "right",
+            "text": "Right brake only, lightly: turn back onto the first heading.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 5,
+                "other": "roll"
+              }
+            ],
+            "holdSeconds": 0,
+            "aims": [
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs<=",
+                "value": 0.2
+              }
+            ]
+          },
+          {
+            "id": "halt",
+            "text": "Both brakes, evenly, to a stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "right-off",
+          "type": "maxAbs",
+          "label": "Right brake stayed off in the left turn",
+          "field": "rightBrakeRatio",
+          "fromStep": "roll",
+          "step": "left",
+          "limit": 0.1,
+          "percent": true
+        },
+        {
+          "id": "left-off",
+          "type": "maxAbs",
+          "label": "Left brake stayed off in the right turn",
+          "field": "leftBrakeRatio",
+          "fromStep": "release",
+          "step": "right",
+          "limit": 0.1,
+          "percent": true
+        },
+        {
+          "id": "pedals",
+          "type": "maxAbs",
+          "label": "Pedals stayed centered",
+          "field": "rudderPedalRatio",
+          "fromStep": "roll",
+          "step": "right",
+          "limit": 0.2,
+          "percent": true
+        }
+      ],
+      "charts": [
+        "groundSpeedKt",
+        "headingDegMag",
+        "leftBrakeRatio",
+        "rightBrakeRatio",
+        "rudderPedalRatio",
+        "throttleRatio"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "gentle",
+      "title": "A gentle, even stop",
+      "tasks": [
+        "gentle"
+      ],
+      "brief": {
+        "do": "From 20 knots, close the throttle and bring the aircraft to a smooth stop with both brakes, pressed alike, without the nose moving off its heading.",
+        "feel": "The pressure builds slowly and eases just before the stop, so the nose does not dip. Both feet do the same thing at the same moment.",
+        "why": "Each toe brake works its own main wheel. The wheel braked harder slows first and the aircraft swings toward it, so any difference between your feet is a turn. Heels on the floor for steering, toes up only to brake."
+      }
+    },
+    {
+      "id": "firm",
+      "title": "A firm stop, straight",
+      "tasks": [
+        "firm"
+      ],
+      "brief": {
+        "do": "From 30 knots, close the throttle, hold the yoke back, and stop within 11 seconds with both brakes pressed firmly and alike.",
+        "feel": "The harder you brake, the more a small difference between your feet shows. Press with both legs as one movement, and steer with the brakes’ balance, not with a stab at one of them.",
+        "why": "Firm braking is what a rejected takeoff or a short runway asks for. Back pressure keeps weight on the main wheels, where the brakes are, and off the nosewheel. A locked wheel slides and brakes less than a rolling one."
+      }
+    },
+    {
+      "id": "one-side",
+      "title": "One brake at a time",
+      "tasks": [
+        "one-side"
+      ],
+      "brief": {
+        "do": "At 10 knots with the pedals centered, turn 30° left with a light left brake alone, then back with the right brake alone.",
+        "feel": "It takes very little brake to move the nose. One foot presses while the other stays completely off, without the pedals themselves moving.",
+        "why": "This is differential braking on purpose: the same yaw that spoils a stop, used to steer. Knowing how little pressure it takes is what lets you keep it out of an ordinary stop."
+      }
+    }
+  ]
+}

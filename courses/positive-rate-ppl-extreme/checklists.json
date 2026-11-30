@@ -1,0 +1,204 @@
+{
+  "title": "Checklists",
+  "lede": "The Cessna 172S procedures this course flies.",
+  "sets": [
+    {
+      "id": "c172-extreme",
+      "label": "Procedures",
+      "summary": "Short field, engine failure after takeoff, and crosswind.",
+      "source": "Cessna 172S POH, Revision 5 (19 July 2004), Sections 3 and 4, with the airspeeds this course flies. For simulator use only. Check each against the POH of your aircraft.",
+      "sections": [
+        {
+          "title": "Short field",
+          "lists": [
+            {
+              "title": "Short-field takeoff",
+              "items": [
+                {
+                  "item": "Wing flaps",
+                  "action": "10°"
+                },
+                {
+                  "item": "Brakes",
+                  "action": "APPLY"
+                },
+                {
+                  "item": "Throttle",
+                  "action": "FULL OPEN"
+                },
+                {
+                  "item": "Mixture",
+                  "action": "RICH",
+                  "note": "Above 3,000 ft, lean for maximum RPM."
+                },
+                {
+                  "item": "Brakes",
+                  "action": "RELEASE"
+                },
+                {
+                  "item": "Elevator control",
+                  "action": "SLIGHTLY TAIL LOW"
+                },
+                {
+                  "item": "Climb speed",
+                  "action": "56 KIAS",
+                  "note": "Until all obstacles are cleared."
+                },
+                {
+                  "item": "Wing flaps",
+                  "action": "RETRACT SLOWLY",
+                  "note": "After reaching 60 KIAS."
+                }
+              ],
+              "why": "Full power before the roll and the obstacle speed in the climb give the shortest distance to clear 50 ft."
+            },
+            {
+              "title": "Short-field landing",
+              "items": [
+                {
+                  "item": "Airspeed",
+                  "action": "65 to 75 KIAS",
+                  "note": "Flaps up."
+                },
+                {
+                  "item": "Wing flaps",
+                  "action": "FULL DOWN (30°)"
+                },
+                {
+                  "item": "Airspeed",
+                  "action": "61 KIAS",
+                  "note": "Until the flare."
+                },
+                {
+                  "item": "Power",
+                  "action": "IDLE",
+                  "note": "After clearing the obstacle."
+                },
+                {
+                  "item": "Touchdown",
+                  "action": "MAIN WHEELS FIRST"
+                },
+                {
+                  "item": "Brakes",
+                  "action": "APPLY HEAVILY"
+                },
+                {
+                  "item": "Wing flaps",
+                  "action": "RETRACT"
+                }
+              ],
+              "why": "The lowest safe approach airspeed leaves the least energy to lose on the runway. Flaps up puts the weight on the wheels."
+            }
+          ]
+        },
+        {
+          "title": "Emergency",
+          "lists": [
+            {
+              "title": "Engine failure during the takeoff roll",
+              "items": [
+                {
+                  "item": "Throttle",
+                  "action": "IDLE"
+                },
+                {
+                  "item": "Brakes",
+                  "action": "APPLY"
+                },
+                {
+                  "item": "Wing flaps",
+                  "action": "RETRACT"
+                },
+                {
+                  "item": "Mixture",
+                  "action": "IDLE CUT OFF"
+                },
+                {
+                  "item": "Ignition switch",
+                  "action": "OFF"
+                },
+                {
+                  "item": "Master switch",
+                  "action": "OFF"
+                }
+              ],
+              "why": "Stop on the runway that is left, then make the aircraft safe."
+            },
+            {
+              "title": "Engine failure immediately after takeoff",
+              "when": "From memory.",
+              "items": [
+                {
+                  "item": "Airspeed",
+                  "action": "70 KIAS",
+                  "note": "65 KIAS with the flaps down."
+                },
+                {
+                  "item": "Mixture",
+                  "action": "IDLE CUT OFF"
+                },
+                {
+                  "item": "Fuel shutoff valve",
+                  "action": "OFF (PULL FULL OUT)"
+                },
+                {
+                  "item": "Ignition switch",
+                  "action": "OFF"
+                },
+                {
+                  "item": "Wing flaps",
+                  "action": "AS REQUIRED"
+                },
+                {
+                  "item": "Master switch",
+                  "action": "OFF"
+                },
+                {
+                  "item": "Cabin door",
+                  "action": "UNLATCH"
+                },
+                {
+                  "item": "Land",
+                  "action": "STRAIGHT AHEAD"
+                }
+              ],
+              "why": "The airspeed comes first. The rest shuts off fuel and electricity before the touchdown and makes sure the door will open after it."
+            }
+          ]
+        },
+        {
+          "title": "Crosswind",
+          "lists": [
+            {
+              "title": "Crosswind landing",
+              "items": [
+                {
+                  "item": "Wing flaps",
+                  "action": "MINIMUM FOR THE FIELD",
+                  "note": "This course uses 20°."
+                },
+                {
+                  "item": "Final",
+                  "action": "CRAB, TRACK THE CENTERLINE"
+                },
+                {
+                  "item": "Short final",
+                  "action": "WING LOW, OPPOSITE RUDDER"
+                },
+                {
+                  "item": "Touchdown",
+                  "action": "UPWIND MAIN WHEEL FIRST"
+                },
+                {
+                  "item": "Landing roll",
+                  "action": "AILERON INTO THE WIND"
+                }
+              ],
+              "why": "The POH names the wing-low method as the one that gives the best control. Less flap means less drift to correct and better control in the flare."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

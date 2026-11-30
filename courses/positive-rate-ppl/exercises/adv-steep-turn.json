@@ -1,0 +1,848 @@
+{
+  "exerciseId": "adv-steep-turn",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Ball (slip)",
+      "unit": "°"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "left",
+      "title": "Steep turn left, 360°",
+      "entry": "level",
+      "tasks": [
+        "left"
+      ],
+      "brief": {
+        "do": "Clear the area and pick a landmark straight ahead. Roll left to 45°, add back pressure and a little power, and fly a full circle holding the bank, altitude, and airspeed. Start the rollout about 20° before the landmark and roll out on it.",
+        "feel": "The horizon cuts across the windshield at a steep angle. It takes a firm, steady pull to hold the nose on it, and the aircraft wants to keep rolling in.",
+        "why": "At 45° the wing makes 1.41 times the weight in lift, so it flies at a higher angle of attack, with more induced drag: hence the back pressure and the power. The outer wing travels faster and lifts more, which is the overbanking tendency."
+      }
+    },
+    {
+      "id": "right",
+      "title": "Steep turn right, 360°",
+      "entry": "level",
+      "tasks": [
+        "right"
+      ],
+      "brief": {
+        "do": "Clear the area and pick a landmark straight ahead. Roll right to 45°, add back pressure and a little power, and fly a full circle holding the bank, altitude, and airspeed. Start the rollout about 20° before the landmark and roll out on it.",
+        "feel": "The horizon cuts across the windshield at a steep angle. It takes a firm, steady pull to hold the nose on it, and the aircraft wants to keep rolling in.",
+        "why": "At 45° the wing makes 1.41 times the weight in lift, so it flies at a higher angle of attack, with more induced drag: hence the back pressure and the power. The outer wing travels faster and lifts more, which is the overbanking tendency."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "left",
+      "title": "Steep turn left, 45°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area, and pick a landmark straight ahead. You roll out on it after the full circle."
+        },
+        {
+          "after": "mark",
+          "say": "Roll left to forty five degrees."
+        },
+        {
+          "after": "in",
+          "say": "Forty five degrees. Add back pressure and power. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "quarter",
+          "say": "Hold the bank, the altitude, and the airspeed."
+        },
+        {
+          "after": "half",
+          "say": "Half way round."
+        },
+        {
+          "after": "three",
+          "say": "Three quarters. Look for the point where the circle began."
+        },
+        {
+          "after": "lead",
+          "say": "Roll out, wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "mark",
+            "text": "Clear the area, and pick a landmark straight ahead. You roll out on it after the full circle.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "in",
+            "text": "Roll left to forty five degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -45,
+                "tol": 7
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              }
+            ]
+          },
+          {
+            "id": "quarter",
+            "text": "Forty five degrees. Add back pressure and power. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 15,
+                "other": "mark"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "half",
+            "text": "Hold the bank, the altitude, and the airspeed.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 15,
+                "other": "quarter"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "three",
+            "text": "Half way round.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 15,
+                "other": "mark"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "lead",
+            "text": "Three quarters. Look for the point where the circle began.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 20,
+                "tol": 5,
+                "other": "mark"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "out",
+            "text": "Roll out, wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 45°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "target": 45,
+          "limit": 7,
+          "unit": "°",
+          "fromStep": "in",
+          "step": "lead"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 150,
+          "unit": " ft",
+          "fromStep": "mark",
+          "step": "out"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 15,
+          "unit": " kts",
+          "fromStep": "mark",
+          "step": "out"
+        },
+        {
+          "id": "g",
+          "type": "bandAbs",
+          "label": "Load factor near 1.4 G",
+          "category": "attitude",
+          "field": "loadFactorG",
+          "target": 1.4,
+          "limit": 0.35,
+          "unit": " G",
+          "fromStep": "in",
+          "step": "lead"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "category": "attitude",
+          "field": "slipDeg",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "in",
+          "step": "lead"
+        },
+        {
+          "id": "rollout",
+          "type": "atStep",
+          "label": "Rolled out on the landmark",
+          "category": "heading",
+          "field": "headingDegMag",
+          "step": "out",
+          "fromStep": "mark",
+          "angle": true,
+          "abs": true,
+          "min": 0,
+          "max": 15,
+          "unit": "°"
+        },
+        {
+          "id": "clearing",
+          "type": "manual",
+          "label": "Clearing",
+          "text": "Area cleared and a landmark picked before rolling"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "airspeedKt",
+        "slipDeg",
+        "loadFactorG",
+        "headingDegMag"
+      ]
+    },
+    {
+      "id": "right",
+      "title": "Steep turn right, 45°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area, and pick a landmark straight ahead. You roll out on it after the full circle."
+        },
+        {
+          "after": "mark",
+          "say": "Roll right to forty five degrees."
+        },
+        {
+          "after": "in",
+          "say": "Forty five degrees. Add back pressure and power. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "quarter",
+          "say": "Hold the bank, the altitude, and the airspeed."
+        },
+        {
+          "after": "half",
+          "say": "Half way round."
+        },
+        {
+          "after": "three",
+          "say": "Three quarters. Look for the point where the circle began."
+        },
+        {
+          "after": "lead",
+          "say": "Roll out, wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "mark",
+            "text": "Clear the area, and pick a landmark straight ahead. You roll out on it after the full circle.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "in",
+            "text": "Roll right to forty five degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 45,
+                "tol": 7
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              }
+            ]
+          },
+          {
+            "id": "quarter",
+            "text": "Forty five degrees. Add back pressure and power. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 15,
+                "other": "mark"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "half",
+            "text": "Hold the bank, the altitude, and the airspeed.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 90,
+                "tol": 15,
+                "other": "quarter"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "three",
+            "text": "Half way round.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -90,
+                "tol": 15,
+                "other": "mark"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "lead",
+            "text": "Three quarters. Look for the point where the circle began.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -20,
+                "tol": 5,
+                "other": "mark"
+              }
+            ],
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 45,
+                "tol": 7
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.4,
+                "tol": 0.35
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "out",
+            "text": "Roll out, wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "aims": [
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 0,
+                "tol": 150,
+                "other": "mark"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "changed",
+                "value": 0,
+                "tol": 15,
+                "other": "mark"
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 45°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "target": 45,
+          "limit": 7,
+          "unit": "°",
+          "fromStep": "in",
+          "step": "lead"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 150,
+          "unit": " ft",
+          "fromStep": "mark",
+          "step": "out"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 15,
+          "unit": " kts",
+          "fromStep": "mark",
+          "step": "out"
+        },
+        {
+          "id": "g",
+          "type": "bandAbs",
+          "label": "Load factor near 1.4 G",
+          "category": "attitude",
+          "field": "loadFactorG",
+          "target": 1.4,
+          "limit": 0.35,
+          "unit": " G",
+          "fromStep": "in",
+          "step": "lead"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "category": "attitude",
+          "field": "slipDeg",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "in",
+          "step": "lead"
+        },
+        {
+          "id": "rollout",
+          "type": "atStep",
+          "label": "Rolled out on the landmark",
+          "category": "heading",
+          "field": "headingDegMag",
+          "step": "out",
+          "fromStep": "mark",
+          "angle": true,
+          "abs": true,
+          "min": 0,
+          "max": 15,
+          "unit": "°"
+        },
+        {
+          "id": "clearing",
+          "type": "manual",
+          "label": "Clearing",
+          "text": "Area cleared and a landmark picked before rolling"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "airspeedKt",
+        "slipDeg",
+        "loadFactorG",
+        "headingDegMag"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "exerciseId": "adv-compass",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Compass errors",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Fly north. Begin a turn and note that the compass lags."
+        },
+        {
+          "after": "north",
+          "say": "Fly south. Begin a turn and note that the compass leads."
+        },
+        {
+          "after": "south",
+          "say": "Fly east."
+        },
+        {
+          "after": "east",
+          "say": "Add power to accelerate. Note the swing north."
+        },
+        {
+          "after": "acc",
+          "say": "Reduce power to decelerate. Note the swing south."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "north",
+            "text": "Fly north. Begin a turn and note that the compass lags.",
+            "conditions": [],
+            "holdSeconds": 20,
+            "manual": true
+          },
+          {
+            "id": "south",
+            "text": "Fly south. Begin a turn and note that the compass leads.",
+            "conditions": [],
+            "holdSeconds": 40,
+            "manual": true
+          },
+          {
+            "id": "east",
+            "text": "Fly east.",
+            "conditions": [
+              {
+                "field": "headingDegMag",
+                "op": "near",
+                "value": 90,
+                "tol": 15
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "acc",
+            "text": "Add power to accelerate. Note the swing north.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "rise",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "dec",
+            "text": "Reduce power to decelerate. Note the swing south.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "drop",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "nl",
+          "type": "manual",
+          "label": "Turning error",
+          "text": "Lag from north, lead from south"
+        },
+        {
+          "id": "anl",
+          "type": "manual",
+          "label": "Acceleration error",
+          "text": "Accelerate North, Decelerate South"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

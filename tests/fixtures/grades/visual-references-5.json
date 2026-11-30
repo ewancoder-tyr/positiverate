@@ -1,0 +1,230 @@
+{
+  "exerciseId": "straight-level",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": true,
+  "score": 95.2,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 1752.1051025390625,
+      "endS": 1774.338134765625,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 22 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "main",
+      "status": "complete",
+      "passed": true,
+      "score": 95.2,
+      "startS": 1779.5380859375,
+      "endS": 1809.5711669921875,
+      "milestones": [
+        "hold"
+      ],
+      "refs": [
+        {
+          "field": "altitudeFtMsl",
+          "value": 5321.10057115752,
+          "label": "Start 5321"
+        },
+        {
+          "field": "headingDegTrue",
+          "value": 162.1996612548828,
+          "label": "Start 162"
+        },
+        {
+          "field": "airspeedKt",
+          "value": 98.24261474609375,
+          "label": "Start 98"
+        }
+      ],
+      "marks": [],
+      "checks": [
+        {
+          "id": "hold",
+          "label": "Maintain straight and level for thirty seconds. Eyes outside, with only a glance at the instruments.",
+          "expected": "Done",
+          "actual": "At 30 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "altitude",
+          "label": "Altitude",
+          "expected": "Within 100 ft",
+          "actual": "17.5 ft from start",
+          "status": "pass",
+          "score": 94.7
+        },
+        {
+          "id": "heading",
+          "label": "Heading",
+          "expected": "Within 5\u00B0",
+          "actual": "1.6\u00B0 from start",
+          "status": "pass",
+          "score": 90.3
+        },
+        {
+          "id": "airspeed",
+          "label": "Airspeed",
+          "expected": "Within 10 kts",
+          "actual": "1.4 kts from start",
+          "status": "pass",
+          "score": 95.8
+        }
+      ],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 1752.1051025390625,
+      "endS": 1835.1708984375,
+      "grade": {
+        "exerciseId": "straight-level",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": true,
+        "score": 95.2,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 1752.1051025390625,
+            "endS": 1774.338134765625,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 22 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "main",
+            "status": "complete",
+            "passed": true,
+            "score": 95.2,
+            "startS": 1779.5380859375,
+            "endS": 1809.5711669921875,
+            "milestones": [
+              "hold"
+            ],
+            "refs": [
+              {
+                "field": "altitudeFtMsl",
+                "value": 5321.10057115752,
+                "label": "Start 5321"
+              },
+              {
+                "field": "headingDegTrue",
+                "value": 162.1996612548828,
+                "label": "Start 162"
+              },
+              {
+                "field": "airspeedKt",
+                "value": 98.24261474609375,
+                "label": "Start 98"
+              }
+            ],
+            "marks": [],
+            "checks": [
+              {
+                "id": "hold",
+                "label": "Maintain straight and level for thirty seconds. Eyes outside, with only a glance at the instruments.",
+                "expected": "Done",
+                "actual": "At 30 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "altitude",
+                "label": "Altitude",
+                "expected": "Within 100 ft",
+                "actual": "17.5 ft from start",
+                "status": "pass",
+                "score": 94.7
+              },
+              {
+                "id": "heading",
+                "label": "Heading",
+                "expected": "Within 5\u00B0",
+                "actual": "1.6\u00B0 from start",
+                "status": "pass",
+                "score": 90.3
+              },
+              {
+                "id": "airspeed",
+                "label": "Airspeed",
+                "expected": "Within 10 kts",
+                "actual": "1.4 kts from start",
+                "status": "pass",
+                "score": 95.8
+              }
+            ],
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "main"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "main",
+      "bestTry": 1,
+      "passed": true,
+      "score": 95.2,
+      "tries": 1
+    }
+  ],
+  "level": 1
+}

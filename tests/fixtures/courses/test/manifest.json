@@ -1,0 +1,9 @@
+{
+  "id": "test",
+  "format": 1,
+  "version": 1,
+  "title": "Test",
+  "summary": "A mock course for trying the school with more than one course installed: two short exercises in level flight and nothing else. It teaches nothing.",
+  "author": "Positive Rate",
+  "aircraft": "C172"
+}

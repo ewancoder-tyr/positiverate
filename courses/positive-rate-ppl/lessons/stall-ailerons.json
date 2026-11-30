@@ -1,0 +1,68 @@
+{
+  "id": "stall-ailerons",
+  "kind": "maneuver",
+  "title": "Ailerons at the stall",
+  "tagline": "Soft ailerons on the warning, and a wing that drops anyway when you hold it up with aileron into the stall.",
+  "briefing": "Today you find out why the ailerons are left alone in a stall. On the warning they go soft. Then a wing drops, you hold it up with aileron, and it drops further, until you recover the right way: ailerons neutral, power idle, back pressure released.",
+  "setup": [
+    "Proficient in the stall in a turn, recovered at the warning.",
+    "High enough that every recovery is complete no lower than 3,000 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "Ailerons on the warning, in a turn",
+      "steps": [
+        "Power to idle, and slow to the stall warning holding the altitude.",
+        "Roll to about 15° and keep it buzzing for 20 seconds.",
+        "Try small aileron inputs each way: they barely work.",
+        "Wings level, nose down until it stops, power, fly level."
+      ]
+    },
+    {
+      "title": "The wing drop, held into the stall",
+      "steps": [
+        "Power idle, 30° of bank held with aileron, the altitude held or the descent kept shallow.",
+        "Keep pulling past the horn into the stall, still holding the bank with aileron.",
+        "When the wing drops: let go, let the airspeed build.",
+        "Then level off smoothly with rudder and aileron."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed below VNE, 163 KIAS, throughout the stalls in the glide."
+  ],
+  "targets": [
+    "stall-warning",
+    "glide",
+    "bank",
+    "vne"
+  ],
+  "theory": [
+    "stalls"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Which wing drops depends on coordination. In a skid the inside wing stalls first and the aircraft rolls into the turn. In a slip the outside wing stalls first and it rolls out of the turn. Coordinated, both stall nearly together.",
+      "source": "FAA Airplane Flying Handbook, Slow Flight, Stalls, and Spins"
+    },
+    {
+      "text": "Aileron against a dropped wing is how a spin starts. In the real aircraft, fly this only within the utility category's weight and balance (the C172S is approved for spins only there, with the rear seats and the baggage area empty), high, and hold the aileron for no more than two seconds. If the aircraft keeps turning: power idle, ailerons neutral, full rudder against the turn, elevator forward, and once the rotation stops, rudder neutral and recover from the dive.",
+      "source": "FAA Airplane Flying Handbook, Slow Flight, Stalls, and Spins; C172S POH, Section 4"
+    }
+  ],
+  "context": {
+    "text": "The natural reaction to a dropping wing is to pick it up with aileron. Near the stall that is the wrong reaction: it stalls the low wing further and can start a spin. Here you meet the reaction at a safe height, see it fail, and practise the recovery that works.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "On the warning in a gentle turn, try the ailerons and feel how little they do. Then hold a 30° bank with aileron into the stall until the wing drops, let go, let the airspeed build, and level off smoothly.",
+    "feel": "Soft ailerons on the warning, a wing that rolls the wrong way when you fight it, and an aircraft that rights itself once you let it.",
+    "why": "A down aileron raises the angle of attack of its wing. On a stalled wing that deepens the stall. Only less angle of attack brings back the lift, and with it the ailerons."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "exerciseId": "adv-carb-heat",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Descent",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Carburetor heat on."
+        },
+        {
+          "after": "heat",
+          "say": "Reduce power to idle. Establish a glide."
+        },
+        {
+          "after": "idle",
+          "say": "Glide for twenty seconds."
+        },
+        {
+          "after": "glide",
+          "say": "Clear the engine. Throttle smoothly up for a few seconds."
+        },
+        {
+          "after": "clear",
+          "say": "Carburetor heat cold."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "heat",
+            "text": "Carburetor heat on.",
+            "conditions": [
+              {
+                "field": "carbHeatRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "idle",
+            "text": "Reduce power to idle. Establish a glide.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "glide",
+            "text": "Glide for twenty seconds.",
+            "conditions": [],
+            "holdSeconds": 20,
+            "manual": true
+          },
+          {
+            "id": "clear",
+            "text": "Clear the engine. Throttle smoothly up for a few seconds.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "cold",
+            "text": "Carburetor heat cold.",
+            "conditions": [
+              {
+                "field": "carbHeatRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "order",
+          "type": "manual",
+          "label": "Sequence",
+          "text": "Heat was applied before the power reduction"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

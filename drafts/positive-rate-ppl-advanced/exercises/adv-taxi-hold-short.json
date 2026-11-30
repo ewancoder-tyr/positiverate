@@ -1,0 +1,144 @@
+{
+  "exerciseId": "adv-taxi-hold-short",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Taxi",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Obtain the ATIS. Trace the route on the diagram."
+        },
+        {
+          "after": "atis",
+          "say": "Call for taxi and read back the instruction."
+        },
+        {
+          "after": "read",
+          "say": "Begin the taxi."
+        },
+        {
+          "after": "roll",
+          "say": "Stop short of the hold line."
+        },
+        {
+          "after": "stop",
+          "say": "Check both directions and final before crossing."
+        },
+        {
+          "after": "check",
+          "say": "Cross when cleared, without delay."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "atis",
+            "text": "Obtain the ATIS. Trace the route on the diagram.",
+            "conditions": [],
+            "holdSeconds": 12,
+            "manual": true
+          },
+          {
+            "id": "read",
+            "text": "Call for taxi and read back the instruction.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "roll",
+            "text": "Begin the taxi.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "stop",
+            "text": "Stop short of the hold line.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 4
+          },
+          {
+            "id": "check",
+            "text": "Check both directions and final before crossing.",
+            "conditions": [],
+            "holdSeconds": 8,
+            "manual": true
+          },
+          {
+            "id": "cross",
+            "text": "Cross when cleared, without delay.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "gs",
+          "type": "range",
+          "label": "Taxi speed",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 25,
+          "unit": " kts"
+        },
+        {
+          "id": "line",
+          "type": "manual",
+          "label": "Stopped short",
+          "text": "Stopped before the solid lines"
+        },
+        {
+          "id": "rb",
+          "type": "manual",
+          "label": "Readback",
+          "text": "Read back every hold-short instruction"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "<=",
+          "value": 25
+        }
+      ]
+    }
+  ],
+  "allowGround": true
+}

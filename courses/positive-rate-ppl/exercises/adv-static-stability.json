@@ -1,0 +1,150 @@
+{
+  "exerciseId": "adv-static-stability",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Pitch disturbance",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Lower the nose about five degrees, then release the yoke."
+        },
+        {
+          "after": "push",
+          "say": "Hands off. Observe the nose rise."
+        },
+        {
+          "after": "rise",
+          "say": "Keep hands off. Count the oscillations as they decay."
+        },
+        {
+          "after": "osc",
+          "say": "Take the controls. Return to level flight."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "push",
+            "text": "Lower the nose about five degrees, then release the yoke.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rise",
+            "text": "Hands off. Observe the nose rise.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "osc",
+            "text": "Keep hands off. Count the oscillations as they decay.",
+            "conditions": [],
+            "holdSeconds": 40,
+            "manual": true
+          },
+          {
+            "id": "recover",
+            "text": "Take the controls. Return to level flight.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "static",
+          "type": "manual",
+          "label": "Static stability",
+          "text": "The nose returned toward the trimmed attitude"
+        },
+        {
+          "id": "dynamic",
+          "type": "manual",
+          "label": "Dynamic stability",
+          "text": "Each oscillation was smaller than the last"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank during release",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 30,
+          "unit": "°"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 30
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

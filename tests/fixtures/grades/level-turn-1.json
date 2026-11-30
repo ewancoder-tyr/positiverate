@@ -1,0 +1,398 @@
+{
+  "exerciseId": "level-turn",
+  "syllabusVersion": 8,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 0,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "drop-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "drop",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "hold-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "hold",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pictures-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pictures",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "left-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 1539.8138427734375,
+      "endS": 1556.29638671875,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 16 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "left",
+      "status": "unfinished",
+      "passed": false,
+      "score": 0,
+      "startS": 1561.3963623046875,
+      "endS": 1561.3963623046875,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "in",
+          "label": "Clear the area, then roll left to thirty degrees. Aileron and rudder together, and raise the nose a little as the bank goes in.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "turn",
+          "label": "Thirty degrees. Neutralize the ailerons and ease off the rudder. Hold the bank and the altitude, ball centered, for thirty seconds. Eyes outside, with only a glance at the instruments.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "out",
+          "label": "Roll out, wings level. Relax the back pressure.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "bank",
+          "label": "Bank 30\u00B0",
+          "expected": "30\u00B0 \u00B15",
+          "actual": "Not reported by this aircraft",
+          "status": "not-checked"
+        },
+        {
+          "id": "altitude",
+          "label": "Altitude in the turn",
+          "expected": "Within 100 ft",
+          "actual": "Not reported by this aircraft",
+          "status": "not-checked"
+        },
+        {
+          "id": "airspeed",
+          "label": "Airspeed in the turn",
+          "expected": "Within 10 kts",
+          "actual": "Not reported by this aircraft",
+          "status": "not-checked"
+        },
+        {
+          "id": "ball",
+          "label": "Ball centered",
+          "expected": "Under 1.5\u00B0",
+          "actual": "Not reported by this aircraft",
+          "status": "not-checked"
+        },
+        {
+          "id": "clearing",
+          "label": "Clearing turn",
+          "expected": "Area cleared before rolling",
+          "actual": "Not measured",
+          "status": "manual"
+        }
+      ],
+      "current": {
+        "stepId": "in",
+        "heldS": 0,
+        "holdSeconds": 1,
+        "elapsedS": 83.8,
+        "goals": [
+          {
+            "field": "bankDeg",
+            "op": "near",
+            "value": -30,
+            "tol": 5,
+            "actual": 0.07717564702033997,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "right-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "right",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 1539.8138427734375,
+      "endS": 1645.1966552734375,
+      "grade": {
+        "exerciseId": "level-turn",
+        "syllabusVersion": 8,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 0,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "left-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 1539.8138427734375,
+            "endS": 1556.29638671875,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 16 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "left",
+            "status": "unfinished",
+            "passed": false,
+            "score": 0,
+            "startS": 1561.3963623046875,
+            "endS": 1561.3963623046875,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "in",
+                "label": "Clear the area, then roll left to thirty degrees. Aileron and rudder together, and raise the nose a little as the bank goes in.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "turn",
+                "label": "Thirty degrees. Neutralize the ailerons and ease off the rudder. Hold the bank and the altitude, ball centered, for thirty seconds. Eyes outside, with only a glance at the instruments.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "out",
+                "label": "Roll out, wings level. Relax the back pressure.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "bank",
+                "label": "Bank 30\u00B0",
+                "expected": "30\u00B0 \u00B15",
+                "actual": "Not reported by this aircraft",
+                "status": "not-checked"
+              },
+              {
+                "id": "altitude",
+                "label": "Altitude in the turn",
+                "expected": "Within 100 ft",
+                "actual": "Not reported by this aircraft",
+                "status": "not-checked"
+              },
+              {
+                "id": "airspeed",
+                "label": "Airspeed in the turn",
+                "expected": "Within 10 kts",
+                "actual": "Not reported by this aircraft",
+                "status": "not-checked"
+              },
+              {
+                "id": "ball",
+                "label": "Ball centered",
+                "expected": "Under 1.5\u00B0",
+                "actual": "Not reported by this aircraft",
+                "status": "not-checked"
+              },
+              {
+                "id": "clearing",
+                "label": "Clearing turn",
+                "expected": "Area cleared before rolling",
+                "actual": "Not measured",
+                "status": "manual"
+              }
+            ],
+            "current": {
+              "stepId": "in",
+              "heldS": 0,
+              "holdSeconds": 1,
+              "elapsedS": 83.8,
+              "goals": [
+                {
+                  "field": "bankDeg",
+                  "op": "near",
+                  "value": -30,
+                  "tol": 5,
+                  "actual": 0.07717564702033997,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "left"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "drop",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "hold",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "pictures",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "left",
+      "bestTry": 1,
+      "passed": false,
+      "score": 0,
+      "tries": 1
+    },
+    {
+      "partId": "right",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

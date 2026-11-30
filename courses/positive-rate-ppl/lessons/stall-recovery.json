@@ -1,0 +1,70 @@
+{
+  "id": "stall-recovery",
+  "kind": "maneuver",
+  "title": "Stall and recovery",
+  "tagline": "A power-off stall straight ahead, recovered at the first warning.",
+  "briefing": "Today you practice catching a stall before it happens: the one of a glide or an approach with the nose held up too long. You fly a power-off stall straight ahead and recover at the first warning. Lower the angle of attack first, then add power, then climb away gently so the wing doesn’t stall a second time.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "High enough that every recovery is complete no lower than 1,500 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "Into the stall",
+      "steps": [
+        "Pick a landmark ahead.",
+        "Reduce power to idle, left rudder as required.",
+        "Hold the altitude and the heading with increasing back pressure until the warning, near 54 KIAS."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "At the warning, ease the nose just below the horizon: relax the back pressure, don't let go.",
+        "Full power, smoothly, with right rudder.",
+        "Ease out of the descent without bringing the warning back.",
+        "Climb at 75 KIAS to the original altitude."
+      ]
+    }
+  ],
+  "standards": [
+    "Bank no more than 10°, heading ±12°.",
+    "No second stall warning once the recovery has begun.",
+    "Altitude not graded: the height lost is shown in the debrief."
+  ],
+  "targets": [
+    "stall-warning",
+    "critical-aoa",
+    "vy"
+  ],
+  "theory": [
+    "stalls",
+    "load-factors",
+    "power"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Altitude is not graded in the course. The FAA practical test flies this stall to the full stall, with heading within ±10° in straight flight, the least loss of altitude, and no secondary stall; the course goes past the warning in the next lesson.",
+      "source": "FAA Private Pilot ACS, Power-Off Stalls"
+    }
+  ],
+  "context": {
+    "text": "A stall has nothing to do with the engine. The wing meets the air at too steep an angle and the airflow leaves its upper surface, so lift drops. In the C172 the recovery is simple: release the back pressure and the aircraft flies again. The danger is pulling hard straight afterwards and stalling it a second time.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Power off, hold altitude and heading until the stall warning. Then at once: nose just below the horizon, full power with right rudder, and climb back at 75 KIAS.",
+    "feel": "The horn, a light buffet, soft controls. A small relaxing of the back pressure stops the horn.",
+    "why": "A wing stalls at a critical angle of attack, not at an airspeed, so the cure is less angle. A hard pull straight after puts the angle back up: a secondary stall."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "milestone-04",
+  "kind": "milestone",
+  "title": "You have flown a cross-country alone",
+  "tagline": "Stage 4 complete: Solo cross-country. The course is done.",
+  "briefing": "A flight to another airport, planned and flown with nobody to ask. From a cold aircraft on one ramp to a cold aircraft on another, by a chart, a clock, and the view outside: this is what visual navigation is.",
+  "milestone": {
+    "canDo": [
+      "Plan a whole cross-country yourself: route, checkpoints, altitudes, times, the descent, and the arrival.",
+      "Plan a time for the flight that counts the ground as well as the air, and keep it.",
+      "Fly 30 NM or more to an airport you have not seen, by hand, with no moving map and no prompts.",
+      "Arrive with the fuel reserve intact.",
+      "Find the parking you planned at an unfamiliar airport."
+    ]
+  },
+  "exam": "stage-04",
+  "context": {
+    "text": "A flight to another airport, planned and flown with nobody to ask. From a cold aircraft on one ramp to a cold aircraft on another, by a chart, a clock, and the view outside: this is what visual navigation is.",
+    "readMore": []
+  },
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": []
+}

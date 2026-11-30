@@ -1,0 +1,98 @@
+{
+  "id": "q-extreme",
+  "kind": "drill",
+  "title": "Numbers for the edge",
+  "tagline": "The airspeeds and limits of the three lessons, from memory.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [
+    "liftoff",
+    "obstacle",
+    "short-approach",
+    "glide-up",
+    "glide-flaps",
+    "glide",
+    "max-crosswind",
+    "va"
+  ],
+  "theory": [
+    "short-field",
+    "engine-failure",
+    "crosswind",
+    "turbulence"
+  ],
+  "drill": [
+    {
+      "q": "Flaps for a short-field takeoff?",
+      "a": "10°."
+    },
+    {
+      "q": "Short-field lift-off?",
+      "a": "51 KIAS."
+    },
+    {
+      "q": "Airspeed until the obstacle is cleared?",
+      "a": "56 KIAS, flaps 10°."
+    },
+    {
+      "q": "When do the flaps come up after a short-field takeoff?",
+      "a": "Slowly, after reaching 60 KIAS, clear of the obstacle."
+    },
+    {
+      "q": "Short-field approach?",
+      "a": "61 KIAS, flaps 30°."
+    },
+    {
+      "q": "After a short-field touchdown?",
+      "a": "Nosewheel down, brake heavily, flaps up, yoke full back."
+    },
+    {
+      "q": "Engine failure after takeoff, flaps up?",
+      "a": "70 KIAS."
+    },
+    {
+      "q": "Engine failure after takeoff, flaps down?",
+      "a": "65 KIAS."
+    },
+    {
+      "q": "Best glide?",
+      "a": "68 KIAS."
+    },
+    {
+      "q": "Engine failure at 300 ft: where do you land?",
+      "a": "Ahead, with only small turns to avoid obstacles."
+    },
+    {
+      "q": "Maximum demonstrated crosswind?",
+      "a": "15 knots. Not a limitation."
+    },
+    {
+      "q": "Crosswind from a wind 30° off the runway?",
+      "a": "Half the wind speed."
+    },
+    {
+      "q": "Which wheel first in a crosswind landing?",
+      "a": "The upwind main wheel."
+    },
+    {
+      "q": "Ailerons in the landing roll?",
+      "a": "Into the wind, more as the aircraft slows."
+    },
+    {
+      "q": "Fastest for rough air at maximum weight?",
+      "a": "105 KIAS. Lighter: 98 KIAS at 2,200 lb, 90 KIAS at 1,900 lb."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps these at hand when there is no time to look them up.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

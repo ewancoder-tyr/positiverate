@@ -1,0 +1,156 @@
+{
+  "exerciseId": "stall-horn",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "horn",
+      "title": "Flying on the stall warning",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Power to idle."
+        },
+        {
+          "after": "idle",
+          "say": "Slow to the stall warning, holding the altitude."
+        },
+        {
+          "after": "slow",
+          "say": "Keep it buzzing for twenty seconds."
+        },
+        {
+          "after": "hold",
+          "say": "Lower the nose until it stops. Power, and fly level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Power to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.12
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "slow",
+            "text": "Slow to the stall warning, holding the altitude.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "hold",
+            "text": "Keep it buzzing for twenty seconds.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Lower the nose until it stops. Power, and fly level.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "airspeedKt",
+        "pitchDeg",
+        "verticalSpeedFpm",
+        "engineRpm"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "horn",
+      "title": "Flying on the stall warning",
+      "entry": "level",
+      "tasks": [
+        "horn"
+      ],
+      "brief": {
+        "do": "Slow to the stall warning and keep it buzzing for 20 seconds. Then lower the nose until it stops, add power, and fly level.",
+        "feel": "The yoke is well back, the controls are soft, and the aircraft still answers them. Power changes the vertical speed, not the horn. The pitch decides whether the horn sounds.",
+        "why": "The horn is triggered by the angle of attack, a few degrees below the stall. Staying on it teaches the pitch attitude and the feel at the edge, so that the horn becomes information rather than a fright."
+      }
+    }
+  ]
+}

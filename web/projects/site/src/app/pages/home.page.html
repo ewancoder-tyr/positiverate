@@ -1,0 +1,129 @@
+<header class="hero">
+  <span class="eyebrow">Positive Rate · a flight school for X-Plane 12</span>
+  <h1>{{ tagline }}</h1>
+  <p class="lede">
+    A flight school that runs on your computer beside X-Plane 12. You read a short briefing, fly the lesson in a Cessna 172 with an
+    instructor calling each step, and get a graded debrief with charts and a 3D replay. The name is the call made just after
+    liftoff, once the aircraft is climbing.
+  </p>
+  <div class="actions">
+    <a class="primary" routerLink="/features">See what it does <app-plane-glyph /></a>
+    <a class="ghost" routerLink="/download">Download</a>
+  </div>
+  @if (!release) {
+    <p class="status small muted">Not released yet. <a routerLink="/download">What a release will be</a>.</p>
+  }
+</header>
+
+<app-shot class="hero-shot" name="overlay-sim" [width]="1400" [height]="755" [eager]="true"
+  alt="X-Plane from the pilot’s seat of a Cessna 172 in flight, with the school’s overlay in the lower right corner over the instrument panel: Slow flight with flaps, part 1 of 3, the call Establish slow flight, flaps up: sixty five knots, altitude held, and trimmed, and its six targets for airspeed, vertical speed, bank, pitch, and the flap lever.">
+  The overlay in my own sim. It is see-through here because my window manager makes it so; the browser itself floats it opaque.
+</app-shot>
+
+<app-shot class="hero-shot" name="debrief" [width]="1400" [height]="1225" [map]="true"
+  alt="A debrief in the school: the lesson Straight-and-level flight, passed with 95 of 100, and below it the 3D replay of the flight with the aircraft over aerial photographs, its four forces drawn as arrows, and panels of readings.">
+  A debrief: the verdict, then the replay with the four forces on the aircraft.
+</app-shot>
+
+<section class="section prose">
+  <h2>How a lesson goes</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="step">1</span>
+      <span class="card-title">Brief</span>
+      <p>Every lesson opens with a few sentences from your instructor: what you are going to fly today.</p>
+    </div>
+    <div class="card">
+      <span class="step">2</span>
+      <span class="card-title">Fly</span>
+      <p>Press Begin in the school and fly in X-Plane. The instructor calls each step, shows its targets with live readings, and names what is drifting and which way to correct.</p>
+    </div>
+    <div class="card">
+      <span class="step">3</span>
+      <span class="card-title">Graded</span>
+      <p>Every try is graded from the sim’s telemetry: 100 is perfect, 70 is exactly on the limit. The score is said aloud and the next try starts by itself.</p>
+    </div>
+    <div class="card">
+      <span class="step">4</span>
+      <span class="card-title">Debrief</span>
+      <p>Afterwards: the verdict, each check with what was recorded, charts of the flight, and a 3D replay. A pass opens the next lesson.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section prose">
+  <h2>Your airport, your weather</h2>
+  <p>
+    No lesson sends you to a particular place. Load the sim at any airport: the school finds the runway you are using and grades
+    your takeoffs, patterns, and landings on it.
+  </p>
+  <p>
+    Fly it as you would with an instructor in the right seat. Start cold and dark at your own airport, in the weather of the day,
+    on VATSIM if you wish. Take off, climb to a safe altitude, begin the lesson, and practice it until it is passed. Then fly back
+    and park. To save time, the school can place the aircraft for a lesson when you press for it.
+  </p>
+  <div class="actions">
+    <a class="ghost" routerLink="/features" fragment="anywhere">Any airport, any point of a flight</a>
+  </div>
+</section>
+
+<section class="section prose">
+  <h2>Who it is for</h2>
+  <p>
+    For sim pilots and student pilots who want to practice the way flying is taught: one maneuver at a time, briefed, flown to a
+    standard, and debriefed. It follows FAA regulations, airspace, and phraseology.
+  </p>
+  <p>
+    The course is meant to be flown alongside an online private pilot ground course. Its study lessons send you there to read and
+    watch, then you fly the lessons that follow.
+  </p>
+  <p class="note">
+    <b>It is practice, not approved flight training.</b> No time logged in it counts
+    toward a pilot certificate, and it is no substitute for a certificated flight instructor.
+  </p>
+</section>
+
+<section class="section prose">
+  <h2>What it costs and what it needs</h2>
+  <dl class="facts">
+    <div>
+      <dt>Price</dt>
+      <dd>Free, and it stays free.</dd>
+    </div>
+    <div>
+      <dt>Licence</dt>
+      <dd>MIT. A download also includes the work of others under their own licences, listed on <a routerLink="/limits">Limits and credits</a>.</dd>
+    </div>
+    <div>
+      <dt>Simulator</dt>
+      <dd>X-Plane 12, version 12.1.1 or newer, on the same computer. Nothing is installed in the sim: the school reads X-Plane’s built-in web API.</dd>
+    </div>
+    <div>
+      <dt>Aircraft</dt>
+      <dd>A steam-gauge Cessna 172. The course’s speeds and power settings are that aircraft’s own.</dd>
+    </div>
+    <div>
+      <dt>Courses</dt>
+      <dd>
+        <a routerLink="/course">C172 PPL: First Solo</a>, seven stages to the first solo, comes with the download or is downloaded on the first start.
+        <a routerLink="/course" fragment="extreme">C172 PPL: Extreme conditions</a> is downloaded in the school after it: a short
+        field, an engine failure after takeoff, and crosswind landings up to 15 knots.
+      </dd>
+    </div>
+    <div>
+      <dt>Computer</dt>
+      <dd>
+        Windows, Linux, or macOS (Apple silicon and Intel), with nothing else to install. Tested on Linux so far.
+      </dd>
+    </div>
+    <div>
+      <dt>Account</dt>
+      <dd>None. The school runs on your computer and keeps your flights there.</dd>
+    </div>
+  </dl>
+  <div class="actions">
+    <a class="ghost" routerLink="/course">The course</a>
+    <a class="ghost" routerLink="/docs">Documentation</a>
+    <a class="ghost" routerLink="/limits">Limits and credits</a>
+  </div>
+</section>

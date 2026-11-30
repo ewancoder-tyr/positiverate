@@ -1,0 +1,99 @@
+{
+  "id": "engine-failure",
+  "kind": "maneuver",
+  "title": "Engine failure after takeoff",
+  "tagline": "The engine stops on the climb-out: once low, to land ahead, and once above 1,000 ft, to turn back.",
+  "briefing": "Today the engine stops on the climb-out, and I won’t say when. The first time it fails low, and you land ahead. The second time it fails above 1,000 feet, and you turn back toward the runway to find out what that turn costs.",
+  "setup": [
+    "The school stops your engine during this lesson. You agree to it before the recording begins.",
+    "Calm wind: press Set the weather.",
+    "Open ground beyond the runway helps. The landing is graded wherever it is.",
+    "To get back to the runway for the next part: end the recording, choose the part, and press Reposition and continue."
+  ],
+  "sections": [
+    {
+      "title": "Before takeoff",
+      "steps": [
+        "Brief it aloud: engine failure on the runway, throttle idle and stop; below 1,000 ft, land ahead; above it, a turn back only if the runway is within reach."
+      ]
+    },
+    {
+      "title": "The failure",
+      "steps": [
+        "Lower the nose at once: in the climb attitude the airspeed is gone within seconds.",
+        "70 KIAS with the flaps up, 65 KIAS with flaps.",
+        "Low: land ahead, within 30° either side of the nose, with no more than 30° of bank.",
+        "Above 1,000 ft: turn left at 45° of bank, 70 KIAS, ball centered. Never raise the nose or skid to tighten the turn.",
+        "After the turn the runway is beside you, not ahead: line up if there is height, and land on the best ground ahead if there is not."
+      ]
+    },
+    {
+      "title": "Time permitting",
+      "steps": [
+        "Mixture idle cut-off, fuel shutoff valve off, ignition off.",
+        "Flaps as required. Master off once the flaps are set. Door unlatched."
+      ]
+    },
+    {
+      "title": "Landing",
+      "steps": [
+        "Flare, touch down as slowly as you can, brake, and stop straight ahead."
+      ]
+    }
+  ],
+  "standards": [
+    "Nose lowered for the glide within 10 seconds of the failure.",
+    "Glide between 58 and 80 kts: 70 with the flaps up, 65 with flaps.",
+    "Land ahead: within 30° of the takeoff heading, no more than 30° of bank.",
+    "Turn back: never below 62 kts, no more than 50° of bank, ball within 3°.",
+    "Touchdown at 60 kts or less."
+  ],
+  "targets": [
+    "glide-up",
+    "glide-flaps",
+    "glide"
+  ],
+  "theory": [
+    "engine-failure"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Area of Operation IX, Task B, emergency approach and landing (simulated).",
+      "source": "FAA Private Pilot Airplane ACS (FAA-S-ACS-6C)"
+    },
+    {
+      "text": "Engine failure immediately after takeoff: airspeed 70 KIAS (flaps up), 65 KIAS (flaps down); mixture idle cut off; fuel shutoff valve off; ignition switch off; wing flaps as required; master switch off; cabin door unlatched; land straight ahead. Altitude and airspeed are seldom sufficient for the 180° gliding turn needed to return to the runway.",
+      "source": "C172S POH, Revision 5 (19 July 2004), Section 3"
+    },
+    {
+      "text": "Continuing straight ahead or making a slight turn usually is the option with the lowest risk. A pilot might turn back only if certain the airplane can reach the field and if the turn back has been trained and practiced; a turn back at standard rate from 300 ft ends about 1,000 ft below the runway.",
+      "source": "FAA Airplane Flying Handbook (FAA-H-8083-3C), Chapter 18, Engine Failure After Takeoff (Single-Engine)"
+    },
+    {
+      "text": "The engine really stops: the school fails it in X-Plane and repairs it when the try ends. Real training simulates the failure with the throttle at a safe height and goes around. Only the simulator lets it be flown to a landing.",
+      "source": "Course note"
+    },
+    {
+      "text": "The 1,000 ft of the briefing, the 30° either side, the 62 kts floor in the turn, and the 60 kts touchdown are the course’s own figures. No handbook gives a height for a turn back in the Cessna 172: it depends on the pilot, the wind, and the runway, which is why this lesson measures the height your own turn costs.",
+      "source": "Course setting"
+    }
+  ],
+  "context": {
+    "text": "The decision is made on the ground, in the takeoff briefing, so that there is nothing left to decide when the engine stops.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 18: Emergency Procedures",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Take off and climb at 75 KIAS. When the engine stops, lower the nose at once for 70 KIAS. Below 1,000 ft land ahead with small turns only. Above it, turn back at 45° of bank and see whether the runway can be made.",
+    "feel": "Sudden quiet and a nose that is far too high. Low down the ground fills the windshield; higher up, the turn back feels steep and long.",
+    "why": "Without power the climb attitude takes the airspeed to the stall in seconds, so the nose comes down before anything else. Height is the only energy left, and every degree of turn spends it."
+  }
+}

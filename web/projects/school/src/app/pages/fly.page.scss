@@ -1,0 +1,95 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.fly {
+  container-type: inline-size;
+}
+
+.fly-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 14px;
+
+  @include short-window {
+    margin-bottom: 6px;
+  }
+}
+
+.back {
+  font-size: $text-ui;
+  color: var(--muted);
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.place {
+  color: var(--muted);
+}
+
+// `.say` is shared with the lesson page's in-flight view: styles/_flight.scss.
+.say {
+  margin-top: 4px;
+  font-size: clamp(20px, 6cqi, 30px);
+
+  @include short-window {
+    font-size: $text-title;
+  }
+}
+
+app-step-targets {
+  margin-top: 4px;
+}
+
+.upcoming {
+  margin-top: 12px;
+  font-size: $text-ui;
+
+  @include short-window {
+    margin-top: 4px;
+    font-size: $text-small;
+  }
+}
+
+// The one button this view has: a step that waits for the student's word.
+.done-step {
+  margin-top: 14px;
+  padding: 12px 22px;
+  font-size: $text-title;
+}
+
+.ended {
+  margin-top: 14px;
+
+  a {
+    @include text-link;
+  }
+}
+
+// The note left behind while the view is in the small window.
+.away {
+  padding: 24px 0;
+}
+
+.fly-tools {
+  margin-top: 28px;
+  padding-top: 6px;
+  border-top: $rule;
+
+  .ghost {
+    margin: 14px 8px 0 0;
+  }
+
+  p {
+    margin-top: 8px;
+  }
+}

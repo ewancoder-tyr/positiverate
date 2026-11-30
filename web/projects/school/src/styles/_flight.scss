@@ -1,0 +1,51 @@
+@use 'tools' as *;
+
+// What the in-flight views share: the lesson page during a recording and /fly.
+
+// What the instructor is saying. Each view sets its own size.
+.say {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--amber);
+
+  &.done {
+    color: var(--green);
+  }
+
+  &.failed {
+    color: var(--red);
+  }
+
+  &.idle {
+    color: var(--text);
+  }
+}
+
+// The lesser buttons under the main one, side by side.
+.also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .ghost {
+    flex: 1 1 0;
+    min-width: max-content;
+    padding: 9px 12px;
+    font-size: $text-ui;
+    color: var(--muted);
+
+    &:hover:not(:disabled) {
+      color: var(--text);
+    }
+  }
+}
+
+// Takes the place of the Float the overlay button while another tab holds the overlay.
+.overlay-note {
+  flex: 1 1 0;
+  min-width: max-content;
+  padding: 9px 12px;
+  text-align: center;
+  color: var(--green);
+}

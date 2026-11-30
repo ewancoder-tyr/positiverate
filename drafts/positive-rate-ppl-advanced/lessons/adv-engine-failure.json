@@ -1,0 +1,90 @@
+{
+  "id": "adv-engine-failure",
+  "kind": "maneuver",
+  "title": "Simulated engine failure: emergency approach",
+  "tagline": "Best glide, pick a field, restart checklist, approach, and go around at 500 ft.",
+  "briefing": "With the throttle at idle as a simulated failure, pitch for 68 kts best glide and trim. Pick a field within reach, into the wind if possible, run the restart checklist, and fly the approach. Recover with full power by 500 ft AGL.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "A: Airspeed",
+      "steps": [
+        "Throttle to idle to simulate the failure.",
+        "Pitch for 68 KIAS, best glide, and trim."
+      ]
+    },
+    {
+      "title": "B: Best field",
+      "steps": [
+        "Pick a field within gliding distance: long, flat, clear on the approach, into the wind if possible.",
+        "Turn toward it and plan a pattern around it. Aim to arrive high rather than low."
+      ]
+    },
+    {
+      "title": "C: Checklist",
+      "steps": [
+        "Fuel shutoff valve ON, fuel selector BOTH, auxiliary fuel pump ON, mixture RICH, ignition BOTH.",
+        "If there is no restart: squawk 7700, declare an emergency, and brief the passengers.",
+        "Before a real off-airport landing: mixture, fuel, and ignition off, flaps as required, master off, doors unlatched."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "By 500 ft AGL, apply full power and climb away."
+      ]
+    }
+  ],
+  "standards": [
+    "Best glide 68 kts ±10.",
+    "A field within gliding distance.",
+    "Recover by about 500 ft AGL."
+  ],
+  "targets": [
+    "glide"
+  ],
+  "theory": [
+    "climbs-descents"
+  ],
+  "trials": [
+    {
+      "change": "Idle, then 68 kts.",
+      "watch": "The best glide gives the most distance for the height."
+    },
+    {
+      "change": "Pick the field early.",
+      "watch": "Arriving high is fixable; arriving low is not."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area IX, Task B: emergency approach and landing (simulated).",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    },
+    {
+      "text": "Engine failure during flight: airspeed 68 KIAS, fuel shutoff valve ON, fuel selector BOTH, fuel pump ON, mixture RICH, ignition BOTH.",
+      "source": "C172S POH, Emergency Procedures"
+    }
+  ],
+  "context": {
+    "text": "The single most important emergency in a single-engine aircraft. Airspeed first, then a field, then the checklist.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Close the throttle to simulate an engine failure. Pitch for 68 KIAS and trim. Pick a field within reach and turn toward it. Run the restart checklist, fly an approach to the field, and recover with full power by 500 ft AGL.",
+    "feel": "Suddenly quiet, with the nose wanting to drop. Once the aircraft is trimmed at 68 kts there is more time than it seems: about a minute and a half for every 1,000 ft.",
+    "why": "Best glide airspeed gives the most distance for the height lost: about 1.5 nautical miles per 1,000 ft in the Cessna 172. Faster or slower both cost distance. The order is always airspeed, then the best field, then the checklist."
+  }
+}

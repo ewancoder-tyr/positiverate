@@ -1,0 +1,44 @@
+{
+  "id": "adv-cg",
+  "kind": "effect",
+  "title": "Center of gravity effects",
+  "tagline": "Fly the same slow-down at forward and aft CG, and compare.",
+  "briefing": "Today you fly the same slow-down twice, once loaded nose-heavy and once tail-heavy, both within limits. Compare where the stall warning comes, how much trim it takes, and how the elevator feels.",
+  "setup": [
+    "Attempt 1: forward CG. Attempt 2: aft CG.",
+    "Set the weight and CG in X-Plane, within POH limits.",
+    "Entry altitude that permits recovery no lower than 1,500 ft AGL."
+  ],
+  "trials": [
+    {
+      "change": "Load a forward CG, slow to the stall warning, and note the airspeed and the trim needed.",
+      "watch": "A heavier elevator, more nose-up trim, and a slightly higher warning airspeed."
+    },
+    {
+      "change": "Load an aft CG within limits and repeat.",
+      "watch": "A lighter elevator, less trim, and a slightly lower warning airspeed. The nose is easier to disturb."
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "stall-warning"
+  ],
+  "theory": [
+    "weight-balance",
+    "stalls"
+  ],
+  "context": {
+    "text": "Weight and balance feels like arithmetic until you notice the aircraft changing character.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly the same exercise twice: once loaded with a forward center of gravity, once with an aft one, both within POH limits. Each time, close the throttle, hold altitude, and note the airspeed at the stall warning and how the elevator feels. Then recover.",
+    "feel": "Forward CG: the yoke is heavier, it takes more back pressure and more nose-up trim, and the warning comes at a slightly higher airspeed. Aft CG: the yoke is lighter and the nose is easier to move, perhaps too easy.",
+    "why": "The tail balances the aircraft by pushing down. The further forward the CG, the harder the tail must push down, and the wing has to carry that as extra load: a higher stall speed and more drag, but more stability. An aft CG needs less tail-down force, so the aircraft stalls slower and cruises faster, but it is less stable and harder to recover from a stall."
+  }
+}

@@ -1,0 +1,61 @@
+@use './exam-tools' as *;
+
+:host {
+  display: block;
+  width: 180px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+path {
+  fill: none;
+  stroke-width: 7;
+}
+
+.below {
+  stroke: tint(var(--red), 55%);
+}
+
+.above {
+  stroke: var(--green);
+}
+
+.tick {
+  stroke: var(--muted);
+  stroke-width: 1;
+
+  &.major {
+    stroke-width: 2;
+  }
+}
+
+.mark {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 9px;
+  fill: var(--muted);
+}
+
+.needle {
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-linecap: round;
+
+  &.passed {
+    stroke: var(--green);
+  }
+}
+
+.hub {
+  fill: var(--panel);
+  stroke: var(--muted);
+  stroke-width: 2;
+}

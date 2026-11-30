@@ -1,0 +1,446 @@
+{
+  "exerciseId": "climb",
+  "syllabusVersion": 7,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 56.1,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "vy-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 5948.7158203125,
+      "endS": 5970.515625,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 22 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "vy",
+      "status": "unfinished",
+      "passed": false,
+      "score": 56.1,
+      "startS": 5975.61572265625,
+      "endS": 6014.248046875,
+      "milestones": [
+        "power",
+        "settle"
+      ],
+      "refs": [
+        {
+          "field": "airspeedKt",
+          "value": 75,
+          "label": "Target 75"
+        }
+      ],
+      "marks": [],
+      "checks": [
+        {
+          "id": "power",
+          "label": "Full power, right rudder.",
+          "expected": "Done",
+          "actual": "At 4 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "settle",
+          "label": "Pitch for seventy five knots.",
+          "expected": "Done",
+          "actual": "At 39 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "climb",
+          "label": "Hold seventy five knots for thirty seconds. Trim off the pressure, and keep the ball centered. Eyes outside, with only a glance at the instruments.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "speed",
+          "label": "Airspeed 75 kts",
+          "expected": "75 kts \u00B15",
+          "actual": "Off by up to 23.9 kts",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "ball",
+          "label": "Coordination",
+          "expected": "Under 3\u00B0",
+          "actual": "Up to 2.0\u00B0",
+          "status": "pass",
+          "score": 80.5
+        },
+        {
+          "id": "trimmed",
+          "label": "Trimmed in the climb",
+          "expected": "You trimmed until 75 KIAS held with no pressure on the yoke.",
+          "actual": "Not measured",
+          "status": "manual"
+        }
+      ],
+      "current": {
+        "stepId": "climb",
+        "heldS": 0,
+        "holdSeconds": 30,
+        "elapsedS": 72.1,
+        "goals": [
+          {
+            "field": "airspeedKt",
+            "op": "near",
+            "value": 75,
+            "tol": 8,
+            "actual": 93.6707763671875,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "slipDeg",
+            "op": "abs\u003C=",
+            "value": 4.5,
+            "actual": 0.6141879558563232,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "throttleRatio",
+            "op": "\u003E=",
+            "value": 0.9,
+            "actual": 0.7781035900115967,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "verticalSpeedFpm",
+            "op": "\u003E=",
+            "value": 100,
+            "actual": 24.187164306640625,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 1
+    },
+    {
+      "taskId": "turns-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "turn-left",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "turn-right",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "clearing-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "clearing",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "vx",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "level-off-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "level-off",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 5948.7158203125,
+      "endS": 6086.48095703125,
+      "grade": {
+        "exerciseId": "climb",
+        "syllabusVersion": 7,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 56.1,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "vy-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 5948.7158203125,
+            "endS": 5970.515625,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 22 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "vy",
+            "status": "unfinished",
+            "passed": false,
+            "score": 56.1,
+            "startS": 5975.61572265625,
+            "endS": 6014.248046875,
+            "milestones": [
+              "power",
+              "settle"
+            ],
+            "refs": [
+              {
+                "field": "airspeedKt",
+                "value": 75,
+                "label": "Target 75"
+              }
+            ],
+            "marks": [],
+            "checks": [
+              {
+                "id": "power",
+                "label": "Full power, right rudder.",
+                "expected": "Done",
+                "actual": "At 4 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "settle",
+                "label": "Pitch for seventy five knots.",
+                "expected": "Done",
+                "actual": "At 39 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "climb",
+                "label": "Hold seventy five knots for thirty seconds. Trim off the pressure, and keep the ball centered. Eyes outside, with only a glance at the instruments.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "speed",
+                "label": "Airspeed 75 kts",
+                "expected": "75 kts \u00B15",
+                "actual": "Off by up to 23.9 kts",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "ball",
+                "label": "Coordination",
+                "expected": "Under 3\u00B0",
+                "actual": "Up to 2.0\u00B0",
+                "status": "pass",
+                "score": 80.5
+              },
+              {
+                "id": "trimmed",
+                "label": "Trimmed in the climb",
+                "expected": "You trimmed until 75 KIAS held with no pressure on the yoke.",
+                "actual": "Not measured",
+                "status": "manual"
+              }
+            ],
+            "current": {
+              "stepId": "climb",
+              "heldS": 0,
+              "holdSeconds": 30,
+              "elapsedS": 72.1,
+              "goals": [
+                {
+                  "field": "airspeedKt",
+                  "op": "near",
+                  "value": 75,
+                  "tol": 8,
+                  "actual": 93.6707763671875,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "slipDeg",
+                  "op": "abs\u003C=",
+                  "value": 4.5,
+                  "actual": 0.6141879558563232,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "throttleRatio",
+                  "op": "\u003E=",
+                  "value": 0.9,
+                  "actual": 0.7781035900115967,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "verticalSpeedFpm",
+                  "op": "\u003E=",
+                  "value": 100,
+                  "actual": 24.187164306640625,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 1
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "vy"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "vy",
+      "bestTry": 1,
+      "passed": false,
+      "score": 56.1,
+      "tries": 1
+    },
+    {
+      "partId": "turns",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "clearing",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "vx",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "level-off",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

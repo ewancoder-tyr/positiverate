@@ -1,0 +1,139 @@
+{
+  "exerciseId": "adv-standard-rate",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "yawRateDegS",
+      "label": "Rate of turn",
+      "unit": "°/s"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Standard-rate turn",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Establish a standard-rate turn. Three degrees per second."
+        },
+        {
+          "after": "rate",
+          "say": "Roll wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "rate",
+            "text": "Establish a standard-rate turn. Three degrees per second.",
+            "conditions": [
+              {
+                "field": "yawRateDegS",
+                "op": "absnear",
+                "value": 3,
+                "tol": 0.5
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true,
+            "grace": {
+              "seconds": 5,
+              "within": [
+                {
+                  "field": "yawRateDegS",
+                  "op": "absnear",
+                  "value": 3,
+                  "tol": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 100,
+          "unit": " ft"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "category": "attitude",
+          "field": "slipDeg",
+          "limit": 3,
+          "unit": "°"
+        },
+        {
+          "id": "time",
+          "type": "manual",
+          "label": "Timing",
+          "text": "Timed 360° in about two minutes"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 100
+        },
+        {
+          "field": "slipDeg",
+          "op": "abs<=",
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

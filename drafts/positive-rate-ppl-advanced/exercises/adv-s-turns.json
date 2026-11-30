@@ -1,0 +1,257 @@
+{
+  "exerciseId": "adv-s-turns",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "weather": {
+    "windKt": 10,
+    "windFromDeg": 360
+  },
+  "entry": "level",
+  "focus": [
+    {
+      "field": "heightFtAgl",
+      "label": "Height above ground",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Descend to eight hundred feet above the ground, between six hundred and one thousand, at ninety five knots."
+        },
+        {
+          "after": "alt",
+          "say": "Clear the area. Check for obstacles, people, and a place to land if the engine quits."
+        },
+        {
+          "after": "clear",
+          "say": "Pick a straight road or line at right angles to the wind. Approach it downwind, crossing at ninety degrees."
+        },
+        {
+          "after": "pick",
+          "say": "Cross the road with the wings level, then turn right into a half circle. Steepest bank when the wind is behind you."
+        },
+        {
+          "after": "half0",
+          "say": "Over the road, wings level, then reverse: turn left into a half circle. Steepest bank when the wind is behind you."
+        },
+        {
+          "after": "half1",
+          "say": "Over the road, wings level, then reverse: turn right into a half circle. Steepest bank when the wind is behind you."
+        },
+        {
+          "after": "half2",
+          "say": "Over the road, wings level, then reverse: turn left into a half circle. Steepest bank when the wind is behind you."
+        },
+        {
+          "after": "half3",
+          "say": "Over the road, wings level. Continue straight ahead."
+        },
+        {
+          "after": "level-out",
+          "say": "Note how the bank changed through each half circle to keep the halves equal."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "alt",
+            "text": "Descend to eight hundred feet above the ground, between six hundred and one thousand, at ninety five knots.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": "near",
+                "value": 800,
+                "tol": 200
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 95,
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Clear the area. Check for obstacles, people, and a place to land if the engine quits.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "pick",
+            "text": "Pick a straight road or line at right angles to the wind. Approach it downwind, crossing at ninety degrees.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "half0",
+            "text": "Cross the road with the wings level, then turn right into a half circle. Steepest bank when the wind is behind you.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 15,
+            "minSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "half1",
+            "text": "Over the road, wings level, then reverse: turn left into a half circle. Steepest bank when the wind is behind you.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -10
+              }
+            ],
+            "holdSeconds": 15,
+            "minSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "half2",
+            "text": "Over the road, wings level, then reverse: turn right into a half circle. Steepest bank when the wind is behind you.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 15,
+            "minSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "half3",
+            "text": "Over the road, wings level, then reverse: turn left into a half circle. Steepest bank when the wind is behind you.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -10
+              }
+            ],
+            "holdSeconds": 15,
+            "minSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "level-out",
+            "text": "Over the road, wings level. Continue straight ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "note",
+            "text": "Note how the bank changed through each half circle to keep the halves equal.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "alt-check",
+          "type": "deviation",
+          "label": "Altitude ±100 ft",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "ias",
+          "type": "deviation",
+          "label": "Airspeed ±10 kts",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank never more than 45°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 45,
+          "unit": "°"
+        },
+        {
+          "id": "track",
+          "type": "manual",
+          "label": "Equal half circles, reversing over the road",
+          "text": "Both halves the same size, wings level directly over the road."
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 100
+        },
+        {
+          "field": "airspeedKt",
+          "op": "within",
+          "value": 10
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 45
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 900,
+    "airspeedKt": 95,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.1,
+    "flapRatio": 0
+  }
+}

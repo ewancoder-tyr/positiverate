@@ -1,0 +1,68 @@
+{
+  "id": "adv-soft-landing",
+  "kind": "maneuver",
+  "title": "Soft-field approach and landing",
+  "tagline": "Touch down as softly as possible, nose high, and keep the nosewheel off.",
+  "briefing": "Flaps 30°, about 65 kts, stabilized. Keep a little power through the flare, touch down with the minimum sink rate, and hold the nosewheel off until the elevator can no longer hold it. No heavy braking.",
+  "setup": [
+    "A runway with room to spare.",
+    "Wind checked: windsock or ATIS."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "On final: flaps 30°, 65 KIAS, trimmed.",
+        "Over the threshold, keep a little power on.",
+        "Flare nose-high and touch down on the main wheels with the minimum rate of descent.",
+        "Keep adding back pressure to hold the nosewheel off as the aircraft slows.",
+        "Let the nosewheel come down gently, then hold the yoke fully back.",
+        "Keep the aircraft moving on a soft surface, and avoid heavy braking."
+      ]
+    }
+  ],
+  "standards": [
+    "Approach 65 kts +10/−5.",
+    "Minimum sink at touchdown, on the centerline.",
+    "Nosewheel held off until the elevator runs out."
+  ],
+  "targets": [
+    "final"
+  ],
+  "theory": [
+    "takeoff-landing"
+  ],
+  "trials": [
+    {
+      "change": "Flare with a little power.",
+      "watch": "A very soft touchdown."
+    },
+    {
+      "change": "Keep the yoke coming back.",
+      "watch": "The nosewheel comes down slowly, at low speed."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area IV, Task D: soft-field approach and landing.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    }
+  ],
+  "context": {
+    "text": "Touch down as gently as you can and keep the nosewheel off a soft surface for as long as possible.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly a stabilized final with flaps 30° at 65 KIAS. Keep a little power on through the flare, touch down as softly as possible on the main wheels, and hold the nosewheel off with increasing back pressure until it comes down by itself.",
+    "feel": "A long, gentle flare with the engine still pulling. After the main wheels touch, the yoke keeps coming back until it reaches the stop.",
+    "why": "A little power in the flare slows the rate of descent, so the wheels meet the surface gently. A nosewheel that digs into soft ground can stop the aircraft abruptly, so the wing and the elevator carry its weight for as long as they can. Heavy braking would load the nosewheel for the same reason."
+  }
+}

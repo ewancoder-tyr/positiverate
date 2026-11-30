@@ -1,0 +1,60 @@
+{
+  "id": "attitude-stops",
+  "kind": "maneuver",
+  "title": "Stopping where you mean to",
+  "tagline": "Put the aircraft on an attitude and stop there, without overshooting and hunting.",
+  "briefing": "Practice for the yoke. You roll to a bank and stop on it, roll out on a heading, and come back to the level attitude, each time without overshooting. You should be comfortable with level turns.",
+  "setup": [
+    "In the air, at least 3,000 ft above the ground, in clear and calm air, with room to turn and nobody near.",
+    "Cruise power, about 2300 RPM, trimmed, flaps up.",
+    "Look outside and clear the area before each drill."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Look at the horizon to judge the bank and the pitch; the instruments confirm.",
+        "Take the aileron out a moment before the bank you want, then hold it with small inputs.",
+        "Back pressure grows with the bank and eases as the bank comes out.",
+        "Begin the roll-out about half the bank angle before the heading: 15° early at 30° of bank.",
+        "For the level attitude, put the nose on one place against the horizon and wait for the vertical speed to follow."
+      ]
+    }
+  ],
+  "standards": [
+    "Bank ladder: no more than 5° past each bank, altitude within 100 ft.",
+    "Roll-out: heading within 10° once the wings are level.",
+    "Level attitude: pitch within 2° of the level attitude, vertical speed within 200 ft/min."
+  ],
+  "targets": [],
+  "theory": [
+    "turns",
+    "ailerons",
+    "elevator"
+  ],
+  "commonMistakes": [
+    "Rolling until the bank is reached, then taking the aileron out: the bank overshoots.",
+    "Forgetting the back pressure at 45°, or keeping it as the bank comes out.",
+    "Rolling out on the heading, not before it.",
+    "Chasing the vertical speed needle instead of holding an attitude."
+  ],
+  "instructorNotes": [
+    {
+      "text": "The limits of these drills are the course’s own and may still change. The level attitude is measured against the attitude held at the start of the drill, so it is the same aircraft, weight, and power.",
+      "source": "Instructor"
+    }
+  ],
+  "context": {
+    "text": "Every maneuver of the course is made of attitudes held and changed. A pilot who stops a roll exactly, and puts the nose on the level attitude at once, has the spare attention for everything else.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook, chapter 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Three drills on the instructor's call: a ladder of banks in one turn, four roll-outs on headings, and the level attitude found from nose high and nose low.",
+    "feel": "Each movement stops where you meant it to, in one go. No overshoot, no second try.",
+    "why": "The aircraft keeps rolling, turning, and pitching for a moment after the control is centered, so every stop is begun a little early."
+  }
+}

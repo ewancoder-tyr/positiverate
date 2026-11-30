@@ -1,0 +1,98 @@
+{
+  "exerciseId": "adv-alternator",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Alternator failure",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Fail the alternator in X-Plane."
+        },
+        {
+          "after": "fail",
+          "say": "Confirm the discharge on the ammeter or voltage alert."
+        },
+        {
+          "after": "note",
+          "say": "Follow the POH. Shed non-essential load."
+        },
+        {
+          "after": "shed",
+          "say": "Plan to land at the nearest suitable airport."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "fail",
+            "text": "Fail the alternator in X-Plane.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "note",
+            "text": "Confirm the discharge on the ammeter or voltage alert.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "shed",
+            "text": "Follow the POH. Shed non-essential load.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "plan",
+            "text": "Plan to land at the nearest suitable airport.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "id",
+          "type": "manual",
+          "label": "Recognition",
+          "text": "Identified the charging failure"
+        },
+        {
+          "id": "plan-check",
+          "type": "manual",
+          "label": "Plan",
+          "text": "Chose an airport and estimated battery time"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

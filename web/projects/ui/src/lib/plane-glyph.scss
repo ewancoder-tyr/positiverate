@@ -1,0 +1,17 @@
+@use 'tools' as *;
+
+// As tall as the text it sits in, a little lifted to the middle of the line.
+:host {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.3em;
+  transition: transform 0.25s ease-out;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+}

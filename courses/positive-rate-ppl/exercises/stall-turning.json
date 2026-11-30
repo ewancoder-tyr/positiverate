@@ -1,0 +1,192 @@
+{
+  "exerciseId": "stall-turning",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "warning",
+      "title": "Power-off stall in a turn, recovered at the warning",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish a power-off descent."
+        },
+        {
+          "after": "glide",
+          "say": "Establish thirty degrees of bank."
+        },
+        {
+          "after": "turn",
+          "say": "Increase pitch gradually until the stall warning."
+        },
+        {
+          "after": "warn2",
+          "say": "Reduce the angle of attack."
+        },
+        {
+          "after": "aoa",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "level",
+          "say": "Full power."
+        },
+        {
+          "after": "out",
+          "say": "Establish a climb."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "glide",
+            "text": "Establish a power-off descent.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "turn",
+            "text": "Establish thirty degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "warn2",
+            "text": "Increase pitch gradually until the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "aoa",
+            "text": "Reduce the angle of attack.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "level",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "out",
+            "text": "Full power.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Establish a climb.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "airspeedKt"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "warning",
+      "title": "In a gliding turn, recovered at the warning",
+      "tasks": [
+        "warning"
+      ],
+      "brief": {
+        "do": "In a power-off descent at 30° of bank, raise the nose gradually to the stall warning. Recover by reducing the angle of attack first, then rolling level with coordinated controls, then adding full power and climbing.",
+        "feel": "The warning comes at a higher airspeed than in straight flight. If the ball is not centered, one wing feels ready to go.",
+        "why": "The load of a turn raises the stall speed, and the two wings no longer meet the air alike, so one can reach the critical angle first. This is the stall of the turn from base to final."
+      }
+    }
+  ]
+}

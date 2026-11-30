@@ -1,0 +1,58 @@
+{
+  "id": "adv-q-notam",
+  "kind": "drill",
+  "title": "NOTAM abbreviations",
+  "tagline": "Decode the common terms.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "vfr-weather"
+  ],
+  "drill": [
+    {
+      "q": "OTS?",
+      "a": "Out of service."
+    },
+    {
+      "q": "CLSD?",
+      "a": "Closed."
+    },
+    {
+      "q": "ABN?",
+      "a": "Airport beacon."
+    },
+    {
+      "q": "TIL?",
+      "a": "Until."
+    },
+    {
+      "q": "WEF?",
+      "a": "With effect from."
+    },
+    {
+      "q": "BLW?",
+      "a": "Below."
+    },
+    {
+      "q": "NMR?",
+      "a": "Nautical mile radius."
+    },
+    {
+      "q": "How is a NOTAM time written?",
+      "a": "UTC, as ten digits: year, month, day, hour, minute."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

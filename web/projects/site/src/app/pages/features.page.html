@@ -1,0 +1,264 @@
+<header class="page-head prose">
+  <span class="eyebrow">Features</span>
+  <h1>What the school does today</h1>
+  <p class="lede">
+    Every picture here is a page of the school itself.
+  </p>
+</header>
+
+<section class="feature prose">
+  <div class="feature-text">
+    <h2>Graded lessons, flown in parts</h2>
+    <p>
+      A flown lesson is made of parts, each flown and graded alone: one maneuver, one standard. A part starts from a stated condition,
+      such as level flight or a climb at V<sub>Y</sub>, which you hold for ten seconds before the first call. The lesson is passed when
+      every part is passed in one recording.
+    </p>
+    <ul class="plain">
+      <li>The standards are on the page before you fly, and everything that is graded is also a target you can see in flight.</li>
+      <li>A score of 100 is perfect, 70 is exactly on the limit, and 0 is twice the limit or worse.</li>
+      <li>The school can place the aircraft for a part (in the air, on the runway, on final, or parked) when you press for it.</li>
+      <li>How strict the limits are is a profile you can edit; the default is the checkride standard.</li>
+      <li>You have the last word. If a check failed and you think it was flown well, press Accept beside it in the debrief: it counts as passed, and so does the part and the lesson when nothing else failed. Undo takes it back.</li>
+      <li>What telemetry cannot see, you mark yourself. Marks are kept apart from the grade and never change it.</li>
+    </ul>
+  </div>
+  <app-shot name="graded" [width]="1400" [height]="1280"
+    alt="The What is graded tab of the lesson Straight-and-level flight: standards of altitude within 100 feet, heading within 5 degrees, airspeed within 10 knots, then each step with its targets.">
+    What is graded: the standards, then every step with its targets.
+  </app-shot>
+</section>
+
+<section class="feature flip prose">
+  <div class="feature-text">
+    <h2>A maneuver held to its numbers</h2>
+    <p>
+      The short-field landing of <a routerLink="/course" fragment="extreme">C172 PPL: Extreme conditions</a> is graded on the
+      handbook’s figures: a 61 KIAS approach, then a touchdown on the chosen point or within 200 ft beyond it, on the centerline,
+      with no side drift and the power off. Its takeoff is held to 51 KIAS at lift-off and 56 KIAS to 50 ft.
+    </p>
+    <p>The debrief gives the ground roll and the distance to 50 ft, to set beside the handbook’s table.</p>
+  </div>
+  <app-shot name="short-graded" [width]="1400" [height]="1699"
+    alt="What is graded in the short-field approach and landing: the final at 61 knots with flaps 30, the threshold, and the touchdown 40 to 110 meters past the threshold, within 5 meters of the centerline, with no more than 3 knots of drift and the throttle closed.">
+    The short-field landing, step by step, with what each step is graded on.
+  </app-shot>
+</section>
+
+<section class="feature prose">
+  <div class="feature-text">
+    <h2>An instructor in the right seat</h2>
+    <p>
+      During a recording the instructor calls each step aloud, and the page shows that step’s targets with live readings and a bar for
+      the time it must be held. When a target is missed, the instructor names it and the way to correct.
+    </p>
+    <ul class="plain">
+      <li>The in-flight view can float over the sim as a small picture, for flying on one screen. The sim must run windowed or borderless: nothing can float over an exclusive full screen.</li>
+      <li>Two recorded voices, Chris (American) and Charlotte (British), speak every line of both courses. A plainer synthetic voice can be chosen instead. A course comes with one voice; listen to a line of each of the others on its card, and download the one you like.</li>
+      <li>Help can be hidden while you fly: the page then shows the call and the name of each target, with no readings or limits, and the instructor names nothing to correct. The solo check ride starts with help hidden, and level 5 of the mastery ladder is always flown without it.</li>
+      <li>Nothing is drawn inside the sim itself: X-Plane’s web API has no way to show text there.</li>
+    </ul>
+  </div>
+  <app-shot name="flying" [width]="1180" [height]="1200"
+    alt="The in-flight view during a recording: the call Maintain straight and level for thirty seconds, eyes outside, five targets each with its live reading and a needle, and a bar showing 19 of 30 seconds held.">
+    The in-flight view, 19 seconds into a 30 second hold.
+  </app-shot>
+</section>
+
+<section class="section prose">
+  <h2>Over the sim, on one screen</h2>
+  <p>
+    Floated over X-Plane, the in-flight view shows the step and its targets while you look outside.
+  </p>
+  <app-shot class="wide-shot" name="overlay-sim" [width]="1400" [height]="755"
+    alt="X-Plane from the pilot’s seat of a Cessna 172 in flight, with the school’s overlay in the lower right corner over the instrument panel: Slow flight with flaps, part 1 of 3, the call Establish slow flight, flaps up: sixty five knots, altitude held, and trimmed, and its six targets for airspeed, vertical speed, bank, pitch, and the flap lever.">
+    The overlay in my own sim. It is see-through here because my window manager makes it so; the browser itself floats it opaque.
+  </app-shot>
+</section>
+
+<section class="feature flip prose">
+  <div class="feature-text">
+    <h2>A mastery ladder above the pass</h2>
+    <p>
+      A pass is all the course asks for. Above it are five levels of the same lesson, each with tighter limits: the same at level 1,
+      then 10, 20, 30, and 50 percent tighter. Captain is a flawless level 5.
+    </p>
+    <p>
+      Every try is graded. When one ends its score is said and the next starts by itself: the same part after a fail, the next part
+      after a pass, and once the lesson is passed, the first part one level up.
+    </p>
+  </div>
+  <app-shot name="lesson" [width]="1400" [height]="820"
+    alt="The lesson page of Straight-and-level flight after a pass: a ladder of five levels with the first filled, the words Passed, next level Steady, a choice of level 1 Passed or level 2 Steady with the second chosen, and the button Begin exercise.">
+    A lesson after a pass, with every level open to you.
+  </app-shot>
+</section>
+
+<section class="feature prose">
+  <div class="feature-text">
+    <h2>A debrief with charts</h2>
+    <p>
+      The debrief gives the verdict and what is left to pass, then each task’s checks: the standard, what was recorded, and the
+      result. Charts of the same stretch zoom and pan together and read out the same moment. Every recorded field can be opened
+      under Analyze, and a recording can be compared with earlier ones of the same lesson.
+    </p>
+    <p>
+      The raw telemetry of every flight is kept, so a flight can be graded again when a lesson or the grader improves. A stored grade
+      never changes by itself.
+    </p>
+  </div>
+  <app-shot name="debrief-checks" [width]="1400" [height]="1400"
+    alt="A debrief’s task: the checks Altitude, Heading, and Airspeed with their standards, the recorded values, and Pass, above charts of altitude, indicated airspeed, and bank over forty seconds.">
+    One task of a debrief: the checks, then the charts of that stretch.
+  </app-shot>
+</section>
+
+<section class="feature flip prose">
+  <div class="feature-text">
+    <h2>A 3D replay with the four forces</h2>
+    <p>
+      The replay shows the flight from outside or from the cockpit: the aircraft with its control surfaces moving, lift, weight,
+      thrust, and drag drawn as arrows, the wind, the path flown, and the ground raised on terrain.
+    </p>
+    <ul class="plain">
+      <li>The ground is a street map, or aerial photographs. <b>The aerial photographs cover the United States only</b>; everywhere else the same choice shows the street map.</li>
+      <li>The map needs an internet connection. The terrain does not, once a place has been flown with the sim running: the school keeps X-Plane’s own ground heights from each flight.</li>
+    </ul>
+  </div>
+  <app-shot name="debrief" [width]="1400" [height]="1225" [map]="true"
+    alt="The replay in a debrief: a Cessna 172 seen from behind over aerial photographs of hills and fields, with arrows for lift, weight, thrust, and drag, and panels of airspeed, altitude, wind, and forces.">
+    The replay of a flight over California, on aerial photographs.
+  </app-shot>
+</section>
+
+<section class="feature prose">
+  <div class="feature-text">
+    <h2>An exam at the end of a stage</h2>
+    <p>
+      Every stage ends with a written exam on what it taught. The stage’s last lesson is done by passing it. Questions
+      have one right answer or several, there is no time limit, and an exam can be taken as often as you like.
+    </p>
+  </div>
+  <app-shot name="exam" [width]="1240" [height]="950"
+    alt="The exam of stage 1: question 1 of 10, What are the primary and the secondary effect of the elevator, with four answers to choose from.">
+    The first question of the exam that ends stage 1.
+  </app-shot>
+</section>
+
+<section class="feature flip prose">
+  <div class="feature-text">
+    <h2>Checklists and a reference page</h2>
+    <p>
+      The course carries its checklists, a quick set and a full one, with rows for steam gauges and for the G1000, and they print to
+      A4. A reference page holds the aircraft’s numbers.
+    </p>
+  </div>
+  <app-shot name="checklists" [width]="1400" [height]="1784"
+    alt="The Checklists page: the quick set for the Cessna 172, with boxes for Cockpit setup, Engine is cold, Before take-off, Before engine start, Starting engine, and Taxi.">
+    The quick checklists, on the ground.
+  </app-shot>
+</section>
+
+<section class="feature prose">
+  <div class="feature-text">
+    <h2>A logbook</h2>
+    <p>
+      Every recording is a line in the logbook, timed from the press that begins it to the press that ends it. Paused and accelerated
+      time is not counted.
+    </p>
+    <p>
+      Totals are kept per aircraft and per course, and the course’s required hours are shown against them. It is simulator
+      time: none of it counts toward a pilot certificate.
+    </p>
+  </div>
+  <app-shot name="logbook" [width]="1400" [height]="1212"
+    alt="The Logbook page: total time, flights, landings, and airports, the course’s required hours with bars, and two recordings listed with date, aircraft, airports, time, course, and lesson.">
+    The logbook with two recordings.
+  </app-shot>
+</section>
+
+<section class="feature flip prose">
+  <div class="feature-text">
+    <h2>Practice drills beside the course</h2>
+    <p>
+      Six short drills train one movement each until it is automatic: steering and braking on the ground, the rudder in the air,
+      stopping on a bank or a heading, changing airspeed, and leveling off. Each try is scored from 0 to 100 and the next starts by
+      itself, with your trend, latest score, form, and best. They are never locked and never required.
+    </p>
+  </div>
+  <app-shot name="practice" [width]="1400" [height]="1426"
+    alt="The Precision practice page: the skill Rudder pedals and brakes with the drills Taxi patterns, Braking straight, and Rudder in the air, each with its parts and a Practice button.">
+    The first of three skills on the Practice tab.
+  </app-shot>
+</section>
+
+<section class="section prose" id="anywhere">
+  <h2>Any airport, any point of a flight</h2>
+  <p>
+    No lesson sends you to a particular place. The school reads X-Plane’s airport data, add-on scenery included, finds the runway
+    you are using, and grades the takeoff, the pattern, and the landing on it: the centerline, the threshold, the touchdown point.
+    Air work starts from a stated condition, such as level flight, wherever you are.
+  </p>
+  <p>
+    So a lesson can be flown as a flight with an instructor. Start cold and dark on a parking spot at your own airport, in the
+    weather of the day, on VATSIM if you wish. Preflight, taxi, run up, take off, and climb to a safe altitude. Begin the lesson
+    and practice it until it is passed, then fly back, land, and park. A lesson can as well be begun in the middle of a
+    cross-country.
+  </p>
+  <p>Runways on land only: <a routerLink="/limits" fragment="runways">what the school does not find</a>.</p>
+</section>
+
+<section class="feature prose">
+  <div class="feature-text">
+    <h2>Nothing changes in your sim without your press</h2>
+    <p>
+      Placing the aircraft and setting the weather are shortcuts: a lesson can be flown from where you are, in the weather you
+      have. A few are best flown in the weather the school sets, such as turbulence or a crosswind of a given strength. The school
+      can change the sim in three ways, each with its own button and its own permission in the settings:
+    </p>
+    <ul class="plain">
+      <li><b>Set up</b> places the aircraft. It never touches the weather. A part of a lesson can have its own place: the runway for a takeoff, final for a landing.</li>
+      <li><b>Set the weather</b> sets the weather a lesson is written for. It never touches the aircraft. The crosswind lesson sets the wind straight across the runway you are on: 8 knots, then 15, the Cessna 172S’s maximum demonstrated crosswind, then turbulence alone, then 15 with turbulence.</li>
+      <li><b>A failure</b> of a system comes only in a lesson that names it, only during a recording, and only after you agreed on the lesson’s page. It is repaired when the recording ends. The engine failure lesson stops the engine on the climb-out.</li>
+    </ul>
+    <p>All three are in <a routerLink="/course" fragment="extreme">C172 PPL: Extreme conditions</a>.</p>
+  </div>
+  <app-shot name="failure" [width]="1400" [height]="751"
+    alt="The lesson Engine failure after takeoff, with its two parts and a checkbox to agree that the school fails a system of the aircraft without warning and repairs it when the recording ends.">
+    A lesson that fails the engine asks first.
+  </app-shot>
+</section>
+
+<section class="section prose">
+  <h2>Several devices, one flight</h2>
+  <p>
+    A tablet, a phone, or another computer on your network can open the same school and follow the flight: the briefing on a tablet
+    beside the yoke, the in-flight view on a phone. They all show the same flight and the same progress. One device at a time holds
+    the controls, and the others only watch until it gives them back.
+  </p>
+  <p>There is no login, so anyone on your network can open the school. <a routerLink="/docs" fragment="devices">The documentation</a> says how to keep it to one computer.</p>
+</section>
+
+<section class="section prose">
+  <h2>One course to start, more in the catalog</h2>
+  <p>
+    The school starts with <a routerLink="/course">C172 PPL: First Solo</a>: it comes with the larger download, and the school alone
+    downloads it on the first start. Its Courses page lists the course catalog, where
+    <a routerLink="/course" fragment="extreme">C172 PPL: Extreme conditions</a> is downloaded with one press. You take one course
+    at a time, and your flights and progress in the others are kept.
+  </p>
+  <p>To make a course of your own, see <a routerLink="/creators">For creators</a>.</p>
+</section>
+
+<section class="section prose">
+  <h2>On your machine</h2>
+  <p>
+    One program is the whole school: it reads X-Plane, grades, stores your flights, and serves its pages to your browser. Your
+    flights and progress stay in a folder beside the program. The only thing the school itself asks of the internet is the list of
+    courses to download, and it sends nothing about you. What your browser fetches for the replay’s map is on <a routerLink="/limits">Limits and credits</a>.
+  </p>
+  <div class="actions">
+    <a class="ghost" routerLink="/course">The course</a>
+    <a class="ghost" routerLink="/docs">Documentation</a>
+  </div>
+</section>

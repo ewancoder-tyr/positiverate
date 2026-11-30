@@ -1,0 +1,44 @@
+{
+  "id": "adv-lost-comms",
+  "kind": "maneuver",
+  "title": "Lost communications arrival",
+  "tagline": "Squawk 7600, stay above Class D, and enter the pattern watching for light signals.",
+  "briefing": "Set 7600, remain above or outside the Class D, determine the traffic direction, enter the pattern, and watch for light signals.",
+  "setup": [
+    "Towered airport.",
+    "The light signals at hand: they are in the knowledge check before this lesson."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Check the obvious first: volume, frequency, headset plugs, audio panel.",
+        "Set the transponder to 7600.",
+        "Transmit in the blind: aircraft type, position, altitude, and intention to land.",
+        "Remain outside or above the Class D airspace until the direction of traffic is known.",
+        "Join the pattern at pattern altitude, and watch the tower.",
+        "Steady green: land. By day, acknowledge a signal by rocking the wings.",
+        "After landing, a flashing green means cleared to taxi."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "radio",
+    "airport-ops"
+  ],
+  "context": {
+    "text": "Knowing this procedure beforehand makes a stressful failure routine.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "With the radio failed near a towered airport, set the transponder to 7600. Stay above or outside the Class D airspace until you can see which way traffic is flowing. Transmit your intentions anyway, join the pattern, and watch the tower for light signals.",
+    "feel": "Quiet, and slower than a normal arrival. The extra time above the pattern is spent working out the runway in use and looking at the tower.",
+    "why": "7600 tells every controller on radar that your radio has failed. The tower replies with a light gun: steady green means cleared to land, flashing green return for landing, steady red give way and keep circling, flashing red the airport is unsafe. Transmitting blind costs nothing, because often only the receiver has failed."
+  }
+}

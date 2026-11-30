@@ -1,0 +1,76 @@
+@use 'tools' as *;
+
+$measure: 70ch;
+
+:host {
+  display: block;
+}
+
+.milestone {
+  padding-left: 18px;
+  border-left: 3px solid var(--amber);
+
+  .eyebrow {
+    color: var(--amber);
+  }
+}
+
+h2 {
+  margin: 28px 0 10px;
+}
+
+.can-do,
+.left {
+  max-width: $measure;
+}
+
+// What the student can now do: a tick each once the stage is reached, a dot until then.
+.can-do {
+  li {
+    position: relative;
+    padding: 9px 0 9px 30px;
+    border-bottom: $rule;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 8px;
+      color: var(--muted);
+    }
+  }
+
+  &.reached li::before {
+    content: '✓';
+    left: 4px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+}
+
+.left li {
+  padding: 6px 0;
+}
+
+.onward {
+  max-width: $measure;
+  margin: 34px 0 24px;
+  @include card(18px 20px 12px);
+
+  h2 {
+    margin: 4px 0 6px;
+  }
+
+  .primary {
+    @include button-block;
+    margin: 20px 0 8px;
+  }
+}
+
+.onward .certificate {
+  margin: 18px 0 6px;
+}
+
+.onward .print {
+  @include button-block;
+  margin-top: 12px;
+}

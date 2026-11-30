@@ -1,0 +1,146 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.block {
+  --edge: var(--line);
+
+  @include card(0);
+  border-left: 3px solid var(--edge);
+
+  &.tone-stage,
+  &.tone-lesson {
+    --edge: var(--amber);
+  }
+
+  &.tone-task,
+  &.tone-flight {
+    --edge: var(--sky);
+  }
+
+  &.tone-check {
+    --edge: var(--green);
+  }
+
+  &.tone-step {
+    --edge: var(--amber);
+    background: var(--panel-2);
+  }
+}
+
+header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-right: 8px;
+
+  // On a phone the title takes the row, and what is done to the block stands under it.
+  @include below(phone) {
+    flex-wrap: wrap;
+
+    .head {
+      flex-basis: 100%;
+    }
+
+    .acts {
+      margin-left: auto;
+      padding-bottom: 6px;
+    }
+  }
+}
+
+.head {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fold {
+  width: 10px;
+  color: var(--muted);
+}
+
+.what {
+  flex: none;
+  @include label($text-label, var(--edge));
+
+  .tone-plain & {
+    color: var(--muted);
+  }
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .open & {
+    white-space: normal;
+  }
+}
+
+.note {
+  flex: none;
+  font-size: $text-label;
+  color: var(--muted);
+
+  @include below(phone) {
+    display: none;
+  }
+}
+
+.acts {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+}
+
+.act {
+  padding: 4px 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: $radius-s;
+  font-size: $text-label;
+  color: var(--muted);
+  cursor: pointer;
+  @include disabled;
+
+  &:hover:not(:disabled) {
+    border-color: var(--line);
+    color: var(--text);
+  }
+
+  &.on {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  &.remove:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+}
+
+.body {
+  display: grid;
+  gap: 14px;
+  padding: 4px 14px 14px 25px;
+
+  @include below(phone) {
+    padding-left: 12px;
+  }
+}

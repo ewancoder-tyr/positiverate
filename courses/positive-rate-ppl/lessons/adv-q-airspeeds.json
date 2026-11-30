@@ -1,0 +1,54 @@
+{
+  "id": "adv-q-airspeeds",
+  "kind": "drill",
+  "title": "V-speeds and markings",
+  "tagline": "The airspeed indicator and its limits.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "drill": [
+    {
+      "q": "White arc lower and upper limits?",
+      "a": "VS0 to VFE: the flap operating range. VS0, {vso} KIAS, is the stall speed in the landing configuration, with full flaps. VFE, {vfe} KIAS, is the maximum speed with the flaps extended beyond 10° (110 KIAS up to 10°, which is not marked)."
+    },
+    {
+      "q": "Green arc?",
+      "a": "VS1 to VNO: the normal operating range. VS1, {vs1} KIAS, is the stall speed clean, with the flaps up. VNO, {vno} KIAS (129 KIAS in the POH), is the maximum structural cruising speed."
+    },
+    {
+      "q": "Yellow arc?",
+      "a": "VNO to VNE: the caution range. Fly in it only in smooth air, and with caution."
+    },
+    {
+      "q": "Red line?",
+      "a": "VNE, the never-exceed speed, {vne} KIAS: the highest speed allowed in any conditions. Beyond it the airframe can be damaged."
+    },
+    {
+      "q": "What is VA?",
+      "a": "The design maneuvering speed, about {va} KIAS: the highest speed at which one full, abrupt movement of one control does not overstress the aircraft. It decreases as weight decreases (105 KIAS at 2,550 lb, 98 at 2,200, 90 at 1,900 in the POH), and it is not marked on the airspeed indicator."
+    },
+    {
+      "q": "Difference between VX and VY?",
+      "a": "VX is the best angle of climb speed, {vx} KIAS: the most height for the distance covered, to clear an obstacle. VY is the best rate of climb speed, {vy} KIAS (74 KIAS in the POH): the most height for the time taken."
+    },
+    {
+      "q": "VMC can mean two things. What are they?",
+      "a": "Visual meteorological conditions: weather good enough to fly by outside reference. And the minimum control speed of a multi-engine aircraft with the critical engine out, the lowest speed at which it can still be kept straight."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

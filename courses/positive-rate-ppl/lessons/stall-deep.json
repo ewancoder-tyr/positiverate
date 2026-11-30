@@ -1,0 +1,75 @@
+{
+  "id": "stall-deep",
+  "kind": "maneuver",
+  "title": "Past the critical angle",
+  "tagline": "Hold the stall, then pull all the way back and watch the descent grow.",
+  "briefing": "Today we go past the warning on purpose. You hold the stall in a descent, then try to stop the descent by pulling all the way back. Watch the vertical speed: the harder you pull, the faster you sink.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Proficient on the stall warning and in the stall recovery.",
+    "High enough that the recovery is complete no lower than 3,000 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "Into the stall",
+      "steps": [
+        "Pick a landmark ahead.",
+        "Power to idle, left rudder as required.",
+        "Hold the altitude to the stall warning, then let the aircraft descend with the warning sounding, wings level with rudder.",
+        "Note the vertical speed."
+      ]
+    },
+    {
+      "title": "Pulling past it",
+      "steps": [
+        "Increase the back pressure steadily, all the way to the stop.",
+        "Wings level with rudder; ailerons close to neutral.",
+        "Watch the vertical speed grow."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Ease the nose just below the horizon until the warning stops.",
+        "Full power, right rudder.",
+        "Ease out of the descent and fly level."
+      ]
+    }
+  ],
+  "standards": [
+    "Wings within 20° from the stall warning to the end of the pull, held with rudder.",
+    "If a wing drops beyond 20° or the nose starts to turn, recover at once: back pressure released, power idle, rudder against the turn."
+  ],
+  "targets": [
+    "stall-warning",
+    "critical-aoa"
+  ],
+  "theory": [
+    "stalls"
+  ],
+  "instructorNotes": [
+    {
+      "text": "A wing that drops in a held stall is the start of a spin. Keep the ball centered, hold the wings with rudder, and recover at once if a wing goes. The C172S is approved for intentional spins only in the utility category, with the rear seats and the baggage area empty.",
+      "source": "C172S POH, Section 2 (Limitations)"
+    }
+  ],
+  "context": {
+    "text": "Past the stall warning lies the stall itself, and past that the wing gets worse with every bit of extra angle. Here you see it on the vertical speed: you pull to stop the descent, and the descent grows.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Slow to the horn at idle and descend with it on for a few seconds. Then pull steadily all the way back, wings level with rudder, and watch the vertical speed. Release, full power, fly level.",
+    "feel": "The more you pull, the faster you sink, with buffet and a high nose. The rudder still works.",
+    "why": "Beyond the critical angle of attack, lift falls and drag rises. Pulling raises the angle further: only releasing the back pressure brings the lift back."
+  }
+}

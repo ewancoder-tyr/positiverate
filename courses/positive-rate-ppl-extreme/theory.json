@@ -1,0 +1,360 @@
+[
+  {
+    "id": "short-field",
+    "title": "Short-field takeoff and landing",
+    "tagline": "The shortest ground roll, the steepest climb over an obstacle, and a landing on a chosen point.",
+    "points": [
+      {
+        "text": "A short-field takeoff or landing flies the aircraft at the limit of its performance. The POH’s distances are met only with its configuration and its airspeeds."
+      },
+      {
+        "text": "The standard obstacle in performance tables is 50 ft high. A table gives two distances: the ground roll, and the total to clear 50 ft."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Takeoff",
+        "points": [
+          {
+            "text": "Start from the very beginning of the runway: runway behind the aircraft is of no use."
+          },
+          {
+            "text": "Cessna 172S: flaps 10°, full throttle against the brakes, then release. Lift off at 51 KIAS with the elevator slightly tail-low, and climb at 56 KIAS until the obstacle is cleared (POH)."
+          },
+          {
+            "text": "Lifting off too early leaves the aircraft in ground effect at high drag: it climbs flat, or settles back onto the runway."
+          },
+          {
+            "text": "VX gives the most height for the distance covered, VY the most height for the time. 56 KIAS is the obstacle speed with flaps 10°; with the flaps up VX is 62 KIAS and VY 74 KIAS at sea level (POH). The course climbs at 75 KIAS."
+          },
+          {
+            "text": "Keep the flaps until the obstacle is behind and the airspeed is past 60 KIAS, then raise them slowly: raising them early loses lift when the height is needed most."
+          }
+        ]
+      },
+      {
+        "title": "Approach and landing",
+        "points": [
+          {
+            "text": "Cessna 172S: flaps 30° and 61 KIAS until the flare (POH). That is about 1.5 times the stall speed with full flaps of 40 KIAS, and well below a normal approach."
+          },
+          {
+            "text": "It is an accuracy approach to an aiming point, flown stabilized. Too high: less power and a lower nose. Too low: more power and a higher nose. The airspeed stays the same."
+          },
+          {
+            "text": "A lower approach airspeed leaves less energy to lose in the flare: little float, a firm touchdown, a short roll. Five knots fast floats well past the point."
+          },
+          {
+            "text": "Reduce the power to idle once the obstacle is cleared, smoothly: closed at once, the sink rate jumps."
+          },
+          {
+            "text": "Touch down on the main wheels with the power off, lower the nosewheel, and brake heavily. Flaps up and the yoke full back put the weight on the main wheels, where the brakes are (POH)."
+          },
+          {
+            "text": "The practical test asks for a touchdown within 200 ft beyond a chosen point, with no side drift and the aircraft aligned with the centerline (Private Pilot ACS)."
+          }
+        ]
+      },
+      {
+        "title": "What lengthens the distances",
+        "points": [
+          {
+            "text": "Altitude and temperature: at 8,000 ft and 20 °C the takeoff to clear 50 ft takes 3,880 ft, against 1,690 ft at sea level (POH, 2,550 lb)."
+          },
+          {
+            "text": "A tailwind, an upslope on takeoff, a wet or grass surface, and extra weight all add distance. A headwind shortens it: the POH takes 10 percent off for each 9 knots."
+          },
+          {
+            "text": "Above 3,000 ft the mixture is leaned for maximum RPM before a short-field takeoff (POH)."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Airplane Flying Handbook Ch. 6: Takeoffs and Departure Climbs",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ]
+  },
+  {
+    "id": "engine-failure",
+    "title": "Engine failure after takeoff",
+    "tagline": "Nose down first, land ahead, and what the turn back really costs.",
+    "figure": {
+      "src": "turnback.webp",
+      "alt": "Top view of a runway with two paths after takeoff: one turns through more than 180 degrees and back to line up with the runway, the other turns only 180 degrees and ends beside it.",
+      "caption": "A turn of 180° ends beside the runway, not on it. Lining up takes more turning, and more height.",
+      "key": [
+        {
+          "color": "amber",
+          "label": "Turn back that reaches the runway"
+        },
+        {
+          "color": "sky",
+          "label": "A plain 180° turn"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "When the engine stops in the climb, the nose is high and the airspeed falls toward the stall within seconds. Lowering the nose to the glide attitude comes before everything else."
+      },
+      {
+        "text": "Cessna 172S: 70 KIAS with the flaps up, 65 KIAS with the flaps down, and land straight ahead (POH). Best glide, for the most distance from height, is 68 KIAS at maximum weight."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Land ahead",
+        "points": [
+          {
+            "text": "Continuing straight ahead, or with a slight turn, lets the landing be made under control and as slowly as possible. It is usually the option with the lowest risk (Airplane Flying Handbook)."
+          },
+          {
+            "text": "Turn only as much as it takes to miss an obstacle. A landing under control on rough ground is far more survivable than a stall from a steep turn."
+          },
+          {
+            "text": "If time allows: mixture idle cut-off, fuel shutoff valve off, ignition off, flaps as required, master off, door unlatched (POH)."
+          },
+          {
+            "text": "The decision belongs in the takeoff briefing, made on the ground: a height below which the answer is always to land ahead."
+          }
+        ]
+      },
+      {
+        "title": "The turn back",
+        "points": [
+          {
+            "text": "A turn back is not 180°. After a half turn the aircraft is beside the runway, and it must turn further and then back to line up."
+          },
+          {
+            "text": "The handbook’s example: an engine failure at 300 ft, four seconds to react, a standard-rate turn at 65 knots. The turn takes over a minute and ends about 1,000 ft below the runway."
+          },
+          {
+            "text": "A steeper bank turns faster and loses less height in the turn, but it raises the stall speed: by about 19 percent at 45°. The nose must stay down and the ball centered, since a skidding turn near the stall is how a spin begins."
+          },
+          {
+            "text": "The landing that follows is downwind, at a higher groundspeed, and often not lined up."
+          },
+          {
+            "text": "A pilot should not attempt a turn back unless it is certain to succeed: the height it costs in that aircraft is known from practice at a safe altitude, and the runway can be reached from where the aircraft is (Airplane Flying Handbook)."
+          },
+          {
+            "text": "In a real aircraft the turn back is widely taught as something not to attempt below a height proven for oneself. Many accidents come from trying it."
+          }
+        ]
+      },
+      {
+        "title": "Gliding",
+        "points": [
+          {
+            "text": "Best glide is the airspeed of the best ratio of lift to drag. Faster or slower, the aircraft reaches the ground sooner in distance."
+          },
+          {
+            "text": "A headwind shortens the glide over the ground and a tailwind lengthens it."
+          },
+          {
+            "text": "The glide cannot be stretched by raising the nose: the airspeed falls, the drag rises, and the aircraft sinks faster."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Airplane Flying Handbook Ch. 18: Emergency Procedures",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf"
+      }
+    ]
+  },
+  {
+    "id": "crosswind",
+    "title": "Crosswind landings",
+    "tagline": "The crosswind component, the crab, the wing-low sideslip, and the maximum demonstrated crosswind.",
+    "figure": {
+      "src": "crosswind.webp",
+      "alt": "Top view of a runway with a wind arrow meeting it at an angle, and two arrows showing the wind split into a part along the runway and a part across it.",
+      "caption": "A wind at an angle to the runway has a part along it and a part across it. Only the part across pushes the aircraft sideways.",
+      "key": [
+        {
+          "color": "sky",
+          "label": "Wind"
+        },
+        {
+          "color": "amber",
+          "label": "Headwind and crosswind components"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "An aircraft in flight moves with the air. With the wind across the runway, it drifts sideways unless the pilot corrects."
+      },
+      {
+        "text": "The landing gear is built for loads along the aircraft. Touching down while drifting, or with the nose not along the runway, puts a side load on it and can swerve the aircraft off the runway."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The crosswind component",
+        "points": [
+          {
+            "text": "Only the part of the wind that blows across the runway matters for drift. It is the wind speed times the sine of the angle between the wind and the runway."
+          },
+          {
+            "text": "From memory:",
+            "sub": [
+              "30° off the runway: half the wind.",
+              "45°: about 0.7 of it.",
+              "60°: about 0.9 of it.",
+              "90°: all of it."
+            ]
+          },
+          {
+            "text": "The rest is headwind or tailwind, which changes the groundspeed and the landing distance."
+          },
+          {
+            "text": "Wind is reported from a magnetic direction by a tower and on ATIS, like the runway number, so the two compare directly."
+          }
+        ]
+      },
+      {
+        "title": "On final",
+        "points": [
+          {
+            "text": "Crab: the nose is turned into the wind with the wings level, so the aircraft tracks the centerline. It is coordinated flight and easy to hold, but the nose does not point along the runway."
+          },
+          {
+            "text": "Wing-low, a sideslip: the upwind wing is lowered and opposite rudder keeps the nose along the runway. The bank cancels the drift; the rudder only aligns the nose."
+          },
+          {
+            "text": "The wing-low method is recommended in most cases, and a crab may be flown first and changed for the sideslip before the flare (Airplane Flying Handbook). The Cessna 172S POH says the wing-low method gives the best control."
+          },
+          {
+            "text": "A sideslip adds drag, so the descent steepens unless power is added."
+          },
+          {
+            "text": "In a strong crosswind use the least flap the field length allows (POH)."
+          }
+        ]
+      },
+      {
+        "title": "Touchdown and landing roll",
+        "points": [
+          {
+            "text": "The correction is held through the flare and increased as the airspeed falls and the controls lose effect."
+          },
+          {
+            "text": "The touchdown is on the upwind main wheel. The other main wheel settles as the aircraft slows."
+          },
+          {
+            "text": "Ease off the rudder as the nosewheel touches: it steers with the pedals."
+          },
+          {
+            "text": "On the ground the wind still lifts the upwind wing and tries to weathervane the nose into the wind. Aileron goes toward the wind, more and more as the aircraft slows, to full at the end of the roll."
+          }
+        ]
+      },
+      {
+        "title": "How much crosswind",
+        "points": [
+          {
+            "text": "Every airplane is shown in certification to be controllable, without exceptional skill, in a 90° crosswind of 0.2 VSO. For the Cessna 172, with VSO 40 KIAS, that is 8 knots."
+          },
+          {
+            "text": "The maximum demonstrated crosswind of the Cessna 172S is 15 knots. It is what the test pilots showed, not a limitation (POH)."
+          },
+          {
+            "text": "Beyond it, the rudder may not be able to hold the nose along the runway. If full rudder is not enough on short final, go around and land on another runway or elsewhere."
+          },
+          {
+            "text": "A personal limit below the demonstrated figure is good practice until the technique is proven."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ]
+  },
+  {
+    "id": "turbulence",
+    "additional": true,
+    "title": "Turbulence and maneuvering speed",
+    "tagline": "Why to slow down in rough air, and how to land in it.",
+    "points": [],
+    "sections": [
+      {
+        "title": "Maneuvering speed",
+        "points": [
+          {
+            "text": "A gust changes the angle of attack of the wing in an instant, and with it the load on the structure. The faster the aircraft flies, the larger the load from the same gust."
+          },
+          {
+            "text": "At or below VA the wing stalls before the load can pass the limit the structure is built for. Above it, a strong gust or a full control input can overload the structure."
+          },
+          {
+            "text": "VA falls as the aircraft gets lighter. Cessna 172S: 105 KIAS at 2,550 lb, 98 KIAS at 2,200 lb, 90 KIAS at 1,900 lb (POH). The same figures are the maximum recommended speeds for turbulent air."
+          },
+          {
+            "text": "VA covers one full input on one control. It does not cover rapid reversals, or inputs on several controls at once."
+          },
+          {
+            "text": "Above VNO, 129 KIAS, the aircraft is flown only in smooth air (POH)."
+          }
+        ]
+      },
+      {
+        "title": "Flying in rough air",
+        "points": [
+          {
+            "text": "Slow to the rough-air speed for the weight."
+          },
+          {
+            "text": "Hold the attitude with small, smooth inputs, and accept that the altitude and the airspeed wander. Chasing them adds the pilot’s loads to the gusts’."
+          },
+          {
+            "text": "Keep the seat belt tight."
+          }
+        ]
+      },
+      {
+        "title": "Landing in turbulence",
+        "points": [
+          {
+            "text": "Fly the approach with power, at an airspeed slightly above normal: the normal approach speed plus half the gust factor, the difference between the steady wind and the gusts (Airplane Flying Handbook)."
+          },
+          {
+            "text": "The extra airspeed keeps the controls effective and a margin over the stall when a gust dies away. Too much of it floats the aircraft down the runway."
+          },
+          {
+            "text": "The Cessna 172S POH gives 61 KIAS for a short-field approach in smooth air, and slightly more in turbulent air."
+          },
+          {
+            "text": "A gust changes the airspeed and the drift together, so the crosswind correction is remade continuously, down to the end of the landing roll."
+          },
+          {
+            "text": "An approach that cannot be kept stable is a go-around."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      },
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+]

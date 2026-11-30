@@ -1,0 +1,116 @@
+{
+  "exerciseId": "adv-turbulence",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "weather": {
+    "turbulence": 0.05
+  },
+  "entry": "level-rough",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Rough air",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Reduce to ninety five knots."
+        },
+        {
+          "after": "slow",
+          "say": "Hold the attitude. Accept altitude changes."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "slow",
+            "text": "Reduce to ninety five knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 95,
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 4
+          },
+          {
+            "id": "hold",
+            "text": "Hold the attitude. Accept altitude changes.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 95,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 45,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed near VA",
+          "field": "airspeedKt",
+          "min": 80,
+          "max": 110,
+          "unit": " kts"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank stayed moderate",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 25,
+          "unit": "°"
+        },
+        {
+          "id": "inputs",
+          "type": "manual",
+          "label": "Control inputs",
+          "text": "Small, smooth corrections"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 25
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

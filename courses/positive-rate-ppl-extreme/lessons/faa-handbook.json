@@ -1,0 +1,61 @@
+{
+  "id": "faa-handbook",
+  "kind": "study",
+  "title": "Read: short fields, crosswinds, and emergency landings",
+  "tagline": "Three sections of the FAA’s Airplane Flying Handbook. Read them, then fly.",
+  "briefing": "The FAA’s Airplane Flying Handbook is free and is the reference for how each of these is flown. Read the three sections, then fly the lessons here: the short field, the engine failure after takeoff, and the crosswind landing.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "short-field",
+    "engine-failure",
+    "crosswind",
+    "turbulence"
+  ],
+  "study": {
+    "source": "Federal Aviation Administration",
+    "title": "Airplane Flying Handbook (FAA-H-8083-3C), chapters 6, 9, and 18",
+    "links": [
+      {
+        "label": "Chapter 6, Takeoffs and Departure Climbs: Short-Field Takeoff and Maximum Performance Climb",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
+      },
+      {
+        "label": "Chapter 9, Approaches and Landings: Crosswind Approach and Landing, Turbulent Air Approach and Landing, Short-Field Approach and Landing",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      },
+      {
+        "label": "Chapter 18, Emergency Procedures: Engine Failure After Takeoff (Single-Engine)",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf",
+        "note": "Each chapter is a PDF on the FAA’s website. No account is needed."
+      }
+    ],
+    "lookFor": [
+      "Where a short-field takeoff begins on the runway, and which two airspeeds the climb is flown at.",
+      "What a lift-off made too early costs.",
+      "When the flaps come up after a short-field takeoff.",
+      "How the path of a short-field approach is corrected when it is too high or too low, and what the touchdown looks like.",
+      "The two ways of correcting for a crosswind on final, and which the handbook recommends.",
+      "Which wheel touches first in a wing-low landing, and what the ailerons do during the landing roll.",
+      "What every airplane must show in a 90° crosswind before it is certificated.",
+      "How the approach airspeed changes in turbulence.",
+      "The first action after an engine failure in the climb, and the handbook’s example of a turn back from 300 ft.",
+      "What a pilot must know and have practiced before a turn back is an option at all."
+    ],
+    "then": [
+      "short-field",
+      "engine-failure",
+      "crosswind-landing"
+    ]
+  },
+  "context": {
+    "text": "The handbook says how each maneuver is flown in any light airplane. The numbers for the Cessna 172 come from its POH, and they are in the lessons.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

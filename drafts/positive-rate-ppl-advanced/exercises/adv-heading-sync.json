@@ -1,0 +1,81 @@
+{
+  "exerciseId": "adv-heading-sync",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Alignment",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Compare the compass with the heading indicator."
+        },
+        {
+          "after": "compare",
+          "say": "Set the heading indicator to the compass."
+        },
+        {
+          "after": "set",
+          "say": "Hold heading for one minute, then compare again."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "compare",
+            "text": "Compare the compass with the heading indicator.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "set",
+            "text": "Set the heading indicator to the compass.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "fly",
+            "text": "Hold heading for one minute, then compare again.",
+            "conditions": [],
+            "holdSeconds": 60,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "match",
+          "type": "manual",
+          "label": "Alignment",
+          "text": "Heading sources agree within a few degrees"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

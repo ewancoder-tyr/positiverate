@@ -1,0 +1,49 @@
+{
+  "id": "adv-bank-vs-rate",
+  "kind": "effect",
+  "title": "Bank versus rate of turn",
+  "tagline": "The same standard-rate turn needs more bank at higher speed.",
+  "briefing": "Today you fly the same standard-rate turn twice, at 105 knots and at 80. Read the bank on the attitude indicator each time: the faster turn needs the steeper bank.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "standards": [
+    "Standard rate held for 15 s each time: 3°/s ±0.7, short lapses excused.",
+    "Bank at each speed is recorded."
+  ],
+  "targets": [
+    "bank"
+  ],
+  "theory": [
+    "turns"
+  ],
+  "trials": [
+    {
+      "change": "At 105 kts, put the turn coordinator's wing on the mark.",
+      "watch": "About 16° to 18° of bank."
+    },
+    {
+      "change": "Slow to 80 kts, trim, and do the same.",
+      "watch": "About 12° to 15° of bank: less than at 105 kts."
+    }
+  ],
+  "context": {
+    "text": "The turn coordinator and the attitude indicator answer different questions: how fast you are turning, and how steeply you are banked. This makes the difference visible.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      },
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At 105 kts, fly a standard-rate turn on the turn coordinator and read the bank on the attitude indicator. Slow to 80 kts, trim off the back pressure, and repeat.",
+    "feel": "The turn coordinator shows the same thing both times, and both turns take 2 minutes for a full circle. The bank is visibly steeper at the higher airspeed: about 18° against about 15°.",
+    "why": "Rate of turn depends on bank and airspeed. A faster aircraft needs more sideways lift to swing its path round at the same rate. Rule of thumb for standard rate: true airspeed ÷ 10, plus 7."
+  }
+}

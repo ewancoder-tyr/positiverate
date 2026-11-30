@@ -1,0 +1,13 @@
+{
+  "id": "",
+  "kind": "drill",
+  "title": "",
+  "tagline": "Questions answered from memory.",
+  "briefing": "What these questions check.",
+  "drill": [
+    {
+      "q": "A question.",
+      "a": "Its answer."
+    }
+  ]
+}

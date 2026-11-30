@@ -1,0 +1,53 @@
+{
+  "id": "navigraph-06",
+  "kind": "study",
+  "title": "Read and watch: Slow Flight and Use of Flaps",
+  "tagline": "Navigraph Academy, lesson 6 of 14. Text and video.",
+  "briefing": "Why an aircraft is flown slowly on purpose, what holds it up at low airspeed, and what flaps add and cost. The lessons here take slow flight with the flaps up first, straight, in turns, and with the flight path set by power. Then what the flaps do, and slow flight again as they go down in stages, with turns and the recovery.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "dives-slow-flight",
+    "flaps"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 6: Slow Flight & Use of Flaps",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/JWIDCU/slow-flight-use-of-flaps"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/JWIDCU/slow-flight-use-of-flaps/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "What happens to the nose as the airspeed comes down with the altitude held.",
+      "The four things that decide lift, and which of them the flaps change.",
+      "Why flaps let the aircraft fly slower, and what they cost.",
+      "What the pitch and the power must do when flaps are extended, and why the nose rises.",
+      "The three corrections with pitch and power: on speed but descending, fast but level, slow and climbing.",
+      "The flap limit speeds and the two stall speeds, and where each is marked.",
+      "The order of the recovery from slow flight with flaps down.",
+      "Why the bank is kept shallow near the stall."
+    ],
+    "then": [
+      "slow-flight",
+      "flaps",
+      "slow-flight-flaps"
+    ]
+  },
+  "context": {
+    "text": "Every landing ends in slow flight. Flying there precisely, and knowing how the flaps change the aircraft, is what makes a stable approach possible.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

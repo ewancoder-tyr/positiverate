@@ -1,0 +1,259 @@
+{
+  "id": "stage-01",
+  "title": "Stage 1 exam: the controls",
+  "version": 6,
+  "passPercent": 80,
+  "intro": "Questions on lift and balance, on what each control does, and on how to use them together. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "tail-force",
+      "topic": "Lift and balance",
+      "text": "In a conventional aircraft, where is the center of gravity, and which way does the tail push?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ahead of the center of lift, with the tail pushing down",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Behind the center of lift, with the tail pushing up"
+        },
+        {
+          "id": "c",
+          "text": "Ahead of the center of lift, with the tail pushing up"
+        },
+        {
+          "id": "d",
+          "text": "Exactly at the center of lift, with no force on the tail"
+        }
+      ],
+      "why": "The aircraft is slightly nose-heavy, and the tail balances it with a small downward force. This is what makes it stable in pitch."
+    },
+    {
+      "id": "elev-effects",
+      "topic": "Elevator",
+      "text": "What are the primary and the secondary effect of the elevator?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pitch, then a change of airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Pitch, then yaw"
+        },
+        {
+          "id": "c",
+          "text": "Airspeed, then roll"
+        },
+        {
+          "id": "d",
+          "text": "Roll, then pitch"
+        }
+      ],
+      "why": "The nose moves at once. The airspeed follows a few seconds later."
+    },
+    {
+      "id": "nose-up",
+      "topic": "Elevator",
+      "text": "With the power fixed you raise the nose and hold it there. What does the airspeed do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It decreases",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It increases"
+        },
+        {
+          "id": "c",
+          "text": "It stays the same"
+        },
+        {
+          "id": "d",
+          "text": "It increases, then returns"
+        }
+      ],
+      "why": "Nose up, the thrust also works against gravity, like a bicycle on a hill. Nose down, gravity helps and the aircraft speeds up."
+    },
+    {
+      "id": "aileron-effects",
+      "topic": "Ailerons",
+      "text": "What are the primary and the secondary effect of the ailerons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roll, then a yaw away from the roll",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Roll, then a yaw into the roll"
+        },
+        {
+          "id": "c",
+          "text": "Yaw, then a roll in the same direction"
+        },
+        {
+          "id": "d",
+          "text": "Roll, then a change of airspeed"
+        }
+      ],
+      "why": "The aircraft rolls at once, and while the ailerons are deflected the nose yaws away from the roll: adverse yaw."
+    },
+    {
+      "id": "adverse",
+      "topic": "Ailerons",
+      "text": "With your feet off the rudder you roll briskly to the right. What does the nose do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It swings left, away from the turn",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It swings right, into the turn"
+        },
+        {
+          "id": "c",
+          "text": "It drops"
+        },
+        {
+          "id": "d",
+          "text": "It stays exactly where it was"
+        }
+      ],
+      "why": "This is adverse yaw. The ball slides toward the lower wing while it lasts."
+    },
+    {
+      "id": "adverse-why",
+      "topic": "Ailerons",
+      "text": "What causes adverse yaw?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rising wing makes more lift, so more induced drag, and is held back",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The propeller’s slipstream strikes the fin"
+        },
+        {
+          "id": "c",
+          "text": "The lowered wing stalls"
+        },
+        {
+          "id": "d",
+          "text": "The rudder moves by itself with the ailerons"
+        }
+      ],
+      "why": "More lift on the rising wing means more induced drag there. That wing is dragged back, and the nose yaws away from the roll."
+    },
+    {
+      "id": "rudder-effects",
+      "topic": "Rudder",
+      "text": "What are the primary and the secondary effect of the rudder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yaw, then a roll in the same direction",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Yaw, then a roll the opposite way"
+        },
+        {
+          "id": "c",
+          "text": "Roll, then yaw"
+        },
+        {
+          "id": "d",
+          "text": "Yaw, then a pitch up"
+        }
+      ],
+      "why": "Right rudder yaws the nose right, and a moment later the aircraft rolls right."
+    },
+    {
+      "id": "rudder-for",
+      "topic": "Rudder",
+      "text": "What is the rudder for in normal flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Coordination: keeping the ball centered",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Turning the aircraft"
+        },
+        {
+          "id": "c",
+          "text": "Holding the altitude"
+        },
+        {
+          "id": "d",
+          "text": "Controlling the airspeed"
+        }
+      ],
+      "why": "The rudder is not how an aircraft is turned. With the wings held level, rudder alone gives a flat, skidding turn."
+    },
+    {
+      "id": "together",
+      "topic": "Coordination",
+      "text": "How do you roll into a right bank in coordinated flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right aileron and right rudder, at the same moment",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Right aileron first, then right rudder once the bank is there"
+        },
+        {
+          "id": "c",
+          "text": "Right aileron and left rudder together"
+        },
+        {
+          "id": "d",
+          "text": "Right rudder first, then right aileron"
+        }
+      ],
+      "why": "Adverse yaw begins with the aileron input, so the rudder that cancels it goes in with it."
+    },
+    {
+      "id": "skid",
+      "topic": "Coordination",
+      "text": "Why is the rudder never used to tighten a turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes a skid: the bank steepens and the nose drops, the classic entry to a spin when slow",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It makes the aircraft climb"
+        },
+        {
+          "id": "c",
+          "text": "It breaks the rudder cables"
+        },
+        {
+          "id": "d",
+          "text": "It shallows the bank and widens the turn"
+        }
+      ],
+      "why": "More rudder than the ball asks for speeds up the outer wing. Low and slow on the turn to final, that is how spins begin."
+    }
+  ]
+}

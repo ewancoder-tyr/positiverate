@@ -1,0 +1,499 @@
+{
+  "exerciseId": "power-off-descent",
+  "syllabusVersion": 7,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "glide",
+      "title": "Glide at 68 KIAS",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark ahead. Reduce the power smoothly to idle, a little left rudder if the ball asks for it."
+        },
+        {
+          "after": "idle",
+          "say": "Do not let the nose drop: hold it up as the airspeed decreases, then pitch for best glide, {glide:words} knots."
+        },
+        {
+          "after": "settle",
+          "say": "Hold {glide:words} knots for twenty seconds. Trim off the pull, eyes outside: note where the nose sits on the horizon, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Pick a landmark ahead. Reduce the power smoothly to idle, a little left rudder if the ball asks for it.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.12
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "settle",
+            "text": "Do not let the nose drop: hold it up as the airspeed decreases, then pitch for best glide, {glide:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.12
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "glide",
+            "text": "Hold {glide:words} knots for twenty seconds. Trim off the pull, eyes outside: note where the nose sits on the horizon, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 7
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.12
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {glide} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$glide",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Coordination",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-left",
+      "title": "Gliding turn left, 30°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Look left and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Lower the nose slightly, then roll left to thirty degrees, aileron and rudder together. Hold {glide:words} knots with pitch, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level and continue the glide."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Look left and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Lower the nose slightly, then roll left to thirty degrees, aileron and rudder together. Hold {glide:words} knots with pitch, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -30,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level and continue the glide.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {glide} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$glide",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 30,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-right",
+      "title": "Gliding turn right, 30°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish a glide at {glide:words} knots, power at idle, and let it settle."
+        },
+        {
+          "after": "gliding",
+          "say": "Look right and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Lower the nose slightly, then roll right to thirty degrees, aileron and rudder together. Hold {glide:words} knots with pitch, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level and continue the glide."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "gliding",
+            "text": "Establish a glide at {glide:words} knots, power at idle, and let it settle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Look right and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Lower the nose slightly, then roll right to thirty degrees, aileron and rudder together. Hold {glide:words} knots with pitch, ball centered, for fifteen seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 30,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level and continue the glide.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {glide} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$glide",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 30,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "level-off",
+      "title": "Back to level flight",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Full power, smoothly, with a lot of right rudder. Push to stop the nose rising."
+        },
+        {
+          "after": "exit-power",
+          "say": "Hold level flight with forward pressure. As the airspeed reaches cruise, set cruise power, ease off the rudder, and retrim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "exit-power",
+            "text": "Full power, smoothly, with a lot of right rudder. Push to stop the nose rising.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "exit",
+            "text": "Hold level flight with forward pressure. As the airspeed reaches cruise, set cruise power, ease off the rudder, and retrim.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 4
+          }
+        ]
+      },
+      "checks": [],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "throttleRatio"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "glide",
+      "title": "The glide, at 68 KIAS",
+      "entry": "level",
+      "tasks": [
+        "glide"
+      ],
+      "brief": {
+        "do": "Close the throttle smoothly and hold the nose up as the airspeed falls to 68 KIAS. Then pitch to hold 68, trim the pull away, and keep the ball centered, with a little left rudder if it asks.",
+        "feel": "It goes quiet. The nose wants to drop as the power comes off, and holding 68 takes a good deal of nose-up trim. The descent is clearly steeper than the cruise descent.",
+        "why": "With no thrust, the part of the weight acting along the glide path balances the drag. Best glide speed is where the wing makes its lift for the least drag, so the glide is flattest: about 1.5 NM for every 1,000 ft (POH). Faster or slower, it steepens. An engine failure is flown the same way."
+      }
+    },
+    {
+      "id": "turns",
+      "title": "Turns in the glide",
+      "tasks": [
+        "turn-left",
+        "turn-right"
+      ],
+      "brief": {
+        "do": "In the glide at 68 KIAS, clear the turn, lower the nose first, then roll to 30°, left and then right. Judge the bank by eye and confirm it with a glance. Hold 68 with pitch alone.",
+        "feel": "The nose sits clearly lower than in the straight glide, and the ground comes up faster.",
+        "why": "There is no power to pay for the turn’s extra drag, so height pays for it. At 30° the stall speed is about 7% higher. Letting the airspeed decay in a gliding turn uses up the margin, and this is the trap in the turn from base to final."
+      },
+      "entry": "glide"
+    },
+    {
+      "id": "level-off",
+      "title": "Back to level flight",
+      "tasks": [
+        "level-off"
+      ],
+      "brief": {
+        "do": "From the glide, bring the power in smoothly to full with right rudder, and push to hold the level attitude. As the airspeed reaches cruise, set cruise power, ease off the rudder, and retrim.",
+        "feel": "A strong push and a firm right foot, both at once, easing as the airspeed builds and the trim is rolled forward.",
+        "why": "The aircraft is trimmed nose up for 68 KIAS, and full power at low airspeed is where the nose-up and left-turning tendencies are strongest. This is how every go-around begins."
+      },
+      "entry": "glide"
+    }
+  ]
+}

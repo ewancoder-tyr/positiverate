@@ -1,0 +1,38 @@
+{
+  "id": "adv-pave",
+  "kind": "ground",
+  "title": "Risk assessment: PAVE and 5 Ps",
+  "tagline": "Identify hazards for a specific flight, and decide what to do about them.",
+  "briefing": "Apply PAVE to find hazards, CARE to assess them, and TEAM to control them.",
+  "setup": [
+    "A planned flight."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "adm"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Pilot: complete IMSAFE.",
+        "Aircraft: fitness, fuel, and equipment for this flight.",
+        "Environment: weather, terrain, airport, airspace.",
+        "External pressures: schedules, passengers.",
+        "For each hazard, apply CARE.",
+        "For each risk, apply TEAM.",
+        "Choose your decision points: preflight, pre-takeoff, midpoint, pre-descent, pre-pattern.",
+        "After the flight, debrief what actually happened."
+      ]
+    }
+  ],
+  "context": {
+    "text": "A worksheet makes risks visible while there is still time to change the plan.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+  margin: 20px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.passed-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+
+  .ok {
+    font-weight: 700;
+    color: var(--green);
+  }
+}
+
+app-exam-log {
+  margin-top: 14px;
+
+  &.earlier {
+    margin-top: 22px;
+  }
+}
+
+.link {
+  @include link-button;
+}
+
+.problem {
+  color: var(--red);
+}

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../PositiveRate.Grader/PositiveRate.Grader.csproj" />
+    <ProjectReference Include="../PositiveRate.Exams/PositiveRate.Exams.csproj" />
+  </ItemGroup>
+</Project>

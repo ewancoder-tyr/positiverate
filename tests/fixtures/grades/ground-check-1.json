@@ -1,0 +1,188 @@
+{
+  "exerciseId": "ground-check",
+  "syllabusVersion": 1,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": true,
+  "score": 100,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "main",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 216.79127502441406,
+      "endS": 312.47357177734375,
+      "milestones": [
+        "views",
+        "controls",
+        "running",
+        "moving",
+        "stopped",
+        "taxi"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "views",
+          "label": "Check outside views and head tracking.",
+          "expected": "Confirm it yourself",
+          "actual": "Not measured",
+          "status": "manual"
+        },
+        {
+          "id": "controls",
+          "label": "Flight controls: free and correct.",
+          "expected": "Confirm it yourself",
+          "actual": "Not measured",
+          "status": "manual"
+        },
+        {
+          "id": "running",
+          "label": "Start the engine.",
+          "expected": "Done",
+          "actual": "At 32 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "moving",
+          "label": "Release the brakes and begin the taxi.",
+          "expected": "Done",
+          "actual": "At 50 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "stopped",
+          "label": "Test the brakes. Stop.",
+          "expected": "Done",
+          "actual": "At 57 s",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "taxi",
+          "label": "Continue the taxi, maintaining directional control.",
+          "expected": "Done",
+          "actual": "At 96 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 216.79127502441406,
+      "endS": 312.7733459472656,
+      "grade": {
+        "exerciseId": "ground-check",
+        "syllabusVersion": 1,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": true,
+        "score": 100,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "main",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 216.79127502441406,
+            "endS": 312.47357177734375,
+            "milestones": [
+              "views",
+              "controls",
+              "running",
+              "moving",
+              "stopped",
+              "taxi"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "views",
+                "label": "Check outside views and head tracking.",
+                "expected": "Confirm it yourself",
+                "actual": "Not measured",
+                "status": "manual"
+              },
+              {
+                "id": "controls",
+                "label": "Flight controls: free and correct.",
+                "expected": "Confirm it yourself",
+                "actual": "Not measured",
+                "status": "manual"
+              },
+              {
+                "id": "running",
+                "label": "Start the engine.",
+                "expected": "Done",
+                "actual": "At 32 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "moving",
+                "label": "Release the brakes and begin the taxi.",
+                "expected": "Done",
+                "actual": "At 50 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "stopped",
+                "label": "Test the brakes. Stop.",
+                "expected": "Done",
+                "actual": "At 57 s",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "taxi",
+                "label": "Continue the taxi, maintaining directional control.",
+                "expected": "Done",
+                "actual": "At 96 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "main"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "main",
+      "bestTry": 1,
+      "passed": true,
+      "score": 100,
+      "tries": 1
+    }
+  ],
+  "level": 1
+}

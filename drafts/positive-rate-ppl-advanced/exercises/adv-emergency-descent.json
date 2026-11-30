@@ -1,0 +1,209 @@
+{
+  "exerciseId": "adv-emergency-descent",
+  "syllabusVersion": 4,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Emergency descent. Power idle, and roll into a bank between thirty and forty five degrees."
+        },
+        {
+          "after": "begin",
+          "say": "Lower the nose for one hundred twenty knots. Keep the bank between thirty and forty five degrees, and descend."
+        },
+        {
+          "after": "desc",
+          "say": "Level off one thousand feet below where you started: wings level, raise the nose, cruise power."
+        },
+        {
+          "after": "level-off",
+          "say": "Checklist and radio: what caused it, and where you will land."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "begin",
+            "text": "Emergency descent. Power idle, and roll into a bank between thirty and forty five degrees.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              },
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 37.5,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "desc",
+            "text": "Lower the nose for one hundred twenty knots. Keep the bank between thirty and forty five degrees, and descend.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 25
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "drop",
+                "value": 850
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 115,
+                "tol": 5
+              }
+            ]
+          },
+          {
+            "id": "level-off",
+            "text": "Level off one thousand feet below where you started: wings level, raise the nose, cruise power.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -1000,
+                "tol": 100,
+                "other": "clear"
+              }
+            ]
+          },
+          {
+            "id": "check",
+            "text": "Checklist and radio: what caused it, and where you will land.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Airspeed 120 kts +0/-10",
+          "field": "airspeedKt",
+          "step": "desc",
+          "min": 110,
+          "max": 120,
+          "unit": " kts"
+        },
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30° to 45°",
+          "field": "bankDeg",
+          "step": "desc",
+          "target": 37.5,
+          "limit": 7.5,
+          "unit": "°"
+        },
+        {
+          "id": "level-check",
+          "type": "atStep",
+          "label": "Level-off 1,000 ft below the entry altitude, ±100 ft",
+          "field": "altitudeFtMsl",
+          "step": "level-off",
+          "fromStep": "clear",
+          "min": -1100,
+          "max": -900,
+          "unit": " ft"
+        },
+        {
+          "id": "vno",
+          "type": "maxAbs",
+          "label": "Below Vno, 129 kts",
+          "field": "airspeedKt",
+          "limit": 129,
+          "unit": " kts"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "<=",
+          "value": 129
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

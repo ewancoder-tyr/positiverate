@@ -1,0 +1,36 @@
+{
+  "id": "adv-static-stability",
+  "kind": "effect",
+  "title": "Longitudinal stability",
+  "tagline": "Disturb pitch from trim, release, and watch the aircraft recover.",
+  "briefing": "Today the aircraft shows that it wants to fly level. You trim for level flight, move the nose off its attitude, and let go. Then we watch it come back by itself.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "trials": [
+    {
+      "change": "Trimmed in level flight, lower the nose about 5° and release the yoke.",
+      "watch": "The nose rises by itself, overshoots, and settles after a few slow swings, back at the trimmed airspeed."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "elevator"
+  ],
+  "context": {
+    "text": "Aircraft are designed to return to trim on their own. Seeing it builds trust in trim and shows why fighting the aircraft is unnecessary.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Trimmed in level flight, lower the nose about 5°, then let go of the yoke and watch.",
+    "feel": "The nose rises by itself, overshoots, and swings slowly up and down a few times, each swing smaller, with airspeed and altitude trading back and forth.",
+    "why": "The center of gravity is ahead of the wing’s lift, and the tail balances it by pushing down. Faster than trimmed, the tail pushes down harder and raises the nose. Slower, it pushes less and the nose drops. The return toward trim is static stability, and the fading swings are dynamic stability."
+  }
+}

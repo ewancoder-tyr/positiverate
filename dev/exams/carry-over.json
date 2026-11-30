@@ -1,0 +1,397 @@
+{
+  "note": "Questions left out of an exam to keep it at ten, to be sprinkled into the next stage's exam as review (owner, 2026-11-16). Not read by the school. Remove a question from here when an exam takes it.",
+  "questions": [
+    {
+      "id": "downwash",
+      "topic": "Lift and balance",
+      "text": "How does a wing make lift, by Newton’s third law?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns the airflow downward, and the reaction pushes the wing up",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It pushes air forward, and the reaction lifts the wing"
+        },
+        {
+          "id": "c",
+          "text": "The propeller blows air under the wing"
+        },
+        {
+          "id": "d",
+          "text": "Its weight is carried by the tail"
+        }
+      ],
+      "why": "The air deflected down behind the wing is the downwash. The force on the wing is the reaction to it.",
+      "from": "stage-01"
+    },
+    {
+      "id": "cg-moves",
+      "topic": "Lift and balance",
+      "text": "Which of these move the center of gravity? Choose every one that applies.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Passengers",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Cargo",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Fuel burned in flight",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Airspeed"
+        }
+      ],
+      "why": "The center of gravity depends on where the weight is, so it moves with the load and as fuel is used.",
+      "from": "stage-01"
+    },
+    {
+      "id": "axes-cg",
+      "topic": "Lift and balance",
+      "text": "The aircraft pitches, rolls, and yaws about three axes. Where do they cross?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the center of gravity",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At the center of lift"
+        },
+        {
+          "id": "c",
+          "text": "At the propeller"
+        },
+        {
+          "id": "d",
+          "text": "At the pilot’s seat"
+        }
+      ],
+      "why": "Every rotation of the aircraft in flight is about its center of gravity.",
+      "from": "stage-01"
+    },
+    {
+      "id": "pressure",
+      "topic": "Elevator",
+      "text": "You hold the nose above the level attitude without trimming. What do you feel in the yoke?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Back pressure that must be held, and more of it as the airspeed falls",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing, once the nose is in place"
+        },
+        {
+          "id": "c",
+          "text": "A force to one side"
+        },
+        {
+          "id": "d",
+          "text": "Forward pressure that must be held"
+        }
+      ],
+      "why": "The aircraft tries to return to the airspeed it was trimmed for. The further from it, the harder the yoke pushes back.",
+      "from": "stage-01"
+    },
+    {
+      "id": "adverse-when",
+      "topic": "Ailerons",
+      "text": "For how long does adverse yaw last?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only while the ailerons are deflected",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "For as long as the aircraft is banked"
+        },
+        {
+          "id": "c",
+          "text": "Until the turn is finished"
+        },
+        {
+          "id": "d",
+          "text": "Until power is changed"
+        }
+      ],
+      "why": "Once the ailerons are back at neutral, the two wings make the same drag again.",
+      "from": "stage-01"
+    },
+    {
+      "id": "rudder-roll",
+      "topic": "Rudder",
+      "text": "Why does a roll follow the yaw?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The outer wing moves faster and lifts more, and the sideslip adds to it through dihedral",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The rudder is mounted above the center of gravity only"
+        },
+        {
+          "id": "c",
+          "text": "The ailerons are linked to the rudder"
+        },
+        {
+          "id": "d",
+          "text": "The inner wing gains airspeed"
+        }
+      ],
+      "why": "In the yaw the outer wing travels faster, as on the outside of a flat circle, so it makes more lift.",
+      "from": "stage-01"
+    },
+    {
+      "id": "counter",
+      "topic": "Rudder",
+      "text": "Which control counters the rudder’s secondary effect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ailerons",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The elevator"
+        },
+        {
+          "id": "c",
+          "text": "The throttle"
+        },
+        {
+          "id": "d",
+          "text": "The trim"
+        }
+      ],
+      "why": "The rudder’s secondary effect is roll, and roll is the ailerons’ to control. In the same way the rudder counters the ailerons’ adverse yaw.",
+      "from": "stage-01"
+    },
+    {
+      "id": "auto-rudder",
+      "topic": "Rudder",
+      "text": "Why fly this course without an automatic rudder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It hides adverse yaw, the very effect these lessons teach",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It wears the engine"
+        },
+        {
+          "id": "c",
+          "text": "It makes the aircraft slower"
+        },
+        {
+          "id": "d",
+          "text": "It prevents the flaps from extending"
+        }
+      ],
+      "why": "Airliners have a yaw damper that does much of this work. A student has to learn it with the feet.",
+      "from": "stage-01"
+    },
+    {
+      "id": "landmark",
+      "topic": "Coordination",
+      "text": "How do you see from outside that a roll was coordinated?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The point on the horizon doesn’t move sideways as the roll begins",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The nose rises as the roll begins"
+        },
+        {
+          "id": "c",
+          "text": "The point on the horizon moves toward the lower wing"
+        },
+        {
+          "id": "d",
+          "text": "The airspeed increases"
+        }
+      ],
+      "why": "If the nose swings away from the roll, there was too little rudder. If it leads the roll, there was too much. The ball says the same.",
+      "from": "stage-01"
+    },
+    {
+      "id": "less-rudder",
+      "topic": "Coordination",
+      "text": "In a coordinated turn you take away rudder the ball was asking for. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The aircraft slips toward the low wing, and the bank shallows",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The bank steepens"
+        },
+        {
+          "id": "c",
+          "text": "The airspeed increases at once"
+        },
+        {
+          "id": "d",
+          "text": "Nothing changes"
+        }
+      ],
+      "why": "The nose yaws out of the turn, the aircraft slips, and dihedral lifts the low wing.",
+      "from": "stage-01"
+    },
+    {
+      "id": "rocking",
+      "topic": "Coordination",
+      "text": "In wing rocking the nose swings away from each roll before coming back to the point. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rudder is late, or too little",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The rudder is early, or too much"
+        },
+        {
+          "id": "c",
+          "text": "The rolls are too slow"
+        },
+        {
+          "id": "d",
+          "text": "The power is too low"
+        }
+      ],
+      "why": "Adverse yaw reverses each time the ailerons do. The feet move in time with the hands, the same way, and more than you expect.",
+      "from": "stage-01"
+    },
+    {
+      "id": "turn-steps",
+      "topic": "Turns",
+      "text": "What comes first when you enter a turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look in the direction of the turn and clear it of traffic",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Roll in with aileron and rudder"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose"
+        },
+        {
+          "id": "d",
+          "text": "Check the ball"
+        }
+      ],
+      "why": "Look, check the attitude, aileron with rudder, nose up gently, then ailerons neutral and the rudder eased.",
+      "from": "stage-02"
+    },
+    {
+      "id": "controls-slack",
+      "topic": "Slow flight",
+      "text": "How do the controls feel in slow flight, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slack and slow: there is less aerodynamic force, so the same response takes a larger movement",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Heavy and stiff, because of the high angle of attack"
+        },
+        {
+          "id": "c",
+          "text": "The same as at cruise"
+        },
+        {
+          "id": "d",
+          "text": "Sharper, because the propeller blows on them harder"
+        }
+      ],
+      "why": "Control force and response grow with airspeed. At 65 kts everything takes more travel, and inputs must stay smooth.",
+      "from": "stage-04"
+    },
+    {
+      "id": "altitude-distance",
+      "topic": "Short field",
+      "text": "Cessna 172S at 2,550 lb and 20 °C, no wind: how does the short-field takeoff distance over a 50 ft obstacle at 8,000 ft compare with sea level?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More than double: about 3,880 ft against 1,690 ft",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "About a quarter longer"
+        },
+        {
+          "id": "c",
+          "text": "The same: the POH’s airspeeds are indicated airspeeds"
+        },
+        {
+          "id": "d",
+          "text": "Shorter, since the thinner air has less drag"
+        }
+      ],
+      "why": "The thinner air gives the engine less power and the propeller less thrust, and the same indicated airspeed is a higher true airspeed to reach. The POH’s table (Figure 5-5) gives 995 ft of ground roll and 1,690 ft to clear 50 ft at sea level, and 2,120 and 3,880 ft at 8,000 ft.",
+      "from": "positive-rate-ppl-extreme stage-01"
+    },
+    {
+      "id": "turn-back-bank",
+      "topic": "Engine failure after takeoff",
+      "text": "What does 45° of bank do in the gliding turn back toward the runway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It raises the stall speed by about a fifth and steepens the descent, so the airspeed must stay up and the ball centered",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It lowers the stall speed, because the aircraft is descending"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: without power the bank has no effect on the stall speed"
+        },
+        {
+          "id": "d",
+          "text": "It stretches the glide, since the turn is finished sooner"
+        }
+      ],
+      "why": "In a turn at 45° of bank that holds its airspeed the wings carry about 1.4 times the weight, and the stall speed rises with the square root of that: about 19%. The lift that turns the aircraft no longer holds it up, so the descent steepens too.",
+      "from": "positive-rate-ppl-extreme stage-01"
+    }
+  ]
+}

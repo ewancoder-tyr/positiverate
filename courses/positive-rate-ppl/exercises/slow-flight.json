@@ -1,0 +1,840 @@
+{
+  "exerciseId": "slow-flight",
+  "syllabusVersion": 8,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "entry",
+      "title": "Into slow flight, and held",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark ahead. Reduce the power smoothly, to idle or a little above, and keep the nose on the landmark with rudder."
+        },
+        {
+          "after": "reduce",
+          "say": "Hold the altitude as the airspeed falls: raise the nose toward the horizon, a little at a time."
+        },
+        {
+          "after": "slow",
+          "say": "Approaching {slow-flight:words} knots, bring the power back in, about eighteen hundred RPM, with right rudder. Trim off the pressure."
+        },
+        {
+          "after": "power",
+          "say": "Hold {slow-flight:words} knots, your altitude, and your landmark for twenty seconds. Small, gentle movements. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "reduce",
+            "text": "Pick a landmark ahead. Reduce the power smoothly, to idle or a little above, and keep the nose on the landmark with rudder.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1900
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "slow",
+            "text": "Hold the altitude as the airspeed falls: raise the nose toward the horizon, a little at a time.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 70
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "power",
+            "text": "Approaching {slow-flight:words} knots, bring the power back in, about eighteen hundred RPM, with right rudder. Trim off the pressure.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "hold",
+            "text": "Hold {slow-flight:words} knots, your altitude, and your landmark for twenty seconds. Small, gentle movements. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 150,
+          "unit": " ft"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {slow-flight} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$slow-flight",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading held, straight",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 150
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "pitchDeg",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "turn-left",
+      "title": "Slow flight turn left, 15°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Look left and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll left to fifteen degrees, gently, aileron and rudder together. A little back pressure and a touch of power keep the altitude and the airspeed. Hold the bank, {slow-flight:words} knots, and the altitude for twenty seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level, and take the extra power off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Look left and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Roll left to fifteen degrees, gently, aileron and rudder together. A little back pressure and a touch of power keep the altitude and the airspeed. Hold the bank, {slow-flight:words} knots, and the altitude for twenty seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level, and take the extra power off.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 15°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 15,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {slow-flight} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$slow-flight",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held in the turn",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "altitudeFtMsl",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-right",
+      "title": "Slow flight turn right, 15°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish slow flight, flaps up: {slow-flight:words} knots, altitude held, and trimmed."
+        },
+        {
+          "after": "slow",
+          "say": "Look right and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll right to fifteen degrees, gently, aileron and rudder together. A little back pressure and a touch of power keep the altitude and the airspeed. Hold the bank, {slow-flight:words} knots, and the altitude for twenty seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level, and take the extra power off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "slow",
+            "text": "Establish slow flight, flaps up: {slow-flight:words} knots, altitude held, and trimmed.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Look right and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Roll right to fifteen degrees, gently, aileron and rudder together. A little back pressure and a touch of power keep the altitude and the airspeed. Hold the bank, {slow-flight:words} knots, and the altitude for twenty seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level, and take the extra power off.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 15°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 15,
+          "limit": 7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {slow-flight} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$slow-flight",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held in the turn",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "altitudeFtMsl",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "pitch-power",
+      "title": "One airspeed, three flight paths",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Reduce the power a little, and lower the nose slightly to keep {slow-flight:words} knots. Let a descent of about three hundred feet per minute settle. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "sink",
+          "say": "On speed, but sinking. A touch of power and the nose slightly up, together. Hold the altitude at {slow-flight:words} knots."
+        },
+        {
+          "after": "stop",
+          "say": "Now climb back at the same airspeed: more power, and more nose up to keep {slow-flight:words} knots."
+        },
+        {
+          "after": "climb",
+          "say": "Level off: reduce the power and lower the nose a little. {slow-flight:Words} knots throughout."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "sink",
+            "text": "Reduce the power a little, and lower the nose slightly to keep {slow-flight:words} knots. Let a descent of about three hundred feet per minute settle. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -350,
+                "tol": 200
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "stop",
+            "text": "On speed, but sinking. A touch of power and the nose slightly up, together. Hold the altitude at {slow-flight:words} knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "climb",
+            "text": "Now climb back at the same airspeed: more power, and more nose up to keep {slow-flight:words} knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 150
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "level",
+            "text": "Level off: reduce the power and lower the nose a little. {slow-flight:Words} knots throughout.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {slow-flight} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$slow-flight",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "engineRpm",
+        "pitchDeg"
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Back to cruise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark. Full power, smoothly, with right rudder. Push: the aircraft is trimmed nose up, and the nose will rise."
+        },
+        {
+          "after": "power",
+          "say": "Hold the altitude with forward pressure as the airspeed builds, and trim nose down as it does."
+        },
+        {
+          "after": "accelerate",
+          "say": "At cruise airspeed, reduce to cruise power, about twenty three hundred RPM, ease off the rudder, and retrim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "Pick a landmark. Full power, smoothly, with right rudder. Push: the aircraft is trimmed nose up, and the nose will rise.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              }
+            ]
+          },
+          {
+            "id": "accelerate",
+            "text": "Hold the altitude with forward pressure as the airspeed builds, and trim nose down as it does.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              }
+            ]
+          },
+          {
+            "id": "cruise",
+            "text": "At cruise airspeed, reduce to cruise power, about twenty three hundred RPM, ease off the rudder, and retrim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              },
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2450
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held through the recovery",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 150,
+          "unit": " ft"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading held through the recovery",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "engineRpm",
+        "pitchDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "entry",
+      "title": "Into slow flight, and held",
+      "entry": "level",
+      "tasks": [
+        "entry"
+      ],
+      "brief": {
+        "do": "Pick a landmark. Reduce the power and hold the altitude: the nose comes up, a little at a time, as the airspeed falls. Near 65 KIAS bring the power back to about 1800 RPM, with right rudder, and trim. Hold 65 KIAS, the altitude, and the landmark for 20 seconds.",
+        "feel": "The nose sits much closer to the horizon than in cruise, and stays there. The controls are slack and need larger, slower movements.",
+        "why": "Less airspeed means less lift at the same angle of attack. The weight has not changed, so the angle of attack must make up the difference: the slower the flight, the higher the nose in level flight."
+      }
+    },
+    {
+      "id": "turns",
+      "title": "Turns in slow flight",
+      "tasks": [
+        "turn-left",
+        "turn-right"
+      ],
+      "brief": {
+        "do": "In slow flight, clear the turn and roll gently to 15°, left and then right, 20 seconds each, about 90°. A little back pressure and a touch of power keep the altitude and 65 KIAS.",
+        "feel": "The roll is slow to start and takes more yoke and rudder than at cruise. Without the touch of power the airspeed creeps down.",
+        "why": "The turn needs more lift, so more angle of attack and more drag, and near the stall there is little of either to spare. A shallow bank asks for little."
+      },
+      "entry": "slow-clean"
+    },
+    {
+      "id": "pitch-power",
+      "title": "One airspeed, three flight paths",
+      "tasks": [
+        "pitch-power"
+      ],
+      "brief": {
+        "do": "Keep 65 KIAS the whole time. Take off a little power and let a descent of about 300 ft/min settle. Stop it with a touch of power and the nose slightly up. Climb back with more of both. Level off.",
+        "feel": "Every change of power needs a small change of pitch with it, at once, or the airspeed moves. The throttle hand decides whether the aircraft goes up or down.",
+        "why": "At a fixed airspeed, power decides the flight path: more than level flight takes and the aircraft climbs, less and it descends. Pitch keeps the airspeed. This is how a glidepath is held on final."
+      },
+      "entry": "slow-clean"
+    },
+    {
+      "id": "recovery",
+      "title": "Back to cruise",
+      "tasks": [
+        "recovery"
+      ],
+      "brief": {
+        "do": "From slow flight, pick a landmark. Full power, smoothly, with right rudder, and push to hold the altitude. Trim nose down as the airspeed builds. At cruise airspeed set about 2300 RPM, ease off the rudder, and retrim.",
+        "feel": "A strong push is needed: the aircraft was trimmed for 65 KIAS and tries to climb the moment the power comes in. The nose also swings left.",
+        "why": "A trim setting belongs to an airspeed. With full power the aircraft seeks its trimmed 65 KIAS by raising the nose, and at low airspeed the left-turning tendencies are at their strongest."
+      },
+      "entry": "slow-clean"
+    }
+  ]
+}

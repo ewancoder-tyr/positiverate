@@ -1,0 +1,121 @@
+{
+  "exerciseId": "adv-wake-landing",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "glidepathDeg",
+      "label": "Glidepath",
+      "unit": "°"
+    },
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along runway",
+      "unit": "m"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Above the path",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Fly slightly above the glidepath. Three white."
+        },
+        {
+          "after": "above",
+          "say": "Over the threshold. Aim past the touchdown point."
+        },
+        {
+          "after": "thr",
+          "say": "Touch down and roll out."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "above",
+            "text": "Fly slightly above the glidepath. Three white.",
+            "conditions": [
+              {
+                "field": "glidepathDeg",
+                "op": ">=",
+                "value": 3.1
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "thr",
+            "text": "Over the threshold. Aim past the touchdown point.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "down",
+            "text": "Touch down and roll out.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 978.5,
+                "tol": 521.5
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "td",
+          "type": "atStep",
+          "label": "Touchdown beyond the heavy’s point",
+          "field": "runwayAlongM",
+          "min": 457,
+          "max": 1500,
+          "unit": " m",
+          "step": "down"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 2.5
+  },
+  "allowGround": true
+}

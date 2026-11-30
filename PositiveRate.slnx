@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PositiveRate.Authoring/PositiveRate.Authoring.csproj" />
+    <Project Path="src/PositiveRate.Connector/PositiveRate.Connector.csproj" />
+    <Project Path="src/PositiveRate.Courses/PositiveRate.Courses.csproj" />
+    <Project Path="src/PositiveRate.Exams/PositiveRate.Exams.csproj" />
+    <Project Path="src/PositiveRate.Grader/PositiveRate.Grader.csproj" />
+    <Project Path="src/PositiveRate.Host/PositiveRate.Host.csproj" />
+    <Project Path="src/PositiveRate.Protocol/PositiveRate.Protocol.csproj" />
+    <Project Path="src/PositiveRate.Publish/PositiveRate.Publish.csproj" />
+    <Project Path="src/PositiveRate.Publishing/PositiveRate.Publishing.csproj" />
+    <Project Path="src/PositiveRate.Recording/PositiveRate.Recording.csproj" />
+    <Project Path="src/PositiveRate.Replay/PositiveRate.Replay.csproj" />
+    <Project Path="src/PositiveRate.Server/PositiveRate.Server.csproj" />
+    <Project Path="src/PositiveRate.Site/PositiveRate.Site.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PositiveRate.Authoring.Tests/PositiveRate.Authoring.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Connector.Tests/PositiveRate.Connector.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Courses.Tests/PositiveRate.Courses.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Exams.Tests/PositiveRate.Exams.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Grader.Tests/PositiveRate.Grader.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Publish.Tests/PositiveRate.Publish.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Publishing.Tests/PositiveRate.Publishing.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Recording.Tests/PositiveRate.Recording.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Replay.Tests/PositiveRate.Replay.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Server.Tests/PositiveRate.Server.Tests.csproj" />
+    <Project Path="tests/PositiveRate.Site.Tests/PositiveRate.Site.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,44 @@
+@use 'tools' as *;
+
+footer {
+  border-top: $rule;
+  background: var(--panel);
+}
+
+.foot-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 28px $gutter 40px;
+  font-size: $text-small;
+  line-height: 1.6;
+  color: var(--muted);
+
+  @include below(phone) {
+    padding: 24px $gutter-phone 32px;
+  }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 18px;
+  font-size: $text-ui;
+
+  a {
+    color: var(--text);
+
+    &:hover {
+      color: var(--amber);
+    }
+  }
+}
+
+p {
+  max-width: 86ch;
+  margin-top: 10px;
+}
+
+.text {
+  @include text-link;
+}

@@ -1,0 +1,66 @@
+{
+  "id": "q-signs",
+  "kind": "drill",
+  "title": "Airport signs and markings",
+  "tagline": "The colors, and what each one requires of you.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "theory": [
+    "airport-ops"
+  ],
+  "drill": [
+    {
+      "q": "White text on red?",
+      "a": "Mandatory instruction: a runway ahead, or no entry. Do not pass it without a clearance, or at a non-towered airport without checking the runway and final."
+    },
+    {
+      "q": "Yellow text on black, with a yellow border?",
+      "a": "Location sign. It shows where you are."
+    },
+    {
+      "q": "Black text on yellow, with an arrow?",
+      "a": "Direction or destination sign. It shows what is that way."
+    },
+    {
+      "q": "White number on black, beside a runway?",
+      "a": "Runway distance remaining, in thousands of feet."
+    },
+    {
+      "q": "Two solid and two dashed yellow lines across the taxiway?",
+      "a": "A runway hold line. Stop before the solid lines."
+    },
+    {
+      "q": "When are you clear of the runway after landing?",
+      "a": "When the whole aircraft is past the hold line, on its solid side."
+    },
+    {
+      "q": "A sign reads 10-28. Where is each runway end?",
+      "a": "The threshold of runway 10 is to the left, of runway 28 to the right."
+    },
+    {
+      "q": "How is taxiway N said on the radio?",
+      "a": "November."
+    },
+    {
+      "q": "Yellow X on a runway?",
+      "a": "Closed."
+    },
+    {
+      "q": "Displaced threshold: what may the pavement before it be used for?",
+      "a": "Taxi, takeoff, and the landing roll from the other end, but not for touching down."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand when the sign is coming toward you at ten knots.",
+    "readMore": [
+      {
+        "label": "AIM, Chapter 2, Section 3: Airport Marking Aids and Signs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_3.html"
+      }
+    ]
+  },
+  "standards": [],
+  "targets": []
+}

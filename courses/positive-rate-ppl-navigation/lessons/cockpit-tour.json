@@ -1,0 +1,59 @@
+{
+  "id": "cockpit-tour",
+  "kind": "effect",
+  "title": "Every switch, cold and dark",
+  "tagline": "The electrical panel, the lights, the engine controls, and the fuel valves, found by hand.",
+  "briefing": "Today nothing runs. You sit in a cold aircraft and work every switch and valve that the checklists will name, so that in the next lessons your hand already knows the way. In a real aircraft this is an hour in the hangar with the POH on your knee.",
+  "setup": [
+    "Parked on the ramp, cold and dark: engine stopped, master switch off, every switch off. In X-Plane, untick “Start with engines running” when you set up the flight.",
+    "Work the switches with the mouse in the virtual cockpit, not from the keyboard: this is how you learn where they are.",
+    "The Checklists page open beside you, to see where each item will be named."
+  ],
+  "trials": [
+    {
+      "change": "Each light switch on, then all off.",
+      "watch": "Where the row of switches is, and the order they stand in.",
+      "tip": "With the master off, nothing lights up. That is the point: you are reading the labels."
+    },
+    {
+      "change": "Master switch on, engine stopped.",
+      "watch": "The annunciator panel: oil pressure, vacuum, and volts are lit.",
+      "tip": "These three go out after the start. Any one that stays is a reason to shut down."
+    },
+    {
+      "change": "Throttle and mixture through their whole travel.",
+      "watch": "The mixture knob is the red one, and it locks: press the button in its center to move it quickly."
+    },
+    {
+      "change": "Fuel selector to left, right, and both.",
+      "watch": "The selector on the floor between the seats, and the shutoff knob near it."
+    }
+  ],
+  "standards": [
+    "Every switch and valve the instructor names is found and moved.",
+    "The circuit breakers, the annunciator panel, the fuel shutoff valve, and the ignition switch are confirmed by you."
+  ],
+  "theory": [
+    "systems"
+  ],
+  "commonMistakes": [
+    "Turning the key to see what it does. With the master on, START turns the propeller.",
+    "Leaving the master switch on afterwards. The battery is flat within the hour.",
+    "Putting cockpit switches on joystick buttons. The mouse in the virtual cockpit teaches where they are in the aircraft."
+  ],
+  "context": {
+    "text": "A checklist names a switch in two words and expects your hand to be there already. A pilot new to an aircraft sits in it on the ground and touches everything before the first start, and so do you.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 7: Aircraft Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In a cold aircraft: find the circuit breakers, switch each light on and off, the avionics master, then the master itself. Move the throttle and mixture through their travel, and the fuel selector to each tank.",
+    "feel": "Slow and quiet. Nothing is judged for accuracy: a step that will not complete is a switch you have not found yet.",
+    "why": "Fuel, spark, and electricity are three separate systems, and each has its own controls: the selector, the shutoff valve, and the mixture for fuel, the key for the spark, the master for electricity. Knowing which is which is what makes the checklists make sense."
+  },
+  "targets": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "braking",
+  "kind": "maneuver",
+  "title": "Braking straight",
+  "tagline": "Stop gently, stop firmly, and steer with one brake, without the nose swinging.",
+  "briefing": "Practice for the toe brakes. You stop gently, stop firmly, and steer with one brake at a time, without letting the nose swing.",
+  "setup": [
+    "Engine running, on a runway or a long straight taxiway with nobody else on it. A closed or uncontrolled field is best.",
+    "At least 500 meters clear ahead for the firm stop from 30 knots.",
+    "Flaps up."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Heels on the floor until you brake, then slide both feet up together.",
+        "Throttle to idle before any brake.",
+        "Press both brakes as one movement, and look at the far end of the runway: the first sign of a swing is there.",
+        "If the nose swings, ease the brake on that side. Do not add more on the other.",
+        "In a firm stop, hold the yoke back to keep weight on the main wheels, and never hold a wheel locked.",
+        "Ease the pressure just before the aircraft stops."
+      ]
+    }
+  ],
+  "standards": [
+    "Gentle stop from 20 knots: heading within 3°, brakes within 15% of each other, no more than 3 knots lost a second.",
+    "Firm stop from 30 knots: heading within 4°, brakes within 20% of each other, standing still within 11 seconds of the call.",
+    "One brake at a time: the other brake under 10%, pedals within 20% of center."
+  ],
+  "targets": [],
+  "theory": [
+    "rudder"
+  ],
+  "commonMistakes": [
+    "Braking with power still on.",
+    "Pushing a pedal while reaching for its brake, which steers the nosewheel.",
+    "Correcting a swing by stamping on the other brake.",
+    "Braking hard at high speed with the yoke forward."
+  ],
+  "instructorNotes": [
+    {
+      "text": "The 11 and 7 seconds of the firm stop are the course’s own figures, counted from the call to brake, so they include the reaction. Firm braking from 30 knots is practice for a rejected takeoff, not a way to taxi.",
+      "source": "Instructor"
+    }
+  ],
+  "context": {
+    "text": "A swerve under braking is almost always the feet, not the aircraft: one brake pressed harder than the other, or a pedal pushed with it. It is worth curing on a quiet runway before a landing rollout asks for it.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook, chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Three kinds of braking on the instructor’s call: a gentle stop from 20 knots, a firm stop from 30, and gentle turns with one brake alone.",
+    "feel": "Both feet press as one. The nose stays on the far end of the runway, and any swing is felt first as one foot working harder than the other.",
+    "why": "Each toe brake works one main wheel. Unequal pressure slows one side first and yaws the aircraft toward it, and reaching for a brake can push its pedal too, which steers the nosewheel the same way."
+  }
+}

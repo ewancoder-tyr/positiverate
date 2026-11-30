@@ -1,0 +1,761 @@
+{
+  "id": "stage-07",
+  "title": "First Solo final exam",
+  "version": 3,
+  "passPercent": 80,
+  "intro": "Thirty questions on the whole course, from the effects of the controls to the first solo: turns, climbs and the glide, stalls and limits, the flaps, takeoffs and landings, the pattern, and when to go around. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "final-adverse-yaw",
+      "topic": "The controls",
+      "text": "You roll into a left turn with aileron alone, feet flat. For a moment the nose swings right, away from the turn. Why, and what stops it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rising right wing makes more lift and so more drag, which holds it back. Left rudder with the aileron stops it",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The propeller's slipstream pushes the tail. Right rudder stops it"
+        },
+        {
+          "id": "c",
+          "text": "The left wing is about to stall. Release the back pressure"
+        },
+        {
+          "id": "d",
+          "text": "The trim is set for level flight. Retrim before every turn"
+        }
+      ],
+      "why": "Adverse yaw: the aileron that raises a wing also adds induced drag to it. It lasts while the ailerons are deflected, and rudder in the same direction as the aileron cancels it."
+    },
+    {
+      "id": "final-trim",
+      "topic": "The controls",
+      "text": "After a climb you have lowered the nose to the level attitude and are holding forward pressure on the yoke. What do you do with the trim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the attitude with the yoke, and trim until the pressure is gone",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Use the trim wheel to lower the nose to the level attitude"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the trim is set once for the whole flight"
+        },
+        {
+          "id": "d",
+          "text": "Trim nose up, so the nose stays level hands off"
+        }
+      ],
+      "why": "The yoke sets the attitude, the trim only takes the pressure away. A trim setting belongs to an airspeed, so every change of airspeed needs the trim set again."
+    },
+    {
+      "id": "final-turn-pressure",
+      "topic": "Level flight and turns",
+      "text": "You roll into a 30° bank and leave the yoke where it was in level flight. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nose drops and you descend: the tilted lift no longer holds up the weight",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing: the bank alone doesn't change the lift that holds the aircraft up"
+        },
+        {
+          "id": "c",
+          "text": "You climb, because the bank adds lift"
+        },
+        {
+          "id": "d",
+          "text": "The airspeed falls toward the stall"
+        }
+      ],
+      "why": "Banked, part of the lift turns the aircraft and less of it holds the weight. A level 30° turn needs about 15% more lift, which you give with back pressure."
+    },
+    {
+      "id": "final-bank-stall",
+      "topic": "Level flight and turns",
+      "text": "Clean, the C172 stalls at 48 KIAS in level flight (POH, the bottom of the green arc). About what is the stall speed in a level 60° bank?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 68 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "48 KIAS: the stall speed doesn't change with bank"
+        },
+        {
+          "id": "c",
+          "text": "About 52 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "About 96 KIAS"
+        }
+      ],
+      "why": "A level 60° bank needs twice the lift, and the stall speed rises with the square root of that: 48 × 1.41 is about 68. At 30° it rises only about 7%, to 52, which is one reason the pattern keeps to 30°."
+    },
+    {
+      "id": "final-ball",
+      "topic": "Level flight and turns",
+      "text": "In a climbing turn to the right at full power, the ball is out to the right. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More right rudder: step on the ball",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Left rudder"
+        },
+        {
+          "id": "c",
+          "text": "More right aileron"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the ball always sits right in a climb"
+        }
+      ],
+      "why": "Step on the ball. At full power and climb speed the slipstream yaws the nose left, so a right climbing turn takes a lot of right rudder. A centered ball is the least drag and no skid toward a spin."
+    },
+    {
+      "id": "final-climb-pitch",
+      "topic": "Climbs, descents, and the glide",
+      "text": "Climbing at full power, the airspeed has drifted from 75 to 68 KIAS. You want 75 back. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose a little, then trim",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Raise the nose, to climb out of the problem"
+        },
+        {
+          "id": "c",
+          "text": "Add a notch of flaps"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the airspeed comes back by itself"
+        }
+      ],
+      "why": "With the power fixed at full, pitch sets the airspeed. A nose too high is a slow climb with a small margin over the stall."
+    },
+    {
+      "id": "final-power-change",
+      "topic": "Climbs, descents, and the glide",
+      "text": "From a glide at idle you add full power to level off. Without any input from you, what does the aircraft do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nose rises and yaws left, so you hold forward pressure and right rudder",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The nose drops and yaws right"
+        },
+        {
+          "id": "c",
+          "text": "Nothing changes until the airspeed has built up"
+        },
+        {
+          "id": "d",
+          "text": "It rolls right"
+        }
+      ],
+      "why": "More slipstream over the tail pushes it down and the nose up, and the slipstream spiraling onto the fin, with P-factor, yaws the nose left. Then retrim for the new airspeed."
+    },
+    {
+      "id": "final-glide",
+      "topic": "Climbs, descents, and the glide",
+      "text": "The engine stops at 3,000 ft over open country, with a field ahead. To glide as far as possible, which airspeed do you fly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "68 KIAS, best glide: slower or faster, the glide is shorter",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "As slow as possible without stalling, to stretch the glide"
+        },
+        {
+          "id": "c",
+          "text": "75 KIAS, the climb speed"
+        },
+        {
+          "id": "d",
+          "text": "85 KIAS, to keep a margin over the stall"
+        }
+      ],
+      "why": "Best glide is the best lift to drag: the most distance for the height (68 KIAS in the POH at maximum weight, a little less when light). Pulling the nose up to reach a field only makes the glide shorter."
+    },
+    {
+      "id": "final-stall-cause",
+      "topic": "Stalls and limits",
+      "text": "Which is true of a stall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wing stalls when it passes its critical angle of attack, at any airspeed and in any attitude",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The wing stalls only when the airspeed is below the bottom of the green arc"
+        },
+        {
+          "id": "c",
+          "text": "The wing stalls only with the nose high"
+        },
+        {
+          "id": "d",
+          "text": "The wing stalls when the engine loses power"
+        }
+      ],
+      "why": "A stall is a matter of angle of attack. The bottom of the green arc is the stall speed only in level flight, unbanked, at maximum weight: pulling hard or banking stalls the wing faster."
+    },
+    {
+      "id": "final-stall-first",
+      "topic": "Stalls and limits",
+      "text": "The stall warning sounds in the turn to final. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Release the back pressure, to lower the angle of attack",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Full power, and pull up to save height"
+        },
+        {
+          "id": "c",
+          "text": "Roll the wings level with aileron"
+        },
+        {
+          "id": "d",
+          "text": "Raise the flaps"
+        }
+      ],
+      "why": "Angle of attack first: nothing else unstalls the wing. Then power, wings level with coordinated controls, and this close to the ground a go-around."
+    },
+    {
+      "id": "final-wing-drop",
+      "topic": "Stalls and limits",
+      "text": "In a stall, the left wing drops. Why not raise it with right aileron straight away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The aileron going down on the left wing raises its angle of attack, which can deepen the stall and start a spin",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Ailerons have no effect below 60 KIAS"
+        },
+        {
+          "id": "c",
+          "text": "There is no reason not to: aileron is the first action"
+        },
+        {
+          "id": "d",
+          "text": "Right aileron would yaw the aircraft into the dropped wing and climb"
+        }
+      ],
+      "why": "Lower the angle of attack first. With the wing flying again, roll level with coordinated aileron and rudder, and stop any yaw with rudder."
+    },
+    {
+      "id": "final-rough-air",
+      "topic": "Stalls and limits",
+      "text": "You are cruising at 120 KIAS, alone and light, when the air turns rough. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slow below the maneuvering speed, which is lower when light (about 90 KIAS at 1,900 lb in the POH), and fly the attitude",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Stay at cruise: the green arc covers turbulence"
+        },
+        {
+          "id": "c",
+          "text": "Climb at full power to get above it"
+        },
+        {
+          "id": "d",
+          "text": "Speed up to get through it sooner"
+        }
+      ],
+      "why": "Below the maneuvering speed the wing stalls before a gust can overstress the aircraft. It falls with weight (105, 98, 90 KIAS in the POH), and the yellow arc is for smooth air only."
+    },
+    {
+      "id": "final-flaps-why",
+      "topic": "Slow flight and flaps",
+      "text": "Why can the C172 fly slower with full flaps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They raise the most lift the wing can make, so the stall speed falls (48 to 40 KIAS in the POH)",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Their drag slows the aircraft down"
+        },
+        {
+          "id": "c",
+          "text": "They raise the nose"
+        },
+        {
+          "id": "d",
+          "text": "They make the propeller work harder"
+        }
+      ],
+      "why": "More area and more camber give more lift at the same angle of attack, so the wing stalls at a lower airspeed. The drag is a second effect, wanted on the approach."
+    },
+    {
+      "id": "final-vfe",
+      "topic": "Slow flight and flaps",
+      "text": "On downwind at 95 KIAS you want flaps 20°. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slow below 85 KIAS first, the top of the white arc, then set them",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Set them now: they will slow you down"
+        },
+        {
+          "id": "c",
+          "text": "Set them now: the limit is 110 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "Set flaps 30° instead"
+        }
+      ],
+      "why": "Beyond 10° the flap speed is 85 KIAS (110 only up to 10°). It is a limit for flying with the flaps out, not only for putting them out."
+    },
+    {
+      "id": "final-path-power",
+      "topic": "Slow flight and flaps",
+      "text": "On final at 70 KIAS you see three white and one red. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduce the power a little, lowering the nose just enough to keep 70 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Raise the nose"
+        },
+        {
+          "id": "c",
+          "text": "Add power and lower the nose"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the flare will fix it"
+        }
+      ],
+      "why": "Off the path at the right airspeed, power leads and pitch keeps the airspeed. Too high stays too high unless you act: correct it early."
+    },
+    {
+      "id": "final-go-around-flaps",
+      "topic": "Slow flight and flaps",
+      "text": "Going around with flaps 30°, how do the flaps come up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20° at once, then 10° once the airspeed is increasing, then up at a safe height",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "All at once"
+        },
+        {
+          "id": "c",
+          "text": "They stay down until pattern altitude"
+        },
+        {
+          "id": "d",
+          "text": "10° at once, then the rest above 85 KIAS"
+        }
+      ],
+      "why": "The last 10° is mostly drag, so it comes off first. The rest holds the aircraft up until there is airspeed to replace it. The POH's balked landing: 20° at once and 60 KIAS, 10° until clear of obstacles, then up at a safe height above 65 KIAS."
+    },
+    {
+      "id": "final-takeoff-swing",
+      "topic": "Takeoffs and landings",
+      "text": "On the takeoff roll at full power the nose wants to swing left. Why, and what keeps it straight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The slipstream and P-factor yaw it left: right rudder, less of it as the airspeed builds",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A crosswind from the right: aileron into it"
+        },
+        {
+          "id": "c",
+          "text": "The left brake is dragging: more right brake"
+        },
+        {
+          "id": "d",
+          "text": "It is the runway's camber: nothing"
+        }
+      ],
+      "why": "The left-turning tendencies are strongest at full power and low airspeed. As the airspeed builds the rudder gets more effective and needs less pressure."
+    },
+    {
+      "id": "final-vr",
+      "topic": "Takeoffs and landings",
+      "text": "Why rotate at 55 KIAS, and not earlier or later?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Earlier lifts off too close to the stall. Later wastes runway and loads the nosewheel at speed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It doesn't matter in a C172"
+        },
+        {
+          "id": "c",
+          "text": "Later is always safer"
+        },
+        {
+          "id": "d",
+          "text": "Earlier saves runway at no cost"
+        }
+      ],
+      "why": "VR lifts off with a margin over the stall. In gusty air, add about half the gust factor."
+    },
+    {
+      "id": "final-after-liftoff",
+      "topic": "Takeoffs and landings",
+      "text": "Just after liftoff at about 60 KIAS with a high nose, what do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose slightly to accelerate to 75, then the climb attitude",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Hold that attitude"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose further"
+        },
+        {
+          "id": "d",
+          "text": "Lower a notch of flaps"
+        }
+      ],
+      "why": "At 60 the margin over the stall is slim and the climb is poor. Accelerate to the best rate of climb first (75 KIAS in the course, 74 in the POH)."
+    },
+    {
+      "id": "final-threshold-fast",
+      "topic": "Takeoffs and landings",
+      "text": "You cross the threshold at 70 KIAS instead of 61. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A long float and a late touchdown, with less runway left to stop",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A shorter landing, since more airspeed means more control"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the extra airspeed is gone by touchdown"
+        },
+        {
+          "id": "d",
+          "text": "A tail strike"
+        }
+      ],
+      "why": "Every knot over the threshold is floated off before the wheels touch. Be stable at 61 well before the threshold; a long float on a short runway is a go-around."
+    },
+    {
+      "id": "final-flare",
+      "topic": "Takeoffs and landings",
+      "text": "In the flare, what happens to the power, and where do you look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It comes smoothly to idle, with your eyes on the far end of the runway",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It is cut at once, with your eyes just ahead of the nose"
+        },
+        {
+          "id": "c",
+          "text": "It stays at approach power, with your eyes on the airspeed"
+        },
+        {
+          "id": "d",
+          "text": "It goes up to soften the touchdown, with your eyes on the PAPI"
+        }
+      ],
+      "why": "Cutting the power at once drops the aircraft. Smoothly to idle lets it settle onto the main wheels, and the far end of the runway shows the height and the drift best."
+    },
+    {
+      "id": "final-brakes",
+      "topic": "Takeoffs and landings",
+      "text": "When do you start braking after landing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Once the nosewheel is on the runway",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "As soon as the main wheels touch"
+        },
+        {
+          "id": "c",
+          "text": "Over the threshold"
+        },
+        {
+          "id": "d",
+          "text": "Only below 10 kts"
+        }
+      ],
+      "why": "Braking with the nose up slams the nosewheel onto the runway. Hold the attitude, let the nose down, then brake with both feet, keeping straight with rudder."
+    },
+    {
+      "id": "final-flow",
+      "topic": "Judgment",
+      "text": "At 500 ft after takeoff you do the climb flow from memory. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The climb checklist, once it is safe to look at it, to confirm the flow",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing: the flow is enough"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the checklist replaces the flow"
+        },
+        {
+          "id": "d",
+          "text": "The before landing flow"
+        }
+      ],
+      "why": "A flow is done from memory, and its checklist confirms that nothing was missed. One always follows the other."
+    },
+    {
+      "id": "final-pattern-altitude",
+      "topic": "The traffic pattern",
+      "text": "The field elevation is 1,200 ft and the pattern is 1,000 ft above it. What does the altimeter read on downwind?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,200 ft",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "1,000 ft"
+        },
+        {
+          "id": "c",
+          "text": "1,200 ft"
+        },
+        {
+          "id": "d",
+          "text": "3,200 ft"
+        }
+      ],
+      "why": "The altimeter reads height above sea level. Pattern altitude is the field elevation plus 1,000 ft."
+    },
+    {
+      "id": "final-into-wind",
+      "topic": "The traffic pattern",
+      "text": "The wind is 280° at 12 knots, and the runways are 10 and 28. Which do you use, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Runway 28: into the wind the groundspeed is lower, so the run is shorter and the control better",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Runway 10: a tailwind shortens the climb-out"
+        },
+        {
+          "id": "c",
+          "text": "Either: 12 knots makes no difference"
+        },
+        {
+          "id": "d",
+          "text": "Runway 10, because a left pattern is standard"
+        }
+      ],
+      "why": "Take off and land into the wind. A headwind lowers the groundspeed at the same airspeed: a shorter takeoff and landing run."
+    },
+    {
+      "id": "final-downwind-spacing",
+      "topic": "The traffic pattern",
+      "text": "Your downwind ends up very close to the runway. What does it make harder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A very short base, and a steep, rushed turn to final that tends to overshoot",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing: closer is always better"
+        },
+        {
+          "id": "c",
+          "text": "A long final, flown too low"
+        },
+        {
+          "id": "d",
+          "text": "Holding pattern altitude"
+        }
+      ],
+      "why": "About half a mile to a mile out leaves room for a base leg and a turn to final at 30° or less."
+    },
+    {
+      "id": "final-overshoot",
+      "topic": "The traffic pattern",
+      "text": "You are overshooting the turn to final. What is the safe correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No more than 30° of bank, ball centered, back to the centerline gently, or a go-around",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "More bank and inside rudder, to tighten the turn"
+        },
+        {
+          "id": "c",
+          "text": "Inside rudder and opposite aileron, to keep the bank shallow"
+        },
+        {
+          "id": "d",
+          "text": "A steep turn back toward the runway"
+        }
+      ],
+      "why": "Tightening the turn with inside rudder near the ground is the classic skid into a stall and spin. Accept the overshoot, or go around."
+    },
+    {
+      "id": "final-stable",
+      "topic": "The traffic pattern",
+      "text": "Which of these make a stable final? Choose every one that applies.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wings level on the extended centerline",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Two white and two red on the PAPI",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Landing flaps, and the approach airspeed held",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "A descent of about 1,000 ft/min to make up for being high"
+        }
+      ],
+      "why": "A stable final: lined up, on the path, configured, and on speed, at about 400 ft/min. A steep descent to recover a high approach is not stable: go around."
+    },
+    {
+      "id": "final-go-around",
+      "topic": "Judgment",
+      "text": "Your approach is high and fast at 300 ft. What is the right decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go around: it is the safe choice and never a failure",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Dive for the runway"
+        },
+        {
+          "id": "c",
+          "text": "Slip and land long, whatever runway is left"
+        },
+        {
+          "id": "d",
+          "text": "Cut the power and stretch the flare"
+        }
+      ],
+      "why": "An unstable approach is fixed by going around. Going around is a sign of judgment, not of failure."
+    },
+    {
+      "id": "final-solo-weight",
+      "topic": "Judgment",
+      "text": "On your first solo the right seat is empty, so the aircraft is one person lighter than on every flight with your instructor. Flown the same way, what do you notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lifts off sooner, climbs faster, and floats further in the flare",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It climbs more slowly, because the weight is no longer balanced left and right"
+        },
+        {
+          "id": "c",
+          "text": "It stalls at a higher airspeed, so you fly the approach faster"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: one person's weight makes no difference to a C172"
+        }
+      ],
+      "why": "Less weight needs less lift: the stall speed is lower, the takeoff roll shorter, and the climb better. At the same approach speed you are further above the stall, so there is more energy to lose in the flare and the aircraft floats longer. Expect it, keep the speeds, and go around if the touchdown runs long."
+    }
+  ]
+}

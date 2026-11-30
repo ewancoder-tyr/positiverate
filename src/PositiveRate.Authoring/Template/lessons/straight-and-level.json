@@ -1,0 +1,27 @@
+{
+  "id": "straight-and-level",
+  "kind": "maneuver",
+  "title": "Straight and level",
+  "tagline": "Hold altitude, heading, and airspeed for thirty seconds.",
+  "briefing": "A flown lesson. Its exercise, the file of the same name in the exercises folder, says what is called for and what is graded.",
+  "setup": [
+    "In the air, in level flight."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Hold straight-and-level flight for 30 seconds."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft.",
+    "Heading ±5°.",
+    "Airspeed ±10 kts."
+  ],
+  "inBrief": {
+    "do": "Hold straight-and-level flight for 30 seconds, eyes outside.",
+    "feel": "With the aircraft in trim the yoke needs no pressure.",
+    "why": "Every other maneuver starts from level flight and ends in it."
+  }
+}

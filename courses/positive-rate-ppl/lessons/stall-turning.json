@@ -1,0 +1,59 @@
+{
+  "id": "stall-turning",
+  "kind": "maneuver",
+  "title": "Stalls in a turn",
+  "tagline": "A stall in a gliding turn, recovered at the warning.",
+  "briefing": "Today the stall comes in a turn, the one that waits between base and final. In a power-off descent at 30° of bank you raise the nose to the warning and recover: angle of attack first, then wings level, then power.",
+  "setup": [
+    "Proficient in the stall recovery.",
+    "High enough that every recovery is complete no lower than 1,500 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "In a gliding turn, recovered at the warning",
+      "steps": [
+        "Establish a power-off descent in a 30° bank.",
+        "Gradually increase pitch until the stall warning.",
+        "Reduce the angle of attack.",
+        "Roll wings level with coordinated controls.",
+        "Apply full power and return to the desired flight path."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude not graded: the height lost is shown in the debrief."
+  ],
+  "targets": [
+    "glide",
+    "stall-warning",
+    "bank"
+  ],
+  "theory": [
+    "stalls"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Altitude is not graded in the course. The FAA practical test asks for a specified bank not exceeding 20° (±10°) in turning stalls, with the recovery made after a full stall and the least loss of altitude.",
+      "source": "FAA Private Pilot ACS, Slow Flight and Stalls"
+    },
+    {
+      "text": "Which wing drops depends on coordination. In a skid the inside wing stalls first and the aircraft rolls into the turn. In a slip the outside wing stalls first and it rolls out of the turn. Coordinated, both stall nearly together.",
+      "source": "FAA Airplane Flying Handbook, Slow Flight, Stalls, and Spins"
+    }
+  ],
+  "context": {
+    "text": "Stalling in a turn is dangerous because one wing tends to stop flying before the other, rolling the aircraft sharply with the nose low. This commonly happens in the turn toward the runway, low to the ground, when a pilot pulls harder to tighten the turn. The instinct is to pick the low wing up with aileron and to pull out hard: the first deepens the stall on that wing, and the second can stall the aircraft again or overload it. Practice it here, at a safe height, so you will recognize it.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In a power-off descent at 30° of bank, raise the nose gradually to the stall warning and recover: angle of attack first, then wings level, then power.",
+    "feel": "The warning comes at a higher airspeed than in straight flight. If the ball is not centered, one wing feels ready to go.",
+    "why": "The load factor in a turn raises the stall speed, and one wing reaches the critical angle first, which is how a spin begins. Reduce the angle of attack before you roll level."
+  }
+}

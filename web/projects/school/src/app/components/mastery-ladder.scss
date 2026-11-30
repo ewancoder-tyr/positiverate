@@ -1,0 +1,43 @@
+@use 'tools' as *;
+
+:host {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pips {
+  display: inline-flex;
+  gap: 4px;
+
+  i {
+    width: 18px;
+    height: 8px;
+    border: $rule;
+    border-radius: $radius-xs;
+
+    &.on {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    &.on.captain {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+  }
+}
+
+.title {
+  font-weight: 700;
+  color: var(--green);
+
+  &.captain {
+    color: var(--amber);
+  }
+}
+
+:host(.compact) .pips i {
+  width: 9px;
+  height: 7px;
+}

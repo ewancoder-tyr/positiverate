@@ -1,0 +1,360 @@
+{
+  "exerciseId": "shutdown",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "mixtureRatio",
+      "label": "Mixture (rich is 1)",
+      "unit": "ratio"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Taxi in and shut down",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Taxi clear of the runway, past the hold line."
+        },
+        {
+          "after": "clear",
+          "say": "Stop."
+        },
+        {
+          "after": "stopped",
+          "say": "After landing: flaps up, strobes off."
+        },
+        {
+          "after": "clean",
+          "say": "Taxi light on. Taxi to parking."
+        },
+        {
+          "after": "taxi",
+          "say": "Stop on your parking spot. Parking brake set."
+        },
+        {
+          "after": "parked",
+          "say": "Throttle idle."
+        },
+        {
+          "after": "idle",
+          "say": "Electrical equipment off: taxi, landing, navigation, and strobe lights."
+        },
+        {
+          "after": "lights",
+          "say": "Avionics master off."
+        },
+        {
+          "after": "avionics",
+          "say": "Mixture idle cutoff."
+        },
+        {
+          "after": "cutoff",
+          "say": "Magnetos off."
+        },
+        {
+          "after": "magnetos",
+          "say": "Beacon off. Master switch off."
+        },
+        {
+          "after": "dark",
+          "say": "Fuel selector left or right."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Taxi clear of the runway, past the hold line.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 45
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "stopped",
+            "text": "Stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "clean",
+            "text": "After landing: flaps up, strobes off.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "taxi",
+            "text": "Taxi light on. Taxi to parking.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "parked",
+            "text": "Stop on your parking spot. Parking brake set.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "idle",
+            "text": "Throttle idle.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1100
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "lights",
+            "text": "Electrical equipment off: taxi, landing, navigation, and strobe lights.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "avionics",
+            "text": "Avionics master off.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "cutoff",
+            "text": "Mixture idle cutoff.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 50
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "magnetos",
+            "text": "Magnetos off.",
+            "conditions": [
+              {
+                "field": "ignitionKey",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "dark",
+            "text": "Beacon off. Master switch off.",
+            "conditions": [
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "selector",
+            "text": "Fuel selector left or right.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "fuelSelector",
+                "op": "<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "taxi-speed",
+          "type": "range",
+          "label": "Taxi speed of 15 kts or less",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 15,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "strobes",
+          "type": "range",
+          "label": "Strobes off while taxiing in",
+          "field": "strobesOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "clean",
+          "step": "parked"
+        },
+        {
+          "id": "avionics-first",
+          "type": "atStep",
+          "label": "Avionics off before the engine stopped",
+          "field": "avionicsOn",
+          "min": 0,
+          "max": 0,
+          "step": "cutoff"
+        },
+        {
+          "id": "by-mixture",
+          "type": "atStep",
+          "label": "Engine stopped with the mixture, magnetos still on both",
+          "field": "ignitionKey",
+          "min": 3,
+          "max": 3,
+          "step": "cutoff"
+        },
+        {
+          "id": "beacon",
+          "type": "atStep",
+          "label": "Beacon on until the propeller stopped",
+          "field": "beaconOn",
+          "min": 1,
+          "max": 1,
+          "step": "cutoff"
+        },
+        {
+          "id": "line",
+          "type": "manual",
+          "label": "Hold line",
+          "text": "The whole aircraft was past the hold line before any switch was moved"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "<=",
+          "value": 15
+        }
+      ]
+    }
+  ]
+}

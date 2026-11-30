@@ -1,0 +1,509 @@
+{
+  "id": "stage-02",
+  "title": "Stage 2 exam: basic flying",
+  "version": 3,
+  "passPercent": 80,
+  "intro": "Twenty questions on the forces and trim, turns, power, climbs, and descents, with the C172’s numbers for them and two questions from stage 1 that its exam did not ask. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "speed-back",
+      "topic": "Review: the controls",
+      "text": "You hold the nose up until the airspeed has fallen, then put it back on the level attitude and leave the throttle alone. What does the airspeed do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It comes back by itself toward where it was",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It stays at the lower value until power is added"
+        },
+        {
+          "id": "c",
+          "text": "It keeps decreasing"
+        },
+        {
+          "id": "d",
+          "text": "It settles well above where it started"
+        }
+      ],
+      "why": "Nothing but the attitude was changed, so the airspeed that belonged to the level attitude and that power returns."
+    },
+    {
+      "id": "held-bank",
+      "topic": "Review: the controls",
+      "text": "You have rolled to 15 degrees of bank and brought the yoke back to neutral. What do the feet do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ease the rudder off with the ailerons, keeping only what the ball asks for",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Hold the rudder used in the roll"
+        },
+        {
+          "id": "c",
+          "text": "Press more rudder to keep the turn going"
+        },
+        {
+          "id": "d",
+          "text": "Press the opposite rudder"
+        }
+      ],
+      "why": "Rudder in with the ailerons, and out with them. A held bank often still needs a little, so fly the ball."
+    },
+    {
+      "id": "pairs",
+      "topic": "Forces and trim",
+      "text": "In straight-and-level flight at a constant airspeed, how do the four forces compare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lift equals weight and thrust equals drag, with the lift several times the thrust",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "All four forces are equal to each other"
+        },
+        {
+          "id": "c",
+          "text": "Lift is greater than weight, and thrust is greater than drag"
+        },
+        {
+          "id": "d",
+          "text": "Lift equals thrust, and weight equals drag"
+        }
+      ],
+      "why": "The forces balance in pairs. The pairs are not the same size: at cruise the wing carries the whole weight, while the thrust only has to match the drag."
+    },
+    {
+      "id": "trim-use",
+      "topic": "Forces and trim",
+      "text": "You want a new pitch attitude and the yoke to stay there by itself. What is the correct order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set the attitude with the elevator, hold it, then trim until the pressure is gone",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Roll the trim until the nose reaches the attitude, then let go"
+        },
+        {
+          "id": "c",
+          "text": "Trim first, then correct what is left with the elevator"
+        },
+        {
+          "id": "d",
+          "text": "Hold the attitude with the elevator, and trim only after landing"
+        }
+      ],
+      "why": "Trim never moves the nose. It only takes away the force you are holding. And since a trim setting belongs to an airspeed, the pressure comes back until the airspeed has settled: trim again."
+    },
+    {
+      "id": "trim-airspeed",
+      "topic": "Forces and trim",
+      "text": "You are trimmed hands off in level cruise, then slow down by 20 kts and hold the altitude. What about the trim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must be set again: a trim setting belongs to one airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It still holds: trim belongs to the attitude, not the airspeed"
+        },
+        {
+          "id": "c",
+          "text": "It must be set again only if the flaps are moved"
+        },
+        {
+          "id": "d",
+          "text": "It resets itself as the airspeed changes"
+        }
+      ],
+      "why": "One trim setting holds one elevator position, so one angle of attack, which carries the weight at one airspeed. Left alone, the aircraft returns to that airspeed."
+    },
+    {
+      "id": "cruise",
+      "topic": "Forces and trim",
+      "text": "Which power setting does the course use for level cruise in the C172, the one you return to after a climb or a descent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 2300 RPM",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "About 1800 RPM"
+        },
+        {
+          "id": "c",
+          "text": "About 2000 RPM"
+        },
+        {
+          "id": "d",
+          "text": "Full throttle"
+        }
+      ],
+      "why": "About 2300 RPM, which gives roughly 105 kts low down. It is a starting point: set it, find the level attitude, trim, and check what the airspeed settles at."
+    },
+    {
+      "id": "turn-lift",
+      "topic": "Turns",
+      "text": "You roll into a level turn and do nothing else. The nose drops and the aircraft descends. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lift is tilted: part of it now turns the aircraft, so the part holding the weight is smaller",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The rudder used in the roll pushes the nose down"
+        },
+        {
+          "id": "c",
+          "text": "The wing makes less lift when it is banked"
+        },
+        {
+          "id": "d",
+          "text": "The engine makes less thrust in a bank"
+        }
+      ],
+      "why": "The horizontal part of the lift is what turns the aircraft. The vertical part no longer equals the weight, so the total lift must grow: back pressure, about 15% more lift at 30° of bank and double at 60°."
+    },
+    {
+      "id": "bank-30",
+      "topic": "Turns",
+      "text": "How much more lift does a level turn at 30° of bank need, and what does it do to the stall speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 15% more lift, and the stall speed is about 7% higher",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Twice the lift, and the stall speed is about 41% higher"
+        },
+        {
+          "id": "c",
+          "text": "About 15% more lift, and the stall speed is unchanged"
+        },
+        {
+          "id": "d",
+          "text": "No more lift, as long as the ball is centered"
+        }
+      ],
+      "why": "Lift needed is the weight divided by the cosine of the bank, and the stall speed rises with its square root. 30° is a good compromise between rate of turn and extra lift. At 60° it is double the lift and 41%."
+    },
+    {
+      "id": "climb-bank",
+      "topic": "Turns",
+      "text": "Why is the bank limited to 20° in a climbing turn, when a level turn uses 30°?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At full power there is nothing left to pay for the turn, so it costs rate of climb, and the cost grows quickly with bank",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The stall speed at 30° is too close to 75 KIAS"
+        },
+        {
+          "id": "c",
+          "text": "Adverse yaw cannot be controlled beyond 20° at full power"
+        },
+        {
+          "id": "d",
+          "text": "The load factor limit is lower in a climb"
+        }
+      ],
+      "why": "In a full-power climb there is no spare power for the turn's extra drag, so the nose is lowered to hold 75 KIAS and rate of climb pays for it: climb rate is traded for turn rate, and 20° is the compromise. A gliding turn keeps the normal 30°: there height pays, and the nose is lowered first to hold 68 KIAS."
+    },
+    {
+      "id": "standard-rate",
+      "topic": "Turns",
+      "text": "How long does a full circle take in a standard-rate turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two minutes",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "One minute"
+        },
+        {
+          "id": "c",
+          "text": "Four minutes"
+        },
+        {
+          "id": "d",
+          "text": "It depends on the airspeed"
+        }
+      ],
+      "why": "Standard rate is 3° per second. The bank it takes grows with true airspeed: about 15° to 17° at the C172’s cruise."
+    },
+    {
+      "id": "power-up",
+      "topic": "Power",
+      "text": "From cruise you add power and touch nothing else. What does the nose do, and what keeps it where it was?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It yaws left and pitches up: right rudder and forward pressure",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It yaws right and pitches up: left rudder and forward pressure"
+        },
+        {
+          "id": "c",
+          "text": "It yaws left and pitches down: right rudder and back pressure"
+        },
+        {
+          "id": "d",
+          "text": "It yaws right and pitches down: left rudder and back pressure"
+        }
+      ],
+      "why": "The spiraling slipstream strikes the fin from the left, so the nose goes left. More air over the tail, and an aircraft trimmed for its airspeed, raise the nose. Reducing power does the opposite: left rudder, back pressure."
+    },
+    {
+      "id": "speeds",
+      "topic": "Climbs",
+      "text": "Which are the C172’s three speeds as flown in this course: best angle of climb (VX), best rate of climb (VY), and best glide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "65, 75, and 68 kts",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "75, 65, and 68 kts"
+        },
+        {
+          "id": "c",
+          "text": "65, 68, and 75 kts"
+        },
+        {
+          "id": "d",
+          "text": "68, 75, and 65 kts"
+        }
+      ],
+      "why": "VX 65 (the C172S POH gives 62 KIAS at sea level), VY 75 (74 KIAS in the POH), best glide 68 KIAS (POH, at maximum weight). Know them by heart."
+    },
+    {
+      "id": "climb-speed",
+      "topic": "Climbs",
+      "text": "You are climbing with the throttle fully open. The airspeed is 68 kts and you want VY, 75. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose a little",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Raise the nose a little"
+        },
+        {
+          "id": "c",
+          "text": "Add power"
+        },
+        {
+          "id": "d",
+          "text": "Trim nose up and wait"
+        }
+      ],
+      "why": "The throttle is already fully open, so there is no power to add, and pitch holds the airspeed: lower nose, more airspeed. Nothing is lost by it: 75 is the best rate of climb, so once the airspeed has settled there the aircraft climbs slightly faster than it did at 68."
+    },
+    {
+      "id": "vx-vy",
+      "topic": "Climbs",
+      "text": "Trees stand close beyond the end of the runway. Which climb speed clears them best, and what does it give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VX: the most altitude over the least distance",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "VY: the most altitude in the least time"
+        },
+        {
+          "id": "c",
+          "text": "VX: the most altitude in the least time"
+        },
+        {
+          "id": "d",
+          "text": "Best glide speed: the most distance for the altitude"
+        }
+      ],
+      "why": "VX is the best angle of climb. VY is the best rate, and the one normally flown once the obstacle is behind."
+    },
+    {
+      "id": "climb-turn-rudder",
+      "topic": "Climbs",
+      "text": "In a full-power climb you roll into a turn. Which way takes more rudder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A right turn: the adverse yaw adds to the slipstream effect",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A left turn: the adverse yaw adds to the slipstream effect"
+        },
+        {
+          "id": "c",
+          "text": "Both the same"
+        },
+        {
+          "id": "d",
+          "text": "Neither: the rudder is not used in a climb"
+        }
+      ],
+      "why": "Both yaw the nose left when rolling right, so a lot of right rudder. Rolling left they oppose each other, so very little."
+    },
+    {
+      "id": "level-off-lead",
+      "topic": "Climbs",
+      "text": "Climbing at 500 ft/min, when do you begin to level off, and when does the power come back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 50 ft before the altitude; power back once the aircraft has reached cruise airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At the altitude; power back at once"
+        },
+        {
+          "id": "c",
+          "text": "About 50 ft before the altitude; power back at once"
+        },
+        {
+          "id": "d",
+          "text": "About 500 ft before the altitude; power back once at cruise airspeed"
+        }
+      ],
+      "why": "Lead by about a tenth of the climb rate. Full power stays while the aircraft accelerates, then cruise power, less right rudder, and trim again."
+    },
+    {
+      "id": "descent-numbers",
+      "topic": "Descents",
+      "text": "What are the targets of the cruise (power-on) descent, and where does the power start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "500 ft/min down at cruise airspeed, starting from about 1800 to 2000 RPM",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "500 ft/min down at 68 kts, at idle"
+        },
+        {
+          "id": "c",
+          "text": "1000 ft/min down at cruise airspeed, starting from about 1500 RPM"
+        },
+        {
+          "id": "d",
+          "text": "500 ft/min down at 75 kts, starting from about 2300 RPM"
+        }
+      ],
+      "why": "Shallow, fast, and the engine stays warm. The RPM is only where to begin: hold the airspeed with pitch, and adjust the power until the rate is 500 ft/min."
+    },
+    {
+      "id": "too-steep",
+      "topic": "Descents",
+      "text": "In a cruise descent the airspeed is right, but the aircraft is going down at 900 ft/min and you want 500. What is the correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add power, and raise the nose slightly to keep the airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Raise the nose, and leave the power alone"
+        },
+        {
+          "id": "c",
+          "text": "Reduce the power, and lower the nose"
+        },
+        {
+          "id": "d",
+          "text": "Lower the nose, and leave the power alone"
+        }
+      ],
+      "why": "Power sets the rate of descent. Pitch alone would change the airspeed as well as the rate, so the power goes in and the nose comes up just enough to hold the airspeed."
+    },
+    {
+      "id": "glide",
+      "topic": "Descents",
+      "text": "What does flying the glide at best glide speed give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The most distance over the ground for the altitude lost",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The longest time in the air"
+        },
+        {
+          "id": "c",
+          "text": "The lowest airspeed at which the aircraft still flies"
+        },
+        {
+          "id": "d",
+          "text": "The steepest descent without gaining airspeed"
+        }
+      ],
+      "why": "It is the speed of the best ratio of lift to drag. Faster or slower, the aircraft reaches less far. It is the speed for an engine failure."
+    },
+    {
+      "id": "glide-exit",
+      "topic": "Descents",
+      "text": "You are trimmed in the glide at 68 kts and add full power to level off. What do the hands and feet need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A lot of forward pressure and a lot of right rudder",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A lot of back pressure and a lot of right rudder"
+        },
+        {
+          "id": "c",
+          "text": "A lot of forward pressure and a lot of left rudder"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the trim holds it"
+        }
+      ],
+      "why": "The aircraft is trimmed nose up for 68 kts, so power pitches it up strongly, and full power at low airspeed yaws it left. Then trim again."
+    }
+  ]
+}

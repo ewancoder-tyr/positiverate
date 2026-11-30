@@ -1,0 +1,57 @@
+{
+  "id": "navigraph-03",
+  "kind": "study",
+  "title": "Read and watch: Level Flight and Turns",
+  "tagline": "Navigraph Academy, lesson 3 of 14. Text and video.",
+  "briefing": "The four forces in balance, the picture of level flight through the windshield, what trim is for, and how a level turn is entered, held, and stopped. The first lesson after it builds trimmed level flight, in five parts. Then straight-and-level is held to a standard, and level turns are flown in five parts.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "equilibrium",
+    "lift",
+    "turns"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 3: Level Flight & Turns",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/XRTMmL/level-flight-turns"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/XRTMmL/level-flight-turns/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "Which forces balance in steady level flight.",
+      "The two ways to make more lift, and what each costs.",
+      "How to find the level attitude from the nose and the horizon, and which instruments confirm it with a glance.",
+      "What trim does, and the order: attitude first, then trim.",
+      "Why the nose must come up as the bank goes in, and what the rudder does during the roll.",
+      "The steps into and out of a 30° turn, and why 30° is the usual bank."
+    ],
+    "then": [
+      "level-flight",
+      "straight-level",
+      "adv-static-stability",
+      "slowing-down",
+      "level-turn",
+      "adv-slip-skid",
+      "adv-bank-tendencies",
+      "adv-g-awareness"
+    ]
+  },
+  "context": {
+    "text": "Straight-and-level and the level turn are two of the four fundamentals. Everything else in the course is built from them.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

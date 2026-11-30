@@ -1,0 +1,187 @@
+{
+  "exerciseId": "adv-accelerated-stall",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "slow-85",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Accelerated stall",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Establish forty five degrees of bank."
+        },
+        {
+          "after": "bank",
+          "say": "Increase back pressure smoothly until the stall warning."
+        },
+        {
+          "after": "warn",
+          "say": "Reduce the angle of attack immediately."
+        },
+        {
+          "after": "aoa",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "wings",
+          "say": "Add power. Return to a climb."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "bank",
+            "text": "Establish forty five degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 45,
+                "tol": 7
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "warn",
+            "text": "Increase back pressure smoothly until the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 75,
+                "tol": 20
+              }
+            ]
+          },
+          {
+            "id": "aoa",
+            "text": "Reduce the angle of attack immediately.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "climb",
+            "text": "Add power. Return to a climb.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "v",
+          "type": "atStep",
+          "label": "Airspeed at the warning",
+          "field": "airspeedKt",
+          "min": 55,
+          "max": 95,
+          "unit": " kts",
+          "step": "warn"
+        },
+        {
+          "id": "g-limit",
+          "type": "maxAbs",
+          "label": "Load factor limit",
+          "category": "attitude",
+          "field": "loadFactorG",
+          "limit": 2.5,
+          "unit": " G"
+        },
+        {
+          "id": "loss",
+          "type": "maxLoss",
+          "label": "Altitude loss",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 400,
+          "unit": " ft"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "loadFactorG",
+          "op": "<=",
+          "value": 2.5
+        },
+        {
+          "field": "altitudeFtMsl",
+          "op": "lost<=",
+          "value": 400
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

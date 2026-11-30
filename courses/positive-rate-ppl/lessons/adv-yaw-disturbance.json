@@ -1,0 +1,36 @@
+{
+  "id": "adv-yaw-disturbance",
+  "kind": "effect",
+  "title": "Yaw and roll coupling",
+  "tagline": "Apply a brief rudder input, release, and watch the yaw and roll settle.",
+  "briefing": "A short one today. You press the rudder briefly, let go, and watch the nose swing, the wing follow, and the aircraft settle by itself.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "trials": [
+    {
+      "change": "Trimmed in level flight, press one rudder pedal briefly, then keep your feet off.",
+      "watch": "The nose swings back and overshoots a little while the wings rock with it. The motion dies away in a couple of swings."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "rudder"
+  ],
+  "context": {
+    "text": "Dutch roll is minor in a C172 and a serious handling matter in swept-wing jets. This is the mild version of something you will meet later.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Trimmed in level flight, press one rudder pedal briefly, release it, and keep your feet off. Watch the nose and the wingtips.",
+    "feel": "The nose swings out, comes back, and overshoots a little, while the wings rock in time with it. In the Cessna 172 it dies away in a couple of swings.",
+    "why": "The fin works like a weathervane: any sideslip pushes the nose back into the airflow. The same sideslip also rolls the aircraft, so yaw and roll swing together. This motion is called Dutch roll."
+  }
+}

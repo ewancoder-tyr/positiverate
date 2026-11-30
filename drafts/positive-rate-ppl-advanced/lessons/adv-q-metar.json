@@ -1,0 +1,58 @@
+{
+  "id": "adv-q-metar",
+  "kind": "drill",
+  "title": "Decoding METARs",
+  "tagline": "Read the pieces of a METAR.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "vfr-weather"
+  ],
+  "drill": [
+    {
+      "q": "What does 14021G26KT mean?",
+      "a": "Wind from 140° true at 21 knots, gusting to 26."
+    },
+    {
+      "q": "What does 3/4SM mean?",
+      "a": "Visibility three quarters of a statute mile."
+    },
+    {
+      "q": "What does +TSRA BR mean?",
+      "a": "Thunderstorm with heavy rain, and mist."
+    },
+    {
+      "q": "In BKN008 OVC012CB, what is the ceiling?",
+      "a": "800 ft. The ceiling is the lowest broken or overcast layer."
+    },
+    {
+      "q": "What does 18/17 suggest?",
+      "a": "Temperature 18 °C and dew point 17 °C. A small spread suggests fog or low cloud."
+    },
+    {
+      "q": "What does A2970 mean?",
+      "a": "Altimeter setting 29.70 inHg."
+    },
+    {
+      "q": "What does AUTO mean?",
+      "a": "An automated report, with no human input."
+    },
+    {
+      "q": "How often are METARs issued, and what is SPECI?",
+      "a": "Hourly. SPECI is an unscheduled special report."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+<header class="page-head prose">
+  <span class="eyebrow">Limits and credits</span>
+  <h1>What it cannot do, and whose work it uses</h1>
+  <p class="lede">Read this before you download.</p>
+</header>
+
+<app-page-contents [topics]="topics">
+
+<section class="section prose" id="training">
+  <h2>It is not approved flight training</h2>
+  <p>
+    Positive Rate is practice in a flight simulator. It is not approved flight training, it is not given by a certificated flight
+    instructor, and no time flown in it counts toward a pilot certificate. Fly a
+    real aircraft by its Pilot’s Operating Handbook and with your instructor, never by what a simulator course said.
+  </p>
+  <p>
+    The course ends with the first solo. It is not the whole private pilot syllabus: ground operations, emergencies, navigation, crosswind landings, and night flying are not in it.
+  </p>
+</section>
+
+<section class="section prose" id="runways">
+  <h2>Airports and runways</h2>
+  <ul class="plain">
+    <li><b>Runways on land only</b>, of any surface, from X-Plane’s airport data and from add-on scenery that carries its own. Water runways and helipads are not read.</li>
+    <li>At a strip X-Plane has no data for, there is no runway to grade a takeoff or a landing on.</li>
+  </ul>
+</section>
+
+<section class="section prose" id="replay">
+  <h2>The replay’s map</h2>
+  <ul class="plain">
+    <li>
+      <b>Aerial photographs cover the United States only.</b> “Satellite” is the replay’s default map. Over the US it shows aerial
+      photographs. Everywhere else, Europe included, the same choice shows the street map, tile by tile, so near a US border or a
+      coast the two meet.
+    </li>
+    <li><b>The map needs an internet connection.</b></li>
+    <li>
+      <b>The terrain needs none, once a place has been flown.</b> While you fly with the sim running, the school keeps X-Plane’s own
+      ground heights for the area, and the replay is raised on them. A place never flown that way takes its heights from public
+      online data.
+    </li>
+    <li><b>The aircraft is always a Cessna 172</b>, whatever was flown.</li>
+    <li>Telemetry arrives ten times a second, so the sharpest moment of a touchdown can fall between two samples and the peak load may read low.</li>
+  </ul>
+</section>
+
+<section class="section prose" id="internet">
+  <h2>What goes over the internet</h2>
+  <p>
+    The school runs on your computer and keeps your flights there. There is no account and no sign-in. Three things reach out, the
+    last only when you press for it:
+  </p>
+  <ul class="plain">
+    <li>
+      <b>The list of courses, asked by the school.</b> Opening the Courses page asks <code>positiverate.typingrealm.org</code>
+      for the courses that can be downloaded, and Download or Update fetches one course from there. Nothing about you, your flying, or your
+      computer is sent beyond what any web request shows: the address it comes from, and the program’s name, <code>PositiveRate</code>. With
+      that address emptied in the settings the school calls nowhere. Without a connection the page says so, and everything else works.
+    </li>
+    <li>
+      <b>The replay’s map and online elevation, asked by your browser.</b> Map tiles come from OpenStreetMap’s tile server, aerial
+      photographs from the USGS National Map, and elevation tiles, where the sim’s own are not at hand, from the Terrain Tiles data
+      set on Amazon’s S3. Those servers see the request your browser makes, as with any web page.
+    </li>
+    <li>
+      <b>A problem report, when you press Send.</b> Report a problem, at the foot of every page of the school, sends
+      <code>positiverate.typingrealm.org</code> what you write, the recording you choose with its replay (where and how you flew it),
+      your copy of that course, and the versions of the school. Your progress, logbook, and name are not in it. I read these reports to
+      find and fix what went wrong, and they are shown to nobody. Save as a file gives you the same report without sending anything.
+    </li>
+  </ul>
+  <p>
+    <b>No login on your own network either.</b> The school answers every device on your network, so that a tablet or phone can follow a
+    flight. Anyone on that network can open it and use it. <a routerLink="/docs" fragment="devices">The documentation</a> says how to
+    keep it to the one computer.
+  </p>
+  <p>This website itself sets no cookies and loads nothing from other sites.</p>
+</section>
+
+<section class="section prose" id="courses">
+  <h2>Other people’s courses</h2>
+  <p>
+    The school lists only my own courses to download. Courses made by others travel as files, added by hand on the Courses page.
+    <b>I have not checked what such courses teach.</b>
+  </p>
+  <p>
+    A course cannot run code. It is data that the school checks before taking it in, and a course that is wrong never stops the
+    school. A lesson that fails a system of your aircraft still needs your agreement on its page.
+  </p>
+</section>
+
+<section class="section prose" id="voice">
+  <h2>Voices</h2>
+  <ul class="plain">
+    <li>The two recorded voices say every line of my courses. A line I reword after a release is spoken by a plainer synthetic voice until it is recorded again.</li>
+    <li>A course from someone else may have no audio for a line. Your browser’s own speech says it, and that sounds different on every system.</li>
+  </ul>
+</section>
+
+<section class="section prose" id="untested">
+  <h2>Not tested yet</h2>
+  <ul class="plain">
+    <li><b>Windows.</b> The Windows build has not been run on Windows yet. It is not code-signed, so Windows will warn before starting it.</li>
+    <li><b>macOS.</b> The macOS builds have not been run on a Mac yet. They are not signed with an Apple developer certificate, so macOS refuses a downloaded copy until you allow it.</li>
+    <li><b>X-Plane versions.</b> X-Plane’s web API arrived in 12.1.1, so nothing older works. The school is flown on X-Plane 12.4.</li>
+    <li><b>Aircraft.</b> Made with X-Plane’s steam-gauge Cessna 172 and the Reality Expansion Pack. Other Cessna 172s are expected to work. On other aircraft a value the aircraft does not provide shows as “not checked” and is not failed.</li>
+    <li><b>Browsers.</b> Tested in Chromium and Firefox. The floating in-flight picture needs the browser’s picture-in-picture. Safari has not been tried.</li>
+  </ul>
+</section>
+
+<section class="section prose" id="licences">
+  <h2>Licences</h2>
+  <p>
+    Positive Rate itself is free, under the <b>MIT licence</b>. A download also contains the work of others, each under its
+    own licence, and none of them changes the licence of another. Every download carries a <code>LICENSE.txt</code>, a
+    <code>THIRD-PARTY-NOTICES.txt</code> that lists every part, and a <code>licenses</code> folder with the texts.
+  </p>
+  <ul class="plain">
+    <li>
+      <b>The aircraft model of the 3D replay</b> is the Cessna 172P of the FlightGear c172p team
+      (<a href="https://github.com/c172p-team/c172p" rel="noopener">github.com/c172p-team/c172p</a>), converted to binary glTF for
+      Positive Rate. It is under the <b>GNU General Public License, version 2 or later</b>. Its source code is published beside each
+      download. The school works without the file: delete its folder and the replay shows a plain stand-in.
+    </li>
+    <li>
+      <b>The fallback voice</b>, every line as audio in <code>voice/piper</code>, was spoken with
+      <a href="https://github.com/rhasspy/piper" rel="noopener">Piper</a> and its voice <code>en_US-ryan-medium</code>. That voice
+      was trained by the Piper project on the RyanSpeech data set, which is under the
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>
+      licence. This audio is passed on free of charge under those same terms and <b>may not be used for commercial purposes</b>.
+    </li>
+    <li><b>The recorded voices</b>, the folders <code>us</code> and <code>uk</code> in each course’s <code>voice</code> folder, are synthetic voices of <a href="https://elevenlabs.io" rel="noopener">ElevenLabs</a>, speaking lines written for Positive Rate.</li>
+    <li>
+      <b>The Linux AppImage</b> starts with the AppImage project's runtime (MIT), which contains libfuse under the
+      <b>GNU Lesser General Public License, version 2.1</b>, and musl, squashfuse, zstd, zlib, and mimalloc under permissive licences.
+      Its notices are in the image's <code>RUNTIME-NOTICES.txt</code>; the source code of libfuse and of the runtime is published beside the download.
+    </li>
+    <li><b>The program</b> contains the .NET runtime and ASP.NET Core (MIT), Microsoft.Data.Sqlite and SQLitePCLRaw, SQLite (public domain), and SharpCompress (MIT).</li>
+    <li>
+      <b>The pages</b> are built with Angular, RxJS, tslib, and three.js,
+      and are set in the fonts B612 and B612 Mono (© 2012 The B612 Project Authors, SIL Open Font License 1.1).
+    </li>
+  </ul>
+  <p>
+    This website is built with Angular, RxJS, and tslib and set in the same fonts; their licences are in
+    <a href="3rdpartylicenses.txt">3rdpartylicenses.txt</a>.
+  </p>
+</section>
+
+<section class="section prose" id="credits">
+  <h2>Credits</h2>
+  <p>For the replay’s map and terrain:</p>
+  <ul class="plain">
+    <li><b>Map:</b> © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors.</li>
+    <li><b>Aerial photographs:</b> USDA, USGS The National Map: Orthoimagery.</li>
+    <li>
+      <b>Online elevation:</b> Tilezen’s Terrain Tiles and their sources (among them USGS 3DEP, SRTM, and GMTED2010, EU-DEM, and national
+      data of several countries), listed at
+      <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener">github.com/tilezen/joerd, docs/attribution.md</a>.
+    </li>
+    <li><b>The sim’s own terrain:</b> ground heights read from the scenery files of your own X-Plane installation, kept on your computer.</li>
+  </ul>
+  <p>The telemetry comes from X-Plane’s built-in web API, by Laminar Research. Nothing is installed in the sim.</p>
+</section>
+
+<section class="section prose" id="names">
+  <h2>Names</h2>
+  <p>
+    Positive Rate is an independent project. It is not affiliated with or endorsed by Laminar Research, Textron Aviation, SimCoders,
+    FlightGear, VATSIM, ElevenLabs, Navigraph, or any other company or project named on this site or in the school. X-Plane is a trademark of
+    Laminar Research. Cessna is a trademark of Textron Aviation. All
+    other names belong to their owners and are used only to say what the school works with.
+  </p>
+</section>
+</app-page-contents>

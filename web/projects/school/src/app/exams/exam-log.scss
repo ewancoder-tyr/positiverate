@@ -1,0 +1,67 @@
+@use './exam-tools' as *;
+
+// At the root, so that every rule below outweighs it.
+@include reset;
+
+:host {
+  display: block;
+  max-width: $measure;
+}
+
+.placard {
+  margin-bottom: 6px;
+  @include placard;
+}
+
+ol {
+  border: $rule;
+  border-radius: $radius;
+  overflow: hidden;
+}
+
+li + li {
+  border-top: $rule;
+}
+
+button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: $text-small;
+  text-align: left;
+  background: var(--panel);
+  border: 0;
+
+  &:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+
+  .n,
+  .when {
+    color: var(--muted);
+  }
+
+  .when {
+    flex: 1;
+    min-width: 11em;
+  }
+
+  .time {
+    min-width: 3em;
+    color: var(--muted);
+  }
+
+  .outcome {
+    min-width: 3em;
+    text-align: right;
+    @include placard(var(--red));
+  }
+
+  &.passed .outcome {
+    color: var(--green);
+  }
+}

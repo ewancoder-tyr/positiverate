@@ -1,0 +1,28 @@
+@use 'tools' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.tag {
+  @include chip;
+}
+
+.tag.current {
+  @include chip(var(--green));
+}
+
+.tag.update {
+  @include chip(var(--amber));
+}
+
+.size {
+  @include chip(var(--text));
+}
+
+.problem {
+  width: 100%;
+}

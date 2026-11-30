@@ -1,0 +1,358 @@
+{
+  "exerciseId": "level-turn",
+  "syllabusVersion": 8,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 0,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "drop-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 1206.901611328125,
+      "endS": 1224.7012939453125,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 18 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "drop",
+      "status": "unfinished",
+      "passed": false,
+      "score": 0,
+      "startS": 1229.867919921875,
+      "endS": 1229.867919921875,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "dip",
+          "label": "Roll right to between thirty and forty degrees. Do not pull. Watch the nose lower by itself.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "watch",
+          "label": "Keep the bank, still no back pressure. Watch the airspeed, the altimeter, and the nose.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "recover",
+          "label": "Roll wings level. Nose back to the level attitude, and let the airspeed settle.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "altitude-lost",
+          "label": "Altitude lost with no back pressure",
+          "expected": "Recorded",
+          "actual": "Lost 0 ft",
+          "status": "not-checked"
+        }
+      ],
+      "current": {
+        "stepId": "dip",
+        "heldS": 0,
+        "holdSeconds": 0,
+        "elapsedS": 41,
+        "goals": [
+          {
+            "field": "bankDeg",
+            "op": "\u003E=",
+            "value": 30,
+            "actual": 2.2318778038024902,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "pitchDeg",
+            "op": "drop",
+            "value": 2,
+            "actual": 0.7407853901386261,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "hold-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "hold",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pictures-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pictures",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "left-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "left",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "right-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "right",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 1206.901611328125,
+      "endS": 1270.8675537109375,
+      "grade": {
+        "exerciseId": "level-turn",
+        "syllabusVersion": 8,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 0,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "drop-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 1206.901611328125,
+            "endS": 1224.7012939453125,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 18 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "drop",
+            "status": "unfinished",
+            "passed": false,
+            "score": 0,
+            "startS": 1229.867919921875,
+            "endS": 1229.867919921875,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "dip",
+                "label": "Roll right to between thirty and forty degrees. Do not pull. Watch the nose lower by itself.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "watch",
+                "label": "Keep the bank, still no back pressure. Watch the airspeed, the altimeter, and the nose.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "recover",
+                "label": "Roll wings level. Nose back to the level attitude, and let the airspeed settle.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "altitude-lost",
+                "label": "Altitude lost with no back pressure",
+                "expected": "Recorded",
+                "actual": "Lost 0 ft",
+                "status": "not-checked"
+              }
+            ],
+            "current": {
+              "stepId": "dip",
+              "heldS": 0,
+              "holdSeconds": 0,
+              "elapsedS": 41,
+              "goals": [
+                {
+                  "field": "bankDeg",
+                  "op": "\u003E=",
+                  "value": 30,
+                  "actual": 2.2318778038024902,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "pitchDeg",
+                  "op": "drop",
+                  "value": 2,
+                  "actual": 0.7407853901386261,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "drop"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "drop",
+      "bestTry": 1,
+      "passed": false,
+      "score": 0,
+      "tries": 1
+    },
+    {
+      "partId": "hold",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "pictures",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "left",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "right",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

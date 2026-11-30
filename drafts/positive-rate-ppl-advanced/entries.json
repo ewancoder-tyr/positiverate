@@ -1,0 +1,80 @@
+{
+  "level": {
+    "id": "establish",
+    "title": "Establish straight-and-level flight",
+    "how": [
+      "Set cruise power, about 2300 RPM.",
+      "Put the nose on the level attitude with the wings level, and let the airspeed settle near 100 KIAS.",
+      "Trim until the yoke needs no pressure.",
+      "Check that the ball is centered."
+    ],
+    "notice": [],
+    "guide": [
+      {
+        "after": "start",
+        "say": "Establish straight and level flight."
+      }
+    ],
+    "pattern": {
+      "kind": "sequence",
+      "steps": [
+        {
+          "id": "level",
+          "text": "Establish straight and level flight.",
+          "conditions": [
+            {
+              "field": "airspeedKt",
+              "op": "near",
+              "value": 100,
+              "tol": 10
+            },
+            {
+              "field": "airspeedKt",
+              "op": "steady",
+              "value": 3
+            },
+            {
+              "field": "verticalSpeedFpm",
+              "op": "abs<=",
+              "value": 150
+            },
+            {
+              "field": "bankDeg",
+              "op": "abs<=",
+              "value": 3
+            },
+            {
+              "field": "pitchDeg",
+              "op": "steady",
+              "value": 1.5
+            }
+          ],
+          "holdSeconds": 10,
+          "measure": true,
+          "grace": {
+            "seconds": 5,
+            "within": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 15
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "checks": []
+  }
+}

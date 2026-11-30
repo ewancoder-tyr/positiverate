@@ -1,0 +1,123 @@
+{
+  "id": "traffic-pattern",
+  "kind": "maneuver",
+  "title": "Traffic pattern",
+  "diagram": "pattern",
+  "tagline": "Standard left-hand pattern at 1,000 ft AGL.",
+  "briefing": "Today you put it all together: a standard left-hand pattern at 1,000 feet above the airport, from the takeoff to the landing. Hold your airspeed on every leg.",
+  "setup": [
+    "Airport elevation identified, altimeter set.",
+    "Wind and runway in use confirmed.",
+    "Head tracking set up to view the runway during turns."
+  ],
+  "sections": [
+    {
+      "title": "Upwind",
+      "steps": [
+        "Take off with flaps 10° and climb at 75 KIAS on the extended centerline.",
+        "Look back just after liftoff: still on the extended centerline?",
+        "At 300 ft AGL, flaps up.",
+        "At 500 ft AGL, the climb flow: throttle full, mixture rich, engine instruments checked.",
+        "At 700 ft AGL or more, past the end of the runway, clear the area and begin a climbing turn to crosswind, limiting bank to 20°."
+      ]
+    },
+    {
+      "title": "Crosswind",
+      "steps": [
+        "Level off at pattern altitude, 1,000 ft AGL, 2300 RPM.",
+        "Look for traffic with the wings level, then turn downwind. Trim and checks wait for downwind: a long crosswind leg makes the pattern too wide."
+      ]
+    },
+    {
+      "title": "Downwind",
+      "steps": [
+        "Parallel to the runway, by a landmark, neither too close nor too wide.",
+        "Trim for level flight.",
+        "Before landing flow: fuel selector both, mixture rich, landing and taxi lights on, autopilot off.",
+        "Abeam the touchdown point, reduce power to 2000 RPM.",
+        "Below VFE, extend flaps to 10°.",
+        "Maintain altitude and slow to 80 KIAS.",
+        "At 45° past the touchdown point, reduce power to 1700 RPM.",
+        "Allow the nose to lower, then turn base at about 30° of bank, with positive back pressure as you roll in."
+      ]
+    },
+    {
+      "title": "Base",
+      "steps": [
+        "Flaps 20°.",
+        "Descend at 75 KIAS, never above 85.",
+        "Check the PAPI and correct with power.",
+        "Clear the final approach course, then turn final."
+      ]
+    },
+    {
+      "title": "Final",
+      "intro": "Limit bank to 30° and keep the ball centered. If the turn overshoots the centerline, do not steepen the turn: correct back to the centerline, or go around.",
+      "steps": [
+        "Flaps 30°.",
+        "70 KIAS, trimmed.",
+        "3° glidepath: two white and two red.",
+        "61 KIAS on short final, steady to the threshold.",
+        "Power smoothly to idle in the flare."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    "Extending the crosswind leg to trim or run checks. Do them on downwind.",
+    "Flying downwind too close, so base is cramped and final steep, or too wide, so the pattern takes too long.",
+    "Allowing the nose to drop in the turn to base. Airspeed above 85 KIAS exceeds the limit for flaps 20° and places the aircraft below the glidepath.",
+    "Not reducing power in the downwind-to-base turn, resulting in a high approach: four white.",
+    "Overshooting final and tightening the turn."
+  ],
+  "standards": [
+    "Takeoff: flaps 10°, 75 kts, runway heading, wings level below 500 ft, crosswind turn at 700 ft or more.",
+    "Downwind 700 to 2,500 m from the runway.",
+    "From the turn to base on: 85 kts or less.",
+    "Final: 70 kts, 60 to 77, on the glidepath ±1°, on the centerline.",
+    "Short final: 61 kts ±4, steady to the threshold.",
+    "Threshold: on the centerline, 61 kts, 20 to 65 ft.",
+    "Touchdown: wings level, power idle, flaps 30°, within the touchdown zone, on the centerline."
+  ],
+  "targets": [
+    "vy",
+    "pattern-abeam",
+    "pattern-base",
+    "vfe",
+    "final",
+    "threshold",
+    "bank"
+  ],
+  "theory": [
+    "traffic-pattern",
+    "takeoff-landing",
+    "stalls"
+  ],
+  "instructorNotes": [
+    {
+      "text": "VFE is 110 KIAS to 10° and 85 KIAS beyond.",
+      "source": "C172S POH, Airspeed Limitations"
+    },
+    {
+      "text": "The set-up chooses the runway end with the most headwind, so the takeoff and landing are into the wind.",
+      "source": "Connector"
+    }
+  ],
+  "context": {
+    "text": "The traffic pattern is a standard rectangle flown around a runway so that pilots know where to expect each other. You take off and land into the wind, because it shortens the ground run. The sides of the rectangle are called upwind, crosswind, downwind, base, and final. Everything you have learned comes together here, and airspeed is the number to watch most closely.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 8: Airport Traffic Patterns",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf"
+      },
+      {
+        "label": "PHAK Ch. 14: Airport Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly the rectangle: take off with flaps 10°, climb upwind at 75 KIAS, flaps up at 300 ft, turn crosswind, and level at 1,000 ft AGL. Abeam the touchdown point, set 2000 RPM and flaps 10° at 80 KIAS. At 45° from the threshold, set 1700 RPM and turn base with flaps 20° at 75. On final, flaps 30° and 70 KIAS, slowing to 61 over the threshold.",
+    "feel": "Busy: there is something to do every few seconds, and every change of power or flaps brings a change of trim. Holding the airspeed is the hard part.",
+    "why": "The goal of the pattern is one thing: a stable final, wings level on the extended centerline, two white and two red, 1 to 2 NM out. Each step of power and flaps puts the aircraft into a known, steady state that leads there. The turn from base to final is low and slow. Overshooting it and then tightening the turn with rudder is the classic stall-spin accident."
+  }
+}

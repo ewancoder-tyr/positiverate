@@ -1,0 +1,152 @@
+<header class="page-head prose">
+  <span class="eyebrow">Documentation</span>
+  <h1>Using the school</h1>
+</header>
+
+<app-page-contents [topics]="topics">
+
+<section class="section prose" id="install">
+  <h2>Install and start</h2>
+  <ol class="steps">
+    <li>Extract the whole folder of the download somewhere you can write to, such as Documents. Do not run it from inside the zip, or from Program Files.</li>
+    <li>Start the program: <code>positiverate.exe</code> on Windows, <code>./positiverate</code> on Linux.</li>
+    <li>Your browser opens the school at <code>http://localhost:4300</code>. Follow its Start here page.</li>
+    <li>Keep the program’s window open while you fly. Close it to stop the school.</li>
+  </ol>
+  <p>
+    <b>The Linux AppImage</b> is one file instead of a folder. Make it executable (<code>chmod +x</code>, or “Allow executing” in its
+    properties) and open it; the browser opens the school. It has no window: stop it with Quit on the Profile page. Opened a second
+    time, it opens the school that is already running.
+  </p>
+  <p>You need X-Plane 12, version 12.1.1 or newer, on the same computer. Nothing else is installed.</p>
+  <p><b>On Windows</b> the program is not code-signed, so Windows may say it protected your PC: choose “More info”, then “Run anyway”.</p>
+  <p>
+    <b>On a Mac</b> take the download for your Mac: <code>osx-arm64</code> for Apple silicon, <code>osx-x64</code> for Intel. The
+    program is not signed with an Apple developer certificate, so macOS refuses a downloaded copy until you allow it. In Terminal,
+    with your folder’s path:
+  </p>
+  <pre><code>xattr -dr com.apple.quarantine ~/Documents/positiverate-folder
+~/Documents/positiverate-folder/positiverate</code></pre>
+  <p class="note">The Windows and Mac steps have not been tried on those systems yet.</p>
+</section>
+
+<section class="section prose" id="xplane">
+  <h2>Connect X-Plane</h2>
+  <p>
+    The school reads X-Plane through the web API that is built into X-Plane 12 since version 12.1.1. There is no plugin and nothing
+    to install in the sim. The API answers on port 8086, on the same computer only, which is why the school and X-Plane must run on
+    one machine.
+  </p>
+  <ul class="plain">
+    <li><b>Allow incoming traffic.</b> With “Disable Incoming Traffic” switched on in X-Plane’s network settings, X-Plane refuses every call and the school stays disconnected.</li>
+    <li><b>Load a flight.</b> X-Plane has nothing to report until a flight is loaded. Then the school’s pages show that the sim is connected.</li>
+    <li><b>If X-Plane is not found,</b> open Profile in the school and enter your X-Plane folder. The school reads the airports and the ground heights from it.</li>
+  </ul>
+  <p>The school only reads the sim, except for the three changes you press for yourself: placing the aircraft, setting the weather, and, in a lesson that says so, failing a system.</p>
+</section>
+
+<section class="section prose" id="first-lesson">
+  <h2>Fly a first lesson</h2>
+  <ol class="steps">
+    <li>Open the Flight plan and the next lesson. A study lesson has nothing to fly: read and watch what it names, then press “Mark as done”.</li>
+    <li>On a flown lesson, read the briefing: a few sentences on what you are going to fly. The tab “What is graded” lists every step and target.</li>
+    <li>In X-Plane, load a flight in the Cessna 172 and get it into the condition the lesson names, or let the school do it: “Reposition and begin” places the aircraft for the lesson after asking you. “Set the weather” gives the lesson’s weather; it is a separate button and never moves the aircraft.</li>
+    <li>Press “Begin exercise”. The instructor calls the first step. “Float the overlay” puts the step and its targets over the sim as a small picture; the sim must run windowed or borderless.</li>
+    <li>Fly each step until its hold bar is full. A part starts from a stated condition that you hold for ten seconds, unscored.</li>
+    <li>When a try ends its score is said, and the next starts by itself: the same part after a fail, the next part after a pass.</li>
+    <li>Press “End and debrief” when you are done. A lesson is passed when every part is passed in one recording; a recording can be continued later.</li>
+  </ol>
+</section>
+
+<section class="section prose" id="debrief">
+  <h2>Read a debrief</h2>
+  <ul class="plain">
+    <li><b>The verdict</b> at the top: passed or not, the score, and what is left to pass. From 100, perfect, down to 70, exactly on the limit; below 70 a check is failed.</li>
+    <li><b>What you flew, and why it went that way:</b> the lesson’s short theory again, now that you have flown it.</li>
+    <li><b>Each task</b> with its checks: the item, the standard, what was recorded, and the result. Beside a failed check is <b>Accept</b>: if you think the grading got it wrong, press it and the check counts as passed. When nothing else failed, the part and the lesson pass too, and the next lesson opens. Undo takes it back. The grade itself stays as it was recorded, with the accepted checks shown as accepted. Time acceleration, repositioning, and tasks not flown can’t be accepted.</li>
+    <li><b>Charts</b> under each task: drag across a stretch to zoom, double-click to see everything again. The charts of one task zoom together and read out the same moment.</li>
+    <li><b>The replay:</b> drag the timeline, on which the graded tasks are shaded. Choose the camera (Chase, Cockpit, Free, or a close-up of a control surface), and switch the forces, the weather, the terrain, and the map between Streets and Satellite.</li>
+    <li><b>All recorded telemetry</b> opens every field that was recorded, to chart whatever you want to look at.</li>
+    <li><b>The last line</b> says which strictness, grader version, and lesson version produced the grade. “Reassess with current profile” grades the same flight again with today’s settings; a recording restored without its replay keeps its grade and can’t be reassessed.</li>
+  </ul>
+</section>
+
+<section class="section prose" id="courses">
+  <h2>Courses</h2>
+  <p>
+    The Courses page, behind the course’s name in the top bar, lists the courses you have. “Take this course” switches to another;
+    you take one at a time, and your flights and progress in each are kept.
+  </p>
+  <ul class="plain">
+    <li>Under your courses, the same page lists the courses that can be downloaded, each with its size. A course you have offers “Update” when there is a newer version.</li>
+    <li>A course you were given as a file is added under Advanced, with “Install a course from a file”. <b>I do not check a course from someone else.</b></li>
+    <li>“Remove” takes a course out. Your flights, logbook time, and progress in it come back when it is installed again.</li>
+  </ul>
+  <p>Opening the page asks my server for the list of courses; nothing about you or your flying is sent.</p>
+</section>
+
+<section class="section prose" id="devices">
+  <h2>Other devices</h2>
+  <p>
+    Any phone, tablet, or computer on your network can open the school, at the address the program shows when it starts; Profile
+    lists it too. They all show the same flight and the same progress. “Take control” at the top of the page makes one device the only
+    one that can start an exercise, reposition the aircraft, or change anything; the others only watch until it gives the controls back.
+  </p>
+  <p>
+    <b>There is no login:</b> anyone on your network can use the school. To keep it to this computer, set <code>Urls</code> to
+    <code>http://localhost:4300</code> in <code>appsettings.json</code>.
+  </p>
+</section>
+
+<section class="section prose" id="data">
+  <h2>Your data, and updating</h2>
+  <ul class="plain">
+    <li><b>Flights and settings</b> are in the <code>data</code> folder beside the program: a small database, and the full telemetry of every flight, about 11 MB a flight on average.</li>
+    <li><b>Courses</b> are in the <code>courses</code> folder.</li>
+    <li><b>With the AppImage</b> both are in your own folder, <code>~/.local/share/positiverate</code>, and stay there when you take a new AppImage. The courses that come in the AppImage are read from it; a course you add, update, or give a voice is kept in <code>~/.local/share/positiverate/courses</code>.</li>
+    <li><b>This device’s own choices</b> (the voice, the volume, the replay’s options) are kept by the browser.</li>
+  </ul>
+  <p>
+    Keep the <code>data</code> folder and your courses when you move to a new version. Profile can clear all data; nothing else
+    deletes a flight unless you delete its recording.
+  </p>
+  <p>
+    <b>Backup</b> on the Profile page saves your progress as one zip file, to keep wherever you like and restore after
+    reinstalling or on another computer. The replays are almost all of its size and can be left out: without them every pass,
+    grade, and logbook entry is kept, but those recordings have no replay or charts and can’t be reassessed. A restore replaces
+    the progress that is there and first saves it aside, in <code>before-restore</code> in the data folder.
+  </p>
+  <p class="note">Save a backup, or copy <code>data</code> and your courses, before you update.</p>
+</section>
+
+<section class="section prose" id="settings">
+  <h2>Settings</h2>
+  <p>Day-to-day choices (strictness, the voice’s volume, the X-Plane folder) are on the Profile page; which voice speaks is chosen for each course on the Courses page. What is set once is in <code>appsettings.json</code> beside the program, read when it starts (with the AppImage, write your own in <code>~/.config/positiverate/appsettings.json</code>):</p>
+  <dl class="facts">
+    <div>
+      <dt>Urls</dt>
+      <dd>Where the school listens. If you change the port, change it in <code>Connector:ServerUrl</code> as well.</dd>
+    </div>
+    <div>
+      <dt>Catalog:Address</dt>
+      <dd>Where the list of courses to download is asked for. Empty to ask nowhere.</dd>
+    </div>
+    <div>
+      <dt>Connector:Allow…</dt>
+      <dd><code>AllowSetUp</code>, <code>AllowWeather</code>, <code>AllowFailures</code>: whether the school may place the aircraft, set the weather, or fail a system at all.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section prose" id="trouble">
+  <h2>Troubleshooting</h2>
+  <p><b>The school says X-Plane is not connected.</b> Check that a flight is loaded, that X-Plane is 12.1.1 or newer, and that “Disable Incoming Traffic” is off.</p>
+  <p>
+    <b>The overlay freezes when the browser is on another workspace</b> (Firefox and browsers built on it, on Linux with Wayland).
+    Open <code>about:config</code>, set <code>widget.wayland.vsync.keep-firing-at-idle</code> to <code>true</code>, and restart the
+    browser.
+  </p>
+  <p><b>The overlay will not float over the sim.</b> Run X-Plane windowed or borderless: nothing can float over an exclusive full screen.</p>
+  <p><b>A line is spoken in an odd voice.</b> It has no recorded audio, and your browser is saying it.</p>
+</section>
+</app-page-contents>

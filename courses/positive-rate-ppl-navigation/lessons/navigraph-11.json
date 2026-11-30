@@ -1,0 +1,60 @@
+{
+  "id": "navigraph-11",
+  "kind": "study",
+  "title": "Read and watch: Ground Operations",
+  "tagline": "Navigraph Academy, lesson 11 of 14. Text and video.",
+  "briefing": "The aircraft’s fuel, electrical, and ignition systems, working by the checklist from a cold aircraft, and taxiing with an airport chart. The lessons here take the cockpit, the start, the taxi, and the run-up one at a time, then the shutdown and a whole flight from ramp to ramp.",
+  "theory": [
+    "systems"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 11: Ground Operations",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/kz1UQq/ground-operations"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/kz1UQq/ground-operations/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows, in a G1000 aircraft: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "How fuel reaches the engine, and what the electric pump is for.",
+      "What the alternator and the battery each do, and why the magnetos need neither.",
+      "The order of the start: what is switched on before the engine runs, and what only after.",
+      "What is looked at first once the engine fires, and how long it may take.",
+      "The two ways to set the altimeter, and how each checks the other.",
+      "What a magneto check should show.",
+      "Which light goes on at which moment of the flight.",
+      "How taxiways and aprons are named on the chart, and how a taxi route is read from it.",
+      "How the engine is stopped, and where the fuel selector is left."
+    ],
+    "then": [
+      "cockpit-tour",
+      "engine-start",
+      "taxi-out",
+      "run-up",
+      "shutdown",
+      "ramp-to-ramp"
+    ]
+  },
+  "context": {
+    "text": "A flight starts at the parking spot. The checks made there are the only chance to find a fault while it is still cheap.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "PHAK, Chapter 7: Aircraft Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "setup": [],
+  "standards": [],
+  "targets": []
+}

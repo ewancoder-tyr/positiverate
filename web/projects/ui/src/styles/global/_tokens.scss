@@ -1,0 +1,32 @@
+// The values that can change while the app runs, or that code reads: colors, fonts, the page width.
+// The charts, the overlay, and the replay read these by name, so renaming one means searching the TypeScript too.
+// Sizes fixed at build time are in tools/_scale.scss.
+:root {
+  color-scheme: dark;
+
+  // The width of every page and of the top bar.
+  --page-width: 1120px;
+
+  // Surfaces, from the page up.
+  --bg: #0c1115;
+  --panel: #141b21;
+  --panel-2: #1a232a;
+  --line: #2a3640;
+
+  --text: #e8eef1;
+  --muted: #9aabb6;
+  // On a filled amber or green button.
+  --on-accent: #15191c;
+
+  // Meaning: amber is the thing to look at or press, green is done or passed, red is failed or dangerous, sky is information.
+  --amber: #f4b942;
+  --green: #4fc98f;
+  --sky: #74c6ea;
+  --red: #ff6464;
+
+  // The white arc of the airspeed indicator.
+  --arc-white: #e8eef1;
+
+  --mono: 'B612 Mono', ui-monospace, monospace;
+  --sans: 'B612', system-ui, sans-serif;
+}

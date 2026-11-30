@@ -1,0 +1,95 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+.ex-main {
+  margin-bottom: 8px;
+}
+
+.view-toggle {
+  margin-bottom: 20px;
+}
+
+.lesson-part {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 8px 0 22px;
+  padding-top: 22px;
+  border-top: $rule;
+
+  .view-toggle + & {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ex-main & h2 {
+    margin: 0;
+    font-size: $text-display;
+  }
+}
+
+// What to do on the left, what to see on the right.
+.trials {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.trial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  @include card;
+
+  @include below(phone) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  > div {
+    padding: 14px 16px;
+
+    + div {
+      border-left: $rule;
+
+      @include below(phone) {
+        border-left: 0;
+        border-top: $rule;
+      }
+    }
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+
+    &.see {
+      color: var(--sky);
+    }
+  }
+
+  .small {
+    margin-top: 6px;
+  }
+}
+
+// A knowledge check: each answer folded under its question.
+.drill {
+  summary {
+    cursor: pointer;
+  }
+
+  details p {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+}
+
+.inote {
+  margin-top: 10px;
+  @include card(14px 16px, $border: null);
+
+  .small {
+    margin-top: 6px;
+  }
+}

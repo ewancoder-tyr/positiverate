@@ -1,0 +1,173 @@
+{
+  "exerciseId": "adv-low-approach",
+  "syllabusVersion": 4,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Centerline offset",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Low pass",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Descend to one hundred feet over the runway."
+        },
+        {
+          "after": "desc",
+          "say": "Hold one hundred feet."
+        },
+        {
+          "after": "hold",
+          "say": "Inspect the surface. Call out what you see."
+        },
+        {
+          "after": "look",
+          "say": "Full power. Climb out."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "desc",
+            "text": "Descend to one hundred feet over the runway.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 150
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "hold",
+            "text": "Hold one hundred feet.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 100,
+                "tol": 50
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 40
+              }
+            ]
+          },
+          {
+            "id": "look",
+            "text": "Inspect the surface. Call out what you see.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 40
+              }
+            ]
+          },
+          {
+            "id": "up",
+            "text": "Full power. Climb out.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 40
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed",
+          "field": "airspeedKt",
+          "min": 60,
+          "max": 90,
+          "unit": " kts",
+          "fromStep": "desc"
+        },
+        {
+          "id": "cl",
+          "type": "maxAbs",
+          "label": "Centerline over the runway",
+          "category": "attitude",
+          "field": "centerlineOffsetM",
+          "limit": 40,
+          "unit": " m",
+          "fromStep": "desc"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": "$vy",
+          "tol": 15
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0.67,
+    "place": "final",
+    "distanceNm": 2
+  }
+}

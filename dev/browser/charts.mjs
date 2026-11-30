@@ -1,0 +1,44 @@
+import puppeteer from 'puppeteer-core';
+import { pretendStudent } from './student.mjs';
+// Hovers, drags to zoom, slides the pan strip, and double-clicks to reset on the charts of a debrief, with a screenshot of each.
+// node charts.mjs <outDir> <attemptId> [width]
+import { mkdirSync } from 'node:fs';
+const BASE = process.env.BASE ?? 'http://localhost:4300';
+const [out, id, w = '1400'] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const browser = await puppeteer.launch({ executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium', headless: true, args: ['--hide-scrollbars', '--mute-audio'] });
+const page = await browser.newPage();
+await page.setViewport({ width: +w, height: 900 });
+await pretendStudent(page, { preferences: { welcomed: true } });
+page.on('console', (m) => { if (m.type() === 'error') console.log('console:', m.text()); });
+page.on('pageerror', (e) => console.log('error:', e.message));
+await page.goto(`${BASE}/attempts/${id}`, { waitUntil: 'domcontentloaded' });
+// The charts are behind the debrief's Analyze switch, which is on unless this device turned it off.
+await page.waitForSelector('.analyze-toggle input');
+await page.$eval('.analyze-toggle input', (box) => box.checked || box.click());
+await page.waitForSelector('app-line-chart');
+await page.evaluate(() => document.fonts.ready);
+await new Promise((r) => setTimeout(r, 1500));
+await page.addStyleTag({ content: '.replay-canvas canvas { visibility: hidden !important; }' });
+const task = (await page.$$('app-debrief-task'))[1];
+await task.evaluate((e) => e.querySelector('section').scrollIntoView());
+const shot = async (name) => { await new Promise((r) => setTimeout(r, 300)); await page.screenshot({ path: `${out}/${name}.png` }); };
+const boxes = await task.$$('.chart-box');
+const b = await boxes[0].boundingBox();
+await page.mouse.move(b.x + b.width * 0.4, b.y + 80);
+await shot(`${w}-hover`);
+await page.mouse.down();
+await page.mouse.move(b.x + b.width * 0.7, b.y + 90, { steps: 5 });
+await shot(`${w}-select`);
+await page.mouse.up();
+await page.mouse.move(b.x + b.width * 0.8, b.y + 60);
+await shot(`${w}-zoomed`);
+console.log('zoomed charts:', await page.$$eval('.reset', (x) => x.length), 'overflow', await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
+const h = await (await task.$('app-chart-pan .handle')).boundingBox();
+await page.mouse.move(h.x + h.width / 2, h.y + 3); await page.mouse.down(); await page.mouse.move(h.x - 150, h.y + 3, { steps: 4 }); await page.mouse.up();
+console.log('after pan:', await task.$eval('.range', (e) => e.textContent));
+await page.mouse.click(b.x + 200, b.y + 80);
+await page.mouse.click(b.x + 200, b.y + 80, { clickCount: 2 });
+await new Promise((r) => setTimeout(r, 200));
+console.log('still zoomed after a double-click:', await page.$$eval('.reset', (x) => x.length));
+await browser.close();

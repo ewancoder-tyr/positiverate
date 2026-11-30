@@ -1,0 +1,515 @@
+{
+  "exerciseId": "cockpit-tour",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "startPlace": {
+    "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
+    "latitudeDeg": 47.487151,
+    "longitudeDeg": 9.562412,
+    "headingDegTrue": 277.4
+  },
+  "noLadder": true,
+  "focus": [
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "mixtureRatio",
+      "label": "Mixture (rich is 1)",
+      "unit": "ratio"
+    },
+    {
+      "field": "fuelSelector",
+      "label": "Fuel selector (1 left, 3 right, 4 both)",
+      "unit": ""
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "electrical",
+      "title": "Master, avionics, and lights",
+      "tasks": [
+        "electrical"
+      ],
+      "brief": {
+        "do": "From a cold aircraft: find the circuit breakers, work each of the five light switches and the avionics master, then switch the master on, read the annunciator panel, and switch it off again.",
+        "feel": "With the master off nothing lights up: you are learning where each switch is by hand. With it on, the panel comes alive and three red warnings stay lit.",
+        "why": "The warnings are right. With the engine stopped there is no oil pressure, no vacuum, and no alternator output. Knowing what the panel looks like before the start is how you notice a light that stays on after it."
+      }
+    },
+    {
+      "id": "engine-fuel",
+      "title": "Engine controls and fuel",
+      "tasks": [
+        "engine-fuel"
+      ],
+      "brief": {
+        "do": "Move the throttle and the mixture through their whole travel, turn the fuel selector to each tank and back to both, and find the fuel shutoff valve and the ignition switch.",
+        "feel": "The mixture knob has a lock button and a long travel. The fuel selector clicks into each position.",
+        "why": "The mixture at idle cutoff and the fuel shutoff valve both stop the fuel. The key stops the spark. These are the controls you reach for in an emergency without looking, so you find them now, with time to look."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "electrical",
+      "title": "Master, avionics, and lights",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cold and dark: engine stopped, master switch off, every light switch off."
+        },
+        {
+          "after": "cold",
+          "say": "Find the circuit breakers. Every one is in."
+        },
+        {
+          "after": "breakers",
+          "say": "Beacon switch on."
+        },
+        {
+          "after": "beacon",
+          "say": "Navigation lights on."
+        },
+        {
+          "after": "nav",
+          "say": "Taxi light on."
+        },
+        {
+          "after": "taxi",
+          "say": "Landing light on."
+        },
+        {
+          "after": "landing",
+          "say": "Strobes on."
+        },
+        {
+          "after": "strobes",
+          "say": "All five off again."
+        },
+        {
+          "after": "lights-off",
+          "say": "Avionics master on."
+        },
+        {
+          "after": "avionics",
+          "say": "Avionics master off."
+        },
+        {
+          "after": "avionics-off",
+          "say": "Master switch on: both halves, battery and alternator."
+        },
+        {
+          "after": "master",
+          "say": "Look at the annunciator panel. Oil pressure, vacuum, and volts are lit: the engine is not running."
+        },
+        {
+          "after": "annunciators",
+          "say": "Master switch off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "cold",
+            "text": "Cold and dark: engine stopped, master switch off, every light switch off.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 50
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "breakers",
+            "text": "Find the circuit breakers. Every one is in.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "beacon",
+            "text": "Beacon switch on.",
+            "conditions": [
+              {
+                "field": "beaconOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "nav",
+            "text": "Navigation lights on.",
+            "conditions": [
+              {
+                "field": "navLightsOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "taxi",
+            "text": "Taxi light on.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "landing",
+            "text": "Landing light on.",
+            "conditions": [
+              {
+                "field": "landingLightOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "strobes",
+            "text": "Strobes on.",
+            "conditions": [
+              {
+                "field": "strobesOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "lights-off",
+            "text": "All five off again.",
+            "conditions": [
+              {
+                "field": "beaconOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "navLightsOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "landingLightOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "strobesOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "avionics",
+            "text": "Avionics master on.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "avionics-off",
+            "text": "Avionics master off.",
+            "conditions": [
+              {
+                "field": "avionicsOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "master",
+            "text": "Master switch on: both halves, battery and alternator.",
+            "conditions": [
+              {
+                "field": "batteryOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "generatorOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "annunciators",
+            "text": "Look at the annunciator panel. Oil pressure, vacuum, and volts are lit: the engine is not running.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "master-off",
+            "text": "Master switch off.",
+            "conditions": [
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "found",
+          "type": "manual",
+          "label": "Breakers and annunciators",
+          "text": "Found the circuit breakers and the annunciator panel, and read which warnings were lit"
+        }
+      ]
+    },
+    {
+      "id": "engine-fuel",
+      "title": "Engine controls and fuel",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Parking brake set."
+        },
+        {
+          "after": "brake",
+          "say": "Throttle fully forward."
+        },
+        {
+          "after": "throttle",
+          "say": "Throttle back to idle."
+        },
+        {
+          "after": "throttle-idle",
+          "say": "Mixture full rich: fully forward."
+        },
+        {
+          "after": "rich",
+          "say": "Mixture idle cutoff: fully out."
+        },
+        {
+          "after": "cutoff",
+          "say": "Fuel selector left."
+        },
+        {
+          "after": "left",
+          "say": "Fuel selector right."
+        },
+        {
+          "after": "right",
+          "say": "Fuel selector both."
+        },
+        {
+          "after": "both",
+          "say": "Find the fuel shutoff valve. It is pushed fully in."
+        },
+        {
+          "after": "shutoff",
+          "say": "Find the ignition switch. Read its five positions, and leave it off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "brake",
+            "text": "Parking brake set.",
+            "conditions": [
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "throttle",
+            "text": "Throttle fully forward.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "throttle-idle",
+            "text": "Throttle back to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "rich",
+            "text": "Mixture full rich: fully forward.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "cutoff",
+            "text": "Mixture idle cutoff: fully out.",
+            "conditions": [
+              {
+                "field": "mixtureRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "left",
+            "text": "Fuel selector left.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 1,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "right",
+            "text": "Fuel selector right.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 3,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "both",
+            "text": "Fuel selector both.",
+            "conditions": [
+              {
+                "field": "fuelSelector",
+                "op": "near",
+                "value": 4,
+                "tol": 0.1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "shutoff",
+            "text": "Find the fuel shutoff valve. It is pushed fully in.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "key",
+            "text": "Find the ignition switch. Read its five positions, and leave it off.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "found",
+          "type": "manual",
+          "label": "Shutoff valve and ignition switch",
+          "text": "Found the fuel shutoff valve and the ignition switch without turning the key"
+        }
+      ]
+    }
+  ]
+}

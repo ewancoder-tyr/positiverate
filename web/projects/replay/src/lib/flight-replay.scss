@@ -1,0 +1,240 @@
+@use 'tools' as *;
+@use 'readout' as *;
+
+.replay .seg {
+  flex: none;
+}
+
+// Full screen: the picture takes the height the controls leave, and the help text steps aside.
+.replay.fullscreen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px $gutter;
+  overflow: auto;
+  background: var(--bg);
+
+  > p.muted {
+    display: none;
+  }
+
+  .replay-stage {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .replay-picture {
+    height: 100%;
+  }
+
+  .replay-canvas {
+    height: 100%;
+    min-height: 200px;
+  }
+
+  // On a phone the panels sit under the picture, so the picture keeps a fixed share and the page scrolls.
+  @include below(phone) {
+    .replay-stage {
+      flex: none;
+    }
+
+    .replay-picture {
+      height: 60vh;
+    }
+  }
+}
+
+.fullscreen-toggle {
+  flex: none;
+  padding: 6px 12px;
+}
+
+// Six cameras don't fit a phone in one row.
+.replay header {
+  @include below(phone) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+
+    .seg {
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+  }
+}
+
+// On a phone the other panels move below the picture, where they don't cover the aircraft.
+.replay-stage,
+.replay-picture {
+  position: relative;
+}
+
+// The canvas inside is created by the renderer, which sizes it to this box.
+.replay-canvas {
+  width: 100%;
+  height: min(58vh, 520px);
+  min-height: 280px;
+  border-radius: $radius-m;
+  overflow: hidden;
+  background: $sky;
+}
+
+.replay-hud {
+  @include readout;
+  left: 10px;
+  grid-template-columns: repeat(2, auto);
+  gap: 1px 14px;
+
+  @include below(phone) {
+    gap: 0 10px;
+  }
+}
+
+.replay-forces {
+  @include readout;
+  right: 10px;
+  gap: 1px;
+  max-width: 230px;
+
+  @include below(phone) {
+    position: static;
+    max-width: none;
+    margin-top: 6px;
+  }
+
+  .sep {
+    margin-top: 4px;
+  }
+
+  .note,
+  &.note {
+    margin: 4px 0 0;
+    font-size: $text-tiny;
+    color: $hud-muted;
+  }
+
+  &.note {
+    font-family: var(--sans);
+  }
+}
+
+.replay-lower {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+
+  @include below(phone) {
+    position: static;
+    align-items: stretch;
+    margin-top: 6px;
+  }
+}
+
+.replay-surfaces {
+  @include readout-panel;
+  gap: 1px;
+}
+
+.replay-missing {
+  @include readout-panel;
+  max-width: 230px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: $text-tiny;
+  color: $hud-muted;
+
+  @include below(phone) {
+    max-width: none;
+  }
+}
+
+.replay-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 1px 6px;
+  background: rgb(255 255 255 / 0.75);
+  border-top-left-radius: $radius-s;
+  font-size: $text-tiny;
+  color: #26323a;
+
+  a {
+    color: inherit;
+  }
+}
+
+.replay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 12px 0 8px;
+
+  .play {
+    width: 76px;
+    padding: 7px;
+  }
+}
+
+.timeline {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  min-width: 200px;
+
+  input {
+    position: relative;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.band-mark {
+  position: absolute;
+  top: 50%;
+  height: 14px;
+  margin-top: -7px;
+  background: tint(var(--sky), 30%);
+  border-radius: $radius-xs;
+  pointer-events: none;
+
+  &.repeat {
+    background: tint(var(--amber), 35%);
+  }
+}
+
+.try-line {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 20px;
+  margin-top: -10px;
+  background: var(--text);
+  pointer-events: none;
+}
+
+.clock {
+  white-space: nowrap;
+}
+
+.map-opacity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+
+  input {
+    width: 110px;
+    margin: 0;
+  }
+
+  .mono {
+    min-width: 4ch;
+    text-align: right;
+  }
+}

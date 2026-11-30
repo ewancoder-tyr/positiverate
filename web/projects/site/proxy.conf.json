@@ -1,0 +1,4 @@
+{
+  "/api": { "target": "http://localhost:4310" },
+  "/catalog": { "target": "http://localhost:4310" }
+}

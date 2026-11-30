@@ -1,0 +1,25 @@
+{
+  "id": "milestone-01",
+  "kind": "milestone",
+  "title": "You know what every control does",
+  "tagline": "Stage 1 complete: The controls and the four forces.",
+  "briefing": "You have met the aircraft. You know what each control does first and what follows a moment later, and you can roll with aileron and rudder together. Everything that comes later is built from these.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Find and check every flight control and the main instruments from the seat.",
+      "Say what the elevator, ailerons, rudder, and throttle each do first, and what follows.",
+      "Counter adverse yaw with rudder as you roll, and keep the ball centered.",
+      "Rock the wings from side to side with the nose held on a point.",
+      "Say what the nose and the wings do after a short rudder input is released."
+    ]
+  },
+  "exam": "stage-01",
+  "context": {
+    "text": "You have met the aircraft. You know what each control does first and what follows a moment later, and you can roll with aileron and rudder together. Everything that comes later is built from these.",
+    "readMore": []
+  }
+}

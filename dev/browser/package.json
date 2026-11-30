@@ -1,0 +1,11 @@
+{
+  "name": "positiverate-browser-tools",
+  "private": true,
+  "type": "module",
+  "description": "Headless Chromium tools for looking at the web app and driving it. Not part of the app.",
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^25.17.0"
+  }
+}

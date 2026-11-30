@@ -1,0 +1,71 @@
+{
+  "id": "level-turn",
+  "kind": "maneuver",
+  "title": "Level turns",
+  "tagline": "Why a bank turns the aircraft and lowers the nose, the banked picture each way, then 180° turns at 30° of bank.",
+  "briefing": "Today we turn. First you see why a banked aircraft lowers its nose, and what holding the altitude costs. Then you learn the picture of a 30° bank through the windshield, each way, and fly a level turn through 180° to the left and to the right.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Look in the direction of the turn and clear the area.",
+        "Check the pitch attitude against the horizon.",
+        "Apply aileron and rudder together, and raise the nose a little as the bank goes in.",
+        "Approaching 30°, neutralize the ailerons and ease off the rudder, keeping what the ball asks for.",
+        "Hold the bank and the altitude by where the cowling cuts the horizon, with quick glances at the altimeter and the ball, through at least 180° of heading change: about 30 seconds.",
+        "Roll out with aileron and rudder together, relaxing the back pressure."
+      ]
+    }
+  ],
+  "standards": [
+    "Banks 30° ±5°.",
+    "Altitude ±100 ft in every bank flown with back pressure.",
+    "Vertical speed within 200 ft/min in the bank held with the throttle untouched.",
+    "Ball within 1.5° in the banked pictures and in the turns.",
+    "Airspeed ±10 kts in the 180° turns.",
+    "At least 180° of turn each way."
+  ],
+  "targets": [
+    "bank"
+  ],
+  "theory": [
+    "lift",
+    "turns",
+    "ailerons",
+    "rudder"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Read bank on the attitude indicator, never the turn coordinator. The turn coordinator shows rate of turn: its wing on the L or R mark is a standard-rate turn, 3° per second or a full circle in 2 minutes. The bank that takes grows with speed, roughly true airspeed ÷ 10 + 7: about 15° at 80 kts and 18° at 105 kts.",
+      "source": "FAA Instrument Flying Handbook, ch. 5 (turn coordinator); Pilot’s Handbook of Aeronautical Knowledge, ch. 8"
+    }
+  ],
+  "context": {
+    "text": "A wing produces lift at a right angle to itself. Tilt the wings and part of that lift now pulls the aircraft sideways, which is what makes it turn, leaving less to hold it up. Unless you compensate with back pressure, the aircraft descends. Compensating is not free: more lift means more drag, so the aircraft slows unless power is added. Bank is the angle the wings are tilted from level. At 30° of bank the turn is brisk yet comfortable, and it is the normal limit in everyday flying. Clearing means looking in the direction of the turn for other aircraft first.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "PHAK Ch. 4: Principles of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Bank without back pressure and watch the nose. Bank again and hold the altitude. Learn the 30° picture each way, looking outside. Then clear the area and fly a 180° turn each way: aileron and rudder together, nose up a little, controls neutral at 30°, and hold.",
+    "feel": "Left alone, the nose lowers. Holding the altitude takes a slight pull, about 1.15 G, that grows as the airspeed decreases. The left and right pictures differ, because you sit left of the centerline.",
+    "why": "Lift acts at right angles to the wings. Its sideways part turns the aircraft, and at 30° only about 87% of it still points up. Total lift must rise by about 15% to hold the altitude, which takes more angle of attack, adds induced drag, and costs a few knots."
+  },
+  "commonMistakes": [
+    "Rolling in without looking first.",
+    "Adding the back pressure late, after the nose has already lowered.",
+    "Keeping the rudder in after the ailerons are neutral, which skids the turn.",
+    "Flying the turn on the instruments instead of the horizon.",
+    "Rolling out without relaxing the back pressure, so the aircraft climbs."
+  ]
+}

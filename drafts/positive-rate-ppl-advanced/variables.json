@@ -1,0 +1,154 @@
+[
+  {
+    "id": "vso",
+    "value": 40,
+    "label": "Vso",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Stall speed, fully configured (flaps out). Bottom of the white arc.",
+    "spoken": "V S O"
+  },
+  {
+    "id": "vs1",
+    "value": 48,
+    "label": "Vs1",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Stall speed, clean. Bottom of the green arc. About this figure.",
+    "spoken": "V S one"
+  },
+  {
+    "id": "stall-warning",
+    "value": 54,
+    "label": "Clean stall warning",
+    "unit": "kts",
+    "source": "Course figure"
+  },
+  {
+    "id": "vr",
+    "value": 55,
+    "label": "Vr",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Rotate.",
+    "spoken": "V R"
+  },
+  {
+    "id": "threshold",
+    "value": 61,
+    "label": "Threshold speed",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "The speed over the runway threshold."
+  },
+  {
+    "id": "vx",
+    "value": 65,
+    "label": "Vx",
+    "unit": "kts",
+    "source": "Course figure. C172S POH: 62 KIAS at sea level",
+    "note": "Best angle of climb.",
+    "spoken": "V X"
+  },
+  {
+    "id": "slow-flight",
+    "value": 65,
+    "label": "Slow flight",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "The course's slow flight speed."
+  },
+  {
+    "id": "glide",
+    "value": 68,
+    "label": "Best glide",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Best lift/drag ratio: maximum gliding distance.",
+    "spoken": "best glide"
+  },
+  {
+    "id": "final",
+    "value": 70,
+    "label": "Final approach",
+    "unit": "kts",
+    "source": "Course figure"
+  },
+  {
+    "id": "vy",
+    "value": 75,
+    "label": "Vy",
+    "unit": "kts",
+    "source": "Course figure. C172S POH: 74 KIAS at sea level",
+    "note": "Best rate of climb.",
+    "spoken": "V Y"
+  },
+  {
+    "id": "pattern-base-speed",
+    "value": 75,
+    "label": "Pattern, base",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "On base with flaps 20."
+  },
+  {
+    "id": "pattern-abeam-speed",
+    "value": 80,
+    "label": "Pattern, abeam touchdown",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Abeam the touchdown point with flaps 10."
+  },
+  {
+    "id": "vfe",
+    "value": 85,
+    "label": "Vfe, beyond 10°",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Maximum speed with more than 10° of flaps. Top of the white arc.",
+    "spoken": "V F E"
+  },
+  {
+    "id": "va",
+    "value": 100,
+    "label": "Va",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Maneuvering speed. Drops as the aircraft gets lighter.",
+    "spoken": "V A"
+  },
+  {
+    "id": "cruise",
+    "value": 105,
+    "label": "Level flight",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "The course's cruise speed in level flight."
+  },
+  {
+    "id": "vfe-10",
+    "value": 110,
+    "label": "Vfe, to 10°",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Maximum speed with up to 10° of flaps. Not marked on the airspeed indicator."
+  },
+  {
+    "id": "vno",
+    "value": 128,
+    "label": "Vno",
+    "unit": "kts",
+    "source": "Course figure. C172S POH: 129 KIAS",
+    "note": "Maximum structural cruise. Top of the green arc.",
+    "spoken": "V N O"
+  },
+  {
+    "id": "vne",
+    "value": 163,
+    "label": "Vne",
+    "unit": "kts",
+    "source": "Course figure",
+    "note": "Never exceed. Red line.",
+    "spoken": "V N E"
+  }
+]

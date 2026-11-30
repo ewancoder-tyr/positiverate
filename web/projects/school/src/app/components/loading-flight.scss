@@ -1,0 +1,44 @@
+@use 'tools' as *;
+
+$track-width: 320px;
+$plane-width: 26px;
+
+.loading {
+  padding: 56px 0;
+  text-align: center;
+}
+
+.track {
+  position: relative;
+  max-width: $track-width;
+  height: 26px;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--line) 50%, transparent 50%) 0 50% / 14px 2px repeat-x;
+}
+
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $plane-width;
+  height: $plane-width;
+  color: var(--amber);
+  animation: fly 1.8s ease-in-out infinite;
+
+  @include reduced-motion {
+    left: calc(50% - #{$plane-width * 0.5});
+    animation: none;
+  }
+}
+
+// From just off one end of the track to just off the other.
+@keyframes fly {
+  from {
+    transform: translateX(-30px);
+  }
+
+  to {
+    transform: translateX($track-width + 10px);
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "exerciseId": "adv-forward-slip",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "entry": "glide",
+  "focus": [
+    {
+      "field": "betaDeg",
+      "label": "Sideslip",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Forward slip",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Bank and apply opposite rudder. Hold the track, airspeed seventy. Watch the vertical speed increase. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "slip",
+          "say": "Remove the slip. Wings level, rudder neutral."
+        },
+        {
+          "after": "out",
+          "say": "Add power. Return to level flight."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "slip",
+            "text": "Bank and apply opposite rudder. Hold the track, airspeed seventy. Watch the vertical speed increase. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs>=",
+                "value": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Remove the slip. Wings level, rudder neutral.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs<=",
+                "value": 2
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "power",
+            "text": "Add power. Return to level flight.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed in the slip",
+          "field": "airspeedKt",
+          "min": 58,
+          "max": "$vfe",
+          "unit": " kts",
+          "step": "slip"
+        },
+        {
+          "id": "sink",
+          "type": "manual",
+          "label": "Sink rate",
+          "text": "Descent rate rose compared with the normal glide"
+        }
+      ],
+      "throughout": []
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

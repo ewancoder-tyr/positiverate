@@ -1,0 +1,86 @@
+{
+  "id": "route-plan",
+  "kind": "ground",
+  "title": "Route, checkpoints, and altitude",
+  "tagline": "Draw a local route on the chart, choose checkpoints that can’t be mistaken, and pick an altitude.",
+  "briefing": "Navigation by eye is decided on the ground. Today you plan a closed route from your home airport: where each leg ends, what you will see there, how long it takes, and how high you fly. The next two lessons fly this plan.",
+  "setup": [
+    "A VFR chart of your area: a sectional on paper, or a free viewer such as SkyVector.",
+    "A plotter, or the viewer’s measuring tool.",
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "navigation"
+  ],
+  "sections": [
+    {
+      "title": "The route",
+      "steps": [
+        "Find your home airport on the chart. Read the pattern direction and altitude of the runway you expect, and any published VFR departure or arrival route.",
+        "Choose a closed route of four to six legs that takes you at least 10 NM from the airport and back.",
+        "Check the route against the airspace it touches, and go around anything you may not enter.",
+        "Measure the magnetic course and the distance of each leg. Keep a leg to 10 NM or less: four to five minutes of flying."
+      ]
+    },
+    {
+      "title": "The checkpoints",
+      "steps": [
+        "End every leg at a landmark with a shape of its own: a large lake, an island, a peninsula, a town set against a hill, a highway interchange.",
+        "Reject any checkpoint that has a lookalike within a few miles.",
+        "For each checkpoint, name a second feature beside it that the chart also shows: the outline of a forest, a road, the line of the shore.",
+        "Draw each leg to pass its checkpoint on your left, where you see it from the left seat and not under the nose.",
+        "For a point with nothing on it, such as one over open water, find a landmark on either side and place the point on the line between them."
+      ]
+    },
+    {
+      "title": "Time and heading",
+      "steps": [
+        "Turn your cruise groundspeed into miles per minute: 90 kts is 1.5 NM per minute, 120 kts is 2.",
+        "Write the time for each leg beside it: the distance divided by the miles per minute.",
+        "Find the leg with the fewest landmarks, and write its magnetic heading large. That leg is flown by the heading indicator and the clock."
+      ]
+    },
+    {
+      "title": "The altitude",
+      "steps": [
+        "Read the height of the ground and the obstacles along the route: the spot elevations, and on a sectional the Maximum Elevation Figure of each quadrangle.",
+        "Choose a cruising altitude about 2,000 ft above the highest of them. Anything from 1,500 to 3,000 ft above the ground keeps both the shape of a lake and the streets of a town in view.",
+        "If that puts you more than 3,000 ft above the ground, apply the VFR cruising altitude rule to each leg.",
+        "Write the altitude as your altimeter will show it, above sea level."
+      ]
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Minimum safe altitudes: over a congested area, 1,000 ft above the highest obstacle within 2,000 ft horizontally. Elsewhere, 500 ft above the surface, and over open water or sparsely populated areas 500 ft from any person, vessel, vehicle, or structure.",
+      "source": "14 CFR 91.119"
+    },
+    {
+      "text": "More than 3,000 ft above the surface, on a magnetic course of 0° to 179°: odd thousands plus 500 ft. On 180° to 359°: even thousands plus 500 ft.",
+      "source": "14 CFR 91.159"
+    },
+    {
+      "text": "About 2,000 ft above the ground is the course’s figure for navigation by eye. It is not a rule.",
+      "source": "Course figure"
+    }
+  ],
+  "context": {
+    "text": "A pilot who is lost in the air was usually lost on the ground first, with a route drawn past features that all look alike. Ten minutes with the chart, asking of each checkpoint “what else could I take this for?”, is what makes the flight easy. Plan a new route somewhere else whenever you like: the two flights that follow can be flown again on each one.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "SkyVector: free sectional charts and route planning",
+        "url": "https://skyvector.com"
+      },
+      {
+        "label": "14 CFR 91.119: Minimum safe altitudes",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.119"
+      }
+    ]
+  }
+}

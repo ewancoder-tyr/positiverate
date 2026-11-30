@@ -1,0 +1,102 @@
+{
+  "id": "crosswind-landing",
+  "kind": "maneuver",
+  "title": "Crosswind landing in turbulence",
+  "tagline": "Crab on final, wing low before the flare, upwind wheel first: at 8 knots, at 15 knots, in rough air with no wind, and at 15 knots in rough air.",
+  "briefing": "Today the wind blows straight across the runway. You crab down final, lower the upwind wing before the flare, and touch down on the upwind wheel first. Four landings: at 8 knots, at 15 knots, in turbulence with no wind, and at 15 knots in turbulence.",
+  "setup": [
+    "Each part has its own wind: choose the part, press Set the weather, then Reposition and begin.",
+    "The wind is set straight across the runway you are on or lined up with, from the left, and the aircraft is placed on final for that runway.",
+    "For the next part: end the recording, choose the part, set its weather, and press Reposition and continue."
+  ],
+  "sections": [
+    {
+      "title": "Final",
+      "steps": [
+        "Flaps 20°, 70 KIAS.",
+        "Turn the nose into the wind, wings level, until the aircraft tracks the extended centerline."
+      ]
+    },
+    {
+      "title": "Short final",
+      "steps": [
+        "Lower the upwind wing and hold the nose along the runway with opposite rudder.",
+        "More bank if the aircraft drifts downwind, less if it moves upwind. The rudder only keeps the nose straight.",
+        "A sideslip is drag: add a little power to hold the path."
+      ]
+    },
+    {
+      "title": "Flare and touchdown",
+      "steps": [
+        "Keep the correction in through the flare, and increase it as the airspeed falls and the controls lose effect.",
+        "Touch down on the upwind main wheel, then let the other settle.",
+        "If the nose cannot be held along the runway with full rudder, go around."
+      ]
+    },
+    {
+      "title": "Landing roll",
+      "steps": [
+        "Lower the nosewheel and ease off the rudder as it touches.",
+        "Add aileron into the wind as the aircraft slows, to full by the end of the roll.",
+        "Hold the centerline with rudder, and brake."
+      ]
+    }
+  ],
+  "standards": [
+    "Final at 70 kts +10/−5, tracking the centerline.",
+    "By the threshold: nose along the runway within 5°, upwind wing low, on the centerline.",
+    "From the flare to touchdown: no more than 3 kts of side drift and 5° of crab.",
+    "Touchdown on the upwind main wheel, within 5 m of the centerline, in the touchdown zone.",
+    "Landing roll: aileron into the wind, centerline held.",
+    "In turbulence the limits are 5 kts of drift, 8° of crab, and 8 m from the centerline.",
+    "In turbulence with no wind: wings level within 8° at the threshold and at touchdown, main wheels first."
+  ],
+  "targets": [
+    "final",
+    "max-crosswind"
+  ],
+  "theory": [
+    "crosswind",
+    "turbulence"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Area of Operation IV, Task B, normal approach and landing, is flown in a crosswind where there is one: appropriate crosswind correction throughout, the approach speed +10/−5 knots with the gust factor applied, touchdown with no side drift and the longitudinal axis aligned with and over the runway centerline.",
+      "source": "FAA Private Pilot Airplane ACS (FAA-S-ACS-6C)"
+    },
+    {
+      "text": "The maximum demonstrated crosswind velocity for takeoff or landing is 15 knots, and it is not a limitation. In a strong crosswind use the minimum flap setting required for the field length. The wing-low method gives the best control. After touchdown hold a straight course with the steerable nosewheel and occasional braking.",
+      "source": "C172S POH, Revision 5 (19 July 2004), Section 4, Crosswind Landing"
+    },
+    {
+      "text": "The wing-low method is recommended in most cases, and a crab may be flown first and changed for the sideslip before the round out. The touchdown is on the upwind main wheel, and aileron toward the wind is increased as the airplane slows. In turbulence the approach is flown with power at an airspeed slightly above normal: the normal speed plus half the gust factor.",
+      "source": "FAA Airplane Flying Handbook (FAA-H-8083-3C), Chapter 9, Crosswind Approach and Landing, and Turbulent Air Approach and Landing"
+    },
+    {
+      "text": "Flaps 20° and 70 KIAS on final are the course’s own choice, inside the POH’s 65 to 75 KIAS with the flaps up and 60 to 70 KIAS with the flaps down. The limits on drift, crab, and distance from the centerline are the course’s own figures for what the practical test calls no side drift and aligned with the centerline.",
+      "source": "Course setting"
+    },
+    {
+      "text": "X-Plane lets the wind slacken close to the ground, so the crosswind at the runway can be less than the wind that was set. The debrief shows the crosswind that was there at touchdown.",
+      "source": "Course note"
+    }
+  ],
+  "context": {
+    "text": "The wind is rarely down the runway. A crosswind landing is a normal landing with one more job: to keep the aircraft from moving sideways when the wheels touch.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly final at 70 KIAS with flaps 20°, the nose into the wind to track the centerline. On short final lower the upwind wing and align the nose with the runway using opposite rudder. Hold that through the flare, touch down on the upwind main wheel, and feed in aileron toward the wind as you slow.",
+    "feel": "The runway is off to one side of the nose on final. In the sideslip the controls are crossed, the aircraft is banked, and it still flies straight down the centerline.",
+    "why": "The aircraft moves with the air, and the air moves across the runway. Crab and sideslip both cancel that drift, but only the sideslip leaves the wheels pointing where the aircraft is going, which is what the landing gear needs."
+  }
+}

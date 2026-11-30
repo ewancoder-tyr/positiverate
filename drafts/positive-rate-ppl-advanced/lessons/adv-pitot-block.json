@@ -1,0 +1,44 @@
+{
+  "id": "adv-pitot-block",
+  "kind": "maneuver",
+  "title": "Blocked pitot system",
+  "tagline": "Recognize a pitot blockage from its effect on the airspeed indicator.",
+  "briefing": "With the entrance and drain blocked, airspeed reads like an altimeter, rising in a climb and falling in a descent. Fly pitch and power instead.",
+  "setup": [
+    "Set this failure yourself, in X-Plane’s failure settings.",
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Set the failure in X-Plane’s failure settings. Fail the pitot system.",
+        "Climb 300 ft at a constant pitch and power. Note the indicated airspeed rising.",
+        "Descend 400 ft. Note it falling.",
+        "Recognize the blockage. Pitot heat ON.",
+        "Fly by pitch attitude and power setting. Cross-check with groundspeed if you have GPS."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "incomplete": "Airspeed in this recording may show the failed reading, so airspeed is not graded here.",
+  "context": {
+    "text": "The failure pattern is counterintuitive, and pilots have been lost by believing the needle.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fail the pitot system in X-Plane. Climb 300 ft at a constant pitch and power and watch the airspeed indicator, then descend 400 ft and watch it again. Turn on the pitot heat and fly by pitch and power.",
+    "feel": "The airspeed needle rises in the climb and falls in the descent, the opposite of what a pilot expects. Follow it and you pull up into a stall or push into a dive.",
+    "why": "The airspeed indicator compares the ram pressure in the pitot tube with the static pressure outside. If the tube and its drain are both blocked, the ram pressure is trapped. As the aircraft climbs the static pressure falls, the difference grows, and the needle rises, like an altimeter. A known attitude and power setting gives a known airspeed, whatever the needle shows."
+  }
+}

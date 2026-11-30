@@ -1,0 +1,108 @@
+{
+  "exerciseId": "adv-static-block",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Static blockage",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Fail the static system in X-Plane."
+        },
+        {
+          "after": "fail",
+          "say": "Change altitude. Confirm the altimeter and VSI do not respond."
+        },
+        {
+          "after": "note",
+          "say": "Select the alternate static source if fitted."
+        },
+        {
+          "after": "alt",
+          "say": "Note the small errors with the alternate source."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "fail",
+            "text": "Fail the static system in X-Plane.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "note",
+            "text": "Change altitude. Confirm the altimeter and VSI do not respond.",
+            "conditions": [],
+            "holdSeconds": 30,
+            "manual": true
+          },
+          {
+            "id": "alt",
+            "text": "Select the alternate static source if fitted.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "err",
+            "text": "Note the small errors with the alternate source.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "id",
+          "type": "manual",
+          "label": "Recognition",
+          "text": "Identified the frozen altimeter and VSI"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Control maintained",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 25,
+          "unit": "°"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 25
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

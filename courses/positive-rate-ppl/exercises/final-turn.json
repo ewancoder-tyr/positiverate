@@ -1,0 +1,831 @@
+{
+  "exerciseId": "final-turn",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along the runway (negative before the threshold)",
+      "unit": "m"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "on-time",
+      "title": "Turning final on time",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "On left base: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending. Watch the runway come toward the nose."
+        },
+        {
+          "after": "base",
+          "say": "Clear final, then turn: roll left, thirty degrees at the most, ball centered, timed to roll out on the centerline."
+        },
+        {
+          "after": "turn",
+          "say": "Roll out on the centerline. Flaps thirty, seventy knots."
+        },
+        {
+          "after": "lined",
+          "say": "Seventy knots, flaps thirty, stable on the centerline."
+        },
+        {
+          "after": "stable",
+          "say": "Stable. Now land, or go around."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "base",
+            "text": "On left base: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending. Watch the runway come toward the nose.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "turn",
+            "text": "Clear final, then turn: roll left, thirty degrees at the most, ball centered, timed to roll out on the centerline.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "<=",
+                "value": 30
+              }
+            ]
+          },
+          {
+            "id": "lined",
+            "text": "Roll out on the centerline. Flaps thirty, seventy knots.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "<=",
+                "value": 30
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -1000
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "stable",
+            "text": "Seventy knots, flaps thirty, stable on the centerline.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank 30° at most",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 33,
+          "unit": "°",
+          "fromStep": "base"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "base"
+        },
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Airspeed 65 to {vfe} kts",
+          "field": "airspeedKt",
+          "min": 65,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "base"
+        },
+        {
+          "id": "no-overshoot",
+          "type": "range",
+          "label": "Rolled out without passing the centerline",
+          "field": "centerlineOffsetM",
+          "max": 30,
+          "min": -5000,
+          "unit": " m",
+          "fromStep": "base",
+          "step": "lined"
+        },
+        {
+          "id": "early",
+          "type": "atStep",
+          "label": "Lined up at least 1,000 m from the threshold",
+          "field": "runwayAlongM",
+          "min": -20000,
+          "max": -1000,
+          "unit": " m from threshold",
+          "step": "lined"
+        }
+      ],
+      "charts": [
+        "centerlineOffsetM",
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg"
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 33
+        }
+      ]
+    },
+    {
+      "id": "overshoot",
+      "title": "An overshoot, corrected",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "On left base: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending. Watch the runway come toward the nose."
+        },
+        {
+          "after": "base",
+          "say": "This time hold base until the centerline is nearly under you, then turn: thirty degrees at the most."
+        },
+        {
+          "after": "late",
+          "say": "You will go through the centerline. Keep the bank at thirty or less and the ball centered. Let it go: never tighten the turn."
+        },
+        {
+          "after": "past",
+          "say": "Finish the turn, then a gentle bank back to the centerline, and line up. Flaps thirty, seventy knots."
+        },
+        {
+          "after": "back",
+          "say": "Seventy knots, flaps thirty, stable on the centerline."
+        },
+        {
+          "after": "stable",
+          "say": "Stable. Now land, or go around."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "base",
+            "text": "On left base: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending. Watch the runway come toward the nose.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "late",
+            "text": "This time hold base until the centerline is nearly under you, then turn: thirty degrees at the most.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": ">=",
+                "value": -150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "past",
+            "text": "You will go through the centerline. Keep the bank at thirty or less and the ball centered. Let it go: never tighten the turn.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": ">=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 30
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "text": "Finish the turn, then a gentle bank back to the centerline, and line up. Flaps thirty, seventy knots.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -700
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "stable",
+            "text": "Seventy knots, flaps thirty, stable on the centerline.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank 30° at most",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 33,
+          "unit": "°",
+          "fromStep": "base"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "base"
+        },
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Airspeed 65 to {vfe} kts",
+          "field": "airspeedKt",
+          "min": 65,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "base"
+        },
+        {
+          "id": "early",
+          "type": "atStep",
+          "label": "Back on the centerline at least 700 m from the threshold",
+          "field": "runwayAlongM",
+          "min": -20000,
+          "max": -700,
+          "unit": " m from threshold",
+          "step": "back"
+        }
+      ],
+      "charts": [
+        "centerlineOffsetM",
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg"
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 33
+        }
+      ]
+    },
+    {
+      "id": "undershoot",
+      "title": "An undershoot, corrected",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "On left base: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending. Watch the runway come toward the nose."
+        },
+        {
+          "after": "base",
+          "say": "This time turn early, well before the centerline: roll left to about twenty degrees now."
+        },
+        {
+          "after": "early",
+          "say": "You will roll out short of the centerline, crossing toward it at an angle. Shallow the bank, or wings level for a moment, and let the centerline come to you."
+        },
+        {
+          "after": "short",
+          "say": "As the centerline comes, turn gently onto it and line up. Flaps thirty, seventy knots."
+        },
+        {
+          "after": "back",
+          "say": "Seventy knots, flaps thirty, stable on the centerline."
+        },
+        {
+          "after": "stable",
+          "say": "Stable. Now land, or go around."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "base",
+            "text": "On left base: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending. Watch the runway come toward the nose.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "early",
+            "text": "This time turn early, well before the centerline: roll left to about twenty degrees now.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "<=",
+                "value": -450
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "short",
+            "text": "You will roll out short of the centerline, crossing toward it at an angle. Shallow the bank, or wings level for a moment, and let the centerline come to you.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 12
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "<=",
+                "value": -60
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "text": "As the centerline comes, turn gently onto it and line up. Flaps thirty, seventy knots.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "<=",
+                "value": 30
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -900
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "stable",
+            "text": "Seventy knots, flaps thirty, stable on the centerline.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank 30° at most",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 33,
+          "unit": "°",
+          "fromStep": "base"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "base"
+        },
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Airspeed 65 to {vfe} kts",
+          "field": "airspeedKt",
+          "min": 65,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "base"
+        },
+        {
+          "id": "no-overshoot",
+          "type": "range",
+          "label": "Lined up without passing the centerline",
+          "field": "centerlineOffsetM",
+          "max": 30,
+          "min": -5000,
+          "unit": " m",
+          "fromStep": "base",
+          "step": "back"
+        },
+        {
+          "id": "early-line",
+          "type": "atStep",
+          "label": "Lined up at least 900 m from the threshold",
+          "field": "runwayAlongM",
+          "min": -20000,
+          "max": -900,
+          "unit": " m from threshold",
+          "step": "back"
+        }
+      ],
+      "charts": [
+        "centerlineOffsetM",
+        "bankDeg",
+        "airspeedKt",
+        "slipDeg"
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 33
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 75,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0.6,
+    "place": "base",
+    "distanceNm": 1.2
+  },
+  "parts": [
+    {
+      "id": "on-time",
+      "title": "Turning final on time",
+      "tasks": [
+        "on-time"
+      ],
+      "brief": {
+        "do": "Set up on a left base. Watch the runway, start the turn so as to roll out on the centerline, at no more than 30° of bank and with the ball centered. Then flaps 30°, 70 KIAS, stable. Land or go around as you choose.",
+        "feel": "The moment to turn comes earlier than it looks: the turn itself carries you a few hundred meters toward the centerline.",
+        "why": "The timing is learned only by seeing it, again and again. Every try here is one more look at the right moment."
+      }
+    },
+    {
+      "id": "overshoot",
+      "title": "An overshoot, corrected",
+      "tasks": [
+        "overshoot"
+      ],
+      "brief": {
+        "do": "Turn late on purpose. You pass through the centerline: keep the bank at 30° or less and the ball centered, let it happen, then come back to the centerline with a gentle bank and line up at least 700 m out.",
+        "feel": "Everything says to pull harder and push the inside rudder. Hold the bank and accept being off the centerline for a moment.",
+        "why": "Tightening an overshot turn to final, with more bank, back pressure, and inside rudder, is the skidding turn that stalls the inner wing and spins the aircraft close to the ground. Letting the overshoot happen costs nothing. If it is too much, go around."
+      }
+    },
+    {
+      "id": "undershoot",
+      "title": "An undershoot, corrected",
+      "tasks": [
+        "undershoot"
+      ],
+      "brief": {
+        "do": "Turn early on purpose, at about 20°. You will roll out short of the centerline: shallow the bank or level the wings, let the centerline come to you, then turn gently onto it, lined up at least 900 m out.",
+        "feel": "The runway sits off to the side of the nose, and the centerline drifts toward you slowly. Waiting is the whole skill.",
+        "why": "An early turn is the easy mistake to fix: less bank, not more. It is also how a turn with a tailwind on base goes, when the centerline comes up faster than expected."
+      }
+    }
+  ]
+}

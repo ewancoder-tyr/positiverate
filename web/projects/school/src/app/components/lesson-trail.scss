@@ -1,0 +1,11 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+.where {
+  margin: -14px 0 20px;
+  font-size: $text-ui;
+  color: var(--muted);
+}

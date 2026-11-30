@@ -1,0 +1,44 @@
+{
+  "id": "ground-check",
+  "kind": "maneuver",
+  "title": "Cockpit setup and taxi",
+  "tagline": "Establish outside views, verify control response, and taxi with precision.",
+  "briefing": "Before flight, set a repeatable eye position, confirm every view and control input works as expected, and demonstrate positive directional control and braking during taxi.",
+  "setup": [
+    "Parked on a ramp with room to maneuver.",
+    "Flight controls, trim, flaps, and views assigned (see Reference)."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Verify all outside views and head tracking. Adjust as required.",
+        "Check flight controls for freedom of movement and correct direction of travel.",
+        "Start the engine.",
+        "Begin the taxi.",
+        "Test the brakes.",
+        "Taxi at a safe speed with positive directional control, maintaining an outside scan."
+      ]
+    }
+  ],
+  "standards": [
+    "Positive directional control and brake use throughout the taxi."
+  ],
+  "targets": [],
+  "theory": [
+    "rudder"
+  ],
+  "context": {
+    "text": "Everything later in the course depends on this setup. Pilots judge the aircraft mostly by where the nose sits against the horizon, so your eye position has to be the same on every flight: if it moves, every reference point moves with it, which is why airliners have a device just for setting eye height. Assign the yoke or stick for pitch and roll, pedals or a twist axis for rudder, then throttle, brakes, trim, and flaps, so that nothing depends on hunting for a key mid-flight. On the ground you steer with the rudder pedals, not the yoke. Use the Checklists page to start the engine.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Set your seat and view so the eye position is the same every time. Move each control and check it responds the right way. Start the engine, release the brakes, test them, and taxi with your feet.",
+    "feel": "Steering with the pedals feels odd at first, and the yoke does nothing for direction. The aircraft is slow to answer and slow to stop turning, so small inputs made early work best.",
+    "why": "On the ground the rudder pedals steer the nosewheel, and the tops of the pedals work the brakes. Every later lesson judges attitude by where the nose sits against the horizon, which only works if your eyes are in the same place each flight."
+  }
+}

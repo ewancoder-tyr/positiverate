@@ -1,0 +1,91 @@
+{
+  "id": "adv-instrument-basics",
+  "kind": "maneuver",
+  "title": "Basic instrument maneuvers",
+  "tagline": "Straight and level, climb, standard-rate turn, and descent, by the instruments only.",
+  "briefing": "Look only at the panel, as if in cloud. Hold straight and level, climb 500 ft at constant airspeed, turn 90° left at standard rate, and descend 500 ft. This is the skill that gets you out of inadvertent cloud.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Straight and level",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "From here, look only at the instruments.",
+        "Hold altitude, heading, and airspeed for 60 seconds. Scan from the attitude indicator out to each instrument and back."
+      ]
+    },
+    {
+      "title": "Climb",
+      "steps": [
+        "Full power, pitch for Vy, {vy} KIAS (74 KIAS in the POH). Trim.",
+        "Climb 500 ft. Lead the level-off by about 50 ft, then set cruise power and retrim."
+      ]
+    },
+    {
+      "title": "Turn",
+      "steps": [
+        "Roll into a standard-rate turn to the left: the turn coordinator’s wing on the mark.",
+        "Roll out on the heading 90° from the start."
+      ]
+    },
+    {
+      "title": "Descent",
+      "steps": [
+        "Reduce power and hold 90 KIAS at about 500 ft per minute.",
+        "Descend 500 ft, level off, and set cruise power.",
+        "Look outside again."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±200 ft, heading ±20°, airspeed ±10 kts.",
+    "Standard-rate turn, rolling out on the heading ±10°."
+  ],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "turns"
+  ],
+  "trials": [
+    {
+      "change": "Cross-check the attitude indicator, then the other instruments.",
+      "watch": "Attitude first, then confirm with altitude, heading, and airspeed."
+    },
+    {
+      "change": "Turn at standard rate on the turn coordinator.",
+      "watch": "Roll out on the new heading."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area VIII: straight-and-level flight, constant airspeed climbs, constant airspeed descents, turns to headings.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    },
+    {
+      "text": "In the sim, there is no view limiter: discipline yourself to look only at the panel. The recording notes where you were looking.",
+      "source": "Course setting"
+    }
+  ],
+  "context": {
+    "text": "If you fly into cloud by accident, these four skills, flown calmly on the instruments, get you back out. The checkride tests them with a view limiter.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Looking only at the instruments, hold straight and level for a minute, climb 500 ft at {vy} KIAS, level off, turn 90° left at standard rate, and descend 500 ft at 90 KIAS.",
+    "feel": "Without the horizon, the body’s sense of which way is up becomes unreliable, and in the real aircraft actively misleading. Every change is small, and the eyes keep moving: attitude indicator, another instrument, and back.",
+    "why": "The attitude indicator replaces the horizon. Setting an attitude and a power setting produces a known performance, and the other instruments confirm it. The inner ear cannot tell a steady turn from level flight, which is why a pilot who enters cloud must believe the instruments."
+  }
+}

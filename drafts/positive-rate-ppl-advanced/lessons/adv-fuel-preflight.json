@@ -1,0 +1,36 @@
+{
+  "id": "adv-fuel-preflight",
+  "kind": "ground",
+  "title": "Fuel preflight",
+  "tagline": "Verify quantity, grade, and contamination by hand.",
+  "briefing": "Check fuel visually and sample each drain point.",
+  "setup": [
+    "Parked aircraft."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "engine"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Check fuel quantity visually, not by gauge.",
+        "Confirm the grade by color: 100LL is blue.",
+        "Sample every drain point, looking for water and debris.",
+        "Confirm fuel caps are secure.",
+        "Compute endurance, including the 30-minute day or 45-minute night VFR reserve.",
+        "During refueling, bond the truck to the aircraft before opening the cap."
+      ]
+    }
+  ],
+  "context": {
+    "text": "Fuel exhaustion and contamination remain among the most preventable causes of engine failure.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+@use 'tools' as *;
+
+// The school's rules (styles/global of the shared library) come first; these are only the website's.
+
+.section {
+  margin-top: 56px;
+
+  > h2 {
+    margin-bottom: 12px;
+  }
+
+  @include below(phone) {
+    margin-top: 44px;
+  }
+}
+
+.prose {
+  p,
+  ul,
+  ol {
+    max-width: 74ch;
+    margin-top: 12px;
+  }
+
+  a:not(.primary, .ghost) {
+    @include text-link;
+  }
+
+  li p {
+    margin-top: 4px;
+  }
+
+  b {
+    color: var(--text);
+  }
+}
+
+code {
+  padding: 1px 5px;
+  background: var(--panel-2);
+  border-radius: $radius-s;
+  font-family: var(--mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 100%;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  @include card;
+  font-family: var(--mono);
+  font-size: $text-small;
+  line-height: 1.5;
+
+  code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+}
+
+// Something that is not proven, not built, or not released: said plainly, in the school's amber.
+.note {
+  max-width: 74ch;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: tint(var(--amber), 11%, var(--panel));
+  border-radius: $radius-m;
+  font-size: $text-compact;
+
+  b {
+    color: var(--amber);
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.card {
+  @include card(16px 18px);
+
+  h3 {
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: $text-compact;
+    color: var(--muted);
+  }
+
+  .step {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: $text-small;
+    color: var(--amber);
+  }
+
+  .card-title {
+    display: block;
+    margin-bottom: 4px;
+    font-size: $text-lead;
+    font-weight: 700;
+    color: var(--text);
+  }
+}
+
+.facts {
+  max-width: 74ch;
+  margin-top: 16px;
+
+  div {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 4px 16px;
+    @include divided(10px 0);
+
+    @include below(phone) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  dt {
+    @include label;
+    padding-top: 3px;
+  }
+
+  dd {
+    font-size: $text-compact;
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 56px;
+
+  &.flip > .feature-text {
+    order: 1;
+  }
+
+  @include below(tablet) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 44px;
+
+    &.flip > .feature-text {
+      order: 0;
+    }
+  }
+
+  h2 {
+    margin-bottom: 4px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+
+  .primary,
+  .ghost {
+    padding: 11px 20px;
+    font-size: $text-body;
+  }
+}

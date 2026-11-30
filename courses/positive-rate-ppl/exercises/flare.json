@@ -1,0 +1,787 @@
+{
+  "exerciseId": "flare",
+  "syllabusVersion": 6,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Centerline offset",
+      "unit": "m"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "runway-flight",
+      "title": "Along the runway, in ground effect",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Descend to fifteen feet over the runway."
+        },
+        {
+          "after": "low",
+          "say": "Hold the height. Reduce power slowly and note the setting."
+        },
+        {
+          "after": "hold",
+          "say": "Full power. Climb out, seventy five knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "low",
+            "text": "Descend to fifteen feet over the runway.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 25
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "hold",
+            "text": "Hold the height. Reduce power slowly and note the setting.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 15,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "up",
+            "text": "Full power. Climb out, seventy five knots.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "cl",
+          "type": "maxAbs",
+          "label": "Centerline",
+          "category": "attitude",
+          "field": "centerlineOffsetM",
+          "limit": 20,
+          "unit": " m"
+        },
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed above the stall",
+          "field": "airspeedKt",
+          "min": 56,
+          "max": 90,
+          "unit": " kts",
+          "fromStep": "low"
+        },
+        {
+          "id": "power",
+          "type": "manual",
+          "label": "Power",
+          "text": "Less power was needed in ground effect"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 20
+        },
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 73,
+          "tol": 17
+        }
+      ],
+      "charts": [
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "throttleRatio"
+      ]
+    },
+    {
+      "id": "touch-power",
+      "title": "A touch with power",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Over the runway, flare to a foot or two above it, with a little power still in."
+        },
+        {
+          "after": "low",
+          "say": "Hold it just off the runway, raising the nose as the airspeed falls, the power still in. Then ease the power back a little and let it settle onto the main wheels."
+        },
+        {
+          "after": "touch",
+          "say": "Flaps up."
+        },
+        {
+          "after": "clean",
+          "say": "Full power."
+        },
+        {
+          "after": "full",
+          "say": "Fifty five knots. Rotate."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "low",
+            "text": "Over the runway, flare to a foot or two above it, with a little power still in.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 5
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "touch",
+            "text": "Hold it just off the runway, raising the nose as the airspeed falls, the power still in. Then ease the power back a little and let it settle onto the main wheels.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -120
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 55
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.12
+              }
+            ]
+          },
+          {
+            "id": "clean",
+            "text": "Flaps up.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "full",
+            "text": "Full power.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ]
+          },
+          {
+            "id": "rot",
+            "text": "Fifty five knots. Rotate.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "touchdown-sink",
+          "type": "maxAbs",
+          "label": "Gentle touchdown: sink rate at touchdown",
+          "field": "verticalSpeedFpm",
+          "category": "smoothness",
+          "limit": 120,
+          "ideal": 40,
+          "unit": " ft/min",
+          "fromStep": "low",
+          "step": "touch",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-load",
+          "type": "sinkLoad",
+          "label": "Load factor from the sink rate",
+          "field": "verticalSpeedFpm",
+          "designSinkFpm": 510,
+          "designLoad": 2.67,
+          "fromStep": "low",
+          "step": "touch",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-g",
+          "type": "maxAbs",
+          "label": "Load factor at touchdown",
+          "field": "loadFactorG",
+          "info": true,
+          "limit": 1.3,
+          "unit": " G",
+          "fromStep": "low",
+          "step": "touch"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Main wheels first, the nosewheel held off",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "low",
+          "step": "touch",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-bank",
+          "type": "atStep",
+          "label": "Wings level at touchdown",
+          "field": "bankDeg",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "step": "touch",
+          "abs": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "touch",
+          "abs": true
+        },
+        {
+          "id": "touch-speed",
+          "type": "atStep",
+          "label": "Held off: touchdown at 55 kts or slower",
+          "field": "airspeedKt",
+          "min": 30,
+          "max": 55,
+          "unit": " kts",
+          "step": "touch"
+        },
+        {
+          "id": "touch-power-in",
+          "type": "atStep",
+          "label": "Power still in at touchdown",
+          "field": "throttleRatio",
+          "min": 0.12,
+          "max": 1,
+          "step": "touch"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 15
+        }
+      ],
+      "charts": [
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "throttleRatio",
+        "loadFactorG"
+      ]
+    },
+    {
+      "id": "flare-idle",
+      "title": "The flare to idle",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Over the threshold at sixty one knots, stable. In the flare: nose up, power smoothly to idle."
+        },
+        {
+          "after": "ann:flare",
+          "say": "Flare."
+        },
+        {
+          "after": "flare",
+          "say": "Main wheels first. Hold the nose off."
+        },
+        {
+          "after": "down",
+          "say": "Flaps up."
+        },
+        {
+          "after": "clean",
+          "say": "Full power."
+        },
+        {
+          "after": "full",
+          "say": "Fifty five knots. Rotate."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "thr",
+            "text": "Over the threshold at sixty one knots, stable. In the flare: nose up, power smoothly to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 62,
+                "tol": 6
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 42.5,
+                "tol": 22.5
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 8
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Main wheels first. Hold the nose off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -150
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              }
+            ]
+          },
+          {
+            "id": "clean",
+            "text": "Flaps up.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "full",
+            "text": "Full power.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ]
+          },
+          {
+            "id": "rot",
+            "text": "Fifty five knots. Rotate.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "flare-power",
+          "type": "maxRate",
+          "label": "Power to idle in the flare",
+          "field": "throttleRatio",
+          "category": "smoothness",
+          "limit": 0.2,
+          "unit": "/s",
+          "fromStep": "thr",
+          "step": "down",
+          "info": true
+        },
+        {
+          "id": "touchdown-sink",
+          "type": "maxAbs",
+          "label": "Gentle touchdown: sink rate at touchdown",
+          "field": "verticalSpeedFpm",
+          "category": "smoothness",
+          "limit": 150,
+          "ideal": 60,
+          "unit": " ft/min",
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-load",
+          "type": "sinkLoad",
+          "label": "Load factor from the sink rate",
+          "field": "verticalSpeedFpm",
+          "designSinkFpm": 510,
+          "designLoad": 2.67,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-g",
+          "type": "maxAbs",
+          "label": "Load factor at touchdown",
+          "field": "loadFactorG",
+          "info": true,
+          "limit": 1.5,
+          "unit": " G",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Main wheels first, the nosewheel held off",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-bank",
+          "type": "atStep",
+          "label": "Wings level at touchdown",
+          "field": "bankDeg",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "min": 100,
+          "max": 450,
+          "unit": " m past threshold",
+          "step": "down"
+        },
+        {
+          "id": "touchdown-power",
+          "type": "atStep",
+          "label": "Power idle at touchdown",
+          "field": "throttleRatio",
+          "min": 0,
+          "max": 0.15,
+          "step": "down"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 15
+        }
+      ],
+      "charts": [
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "throttleRatio",
+        "loadFactorG"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "runway-flight",
+      "title": "Along the runway, in ground effect",
+      "tasks": [
+        "runway-flight"
+      ],
+      "brief": {
+        "do": "Descend to about 15 ft above a long runway and hold that height along it. Reduce power slowly and note how little is needed. Then apply full power and climb out at 75 KIAS.",
+        "feel": "The aircraft seems to float on a cushion and does not want to settle. It holds height on less power than the same airspeed needs higher up.",
+        "why": "Close to the surface the ground gets in the way of the wingtip vortices and the downwash, which reduces induced drag. The effect starts at about one wingspan of height, 36 ft for the Cessna 172, and is strong only in the last few feet. It is why a fast approach floats, and why an aircraft can lift off before it is ready to climb."
+      }
+    },
+    {
+      "id": "touch-power",
+      "title": "A touch with power",
+      "tasks": [
+        "touch-power"
+      ],
+      "brief": {
+        "do": "Over the runway, flare to a foot or two above it and hold it there with a little power, raising the nose as the airspeed falls. Ease the power back a little and let it settle onto the main wheels. Then a touch-and-go: flaps up, full power, rotate at 55.",
+        "feel": "With power in, the aircraft sinks slowly and the last foot takes a long time. The touch is barely felt, at about 45 to 50 kts with the nose well up.",
+        "why": "Power is what keeps the sink slow while the wing loses lift. This is the gentle end of the range: a touch with the airspeed nearly gone and the sink almost zero. Too much power and it floats down the runway, which is the first part."
+      }
+    },
+    {
+      "id": "flare-idle",
+      "title": "The flare to idle",
+      "tasks": [
+        "flare-idle"
+      ],
+      "brief": {
+        "do": "Cross the threshold at 61 KIAS. At about 15 ft begin the flare: the cowling to the far end of the runway, and the power smoothly to idle over the flare, not cut at once. Touch down on the main wheels in the touchdown zone, then a touch-and-go: flaps up, full power, rotate at 55.",
+        "feel": "As the power comes back the aircraft wants to sink, and the nose has to come up a little more for each bit of power taken off. Taken off at once, the sink comes back faster than the flare can catch it.",
+        "why": "In the flare the airspeed is traded for lift. The power taken off smoothly lets the sink grow only as fast as the nose can be raised to stop it. Cut at once, lift and power go together and the main wheels meet the runway hard."
+      }
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 1.5
+  },
+  "allowGround": true
+}

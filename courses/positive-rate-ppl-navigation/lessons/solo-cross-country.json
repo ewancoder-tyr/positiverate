@@ -1,0 +1,117 @@
+{
+  "id": "solo-cross-country",
+  "kind": "maneuver",
+  "solo": true,
+  "title": "Solo cross-country",
+  "tagline": "Your own route to an airport 30 NM or more away, planned and flown without help.",
+  "briefing": "Today you fly a cross-country alone, by hand, and nobody calls the steps. The autopilot is not used at any point. You choose a destination 30 NM or more away, plan the whole flight yourself with a time for it, and fly it by the plan, from engine start at one airport to shutdown at the other.",
+  "setup": [
+    "A destination 30 NM or more in a straight line from the departure airport.",
+    "Your own plan, complete: route, checkpoints, an altitude and a time for every leg, the top of the descent, the arrival, and where you will park.",
+    "A time for the whole flight, from the cold aircraft to the parking spot, with 15 minutes added for the ground.",
+    "Fuel for the flight and at least 30 minutes more.",
+    "Every moving map closed or disconnected from the sim, and no route loaded in the GPS.",
+    "The autopilot off, and left off: it may not be used at any time in this flight.",
+    "Parked on the ramp at the departure airport, cold and dark."
+  ],
+  "sections": [
+    {
+      "title": "What is judged",
+      "steps": [
+        "A landing 30 NM or more from the departure airport, at the airport you planned.",
+        "Flown by hand: the autopilot off from takeoff to touchdown.",
+        "Cruise altitude held within 200 ft, and never below 500 ft above the ground en route.",
+        "Each checkpoint identified, within 5 minutes of its estimate.",
+        "The landing light on for the landing, and at least the 30-minute fuel reserve on board.",
+        "The whole flight within the time you planned for it.",
+        "Flows and checklists at every phase, from start to shutdown."
+      ]
+    },
+    {
+      "title": "Departure and cruise",
+      "steps": [
+        "Start up, taxi, and complete the run-up by the checklists.",
+        "Take off, and note the time.",
+        "Climb to the first planned altitude. Level off, set cruise power, lean, and trim.",
+        "At each checkpoint: confirm it, write the time, and revise the estimate for the next.",
+        "Every 15 minutes or so, check the fuel, the engine instruments, and the heading indicator against the compass."
+      ]
+    },
+    {
+      "title": "Arrival",
+      "steps": [
+        "Before the top of the descent: descent checklist, and the arrival briefed again.",
+        "Landing light on within 10 miles. Enter the pattern as briefed, at the altitude published for the airport.",
+        "Land, clear the runway, complete the after-landing flow, and taxi to the parking you planned.",
+        "Shut down, and write the time and the fuel remaining."
+      ]
+    }
+  ],
+  "standards": [
+    "A landing 30 NM or more in a straight line from the departure airport.",
+    "Flown by hand: autopilot off from takeoff to touchdown.",
+    "Altitude ±200 ft in cruise.",
+    "Never below 500 ft above the ground en route.",
+    "Each checkpoint within 5 minutes of its estimate.",
+    "Fuel on landing: at least the 30-minute reserve.",
+    "Cold aircraft to parking spot within the time you planned."
+  ],
+  "targets": [
+    "level",
+    "vy"
+  ],
+  "theory": [
+    "cross-country",
+    "navigation"
+  ],
+  "instructorNotes": [
+    {
+      "text": "A cross-country flight toward the private certificate includes a landing more than 50 NM in a straight line from the original point of departure. This lesson asks for 30 NM.",
+      "source": "14 CFR 61.1"
+    },
+    {
+      "text": "A student pilot needs an instructor’s endorsement for each solo cross-country, given after the instructor has reviewed the planning.",
+      "source": "14 CFR 61.93"
+    },
+    {
+      "text": "Day VFR fuel: enough to fly to the first point of intended landing and, at normal cruising speed, for at least 30 minutes after that.",
+      "source": "14 CFR 91.151"
+    },
+    {
+      "text": "The 30-minute reserve is taken as 14 kg (about 5 gallons) of fuel, a C172S figure at normal cruise. Check the POH of the aircraft you fly.",
+      "source": "Course figure"
+    },
+    {
+      "text": "The school measures the straight-line distance from your takeoff, counting a landing from 25 NM, which leaves room for the pattern. It also measures the autopilot, the cruise altitude, the height above the ground, the landing light, the fuel, and the landing. The plan, the checkpoints, and the time are yours to mark in the debrief.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "Choosing a route for its scenery and finding it has no usable checkpoints.",
+    "Pressing on when the estimates stop working, instead of climbing, circling a known feature, and reading the chart again.",
+    "Planning the flight time and forgetting the start, the taxi, and the run-up.",
+    "Arriving at a large airport without having read where to turn off and where to park."
+  ],
+  "context": {
+    "text": "In real training this is the flight a student remembers longest: alone in the aircraft, an hour from home, with nobody to ask. It is also the proof the certificate asks for, that you can take an aircraft somewhere new on your own planning. Nothing here is new. If the flight stops matching the plan, the plan still says where you were last sure of your position, and the way back to it. Fly the lesson again to any other airport.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      },
+      {
+        "label": "14 CFR 61.93: Solo cross-country flight requirements",
+        "url": "https://www.ecfr.gov/current/title-14/section-61.93"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly your own plan, by hand, to an airport 30 NM or more away. Hold each leg’s altitude, confirm each checkpoint against its estimate, arrive as you briefed, and land with your reserve intact and within your planned time.",
+    "feel": "A long flight with nobody prompting. Expect a moment of doubt somewhere in the middle. The plan and the clock settle it.",
+    "why": "Thirty miles is far enough that an error left alone grows into miles, and that the fuel and the time have to be right. The flight shows that the method holds up without help: plan, fly the plan, check it against the ground, and correct."
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "exerciseId": "stall-ailerons",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "yokeRollRatio",
+      "label": "Yoke, roll",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ailerons",
+      "title": "Ailerons on the warning, in a turn",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Power to idle."
+        },
+        {
+          "after": "idle",
+          "say": "Slow to the stall warning, holding the altitude."
+        },
+        {
+          "after": "slow",
+          "say": "Keep it buzzing, and roll to fifteen degrees of bank."
+        },
+        {
+          "after": "bank",
+          "say": "Keep it buzzing. Roll a little each way with aileron, and feel how little it does."
+        },
+        {
+          "after": "feel",
+          "say": "Wings level, nose down until it stops. Power, and fly level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Power to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "slow",
+            "text": "Slow to the stall warning, holding the altitude.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "bank",
+            "text": "Keep it buzzing, and roll to fifteen degrees of bank.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "feel",
+            "text": "Keep it buzzing. Roll a little each way with aileron, and feel how little it does.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Wings level, nose down until it stops. Power, and fly level.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "seen",
+          "type": "manual",
+          "label": "What the ailerons did",
+          "text": "On the warning, the same aileron moved the wings far less than at cruise"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "pitchDeg",
+        "yokeRollRatio"
+      ]
+    },
+    {
+      "id": "wing-drop",
+      "title": "The wing drop, held into the stall",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Power to idle. Bank thirty degrees, hold it with aileron, and hold the altitude."
+        },
+        {
+          "after": "entry",
+          "say": "Keep pulling, past the horn, into the stall, holding the bank with aileron. When it drops, recover: let go, let the airspeed build, then level off smoothly with rudder and aileron."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "entry",
+            "text": "Power to idle. Bank thirty degrees, hold it with aileron, and hold the altitude.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              },
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 8
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "stall",
+            "text": "Keep pulling, past the horn, into the stall, holding the bank with aileron. When it drops, recover: let go, let the airspeed build, then level off smoothly with rudder and aileron.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 45
+              }
+            ],
+            "holdSeconds": 0.3
+          },
+          {
+            "id": "recover",
+            "text": "Recover: controls released, airspeed building, then wings and nose level, smoothly.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "vne",
+          "type": "maxAbs",
+          "label": "Airspeed below VNE",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 163,
+          "unit": " kts"
+        },
+        {
+          "id": "seen",
+          "type": "manual",
+          "label": "What the aileron did",
+          "text": "Aileron against the dropping wing did not lift it, and the stall went on"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "<=",
+          "value": "$vne"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "airspeedKt",
+        "pitchDeg",
+        "yokeRollRatio"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "ailerons",
+      "title": "Ailerons on the warning, in a turn",
+      "entry": "level",
+      "tasks": [
+        "ailerons"
+      ],
+      "brief": {
+        "do": "Slow to the stall warning, roll to about 15°, and keep it buzzing for 20 seconds while you try small aileron inputs each way.",
+        "feel": "The same aileron that rolls the aircraft briskly at cruise barely moves it now.",
+        "why": "The slow air gives the ailerons little to work with, and near the critical angle the wing behind them is close to stalling."
+      }
+    },
+    {
+      "id": "wing-drop",
+      "title": "The wing drop, held into the stall",
+      "tasks": [
+        "wing-drop"
+      ],
+      "brief": {
+        "do": "Power idle, 30° of bank held with aileron, altitude held or the descent kept shallow. Keep pulling past the horn into the stall, still holding the bank with aileron. When the wing drops: let go, let the airspeed build, then level off smoothly with rudder and aileron.",
+        "feel": "With the horn on, aileron against the low wing does not lift it: the wing goes down anyway, and can drop sharply. Released, the aircraft lowers its nose, the airspeed returns, and the controls work again.",
+        "why": "A down aileron asks the stalled wing for more angle of attack and deepens its stall. The C172 is stable: let go, it lowers its nose and both wings fly again."
+      }
+    }
+  ]
+}

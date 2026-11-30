@@ -1,0 +1,305 @@
+{
+  "exerciseId": "adv-rectangular-course",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "weather": {
+    "windKt": 10,
+    "windFromDeg": 360
+  },
+  "entry": "level",
+  "focus": [
+    {
+      "field": "heightFtAgl",
+      "label": "Height above ground",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Descend to eight hundred feet above the ground, between six hundred and one thousand, at ninety five knots."
+        },
+        {
+          "after": "alt",
+          "say": "Clear the area. Check for obstacles, people, and a place to land if the engine quits."
+        },
+        {
+          "after": "clear",
+          "say": "Pick a rectangular field about half a mile to one side. Note the wind. Enter downwind at forty five degrees."
+        },
+        {
+          "after": "pick",
+          "say": "Downwind leg. Crab into the wind to track parallel to the field edge."
+        },
+        {
+          "after": "leg0",
+          "say": "At the corner, turn onto the base leg. Steeper when the wind is behind you, shallower when it's ahead."
+        },
+        {
+          "after": "turn0",
+          "say": "Base leg. Crab into the wind to track parallel to the field edge."
+        },
+        {
+          "after": "leg1",
+          "say": "At the corner, turn onto the upwind leg. Steeper when the wind is behind you, shallower when it's ahead."
+        },
+        {
+          "after": "turn1",
+          "say": "Upwind leg. Crab into the wind to track parallel to the field edge."
+        },
+        {
+          "after": "leg2",
+          "say": "At the corner, turn onto the crosswind leg. Steeper when the wind is behind you, shallower when it's ahead."
+        },
+        {
+          "after": "turn2",
+          "say": "Crosswind leg. Crab into the wind to track parallel to the field edge."
+        },
+        {
+          "after": "leg3",
+          "say": "At the corner, turn onto the downwind leg. Steeper when the wind is behind you, shallower when it's ahead."
+        },
+        {
+          "after": "turn3",
+          "say": "Note where the wind made you bank steeper and shallower, and where you had to crab."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "alt",
+            "text": "Descend to eight hundred feet above the ground, between six hundred and one thousand, at ninety five knots.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": "near",
+                "value": 800,
+                "tol": 200
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 95,
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Clear the area. Check for obstacles, people, and a place to land if the engine quits.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "pick",
+            "text": "Pick a rectangular field about half a mile to one side. Note the wind. Enter downwind at forty five degrees.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "leg0",
+            "text": "Downwind leg. Crab into the wind to track parallel to the field edge.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 12,
+            "measure": true
+          },
+          {
+            "id": "turn0",
+            "text": "At the corner, turn onto the base leg. Steeper when the wind is behind you, shallower when it's ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          },
+          {
+            "id": "leg1",
+            "text": "Base leg. Crab into the wind to track parallel to the field edge.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 12,
+            "measure": true
+          },
+          {
+            "id": "turn1",
+            "text": "At the corner, turn onto the upwind leg. Steeper when the wind is behind you, shallower when it's ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          },
+          {
+            "id": "leg2",
+            "text": "Upwind leg. Crab into the wind to track parallel to the field edge.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 12,
+            "measure": true
+          },
+          {
+            "id": "turn2",
+            "text": "At the corner, turn onto the crosswind leg. Steeper when the wind is behind you, shallower when it's ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          },
+          {
+            "id": "leg3",
+            "text": "Crosswind leg. Crab into the wind to track parallel to the field edge.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 12,
+            "measure": true
+          },
+          {
+            "id": "turn3",
+            "text": "At the corner, turn onto the downwind leg. Steeper when the wind is behind you, shallower when it's ahead.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          },
+          {
+            "id": "note",
+            "text": "Note where the wind made you bank steeper and shallower, and where you had to crab.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "alt-check",
+          "type": "deviation",
+          "label": "Altitude ±100 ft",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "ias",
+          "type": "deviation",
+          "label": "Airspeed ±10 kts",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank never more than 45°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 45,
+          "unit": "°"
+        },
+        {
+          "id": "track",
+          "type": "manual",
+          "label": "Constant distance from the field edges",
+          "text": "Kept the same distance from each edge of the field, correcting for wind."
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 100
+        },
+        {
+          "field": "airspeedKt",
+          "op": "within",
+          "value": 10
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 45
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 900,
+    "airspeedKt": 95,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.1,
+    "flapRatio": 0
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "adv-g-awareness",
+  "kind": "effect",
+  "title": "G awareness",
+  "tagline": "Hold 30°, 45°, and 60° of bank, and read the load factor at each.",
+  "briefing": "The simulator can’t press you into the seat, so today you read the load instead. You hold a level turn at 30°, 45°, and 60° of bank and see what each one costs in G.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 4,000 ft AGL.",
+    "Airspeed at or below VA."
+  ],
+  "trials": [
+    {
+      "change": "Hold 30° of bank, level.",
+      "watch": "About 1.15 G, and little back pressure."
+    },
+    {
+      "change": "Hold 45° of bank, level.",
+      "watch": "About 1.4 G. Noticeably more back pressure, and power to hold the airspeed."
+    },
+    {
+      "change": "Hold 60° of bank, level.",
+      "watch": "2 G. The stall speed is now 41 percent higher than in level flight."
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "va"
+  ],
+  "theory": [
+    "load-factors"
+  ],
+  "context": {
+    "text": "The simulator gives no feel for G. Reading the recorded load factor against the bank links the two, so that a steep turn near the ground is treated with the respect it needs.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At or below VA, hold a level turn at 30° of bank, then 45°, then 60°, and read the load factor at each. Increase the back pressure and the power as the bank steepens.",
+    "feel": "In the real aircraft you are pressed into the seat: slightly at 30°, firmly at 45°, and at twice your weight at 60°. The simulator gives none of that, so read the G on screen and notice how much back pressure each bank takes.",
+    "why": "In a level turn the upward part of the lift must still equal the weight, so total lift must grow as the bank tilts it: load factor = 1 ÷ cosine of the bank. That is 1.15 G at 30°, 1.41 G at 45°, and 2 G at 60°. Stall speed grows with the square root of the load factor: 19 percent higher at 45°, 41 percent at 60°."
+  }
+}

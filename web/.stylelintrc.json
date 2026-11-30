@@ -1,0 +1,44 @@
+{
+  "customSyntax": "postcss-scss",
+  "rules": {
+    "color-no-hex": [true, { "message": "Use a color token (var(--amber), ...) from styles/global/_tokens.scss, or add one there." }],
+    "color-named": ["never", { "message": "Use a color token from styles/global/_tokens.scss." }],
+    "declaration-property-value-disallowed-list": [
+      {
+        "font-size": ["/^[\\d.]+px$/"],
+        "font": ["/(^|\\s)[\\d.]+px/"],
+        "border-radius": ["/\\dpx/"],
+        "z-index": ["/^\\d{2,}$/"]
+      },
+      { "message": "Use a size from styles/tools/_scale.scss ($text-*, $radius-*, $layer-*), or add one there." }
+    ],
+    "media-feature-name-disallowed-list": [
+      ["max-width", "min-width", "max-height", "min-height"],
+      { "message": "Use a breakpoint mixin from styles/tools/_breakpoints.scss: @include below(phone) { ... }" }
+    ],
+    "declaration-block-no-duplicate-properties": true,
+    "no-duplicate-selectors": true,
+    "block-no-empty": true
+  },
+  "overrides": [
+    {
+      "files": ["projects/ui/src/styles/tools/**/*.scss", "projects/ui/src/styles/global/_tokens.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null,
+        "media-feature-name-disallowed-list": null
+      }
+    },
+    {
+      "files": ["projects/school/src/app/checklists/**/*.scss", "projects/school/src/app/exams/**/*.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["projects/replay/src/lib/flight-replay.scss", "projects/replay/src/lib/_readout.scss"],
+      "rules": { "color-no-hex": null }
+    }
+  ]
+}

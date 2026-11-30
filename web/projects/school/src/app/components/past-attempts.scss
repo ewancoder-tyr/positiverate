@@ -1,0 +1,54 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+.past {
+  display: grid;
+  gap: 8px;
+
+  li a {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 16px;
+    align-items: center;
+    @include card(12px 14px, $border: $rule-bold);
+    font-size: $text-compact;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--amber);
+    }
+
+    // On a phone: when and the result on the left, Debrief on the right.
+    @include below(phone) {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+
+      .result {
+        grid-column: 1;
+      }
+
+      .open {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+    }
+  }
+
+  .when {
+    font-weight: 600;
+  }
+
+  .open {
+    font-weight: 600;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+}
+
+// Failed checks the student accepted: beside the result, which keeps its own colour.
+.accepted-mark {
+  color: var(--sky);
+}

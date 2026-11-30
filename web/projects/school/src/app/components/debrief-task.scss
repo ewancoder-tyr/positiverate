@@ -1,0 +1,87 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+.observations li {
+  @include divided(12px 0);
+}
+
+.match {
+  margin-top: 8px;
+  color: var(--green);
+
+  &.bad {
+    color: var(--amber);
+  }
+}
+
+table.checks {
+  min-width: 640px;
+
+  // A check's name is often a whole sentence: it wraps, so the table fits its box and the result stays in sight.
+  tbody th {
+    min-width: 14em;
+    white-space: normal;
+  }
+
+  td.result {
+    font-size: $text-ui;
+  }
+
+  // Yes and No stay side by side.
+  .choice {
+    flex-wrap: nowrap;
+  }
+
+  // On a phone the four columns don't fit, and a result scrolled out of sight is no use:
+  // each item becomes a small block with its result beside it.
+  @include below(narrow) {
+    &,
+    tbody {
+      display: block;
+      min-width: 0;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 12px;
+      padding: 10px 0;
+      border-top: $rule;
+    }
+
+    th,
+    td {
+      grid-column: 1;
+      padding: 0;
+      border: 0;
+      white-space: normal;
+    }
+
+    td:nth-child(2),
+    td:nth-child(3) {
+      font-size: $text-ui;
+      color: var(--muted);
+    }
+
+    td:nth-child(2):not(:empty)::before {
+      content: 'Standard: ';
+    }
+
+    td:nth-child(3)::before {
+      content: 'Recorded: ';
+    }
+
+    td:last-child {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      text-align: right;
+    }
+  }
+}

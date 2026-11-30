@@ -1,0 +1,142 @@
+{
+  "exerciseId": "adv-vacuum",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Partial panel",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Fail the vacuum system. Check the suction gauge."
+        },
+        {
+          "after": "fail",
+          "say": "Disregard the attitude and heading indicators."
+        },
+        {
+          "after": "cover",
+          "say": "Turn at standard rate using the turn coordinator."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "wings",
+          "say": "Hold level for thirty seconds."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "fail",
+            "text": "Fail the vacuum system. Check the suction gauge.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "cover",
+            "text": "Disregard the attitude and heading indicators.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Turn at standard rate using the turn coordinator.",
+            "conditions": [
+              {
+                "field": "yawRateDegS",
+                "op": "absnear",
+                "value": 3,
+                "tol": 1
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "hold",
+            "text": "Hold level for thirty seconds.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 200,
+          "unit": " ft"
+        },
+        {
+          "id": "scan",
+          "type": "manual",
+          "label": "Scan",
+          "text": "Used the suction gauge and turn coordinator"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 200
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

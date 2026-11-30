@@ -1,0 +1,166 @@
+{
+  "exerciseId": "adv-slip-skid",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "betaDeg",
+      "label": "Sideslip",
+      "unit": "°"
+    },
+    {
+      "field": "yawRateDegS",
+      "label": "Rate of turn",
+      "unit": "°/s"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Slip and skid",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Establish twenty degrees of bank, coordinated."
+        },
+        {
+          "after": "turn",
+          "say": "Apply top rudder to produce a slip. Ball moves into the turn."
+        },
+        {
+          "after": "uncoord",
+          "say": "Step on the ball. Center it."
+        },
+        {
+          "after": "fix1",
+          "say": "Apply bottom rudder to produce a skid. Ball moves out of the turn."
+        },
+        {
+          "after": "skid",
+          "say": "Step on the ball. Center it."
+        },
+        {
+          "after": "fix2",
+          "say": "Roll wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Establish twenty degrees of bank, coordinated.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 20,
+                "tol": 6
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "uncoord",
+            "text": "Apply top rudder to produce a slip. Ball moves into the turn.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs>=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "fix1",
+            "text": "Step on the ball. Center it.",
+            "conditions": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "skid",
+            "text": "Apply bottom rudder to produce a skid. Ball moves out of the turn.",
+            "conditions": [
+              {
+                "field": "betaDeg",
+                "op": "abs>=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "fix2",
+            "text": "Step on the ball. Center it.",
+            "conditions": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ball",
+          "type": "manual",
+          "label": "Ball reading",
+          "text": "Slip and skid identified correctly"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

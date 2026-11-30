@@ -1,0 +1,115 @@
+@use '../tools' as *;
+
+// `.primary` and `.ghost` are a button's look only. A button is as wide as its text and has no margin:
+// width and placement belong to the place that uses it (`button-block` and `button-large` in tools).
+@mixin button {
+  padding: 8px 16px;
+  border-radius: $radius-m;
+  font-size: $text-compact;
+}
+
+// The one thing to press.
+.primary {
+  @include button;
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  font-weight: 700;
+  color: var(--on-accent);
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  @include disabled {
+    filter: none;
+  }
+
+  // Pressed already, as Mark as done is: pressing it again takes it back.
+  &.is-done {
+    background: none;
+    border-color: var(--green);
+    color: var(--green);
+  }
+}
+
+// Anything else to press.
+.ghost {
+  @include button;
+  @include outline-button;
+  @include disabled;
+}
+
+a.primary,
+a.ghost {
+  display: inline-block;
+  text-align: center;
+}
+
+// Counting a check as passed, in a table.
+.waive {
+  display: block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  @include outline-button($radius-s, $hover: var(--amber));
+  font-size: $text-label;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.seg {
+  @include segmented;
+}
+
+// A few buttons to choose one of: tries of a recording, yes or no on a check.
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+
+  &.tight {
+    margin-top: 0;
+  }
+
+  button {
+    padding: 6px 12px;
+    @include outline-button;
+    font-size: $text-ui;
+
+    &.on {
+      background: var(--panel-2);
+      border-color: var(--amber);
+    }
+  }
+}
+
+.toggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: $text-ui;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+input {
+  accent-color: var(--amber);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin: 28px 0 8px;
+}
+
+// The aircraft on a button or link that goes forward moves ahead a little when pointed at.
+a:hover app-plane-glyph,
+button:hover:not(:disabled) app-plane-glyph {
+  transform: translateX(3px);
+
+  @include reduced-motion {
+    transform: none;
+  }
+}

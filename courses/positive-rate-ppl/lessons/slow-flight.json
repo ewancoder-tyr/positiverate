@@ -1,0 +1,89 @@
+{
+  "id": "slow-flight",
+  "kind": "maneuver",
+  "title": "Slow flight",
+  "tagline": "Hold altitude and 65 KIAS with the flaps up: straight, in 15° turns, and while climbing and descending.",
+  "briefing": "Today we fly slowly on purpose, at the airspeed of an approach: 65 KIAS with the flaps up, holding the altitude. You turn at 15° of bank, climb and descend without changing the airspeed, then accelerate back to cruise. Every input is small and smooth.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Flaps up.",
+    "Practice area clear of traffic, with a visible horizon.",
+    "An altitude that keeps the whole lesson no lower than 1,500 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Pick a landmark ahead.",
+        "Reduce the power smoothly, to idle or a little above. Rudder as required to keep the nose on the landmark.",
+        "Raise the nose, a little at a time, to hold the altitude as the airspeed falls.",
+        "Approaching 65 KIAS, increase the power to about 1800 RPM, with right rudder.",
+        "Trim to relieve the control pressure.",
+        "Hold 65 KIAS, the altitude, and the heading."
+      ]
+    },
+    {
+      "title": "Turns",
+      "steps": [
+        "Clear the area in the direction of the turn.",
+        "Roll gently to 15° of bank with coordinated controls.",
+        "Add a little back pressure and a little power to hold the altitude and 65 KIAS.",
+        "Hold the bank for 20 seconds, about 90° of turn, then roll wings level and take the extra power off."
+      ]
+    },
+    {
+      "title": "One airspeed, three flight paths",
+      "steps": [
+        "Reduce the power slightly and lower the nose to keep 65 KIAS: a descent of about 300 ft/min.",
+        "On speed but descending: add a little power and raise the nose slightly, together, to hold the altitude.",
+        "Add more power and raise the nose further to climb at 65 KIAS.",
+        "Reduce the power and lower the nose to level off, still at 65 KIAS."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Pick a landmark.",
+        "Full power, smoothly, with right rudder.",
+        "Forward pressure to hold the altitude: the aircraft is trimmed nose up.",
+        "Trim nose down as the airspeed builds.",
+        "At cruise airspeed, reduce to about 2300 RPM, ease off the rudder, and retrim."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 65 kts ±7 wherever it is held.",
+    "Entry: altitude ±150 ft from the start of the entry, heading ±10° in the 20 seconds held.",
+    "Turns: aim for bank 15° ±5° (a moment out to ±7° still passes), altitude ±100 ft, about 90° each way.",
+    "Recovery: altitude ±150 ft, heading ±15°.",
+    "Ball centered."
+  ],
+  "targets": [
+    "slow-flight",
+    "vs1",
+    "bank"
+  ],
+  "theory": [
+    "dives-slow-flight"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The course flies slow flight at 65 KIAS. The practical test asks for less: an airspeed at which any further increase in angle of attack or load factor, or reduction in power, would bring the stall warning, held +10/−0 kts, with altitude ±100 ft, heading ±10°, and bank ±10°.",
+      "source": "FAA Private Pilot ACS, Slow Flight"
+    }
+  ],
+  "context": {
+    "text": "Slow flight means flying not far above the speed where the wing stops working properly, with the nose high and the controls soft. Every takeoff and landing passes through this region, so this is where you learn how the aircraft behaves there. Move everything gently. \"Clean\" means flaps up.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Reduce the power and raise the nose to hold the altitude as the airspeed falls. Near 65 KIAS add power to hold it there, and trim. Fly gentle turns at 15° each way. Then keep 65 KIAS while descending, level, and climbing, using power for the flight path and pitch for the airspeed. Recover with full power, right rudder, and a firm push.",
+    "feel": "A high nose, slack controls, a lot of right rudder when the power comes in. The throttle clearly decides whether the aircraft climbs or descends, and the pitch decides the airspeed.",
+    "why": "At low airspeed the wing needs a high angle of attack to carry the weight, so in level flight the nose is high. The wing is closer to its critical angle and there is less power to spare, so every input has to be small and smooth."
+  }
+}

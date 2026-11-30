@@ -1,0 +1,94 @@
+{
+  "id": "nav-q-planning",
+  "kind": "drill",
+  "title": "Cross-country planning",
+  "tagline": "Charts, headings, time, fuel, and altitudes, from memory.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "navigation"
+  ],
+  "drill": [
+    {
+      "q": "What is the difference between pilotage and dead reckoning?",
+      "a": "Pilotage is navigating by landmarks. Dead reckoning is navigating by a calculated heading, groundspeed, and time. They are used together."
+    },
+    {
+      "q": "What does a Maximum Elevation Figure of 5⁷ mean?",
+      "a": "The highest terrain or obstacle in that quadrangle, rounded up, is 5,700 ft MSL."
+    },
+    {
+      "q": "True heading 090°, variation 10° east. Magnetic heading?",
+      "a": "080°. East is least: subtract easterly variation."
+    },
+    {
+      "q": "Groundspeed 90 kts. How long is a 12 NM leg?",
+      "a": "8 minutes. 90 kts is 1.5 NM per minute."
+    },
+    {
+      "q": "You cover 10 NM between two checkpoints in 5 minutes. Groundspeed?",
+      "a": "120 kts: 2 NM per minute."
+    },
+    {
+      "q": "After 30 NM you are 2 NM right of course. By how many degrees is the heading off?",
+      "a": "About 4°. One degree is one mile in 60, so 2 NM in 30 is the same as 4 NM in 60."
+    },
+    {
+      "q": "Cruising at 5,000 ft AGL on a magnetic course of 270°. Which altitudes are correct under VFR?",
+      "a": "Even thousands plus 500 ft: 4,500, 6,500, 8,500 ft MSL (14 CFR 91.159)."
+    },
+    {
+      "q": "What fuel reserve does day VFR require?",
+      "a": "Enough to reach the first point of intended landing, then 30 minutes at normal cruise. At night, 45 minutes (14 CFR 91.151)."
+    },
+    {
+      "q": "What is the minimum safe altitude over a congested area?",
+      "a": "1,000 ft above the highest obstacle within 2,000 ft horizontally (14 CFR 91.119)."
+    },
+    {
+      "q": "What makes a good visual checkpoint?",
+      "a": "Prominent, with a shape of its own, and no lookalike nearby. Confirm it by two features that agree with the chart."
+    },
+    {
+      "q": "You are unsure of your position. What are the five Cs?",
+      "a": "Climb, communicate, confess, comply, conserve."
+    },
+    {
+      "q": "The weather ahead is closing in and you decide to divert. What do you do first?",
+      "a": "Turn toward the alternate. Then work out the heading, distance, time, and fuel."
+    },
+    {
+      "q": "What makes a flight count as cross-country toward the private certificate?",
+      "a": "A landing more than 50 NM in a straight line from the point of departure (14 CFR 61.1)."
+    },
+    {
+      "q": "Winds aloft forecasts: true or magnetic?",
+      "a": "True. Winds reported by a tower, ATIS, or AWOS broadcast are magnetic."
+    },
+    {
+      "q": "When should the landing light be on in daytime?",
+      "a": "Within 10 miles of an airport and wherever traffic is expected, to be seen (AIM, Operation Lights On)."
+    },
+    {
+      "q": "Where do you find the traffic pattern altitude and direction of an unfamiliar airport?",
+      "a": "In the Chart Supplement. The sectional shows “RP” with the runway numbers that have right-hand patterns."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge Ch. 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "14 CFR (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-14"
+      }
+    ]
+  }
+}

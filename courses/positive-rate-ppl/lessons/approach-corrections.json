@@ -1,0 +1,74 @@
+{
+  "id": "approach-corrections",
+  "kind": "maneuver",
+  "title": "Approach corrections",
+  "tagline": "High, low, fast, slow, and off the centerline: back to a stable approach with pitch and power.",
+  "briefing": "Today we spoil a good approach on purpose and mend it. On a long final you go high and low, fast and slow, and off the centerline, and bring it back each time with small, early corrections.",
+  "setup": [
+    "On a long final with flaps 30°, 70 KIAS, with the PAPI in sight.",
+    "High up for the low part: three red is flown only well above 400 ft."
+  ],
+  "sections": [
+    {
+      "title": "High and low",
+      "steps": [
+        "Establish two white and two red at 70 KIAS.",
+        "More power and the nose held for 70 KIAS, until three or four white show. Note the runway picture.",
+        "Less power and the nose lowered for 70 KIAS, back to two white and two red.",
+        "While still high, descend until three red show. Add power at once.",
+        "Recover to two white and two red."
+      ]
+    },
+    {
+      "title": "Fast and slow",
+      "steps": [
+        "On the path, let the airspeed build to about 80 KIAS.",
+        "Raise the nose to slow to 70, then reduce the power to stay on the path.",
+        "Let the airspeed fall to 65 KIAS on the path.",
+        "Lower the nose to 70, then add power to stay on the path."
+      ]
+    },
+    {
+      "title": "Off the centerline",
+      "steps": [
+        "Drift about 50 m left of the centerline with a gentle bank.",
+        "Return, and roll out lined up with the runway.",
+        "Repeat to the right.",
+        "Be lined up well before short final."
+      ]
+    },
+    {
+      "steps": [
+        "Continue to a landing, or go around."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 70 kts ±7 wherever it is held.",
+    "Back on the glidepath within ±0.4° after a correction.",
+    "Back on 70 kts ±5 after an airspeed correction, with the glidepath held ±0.7°.",
+    "Banks of 20° or less, lined up at least 900 m before the threshold."
+  ],
+  "targets": [
+    "final",
+    "threshold"
+  ],
+  "theory": [
+    "takeoff-landing",
+    "airport-lighting"
+  ],
+  "context": {
+    "text": "PAPI stands for precision approach path indicator: four lights beside the runway, two white and two red on the path. On a stable approach the airspeed is set with pitch and the path with power, and the two are moved together, a little of each.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "On a long final at 70 KIAS and flaps 30°: go high and low on the PAPI and come back with power, the airspeed kept with pitch. On the path, go fast and slow and come back with pitch, the path kept with power. Drift off the centerline each way and line up again well before short final.",
+    "feel": "Small corrections show on the PAPI within seconds. A pitch change moves the airspeed and the path together, so the power has to follow it.",
+    "why": "At a fixed airspeed power decides the flight path, and at a fixed power pitch decides the airspeed. An approach corrected early, a little at a time, is still stable at the threshold."
+  }
+}

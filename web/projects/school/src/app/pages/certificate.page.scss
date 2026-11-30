@@ -1,0 +1,16 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+app-course-certificate {
+  margin-top: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}

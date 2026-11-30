@@ -1,0 +1,105 @@
+{
+  "id": "short-field",
+  "kind": "maneuver",
+  "title": "Short-field takeoff and landing",
+  "tagline": "Lift off at 51 KIAS, clear 50 ft at 56 KIAS, then land on the numbers from a 61 KIAS approach and stop short.",
+  "briefing": "Today the runway is short. You take off using all of it, lift off at 51 KIAS, and climb at 56 KIAS until you are over a 50 foot obstacle. Then you fly an exact approach at 61 KIAS, touch down on the numbers, and stop short.",
+  "setup": [
+    "A hard runway. The lesson measures your distances on any length.",
+    "Calm wind: press Set the weather.",
+    "After the takeoff, fly the pattern to final for the landing. Or end the recording, choose the landing, and press Reposition and continue."
+  ],
+  "sections": [
+    {
+      "title": "Takeoff",
+      "steps": [
+        "Flaps 10°. Line up using all the runway available.",
+        "Hold the brakes. Throttle full open, mixture rich (above 3,000 ft, leaned for maximum RPM). Check the RPM and the engine instruments.",
+        "Release the brakes and hold the centerline with rudder.",
+        "Keep the elevator slightly tail-low and lift off at 51 KIAS.",
+        "Climb at 56 KIAS until the obstacle is cleared: 50 ft here.",
+        "Lower the nose and accelerate. Retract the flaps slowly after reaching 60 KIAS.",
+        "Climb at 75 KIAS. At 500 ft AGL, complete the climb flow."
+      ]
+    },
+    {
+      "title": "Approach and landing",
+      "steps": [
+        "On final: flaps 30°, 61 KIAS, trimmed, with a constant aiming point on the numbers. A PAPI leads farther down the runway, so near the end it shows you slightly low.",
+        "Too high: reduce power and lower the nose. Too low: add power and raise the nose. The airspeed stays at 61.",
+        "Over the threshold, reduce the power smoothly to idle.",
+        "Touch down on the main wheels first, on the numbers, with no float.",
+        "Lower the nosewheel, then brake firmly with the flaps retracted and the yoke held full back."
+      ]
+    }
+  ],
+  "standards": [
+    "Lift-off at 51 kts ±5, on the centerline.",
+    "56 kts +10/−5 at 50 ft, with flaps 10°.",
+    "Flaps kept until 60 kts, then the climb at 75 kts +10/−5.",
+    "Approach at 61 kts +10/−5 to the threshold.",
+    "Touchdown 40 to 110 m past the threshold, within 3 m of the centerline, nose along the runway, no side drift, power off, main wheels first.",
+    "Landing roll of 350 m or less, within 3 m of the centerline, flaps up."
+  ],
+  "targets": [
+    "liftoff",
+    "obstacle",
+    "vy",
+    "short-approach"
+  ],
+  "theory": [
+    "short-field"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Area of Operation IV, Task E, short-field takeoff and maximum performance climb: the obstacle clearance speed +10/−5 knots to 50 ft, then VY +10/−5. Task F, short-field approach and landing: the approach speed +10/−5 knots, touchdown within 200 ft beyond the specified point, with no side drift and the longitudinal axis aligned with and over the centerline.",
+      "source": "FAA Private Pilot Airplane ACS (FAA-S-ACS-6C)"
+    },
+    {
+      "text": "Short field takeoff: flaps 10°, brakes applied, throttle full open, brakes released, elevator slightly tail low, climb at 56 KIAS until all obstacles are cleared, flaps retracted slowly after reaching 60 KIAS. Lift-off is 51 KIAS at 2,550 lb. Short field landing: flaps 30°, 61 KIAS until the flare, power to idle after clearing the obstacle, touchdown main wheels first, brakes applied heavily, flaps retracted.",
+      "source": "C172S POH, Revision 5 (19 July 2004), Section 4 and Figure 5-5"
+    },
+    {
+      "text": "At sea level and 20 °C, at 2,550 lb with no wind, the short-field takeoff takes 995 ft of ground roll and 1,690 ft to clear 50 ft, and the landing 585 ft of ground roll and 1,350 ft from 50 ft. At 8,000 ft and 20 °C: 2,120 and 3,880 ft for the takeoff, 790 and 1,670 ft for the landing. Compare your own distances in the debrief with the table for your weight, altitude, and temperature.",
+      "source": "C172S POH, Revision 5 (19 July 2004), Figures 5-5 and 5-11"
+    },
+    {
+      "text": "VY is 74 KIAS at sea level and 72 KIAS at 10,000 ft. The course climbs at 75.",
+      "source": "C172S POH, Revision 5 (19 July 2004), Section 4"
+    },
+    {
+      "text": "The short-field approach is an accuracy approach to an aiming point, flown stabilized. The descent is steepened, with less power and a lower nose, only when the touchdown would otherwise come well beyond the point. Common errors: a final approach that needs an overly steep descent and a high sink rate, and an unstable approach.",
+      "source": "FAA Airplane Flying Handbook (FAA-H-8083-3C), Chapter 9, Short-Field Approach and Landing"
+    },
+    {
+      "text": "A visual glide path is normally set at 3°. At an airport in Class D airspace, an airplane approaching a runway served by a visual approach slope indicator stays at or above its glide path until a lower altitude is necessary for a safe landing: leave it for your own aiming point late, and no lower than the landing needs.",
+      "source": "FAA Aeronautical Information Manual 2-1-2; 14 CFR 91.129(e)(3)"
+    },
+    {
+      "text": "Set up places the aircraft on a 3° path to a point about 300 m past the threshold, which crosses the threshold at about 52 ft. The threshold may be crossed anywhere from 5 to 65 ft: the touchdown point is what grades the approach. The numbers are taken as 40 to 110 m past the threshold, and the landing roll limit of 350 m is the course’s own figure. Runway markings differ: judge the touchdown against the real markings too.",
+      "source": "Course setting"
+    }
+  ],
+  "context": {
+    "text": "For a short runway, or one with obstacles at its ends. Every foot of runway and every knot matters.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 6: Takeoffs and Departure Climbs",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Take off from the very start of the runway with flaps 10° and full power set against the brakes, lift off at 51 KIAS, and hold 56 KIAS to 50 ft. Then land from a 61 KIAS approach with flaps 30°: on the numbers, power off, and stopped as short as the brakes allow.",
+    "feel": "Both ends are flown slower and closer to the stall than a normal takeoff or landing: a steep climb with the nose high, and an approach with little energy left for the flare.",
+    "why": "The POH’s short-field distances are only met at its airspeeds. A few knots fast on the approach is a long float past the point; a few knots slow in the climb is height lost at the obstacle."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "solo-check",
+  "kind": "maneuver",
+  "solo": true,
+  "title": "Solo check ride",
+  "tagline": "Three traffic patterns: two touch and goes and one full stop.",
+  "briefing": "Today you fly alone. Three traffic patterns: two touch-and-goes and a full stop, judged on every leg. I give no calls along the way: nothing here is new, so fly it as you have flown it with me.",
+  "setup": [
+    "Wind and runway in use confirmed.",
+    "Altimeter set.",
+    "Before-takeoff checklist complete."
+  ],
+  "diagram": "pattern",
+  "sections": [
+    {
+      "title": "Evaluation criteria",
+      "steps": [
+        "Maintain the correct altitude throughout the pattern.",
+        "Remain within standard traffic pattern boundaries.",
+        "Configure the aircraft correctly on downwind, base, and final.",
+        "Maintain the correct airspeed on each leg.",
+        "Cross the threshold at 61 KIAS at the proper height.",
+        "Land within the touchdown zone, without tail strike or excessive load factor."
+      ]
+    }
+  ],
+  "standards": [
+    "Minimum 3 patterns: 2 touch and goes and 1 full stop.",
+    "Threshold: 61 kts, 50 ft or less.",
+    "Touchdown within the touchdown zone.",
+    "No tail strike or excessive load factor.",
+    "Touchdown: wings level, power idle, flaps 30°.",
+    "Full stop: stopped on the runway, parking brake set."
+  ],
+  "targets": [
+    "vy",
+    "pattern-abeam",
+    "pattern-base",
+    "final",
+    "threshold"
+  ],
+  "theory": [
+    "traffic-pattern",
+    "takeoff-landing"
+  ],
+  "instructorNotes": [
+    {
+      "text": "X-Plane does not report a tail strike, so it is judged by the pitch attitude at touchdown: 12° or less.",
+      "source": "Grader note"
+    }
+  ],
+  "context": {
+    "text": "This is the point at which an instructor would decide you are ready to fly alone, and the end of the course. No new skills are introduced: you fly three complete patterns to a standard, and each leg is assessed. Consistency is the goal, so treat every pattern as if the assessment depended on it.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 8: Airport Traffic Patterns",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly three patterns on your own: two touch and goes and a full stop. Every leg is assessed.",
+    "feel": "Nothing here is new. The difficulty is doing it the same way three times in a row. Going around from an unstable approach is good judgment, not a failure.",
+    "why": "The check shows that you can keep the aircraft in known states of airspeed, altitude, and configuration, leg after leg. That repeatability is what makes a landing safe."
+  }
+}

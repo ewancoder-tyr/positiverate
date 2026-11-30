@@ -1,0 +1,84 @@
+{
+  "id": "final-turn",
+  "kind": "maneuver",
+  "title": "The turn to final",
+  "diagram": "pattern",
+  "tagline": "Timing the turn to final, and correcting an overshoot and an undershoot without steepening the bank.",
+  "briefing": "Today is the turn from base to final. You fly it on time, then late so that it overshoots the centerline, then early so that it falls short. Each one is corrected with 30° of bank or less and the ball centered.",
+  "setup": [
+    "Set up on a left base, about 1.2 NM from the threshold, flaps 20°, 75 KIAS.",
+    "Set the power yourself: about 1700 RPM.",
+    "An airport without traffic, or a quiet one on VATSIM."
+  ],
+  "sections": [
+    {
+      "title": "On time",
+      "steps": [
+        "Watch the runway approach the nose.",
+        "Turn so as to roll out on the centerline, at no more than 30° of bank, ball centered.",
+        "Flaps 30°, 70 KIAS, stable. Land, or go around."
+      ]
+    },
+    {
+      "title": "The overshoot",
+      "steps": [
+        "Turn late, with the centerline nearly under you.",
+        "Keep the bank at 30° or less and the ball centered. Let the aircraft pass through the centerline.",
+        "Come back to it with a gentle bank, and line up at least 700 m from the threshold."
+      ]
+    },
+    {
+      "title": "The undershoot",
+      "steps": [
+        "Turn early, at about 20°.",
+        "Shallow the bank, or roll wings level for a moment, and let the centerline come to you.",
+        "Turn onto it gently, lined up at least 900 m from the threshold."
+      ]
+    }
+  ],
+  "commonMistakes": [
+    "Tightening an overshot turn with more bank, back pressure, and inside rudder: the skidding turn that stalls the inner wing.",
+    "Steepening the bank to save an undershoot, when less bank is the correction.",
+    "Letting the airspeed fall in the turn: with flaps and low power it decreases quickly."
+  ],
+  "standards": [
+    "Bank 30° at most, ball centered, airspeed 65 to 85 kts throughout.",
+    "On time: rolled out without passing the centerline, at least 1,000 m from the threshold.",
+    "Overshoot: back on the centerline at least 700 m from the threshold.",
+    "Undershoot: lined up without passing the centerline, at least 900 m from the threshold."
+  ],
+  "targets": [
+    "pattern-base",
+    "final",
+    "bank"
+  ],
+  "theory": [
+    "traffic-pattern",
+    "stalls",
+    "turns"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The base leg is placed 1,100 m to the left of the extended centerline. In wind, or at another airport, the right moment to turn will differ: judge it by the runway, not by the distance.",
+      "source": "Grader note"
+    },
+    {
+      "text": "The set-up does not move the throttle. Set about 1700 RPM as soon as the aircraft is placed.",
+      "source": "Known limitation"
+    }
+  ],
+  "context": {
+    "text": "Judging the moment to turn final comes only with experience, and overshoots and undershoots are part of learning it. What must never be learned is the fix that kills: tightening the turn near the ground. Here both mistakes are made on purpose, and corrected the safe way, until the safe way is the reflex.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 8: Airport Traffic Patterns",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From a left base, turn final on time, then late on purpose and let the overshoot happen at 30° or less, then early on purpose and let the centerline come to you. Each time line up, flaps 30°, 70 KIAS.",
+    "feel": "The overshoot pulls at you to bank harder and push the inside rudder. Holding 30° and accepting a moment off the centerline feels wrong, and is right.",
+    "why": "Low, slow, and banked, a skidding turn stalls the inner wing first and rolls the aircraft into a spin with no height to recover. Bank limited to 30°, ball centered, and a go-around if it doesn't work out."
+  }
+}

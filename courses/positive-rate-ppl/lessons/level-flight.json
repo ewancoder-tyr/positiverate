@@ -1,0 +1,92 @@
+{
+  "id": "level-flight",
+  "kind": "maneuver",
+  "title": "Trimmed level flight",
+  "tagline": "Power, attitude, trim: the routine that starts every other lesson.",
+  "briefing": "Today we build the place almost every later lesson starts from: straight-and-level flight at cruise, trimmed. You see what power does to the airspeed, find the level attitude by the horizon, and trim until the yoke needs no pressure. We finish with the whole routine and your hands off the yoke.",
+  "setup": [
+    "Any safe altitude, in the air, at any airspeed near cruise.",
+    "Practice area clear of traffic, with a visible horizon."
+  ],
+  "sections": [
+    {
+      "title": "Power",
+      "steps": [
+        "Set cruise power, about 2300 RPM.",
+        "Leave the throttle alone while the airspeed changes. On a fixed-pitch propeller the RPM rises a little as the aircraft speeds up: reset it once at the end."
+      ]
+    },
+    {
+      "title": "Attitude",
+      "steps": [
+        "Put the nose on the level attitude, by the horizon against the cowling, and roll the wings level.",
+        "Hold the altitude with the yoke and wait for the airspeed to settle near 100 KIAS. Expect the pressure on the yoke to change while it does.",
+        "If the airspeed settles well above or below 100, change the power by about 50 RPM and wait again."
+      ]
+    },
+    {
+      "title": "Trim",
+      "steps": [
+        "With the airspeed steady, trim toward the pressure a little at a time, until the yoke needs none.",
+        "Check the ball. At cruise power it should be centered or close to it. If it sits to one side, press the pedal on that side: step on the ball."
+      ]
+    },
+    {
+      "title": "Hands off",
+      "steps": [
+        "Let go of the yoke for 20 seconds and watch the nose and the wings.",
+        "Nose rising or sinking: hold level and trim again. A wing going down slowly: the Cessna 172 has no aileron trim, so level it with a light touch, and check that the fuel selector is on BOTH.",
+        "Then fly it with a light grip: small pressures, early."
+      ]
+    }
+  ],
+  "standards": [
+    "Power: altitude within ±200 ft through the power changes, and ±100 ft once back at cruise power.",
+    "Level attitude: from nose high and from nose low, back to level flight within 200 ft/min, held 8 s, by outside references.",
+    "Trim: pitch let go for 20 s on the second release, altitude within ±100 ft.",
+    "New attitude: pitch let go for 10 s, attitude within ±2° and airspeed within ±5 kts.",
+    "Routine: hands off for 20 s, altitude ±100 ft and bank within 10°.",
+    "Roll inputs to keep the wings level while only the pitch is let go are expected and are not a fault."
+  ],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "equilibrium",
+    "elevator",
+    "power"
+  ],
+  "commonMistakes": [
+    "Trimming before the airspeed has settled, then trimming again and again.",
+    "Using the trim wheel to move the nose instead of the yoke.",
+    "Finding the level attitude on the instruments. Look outside first, then glance inside to confirm.",
+    "Chasing the vertical speed indicator, which lags by a few seconds, instead of holding the attitude.",
+    "Gripping the yoke hard, which hides the very pressure you are trying to trim away."
+  ],
+  "context": {
+    "text": "An aircraft in steady level flight is in balance: lift equals weight, thrust equals drag, and nothing pitches, rolls, or yaws it. Your job is to find that balance and then leave it alone. Power sets the airspeed, the elevator holds the altitude, trim takes over from your hand, and level wings with the ball centered keep the heading. Done in that order, each step is made once. Every later lesson that starts from level flight begins by asking for exactly this.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "PHAK Ch. 5: Aerodynamics of Flight",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "PHAK Ch. 6: Flight Controls",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "PHAK Ch. 8: Flight Instruments",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Set about 2300 RPM, put the nose on the level attitude with the wings level, and wait for the airspeed to settle. Trim until the yoke needs no pressure, center the ball, then let go and watch.",
+    "feel": "Nothing happens quickly. The airspeed takes ten seconds or more to settle after a power change, and the pressure in your hand changes with it. Once trimmed, the aircraft stays put with a relaxed grip, and a drift shows first as the horizon moving against the cowling.",
+    "why": "In steady level flight lift equals weight and thrust equals drag. One attitude at one power setting gives that balance, and trim holds the elevator there for you. In effect trim selects an airspeed, and the aircraft keeps returning to it."
+  }
+}

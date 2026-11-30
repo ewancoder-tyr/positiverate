@@ -1,0 +1,1132 @@
+{
+  "exerciseId": "controls",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "elevatorDeg",
+      "label": "Elevator deflection, from your yoke input",
+      "unit": "°"
+    },
+    {
+      "field": "betaDeg",
+      "label": "Sideslip: the nose swinging away from the roll",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "yawRateDegS",
+      "label": "Yaw rate (nose right is positive)",
+      "unit": "°/s"
+    },
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedal",
+      "unit": "ratio"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Ball (slip)",
+      "unit": "°"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "elevator",
+      "title": "Elevator: pitch, then airspeed",
+      "entry": "level",
+      "tasks": [
+        "push",
+        "pull"
+      ],
+      "brief": {
+        "do": "With power fixed, lower the nose until you have to hold forward pressure, about 1,000 ft/min down, and hold it there until the airspeed has changed by 15 kts. Put the nose back on the level attitude and watch the airspeed return. Then the same with the nose high. Watch the airspeed rather than the vertical speed.",
+        "feel": "The nose moves at once, and the airspeed follows a few seconds later. The further the airspeed gets from where you started, the harder the yoke pushes back.",
+        "why": "The elevator changes the lift of the tail, which pitches the aircraft and changes the wing’s angle of attack. Nose down, part of the weight pulls along the flight path and the aircraft speeds up. Nose up, it slows. The growing force is the aircraft trying to return to the airspeed it was trimmed for."
+      }
+    },
+    {
+      "id": "ailerons",
+      "title": "Ailerons: roll, and adverse yaw",
+      "entry": "level",
+      "tasks": [
+        "adverse"
+      ],
+      "brief": {
+        "do": "At cruise, with your feet off the rudder, roll briskly to about 20° one way, then straight into a roll the other way, four times. Watch the nose against the horizon.",
+        "feel": "Each time a roll starts, the nose first swings the wrong way, away from the turn. The ball slides toward the lower wing. Once the bank is held steady, the effect is gone.",
+        "why": "Ailerons roll the aircraft by making one wing lift more than the other. The rising wing makes more lift and therefore more induced drag, which drags that wing back and yaws the nose away from the turn. This is adverse yaw, and it lasts only while the ailerons are deflected."
+      }
+    },
+    {
+      "id": "rudder",
+      "title": "Rudder: yaw, then roll",
+      "entry": "level",
+      "tasks": [
+        "yaw"
+      ],
+      "brief": {
+        "do": "Wings level at cruise, press about half rudder and watch. Then press full rudder while holding the wings level with opposite aileron.",
+        "feel": "The nose slides sideways along the horizon and you are pushed sideways in the seat. A moment later the aircraft rolls the same way as the rudder. With the wings held level, it becomes a flat, uncomfortable skidding turn.",
+        "why": "The rudder makes the fin push the tail sideways, which yaws the aircraft. In the yaw, the outer wing moves faster and makes more lift, and the sideslip lifts it further, so a roll follows. The rudder is for coordination. It is not how an aircraft is turned."
+      }
+    },
+    {
+      "id": "together",
+      "title": "Aileron and rudder together",
+      "entry": "level",
+      "tasks": [
+        "together"
+      ],
+      "brief": {
+        "do": "Pick a point on the horizon. Roll into 15° of bank with aileron and rudder at the same moment, in the same direction. When the bank is there, bring the yoke back to neutral and ease the rudder off with it, and hold the bank. Then the same the other way.",
+        "feel": "With the right amount of rudder the nose does not swing away as the roll begins, and the ball stays in the middle. Held in the bank with the yoke neutral, the aircraft needs little or no rudder: keep only what the ball asks for.",
+        "why": "Adverse yaw comes from the deflected ailerons, so the rudder that cancels it belongs to the same moment: in with the ailerons, out with them. Rudder kept in after that is a skid."
+      }
+    },
+    {
+      "id": "rocking",
+      "title": "Wing rocking on a point",
+      "entry": "level",
+      "tasks": [
+        "rocking"
+      ],
+      "brief": {
+        "do": "Put the nose on a point on the horizon. Roll right, left, right, left on the instructor's count without pausing in the bank, then wings level. Keep the nose on the point the whole time.",
+        "feel": "A steady rocking. The feet move in time with the hands, in the same direction, and more than you expect. If the nose draws a sideways figure across the point, the rudder is late. If it wags ahead of the roll, it is too much.",
+        "why": "Adverse yaw exists only while the ailerons are deflected, and it reverses each time they do. Reversing the bank before the aircraft starts to turn leaves adverse yaw as the only thing moving the nose, so holding the nose still means cancelling it exactly."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "push",
+      "title": "Pitch down: airspeed increase",
+      "how": [
+        "From trimmed straight-and-level flight. Do not touch the throttle, and keep the wings level.",
+        "Smoothly lower the nose until you have to hold forward pressure to keep it there: about 1,000 ft/min down, or more. Hold that attitude against the horizon.",
+        "Watch the airspeed indicator, not the vertical speed: the airspeed increases after a short delay, and the pressure grows with it.",
+        "After 15 kts, put the nose back on the level attitude and hold it, still with some forward pressure.",
+        "Leave the throttle alone and watch the airspeed come back down to where it started."
+      ],
+      "notice": [
+        {
+          "id": "pressure",
+          "text": "Forward pressure needed to hold the nose down grew as the airspeed increased, and was still needed after leveling off until the airspeed decreased.",
+          "check": "pressure"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Smoothly lower the nose until you have to hold forward pressure to keep it there: about a thousand feet per minute down, or more. Then hold that attitude."
+        },
+        {
+          "after": "nose",
+          "say": "Hold the attitude. Watch the airspeed, not the vertical speed: it increases, and holding the nose down takes more and more forward pressure."
+        },
+        {
+          "after": "speed",
+          "say": "Fifteen knots faster. Raise the nose back to the level attitude, and keep some forward pressure: the aircraft is faster than trimmed and wants to pitch up."
+        },
+        {
+          "after": "level",
+          "say": "Hold level, and leave the throttle alone. Watch the airspeed come back down by itself, and feel the pressure fade."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "nose",
+            "text": "Smoothly lower the nose until you have to hold forward pressure to keep it there: about a thousand feet per minute down, or more. Then hold that attitude.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "speed",
+            "text": "Hold the attitude. Watch the airspeed, not the vertical speed: it increases, and holding the nose down takes more and more forward pressure.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "rise",
+                "value": 12
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "level",
+            "text": "Fifteen knots faster. Raise the nose back to the level attitude, and keep some forward pressure: the aircraft is faster than trimmed and wants to pitch up.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "back",
+            "text": "Hold level, and leave the throttle alone. Watch the airspeed come back down by itself, and feel the pressure fade.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "drop",
+                "value": 6
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "pitch-amount",
+          "type": "deviation",
+          "label": "Pitch change not excessive",
+          "category": "attitude",
+          "field": "pitchDeg",
+          "limit": 12,
+          "unit": "°"
+        },
+        {
+          "id": "smooth",
+          "type": "maxRate",
+          "label": "Smoothness",
+          "category": "smoothness",
+          "field": "pitchDeg",
+          "limit": 3,
+          "unit": "°/s",
+          "gateField": "yokePitchRatio",
+          "gateRate": 0.01
+        },
+        {
+          "id": "power",
+          "type": "spread",
+          "label": "Constant power",
+          "field": "throttleRatio",
+          "limit": 0.03
+        },
+        {
+          "id": "wings",
+          "type": "maxAbs",
+          "label": "Bank",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 10,
+          "unit": "°"
+        },
+        {
+          "id": "speed-limits",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 70,
+          "max": "$vno",
+          "unit": " kts"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading (recorded, not graded)",
+          "category": "heading",
+          "field": "headingDegTrue",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "info": true
+        },
+        {
+          "id": "pressure",
+          "type": "manual",
+          "label": "Felt the control pressure change with airspeed",
+          "text": "Forward pressure needed to hold the nose down grew as the airspeed increased, and was still needed after leveling off until the airspeed decreased."
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "pitchDeg",
+        "verticalSpeedFpm",
+        "elevatorDeg"
+      ],
+      "throughout": [
+        {
+          "field": "throttleRatio",
+          "op": "within",
+          "value": 0.03
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 10
+        },
+        {
+          "field": "airspeedKt",
+          "op": ">=",
+          "value": 70
+        },
+        {
+          "field": "airspeedKt",
+          "op": "<=",
+          "value": "$vno"
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "title": "Pitch up: airspeed decrease",
+      "how": [
+        "From trimmed straight-and-level flight. Do not touch the throttle, and keep the wings level.",
+        "Smoothly raise the nose until you have to hold back pressure to keep it there: about 1,000 ft/min up, or more. Hold that attitude against the horizon.",
+        "Watch the airspeed indicator, not the vertical speed: the airspeed decreases after a short delay, and the pressure grows with it.",
+        "After 15 kts, put the nose back on the level attitude and hold it, still with some back pressure.",
+        "Leave the throttle alone and watch the airspeed come back up to where it started."
+      ],
+      "notice": [
+        {
+          "id": "pressure",
+          "text": "Back pressure needed to hold the nose up grew as the airspeed decreased, and was still needed after leveling off until the airspeed recovered.",
+          "check": "pressure"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Smoothly raise the nose until you have to hold back pressure to keep it there: about a thousand feet per minute up, or more. Then hold that attitude."
+        },
+        {
+          "after": "nose",
+          "say": "Hold the attitude. Watch the airspeed, not the vertical speed: it decreases, and holding the nose up takes more and more back pressure."
+        },
+        {
+          "after": "speed",
+          "say": "Fifteen knots slower. Lower the nose back to the level attitude, and keep some back pressure: the aircraft is slower than trimmed and wants to pitch down."
+        },
+        {
+          "after": "level",
+          "say": "Hold level, and leave the throttle alone. Watch the airspeed come back up by itself, and feel the pressure fade."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "nose",
+            "text": "Smoothly raise the nose until you have to hold back pressure to keep it there: about a thousand feet per minute up, or more. Then hold that attitude.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "speed",
+            "text": "Hold the attitude. Watch the airspeed, not the vertical speed: it decreases, and holding the nose up takes more and more back pressure.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "drop",
+                "value": 12
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "level",
+            "text": "Fifteen knots slower. Lower the nose back to the level attitude, and keep some back pressure: the aircraft is slower than trimmed and wants to pitch down.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "back",
+            "text": "Hold level, and leave the throttle alone. Watch the airspeed come back up by itself, and feel the pressure fade.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "rise",
+                "value": 6
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "pitch-amount",
+          "type": "deviation",
+          "label": "Pitch change not excessive",
+          "category": "attitude",
+          "field": "pitchDeg",
+          "limit": 12,
+          "unit": "°"
+        },
+        {
+          "id": "smooth",
+          "type": "maxRate",
+          "label": "Smoothness",
+          "category": "smoothness",
+          "field": "pitchDeg",
+          "limit": 3,
+          "unit": "°/s",
+          "gateField": "yokePitchRatio",
+          "gateRate": 0.01
+        },
+        {
+          "id": "power",
+          "type": "spread",
+          "label": "Constant power",
+          "field": "throttleRatio",
+          "limit": 0.03
+        },
+        {
+          "id": "wings",
+          "type": "maxAbs",
+          "label": "Bank",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 10,
+          "unit": "°"
+        },
+        {
+          "id": "speed-limits",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 70,
+          "max": "$vno",
+          "unit": " kts"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading (recorded, not graded)",
+          "category": "heading",
+          "field": "headingDegTrue",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "info": true
+        },
+        {
+          "id": "pressure",
+          "type": "manual",
+          "label": "Felt the control pressure change with airspeed",
+          "text": "Back pressure needed to hold the nose up grew as the airspeed decreased, and was still needed after leveling off until the airspeed recovered."
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "pitchDeg",
+        "verticalSpeedFpm",
+        "elevatorDeg"
+      ],
+      "throughout": [
+        {
+          "field": "throttleRatio",
+          "op": "within",
+          "value": 0.03
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 10
+        },
+        {
+          "field": "airspeedKt",
+          "op": ">=",
+          "value": 70
+        },
+        {
+          "field": "airspeedKt",
+          "op": "<=",
+          "value": "$vno"
+        }
+      ]
+    },
+    {
+      "id": "adverse",
+      "title": "Roll with aileron only",
+      "how": [
+        "From straight-and-level cruise. Leave the power alone.",
+        "Keep your feet flat and the rudder neutral throughout.",
+        "Roll briskly to about 20° with aileron only, then straight into the opposite direction, four times.",
+        "Each time, watch the nose against the horizon as the roll begins: it swings away from the turn before the turn takes over."
+      ],
+      "notice": [
+        {
+          "id": "adverse",
+          "text": "As each roll began, the nose swung away from the direction of roll.",
+          "check": "adverse-yaw"
+        },
+        {
+          "id": "rudder",
+          "text": "The rudder stayed neutral, so the yaw was the aileron's alone.",
+          "check": "no-rudder"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Feet flat, rudder neutral. Roll right briskly with aileron only, to about twenty degrees. Watch the nose: it swings left first, away from the turn."
+        },
+        {
+          "after": "roll1",
+          "say": "Now roll left the same way, aileron only. Watch the nose swing right, away from the turn."
+        },
+        {
+          "after": "roll2",
+          "say": "Again, roll right. Keep your eyes on the nose against the horizon."
+        },
+        {
+          "after": "roll3",
+          "say": "And left, the last one. Notice the swing is biggest right as the roll starts."
+        },
+        {
+          "after": "roll4",
+          "say": "Note how far the nose swung away each time, and that it was strongest as each roll began."
+        },
+        {
+          "after": "yaw",
+          "say": "Roll wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "roll1",
+            "text": "Feet flat, rudder neutral. Roll right briskly with aileron only, to about twenty degrees. Watch the nose: it swings left first, away from the turn.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 8
+          },
+          {
+            "id": "roll2",
+            "text": "Now roll left the same way, aileron only. Watch the nose swing right, away from the turn.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -15
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 8
+          },
+          {
+            "id": "roll3",
+            "text": "Again, roll right. Keep your eyes on the nose against the horizon.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 8
+          },
+          {
+            "id": "roll4",
+            "text": "And left, the last one. Notice the swing is biggest right as the roll starts.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -15
+              }
+            ],
+            "holdSeconds": 1,
+            "minSeconds": 8
+          },
+          {
+            "id": "yaw",
+            "text": "Note how far the nose swung away each time, and that it was strongest as each roll began.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "no-rudder",
+          "type": "spread",
+          "label": "Rudder neutral",
+          "field": "rudderPedalRatio",
+          "limit": 0.15
+        },
+        {
+          "id": "adverse-yaw",
+          "type": "opposes",
+          "label": "Nose swung away from the roll (adverse yaw)",
+          "field": "betaDeg",
+          "gateField": "rollRateDegS",
+          "gateRate": 3,
+          "target": 0.7,
+          "min": 3,
+          "endField": "bankDeg",
+          "endMin": 10
+        }
+      ],
+      "throughout": [
+        {
+          "field": "rudderPedalRatio",
+          "op": "abs<=",
+          "value": 0.15
+        }
+      ],
+      "charts": [
+        "betaDeg",
+        "bankDeg",
+        "yawRateDegS",
+        "rudderPedalRatio"
+      ]
+    },
+    {
+      "id": "yaw",
+      "title": "Rudder alone",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Apply half rudder."
+        },
+        {
+          "after": "half",
+          "say": "Observe the yaw, then the roll."
+        },
+        {
+          "after": "rolled",
+          "say": "Maintain wings level with aileron."
+        },
+        {
+          "after": "counter",
+          "say": "Full rudder, wings level."
+        },
+        {
+          "after": "flat",
+          "say": "Neutralize the rudder. Return to level flight."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "half",
+            "text": "Apply half rudder.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs>=",
+                "value": 0.4
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "rolled",
+            "text": "Observe the yaw, then the roll.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "counter",
+            "text": "Maintain wings level with aileron.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs>=",
+                "value": 0.3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "flat",
+            "text": "Full rudder, wings level.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs>=",
+                "value": 0.8
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "neutral",
+            "text": "Neutralize the rudder. Return to level flight.",
+            "conditions": [
+              {
+                "field": "rudderPedalRatio",
+                "op": "abs<=",
+                "value": 0.1
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "limits",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 60,
+          "max": 105,
+          "unit": " kts"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 82.5,
+          "tol": 22.5
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "rudderPedalRatio"
+      ]
+    },
+    {
+      "id": "together",
+      "title": "Coordinated rolls, and the rudder let go in the bank",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a point ahead to watch the nose against."
+        },
+        {
+          "after": "landmark",
+          "say": "Roll right to fifteen degrees of bank, aileron and rudder together. Watch the ball."
+        },
+        {
+          "after": "r0",
+          "say": "Hold the bank. Yoke back to neutral, and ease the rudder off with it. Keep only what the ball asks for. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "h0",
+          "say": "Roll left through level to fifteen degrees of bank, aileron and rudder together."
+        },
+        {
+          "after": "r1",
+          "say": "Hold the bank. Yoke to neutral, rudder off with it, ball centered. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "h1",
+          "say": "Roll wings level, rudder with it."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "landmark",
+            "text": "Pick a point ahead to watch the nose against.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "r0",
+            "text": "Roll right to fifteen degrees of bank, aileron and rudder together. Watch the ball.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 0.3
+          },
+          {
+            "id": "h0",
+            "text": "Hold the bank. Yoke back to neutral, and ease the rudder off with it. Keep only what the ball asks for. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 17,
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 2.5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "r1",
+            "text": "Roll left through level to fifteen degrees of bank, aileron and rudder together.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -15
+              }
+            ],
+            "holdSeconds": 0.3
+          },
+          {
+            "id": "h1",
+            "text": "Hold the bank. Yoke to neutral, rudder off with it, ball centered. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -17,
+                "tol": 8
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 2.5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level, rudder with it.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 1.5,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading wander (recorded, not graded)",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 30,
+          "unit": "°",
+          "angle": true,
+          "info": true
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "slipDeg"
+      ],
+      "throughout": [
+        {
+          "field": "slipDeg",
+          "op": "abs<=",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "rocking",
+      "title": "Wing rocking",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a point on the horizon and put the nose on it."
+        },
+        {
+          "after": "point",
+          "say": "Now roll from side to side without stopping, nose on the point. Roll right."
+        },
+        {
+          "after": "r1",
+          "say": "Roll left."
+        },
+        {
+          "after": "l1",
+          "say": "Roll right."
+        },
+        {
+          "after": "r2",
+          "say": "Roll left."
+        },
+        {
+          "after": "l2",
+          "say": "Wings level, nose on the point."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "point",
+            "text": "Pick a point on the horizon and put the nose on it.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "r1",
+            "text": "Now roll from side to side without stopping, nose on the point. Roll right.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "measure": true
+          },
+          {
+            "id": "l1",
+            "text": "Roll left.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "measure": true
+          },
+          {
+            "id": "r2",
+            "text": "Roll right.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "measure": true
+          },
+          {
+            "id": "l2",
+            "text": "Roll left.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Wings level, nose on the point.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Nose on the point",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true,
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 1.5,
+          "unit": "°",
+          "scope": "hold",
+          "info": true
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold",
+          "info": true
+        },
+        {
+          "id": "bank-r1",
+          "type": "atStep",
+          "label": "Bank reached on the roll right (first)",
+          "field": "bankDeg",
+          "step": "r1",
+          "min": 8,
+          "max": 25,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "bank-l1",
+          "type": "atStep",
+          "label": "Bank reached on the roll left (first)",
+          "field": "bankDeg",
+          "step": "l1",
+          "min": -25,
+          "max": -8,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "bank-r2",
+          "type": "atStep",
+          "label": "Bank reached on the roll right (second)",
+          "field": "bankDeg",
+          "step": "r2",
+          "min": 8,
+          "max": 25,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "bank-l2",
+          "type": "atStep",
+          "label": "Bank reached on the roll left (second)",
+          "field": "bankDeg",
+          "step": "l2",
+          "min": -25,
+          "max": -8,
+          "unit": "°",
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "headingDegTrue",
+          "op": "turned",
+          "value": 0,
+          "tol": 15
+        }
+      ],
+      "charts": [
+        "headingDegTrue",
+        "bankDeg",
+        "slipDeg"
+      ]
+    }
+  ]
+}

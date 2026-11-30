@@ -1,0 +1,14 @@
+{
+  "id": "",
+  "kind": "ground",
+  "title": "",
+  "tagline": "A lesson that is read and ticked by hand.",
+  "briefing": "What the pilot should know or prepare.",
+  "sections": [
+    {
+      "steps": [
+        "One thing to do on each line."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+@use 'tools' as *;
+@use './kinds' as *;
+
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  @include text-link;
+}
+
+.eyebrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 6px;
+}
+
+.kind {
+  @include kind-chip;
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+// Save stays in reach while a long lesson is scrolled.
+.tools {
+  position: sticky;
+  top: $topbar-height;
+  z-index: $layer-raised;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 10px 0;
+  background: var(--bg);
+
+  // On a phone the host's top bar is two rows high and would cover it: there it scrolls with the page.
+  @include below(phone) {
+    position: static;
+  }
+}
+
+.views {
+  @include segmented;
+}
+
+.unsaved {
+  color: var(--amber);
+}
+
+.problem {
+  overflow-wrap: anywhere;
+}
+
+.blocks {
+  display: grid;
+  gap: 12px;
+}
+
+h2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 14px 0 0;
+
+  span {
+    font-weight: normal;
+  }
+
+  &.file {
+    margin: 18px 0 8px;
+    font-size: $text-ui;
+    color: var(--muted);
+  }
+}
+
+.add {
+  justify-self: start;
+  padding: 9px 16px;
+  background: none;
+  border: 1px dashed var(--line);
+  border-radius: $radius-m;
+  font-size: $text-ui;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+}
+
+.not-flown {
+  margin: 0;
+}
+
+.remove {
+  @include link-button(var(--muted));
+  margin-top: 28px;
+  font-size: $text-small;
+}

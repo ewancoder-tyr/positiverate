@@ -1,0 +1,23 @@
+{
+  "id": "milestone-05",
+  "kind": "milestone",
+  "title": "You can arrive at an airport and work the radio",
+  "tagline": "Stage 5 complete: Airports and radio.",
+  "briefing": "You can now join a traffic pattern from outside it, arrive without a radio, and fly a whole flight online with other traffic and controllers.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Enter the pattern on a 45° to the downwind, and by crossing midfield.",
+      "Read ATC light signals and set the transponder codes for an emergency and a radio failure.",
+      "Arrive and land at an airport after a radio failure.",
+      "Fly a flight on VATSIM from start to finish, with the right calls."
+    ]
+  },
+  "context": {
+    "text": "You can now join a traffic pattern from outside it, arrive without a radio, and fly a whole flight online with other traffic and controllers.",
+    "readMore": []
+  }
+}

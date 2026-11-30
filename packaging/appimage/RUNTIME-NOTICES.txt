@@ -1,0 +1,26 @@
+Positive Rate for Linux, as an AppImage: notices of the AppImage runtime
+
+An AppImage starts with a small program, the AppImage runtime, that mounts the
+image and starts Positive Rate from it. This AppImage's runtime is the static
+type2-runtime of the AppImage project, release 20251108, unchanged:
+    https://github.com/AppImage/type2-runtime/releases/tag/20251108
+It is under the MIT license, and contains code of these libraries, statically
+linked, each under its own license (texts in the folder runtime-licenses next
+to this file):
+
+    type2-runtime      MIT                      type2-runtime-MIT.txt
+    libfuse 3.15.0     GNU LGPL version 2.1     libfuse-LGPL-2.1.txt
+    musl libc          MIT                      musl-COPYRIGHT.txt
+    squashfuse 0.5.2   BSD 2-Clause             squashfuse-BSD-2-Clause.txt
+    zstd               BSD 3-Clause             zstd-BSD-3-Clause.txt
+    zlib               zlib license             zlib.txt
+    mimalloc           MIT                      mimalloc-MIT.txt
+
+libfuse is under the GNU Lesser General Public License version 2.1. Its source
+code (with the one patch the runtime applies to it) and the runtime's own source
+code, from which the runtime can be built again with a changed libfuse, are in
+the archive of source code published beside this download
+(positiverate-<version>-gpl-sources.tar.gz, folder appimage-runtime).
+
+The runtime is not part of the Positive Rate folder in this image: to see that
+folder and these files, run the AppImage with --appimage-extract.

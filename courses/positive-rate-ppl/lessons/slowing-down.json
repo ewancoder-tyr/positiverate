@@ -1,0 +1,48 @@
+{
+  "id": "slowing-down",
+  "kind": "effect",
+  "title": "Airspeed and control feel",
+  "tagline": "Less airspeed means lighter controls, less response, and a growing pull to hold the nose up.",
+  "briefing": "Today you practice what every arrival begins with: you slow the aircraft down while holding your altitude, and feel what the lost airspeed does to the controls. They get lighter and answer less, and the nose needs more and more pull to stay up.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "trials": [
+    {
+      "change": "Reduce airspeed while maintaining altitude.",
+      "watch": "Increasing back pressure and nose-up trim are required."
+    },
+    {
+      "change": "Apply control inputs at the lower airspeed.",
+      "watch": "Control response is reduced, requiring larger inputs."
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "slow-flight",
+    "vy"
+  ],
+  "theory": [
+    "elevator",
+    "dives-slow-flight"
+  ],
+  "context": {
+    "text": "Control surfaces work by deflecting moving air. Less airspeed means less air doing the work, so the controls feel soft and need larger movements. You will feel this on every approach and landing, and it is one of the earliest warnings that you are getting slow.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From trimmed cruise, reduce power and hold altitude without retrimming as the airspeed falls below 80 kts. Try a few small control inputs there, then restore power.",
+    "feel": "A steadily growing pull is needed to hold the nose up. The controls feel lighter and vaguer, and take larger movements for the same response.",
+    "why": "The force on a control surface comes from dynamic pressure, which goes with the square of airspeed. At 80 kts the surfaces have about 58% of what they had at 105 kts. The pull is the aircraft trying to regain the airspeed it was trimmed for."
+  }
+}

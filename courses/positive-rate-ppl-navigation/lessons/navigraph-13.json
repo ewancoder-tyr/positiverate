@@ -1,0 +1,56 @@
+{
+  "id": "navigraph-13",
+  "kind": "study",
+  "title": "Read and watch: Cross Country Navigation",
+  "tagline": "Navigraph Academy, lesson 13 of 14. Text and video.",
+  "briefing": "A longer flight that ends at another airport: a route drawn around high ground, an altitude for every leg, the mixture leaned in cruise, and an arrival that is not the standard pattern. Their route runs along the edge of the Alps. The lessons here keep the methods and leave the place to you.",
+  "theory": [
+    "cross-country"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 13: Cross Country Navigation",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/jImlZH/cross-country-navigation"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/jImlZH/cross-country-navigation/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows, in a G1000 aircraft: read what it asks for, then fly the lessons here instead, on their route or on one of your own."
+      }
+    ],
+    "lookFor": [
+      "What the large altitude figures in the chart’s grid mean, and why the route goes around the highest ground and not over it.",
+      "How a point of your own is created and named on the chart, and how a leg is bent around a hill by dragging a point into it.",
+      "How an altitude is chosen for each leg from the terrain under it, and where it is written down.",
+      "How the start of the descent is worked out, so that it is neither late nor early.",
+      "What mountain flying asks of the weather, and what the wind does downwind of a ridge.",
+      "Why you fly around mountains and not along the line on the chart.",
+      "Why a turn back inside a valley is not attempted, and how a wrong valley is avoided.",
+      "When the landing and taxi lights go off, and when they come on again.",
+      "How the mixture is leaned by the tachometer, why it is set a little richer than the peak, and when it is leaned again.",
+      "What the descent checklist does with the mixture and the altimeter.",
+      "How an arrival along published visual points works, and why the pattern there is flown higher than the standard one.",
+      "What is read from the airport diagram before arriving at an airport you have never seen."
+    ],
+    "then": [
+      "cross-country-plan",
+      "leaning",
+      "cross-country"
+    ]
+  },
+  "context": {
+    "text": "A cross-country is the first flight where the plan matters as much as the flying: the altitudes, the descent, and the arrival are all decided on the ground.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "setup": [],
+  "standards": [],
+  "targets": []
+}

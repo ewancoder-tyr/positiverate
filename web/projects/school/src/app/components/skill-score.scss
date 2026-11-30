@@ -1,0 +1,37 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.top {
+  align-items: baseline;
+  @include spread;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.score {
+  flex: none;
+  color: var(--muted);
+
+  b {
+    font-size: $text-title;
+    color: var(--amber);
+  }
+
+  .form {
+    font-size: $text-compact;
+  }
+}
+
+.bar {
+  margin: 8px 0;
+  background: var(--panel-2);
+}
+
+p {
+  margin: 0;
+}

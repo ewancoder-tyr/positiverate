@@ -1,0 +1,169 @@
+@use './exam-tools' as *;
+
+// At the root, so that every rule below outweighs it.
+@include reset;
+
+:host {
+  display: block;
+  max-width: $measure;
+}
+
+.brief,
+.question {
+  @include box;
+}
+
+h2 {
+  font-size: $text-question;
+  line-height: 1.35;
+}
+
+.placard {
+  margin-bottom: 6px;
+  @include placard(var(--amber));
+}
+
+.brief {
+  .lede {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  .readouts {
+    margin: 16px 0 18px;
+    @include readouts;
+  }
+}
+
+.keys {
+  margin-top: 14px;
+  @include small-label;
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+kbd {
+  padding: 1px 5px;
+  font-family: var(--mono);
+  font-size: $text-tiny;
+  border: $rule;
+  border-radius: 3px;
+}
+
+.strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  @include placard;
+
+  .count {
+    font-size: $text-small;
+
+    b {
+      font-size: $text-figure;
+      letter-spacing: 0;
+      color: var(--amber);
+    }
+  }
+
+  .topic {
+    padding: 2px 8px;
+    text-align: right;
+    color: var(--sky);
+    border: 1px solid tint(var(--sky), 45%);
+    border-radius: 3px;
+  }
+}
+
+// One leg per question: answered, and the one on show.
+.legs {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 20px;
+
+  li {
+    flex: 1;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+
+    &.flown {
+      background: tint(var(--amber), 55%);
+    }
+
+    &.here {
+      background: var(--amber);
+      box-shadow: 0 0 8px tint(var(--amber), 60%);
+    }
+  }
+}
+
+.options {
+  margin: 18px 0 6px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 11px 12px;
+  font-size: $text-body;
+  line-height: 1.45;
+  text-align: left;
+  background: none;
+  border: $rule;
+  border-radius: $radius;
+
+  &:hover {
+    border-color: var(--muted);
+  }
+
+  .letter {
+    flex: none;
+    width: 24px;
+    font-family: var(--mono);
+    font-size: $text-small;
+    line-height: 22px;
+    text-align: center;
+    color: var(--muted);
+    border: $rule;
+    border-radius: 4px;
+  }
+
+  &.chosen {
+    background: tint(var(--amber), 9%);
+    border-color: var(--amber);
+
+    .letter {
+      font-weight: 700;
+      color: var(--on-accent);
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+  }
+}
+
+.problem {
+  margin: 8px 0;
+  color: var(--red);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.go {
+  @include main-button;
+}
+
+.back {
+  @include quiet-button;
+}

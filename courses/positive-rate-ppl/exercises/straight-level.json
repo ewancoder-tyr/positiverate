@@ -1,0 +1,147 @@
+{
+  "exerciseId": "straight-level",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Maintain straight and level for thirty seconds. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "hold",
+            "text": "Maintain straight and level for thirty seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 6
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 8
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true,
+            "grace": {
+              "seconds": 5,
+              "within": [
+                {
+                  "field": "verticalSpeedFpm",
+                  "op": "abs<=",
+                  "value": 500
+                },
+                {
+                  "field": "bankDeg",
+                  "op": "abs<=",
+                  "value": 10
+                },
+                {
+                  "field": "altitudeFtMsl",
+                  "op": "within",
+                  "value": 150
+                },
+                {
+                  "field": "headingDegTrue",
+                  "op": "turned",
+                  "value": 0,
+                  "tol": 8
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "within",
+                  "value": 15
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 5,
+          "unit": "°",
+          "angle": true,
+          "scope": "hold"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "scope": "hold"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

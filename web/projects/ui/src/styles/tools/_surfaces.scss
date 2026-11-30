@@ -1,0 +1,40 @@
+@use 'scale' as *;
+
+// A box that stands out from the page. Pass `$border: null` for one without an outline.
+@mixin card($padding: null, $border: $rule, $radius: $radius-l) {
+  padding: $padding;
+  background: var(--panel);
+  border: $border;
+  border-radius: $radius;
+}
+
+// A box that stands back from its neighbors while everything in it still works: its heading and its own lines are greyed,
+// and its buttons and links are left as they are.
+@mixin stood-back {
+  h2,
+  > p {
+    color: var(--muted);
+  }
+}
+
+// Rows separated by a line, for the items of a list: li { @include divided(12px 0); }
+// `$flush` also takes the padding off the top of the first one.
+@mixin divided($padding: null, $flush: true) {
+  padding: $padding;
+  border-top: $rule;
+
+  &:first-child {
+    border-top: 0;
+
+    @if $flush {
+      padding-top: 0;
+    }
+  }
+}
+
+// Two things at the two ends of a row.
+@mixin spread($gap: 12px) {
+  display: flex;
+  justify-content: space-between;
+  gap: $gap;
+}

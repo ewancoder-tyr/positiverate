@@ -1,0 +1,916 @@
+{
+  "exerciseId": "short-field",
+  "syllabusVersion": 7,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightFtAgl",
+      "label": "Height above ground",
+      "unit": "ft"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "runwayAlongM",
+      "label": "Past the threshold",
+      "unit": "m"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flaps",
+      "unit": "ratio"
+    }
+  ],
+  "parts": [
+    {
+      "id": "takeoff",
+      "title": "Short-field takeoff over a 50 ft obstacle",
+      "tasks": [
+        "takeoff"
+      ],
+      "brief": {
+        "do": "Line up at the very start of the runway with flaps 10°. Hold the brakes, set full power, check the gauges, and release. Lift off at 51 KIAS, hold 56 KIAS until 50 ft, then lower the nose, raise the flaps once past 60 KIAS, and climb at 75 KIAS.",
+        "feel": "The aircraft strains against the brakes, then accelerates briskly. The climb at 56 KIAS is steep, with the nose well up and little to see ahead.",
+        "why": "Full power before the brakes are released spends none of the runway while the engine comes up to speed. 56 KIAS with flaps 10° is the airspeed that gains the most height over the ground covered, which is what clears an obstacle. Once it is behind, 75 KIAS gains the most height for the time."
+      }
+    },
+    {
+      "id": "landing",
+      "title": "Short-field approach and landing",
+      "tasks": [
+        "landing"
+      ],
+      "setUp": {
+        "heightAglFt": 0,
+        "airspeedKt": 61,
+        "pitchDeg": -2,
+        "elevatorTrim": -0.05,
+        "flapRatio": 1,
+        "place": "final",
+        "distanceNm": 2,
+        "aimPointM": 50
+      },
+      "brief": {
+        "do": "Fly a stabilized final with flaps 30° at 61 KIAS to an aiming point of your own, the runway numbers, kept still in the windscreen all the way down. Close the throttle over the threshold, touch down on the main wheels on the numbers, lower the nosewheel, then brake firmly with the flaps up and the yoke back.",
+        "feel": "Slower than a normal approach, with the nose a little higher. A PAPI leads to a point farther down the runway, so it shows you slightly low toward the end. There is little energy left for the flare, so the touchdown is firm and the aircraft stays down.",
+        "why": "A lower approach airspeed leaves less energy to lose in the flare, so less float and a shorter roll. Raising the flaps after touchdown puts the weight onto the wheels, and the yoke held back keeps it on the main wheels, where the brakes are."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "takeoff",
+      "title": "Short-field takeoff over a 50 ft obstacle",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Line up at the very start of the runway. Flaps ten.",
+          "phase": "Takeoff"
+        },
+        {
+          "after": "lined",
+          "say": "Hold the brakes. Full power. Check the engine gauges."
+        },
+        {
+          "after": "brakes",
+          "say": "Release the brakes. Hold the centerline."
+        },
+        {
+          "after": "roll",
+          "say": "Lift off at {liftoff:words} knots."
+        },
+        {
+          "after": "off",
+          "say": "Hold {obstacle:words} knots to fifty feet."
+        },
+        {
+          "after": "obst",
+          "say": "Obstacle cleared. Lower the nose and accelerate.",
+          "phase": "Climb"
+        },
+        {
+          "after": "accel",
+          "say": "Flaps up. Climb at {vy:words} knots."
+        },
+        {
+          "after": "ann:h500",
+          "say": "Five hundred feet. Climb flow."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "lined",
+            "text": "Line up at the very start of the runway. Flaps ten.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 12
+              },
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.33,
+                "tol": 0.12
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "id": "brakes",
+            "text": "Hold the brakes. Full power. Check the engine gauges.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 2
+              },
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "roll",
+            "text": "Release the brakes. Hold the centerline.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "off",
+            "text": "Lift off at {liftoff:words} knots.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$liftoff",
+                "tol": 5
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "obst",
+            "text": "Hold {obstacle:words} knots to fifty feet.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 50
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 58.5,
+                "tol": 7.5
+              },
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.33,
+                "tol": 0.12
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "accel",
+            "text": "Obstacle cleared. Lower the nose and accelerate.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.2
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "clean",
+            "text": "Flaps up. Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 77.5,
+                "tol": 7.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "h500",
+            "text": "Five hundred feet. Climb flow.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 77.5,
+                "tol": 7.5
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "start-point",
+          "type": "atStep",
+          "label": "Whole runway used: lined up within 80 m of its start",
+          "field": "runwayAlongM",
+          "step": "lined",
+          "min": -500,
+          "max": 80,
+          "unit": " m past the threshold"
+        },
+        {
+          "id": "centerline",
+          "type": "maxAbs",
+          "label": "Centerline held in the takeoff roll",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 10,
+          "unit": " m",
+          "scope": "hold"
+        },
+        {
+          "id": "liftoff",
+          "type": "atStep",
+          "label": "Lift-off at {liftoff} kts ±5",
+          "field": "airspeedKt",
+          "step": "off",
+          "min": 46,
+          "max": 56,
+          "unit": " kts"
+        },
+        {
+          "id": "obstacle",
+          "type": "atStep",
+          "label": "{obstacle} kts +10/−5 at 50 ft",
+          "field": "airspeedKt",
+          "step": "obst",
+          "min": 51,
+          "max": 66,
+          "unit": " kts"
+        },
+        {
+          "id": "obstacle-flaps",
+          "type": "atStep",
+          "label": "Flaps 10° kept to the obstacle",
+          "field": "flapRatio",
+          "step": "obst",
+          "min": 0.21,
+          "max": 0.45
+        },
+        {
+          "id": "flaps-kept",
+          "type": "atStep",
+          "label": "Flaps not raised below 60 kts",
+          "field": "flapRatio",
+          "step": "accel",
+          "min": 0.2,
+          "max": 1
+        },
+        {
+          "id": "no-settle",
+          "type": "range",
+          "label": "No settling back onto the runway",
+          "field": "onGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "off"
+        },
+        {
+          "id": "climb-speed",
+          "type": "range",
+          "label": "Climb at {vy} kts +10/−5",
+          "field": "airspeedKt",
+          "min": 70,
+          "max": 85,
+          "unit": " kts",
+          "fromStep": "clean"
+        },
+        {
+          "id": "climb-track",
+          "type": "maxAbs",
+          "label": "Extended centerline held in the climb",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 250,
+          "unit": " m",
+          "fromStep": "off"
+        },
+        {
+          "id": "ground-roll",
+          "type": "atStep",
+          "label": "Ground roll, from the line-up to lift-off",
+          "field": "runwayAlongM",
+          "fromStep": "lined",
+          "step": "off",
+          "min": 0,
+          "max": 3000,
+          "unit": " m",
+          "info": true
+        },
+        {
+          "id": "to-obstacle",
+          "type": "atStep",
+          "label": "Distance to clear 50 ft, from the line-up",
+          "field": "runwayAlongM",
+          "fromStep": "lined",
+          "step": "obst",
+          "min": 0,
+          "max": 5000,
+          "unit": " m",
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 250
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "heightFtAgl",
+        "centerlineOffsetM",
+        "flapRatio"
+      ]
+    },
+    {
+      "id": "landing",
+      "title": "Short-field approach and landing",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Short-field final. Flaps thirty, {short-approach:words} knots, aim for the numbers.",
+          "phase": "Final"
+        },
+        {
+          "after": "ann:thr",
+          "say": "Threshold. Power to idle.",
+          "phase": "Landing"
+        },
+        {
+          "after": "thr",
+          "say": "Touch down on the numbers, main wheels first."
+        },
+        {
+          "after": "down",
+          "say": "Lower the nosewheel."
+        },
+        {
+          "after": "nose",
+          "say": "Brake firmly. Flaps up. Yoke back."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Short-field final. Flaps thirty, {short-approach:words} knots, aim for the numbers.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 63.5,
+                "tol": 11
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -600
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. Power to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -200
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 63.5,
+                "tol": 7.5
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 35,
+                "tol": 30
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Touch down on the numbers, main wheels first.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 75,
+                "tol": 35
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "runwayDriftKt",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Lower the nosewheel.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "brake",
+            "text": "Brake firmly. Flaps up. Yoke back.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "changed",
+                "value": 175.0,
+                "tol": 175.0,
+                "other": "down"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "approach-speed",
+          "type": "range",
+          "label": "Approach at {short-approach} kts +10/−5, established",
+          "field": "airspeedKt",
+          "step": "final",
+          "min": 56,
+          "max": 71,
+          "unit": " kts"
+        },
+        {
+          "id": "approach-held",
+          "type": "range",
+          "label": "{short-approach} kts +10/−5 held to the threshold",
+          "field": "airspeedKt",
+          "fromStep": "final",
+          "step": "thr",
+          "min": 56,
+          "max": 71,
+          "unit": " kts"
+        },
+        {
+          "id": "final-cl",
+          "type": "maxAbs",
+          "label": "Centerline on final",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 30,
+          "unit": " m",
+          "step": "final"
+        },
+        {
+          "id": "thr-height",
+          "type": "atStep",
+          "label": "Threshold crossed between 5 and 65 ft",
+          "field": "heightAboveRunwayFt",
+          "step": "thr",
+          "min": 5,
+          "max": 65,
+          "unit": " ft"
+        },
+        {
+          "id": "point",
+          "type": "atStep",
+          "label": "Touchdown on the numbers or within 200 ft beyond: 40 to 110 m past the threshold",
+          "field": "runwayAlongM",
+          "step": "down",
+          "min": 40,
+          "max": 110,
+          "unit": " m past the threshold"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "On the centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "step": "down",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "abs": true
+        },
+        {
+          "id": "touchdown-aligned",
+          "type": "atStep",
+          "label": "Nose along the runway at touchdown",
+          "field": "runwayHeadingOffDeg",
+          "step": "down",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "abs": true
+        },
+        {
+          "id": "touchdown-drift",
+          "type": "atStep",
+          "label": "No side drift at touchdown",
+          "field": "runwayDriftKt",
+          "step": "down",
+          "min": 0,
+          "max": 3,
+          "unit": " kts",
+          "abs": true
+        },
+        {
+          "id": "touchdown-power",
+          "type": "atStep",
+          "label": "Power off at touchdown",
+          "field": "throttleRatio",
+          "step": "down",
+          "min": 0,
+          "max": 0.15
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Main wheels first",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "thr",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "no-early-brake",
+          "type": "range",
+          "label": "No left brake before the nosewheel is down",
+          "field": "leftBrakeRatio",
+          "min": 0,
+          "max": 0.1,
+          "fromStep": "thr",
+          "step": "nose",
+          "where": [
+            {
+              "field": "noseGearOnGround",
+              "op": "<=",
+              "value": 0
+            }
+          ],
+          "percent": true
+        },
+        {
+          "id": "no-early-brake-right",
+          "type": "range",
+          "label": "No right brake before the nosewheel is down",
+          "field": "rightBrakeRatio",
+          "min": 0,
+          "max": 0.1,
+          "fromStep": "thr",
+          "step": "nose",
+          "where": [
+            {
+              "field": "noseGearOnGround",
+              "op": "<=",
+              "value": 0
+            }
+          ],
+          "percent": true
+        },
+        {
+          "id": "flaps-up",
+          "type": "atStep",
+          "label": "Flaps up by the end of the landing roll",
+          "field": "flapRatio",
+          "step": "brake",
+          "min": 0,
+          "max": 0.05
+        },
+        {
+          "id": "rollout-cl",
+          "type": "maxAbs",
+          "label": "Centerline from the threshold to taxi speed",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 3,
+          "unit": " m",
+          "fromStep": "thr",
+          "step": "brake"
+        },
+        {
+          "id": "landing-roll",
+          "type": "atStep",
+          "label": "Landing roll of 350 m or less",
+          "field": "runwayAlongM",
+          "fromStep": "down",
+          "step": "brake",
+          "min": 0,
+          "max": 350,
+          "unit": " m"
+        },
+        {
+          "id": "stopped-at",
+          "type": "atStep",
+          "label": "Stopped at",
+          "field": "runwayAlongM",
+          "step": "brake",
+          "min": 0,
+          "max": 5000,
+          "unit": " m past the threshold",
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "centerlineOffsetM",
+          "op": "abs<=",
+          "value": 45
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "heightAboveRunwayFt",
+        "runwayAlongM",
+        "centerlineOffsetM",
+        "groundSpeedKt"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0.33,
+    "place": "runway"
+  },
+  "allowGround": true
+}

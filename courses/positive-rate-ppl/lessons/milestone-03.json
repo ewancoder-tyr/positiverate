@@ -1,0 +1,32 @@
+{
+  "id": "milestone-03",
+  "kind": "milestone",
+  "title": "You can recover from a stall, and from a dive",
+  "tagline": "Stage 3 complete: Stalls and the dive.",
+  "briefing": "A stall is a matter of angle of attack, not of airspeed, and it gives warning before it happens. You have flown with the warning sounding, recovered at the warning without a second stall, felt that pulling harder only deepens a stall, and recovered from one in a gliding turn. At the other end of the range you have flown close to the never-exceed speed and come back without loading the aircraft.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Recognize the signs of an approaching stall: the horn, the buffet, the soft controls.",
+      "Fly for 20 seconds with the stall warning sounding, descending or level, and say what the pitch and the power each do there.",
+      "Fly a power-off stall straight ahead and recover at the warning with the heading and the wings held, without a second stall.",
+      "Show that past the critical angle, pulling harder steepens the descent, and keep the wings level with rudder in the stall.",
+      "Recover from a stall in a gliding turn at the warning: angle of attack first, then wings level, then power.",
+      "Say why aileron against a dropped wing does not lift it near the stall, and recover from a wing drop: let go, let the airspeed build, level off smoothly.",
+      "Recover from a power-on stall with the rudder keeping the nose straight.",
+      "Say what the center of gravity does to the stall speed, the elevator forces, and stability.",
+      "Name VA, VNO, and VNE, their values, and what each limits.",
+      "Dive to 155 KIAS in smooth air and recover gently, power off first.",
+      "Recover from a nose-low attitude and from a developing spiral: power, wings level, then pitch.",
+      "Slow down in rough air and fly attitude, not altitude."
+    ]
+  },
+  "exam": "stage-03",
+  "context": {
+    "text": "A stall is a matter of angle of attack, not of airspeed, and it gives warning before it happens. You have flown with the warning sounding, recovered at the warning without a second stall, felt that pulling harder only deepens a stall, and recovered from one in a gliding turn. At the other end of the range you have flown close to the never-exceed speed and come back without loading the aircraft.",
+    "readMore": []
+  }
+}

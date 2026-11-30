@@ -1,0 +1,17 @@
+@use 'tools' as *;
+
+.hero {
+  padding: 24px 0 8px;
+
+  a:not(.primary, .ghost) {
+    @include text-link;
+  }
+}
+
+.status {
+  margin-top: 14px;
+}
+
+.hero-shot {
+  margin-top: 32px;
+}

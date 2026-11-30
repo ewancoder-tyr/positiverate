@@ -1,0 +1,21 @@
+{
+  "id": "",
+  "kind": "study",
+  "title": "",
+  "tagline": "Where the material is from.",
+  "briefing": "What to read or watch before the next lessons, and why.",
+  "study": {
+    "source": "Who publishes it",
+    "title": "The material's own title",
+    "links": [
+      {
+        "label": "Read it here",
+        "url": "https://example.com"
+      }
+    ],
+    "lookFor": [
+      "One thing to take from it on each line."
+    ],
+    "then": []
+  }
+}

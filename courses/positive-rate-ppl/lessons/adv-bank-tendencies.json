@@ -1,0 +1,62 @@
+{
+  "id": "adv-bank-tendencies",
+  "kind": "effect",
+  "title": "Bank tendencies, aileron neutral",
+  "tagline": "Shallow banks shallow out, medium banks hold, steep banks steepen.",
+  "briefing": "Today you let the aircraft decide what to do with a bank. You roll to 15°, 30°, and 50°, put the ailerons back to neutral each time, and watch: a shallow bank comes back, a medium one stays, and a steep one keeps steepening.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "standards": [
+    "Recover before 65° of bank.",
+    "Load factor under 2.5 G.",
+    "Bank changes are recorded, not graded: compare them in the debrief."
+  ],
+  "targets": [
+    "bank"
+  ],
+  "theory": [
+    "turns",
+    "load-factors"
+  ],
+  "trials": [
+    {
+      "change": "Roll to 15° and neutralize the aileron.",
+      "watch": "The bank slowly decreases."
+    },
+    {
+      "change": "Roll to 30° and neutralize the aileron.",
+      "watch": "The bank stays about where it is."
+    },
+    {
+      "change": "Roll to 50° and neutralize the aileron.",
+      "watch": "The bank increases: hold a little opposite aileron to stop it.",
+      "tip": "Recover by 60°."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Shallow banks tend to return toward level, medium banks to stay, and steep banks to steepen because the outer wing travels faster.",
+      "source": "FAA Airplane Flying Handbook, ch. 3 (level turns)"
+    }
+  ],
+  "context": {
+    "text": "Whether a bank grows, holds, or shrinks on its own depends on how steep it is. Knowing this tells you how much aileron to hold in a turn: none in a medium turn, a little opposite aileron in a steep one.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Roll to 15°, then 30°, then 50°. Each time, neutralize the ailerons, hold altitude with the elevator alone, and watch what the bank does.",
+    "feel": "At 15° the aircraft slowly rolls itself level. At 30° the bank stays. At 50° it keeps steepening, and takes a little opposite aileron to stop.",
+    "why": "Two effects compete. Lateral stability tries to level the wings. In a turn, the outer wing travels faster and makes more lift, which steepens the bank. Stability wins in shallow banks, and the overbanking tendency wins in steep ones."
+  }
+}

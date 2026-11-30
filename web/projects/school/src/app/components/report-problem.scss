@@ -1,0 +1,54 @@
+@use 'tools' as *;
+
+.open {
+  @include link-button(var(--muted));
+  font-size: $text-compact;
+}
+
+dialog {
+  width: min(560px, calc(100vw - 2 * #{$gutter-phone}));
+  padding: 24px;
+  color: var(--text);
+  @include card;
+  background: var(--panel);
+
+  &::backdrop {
+    background: tint(var(--bg), 70%);
+  }
+}
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  @include label;
+}
+
+textarea,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  @include field;
+  font: inherit;
+  font-size: $text-compact;
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.done {
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}

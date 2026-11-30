@@ -1,0 +1,160 @@
+{
+  "exerciseId": "adv-chandelle",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Chandelle",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Roll to thirty degrees."
+        },
+        {
+          "after": "bank",
+          "say": "Full power. Raise the nose steadily."
+        },
+        {
+          "after": "pull",
+          "say": "At ninety degrees of turn, hold pitch and begin to shallow the bank."
+        },
+        {
+          "after": "p90",
+          "say": "Wings level, just above the stall."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "bank",
+            "text": "Roll to thirty degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "pull",
+            "text": "Full power. Raise the nose steadily.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "pitchDeg",
+                "op": ">=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "p90",
+            "text": "At ninety degrees of turn, hold pitch and begin to shallow the bank.",
+            "conditions": [],
+            "holdSeconds": 8,
+            "manual": true
+          },
+          {
+            "id": "out",
+            "text": "Wings level, just above the stall.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 7
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 72
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "v",
+          "type": "atStep",
+          "label": "Airspeed at rollout",
+          "field": "airspeedKt",
+          "min": 50,
+          "max": 72,
+          "unit": " kts",
+          "step": "out"
+        },
+        {
+          "id": "bank-check",
+          "type": "maxAbs",
+          "label": "Bank limit",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 35,
+          "unit": "°"
+        },
+        {
+          "id": "heading",
+          "type": "manual",
+          "label": "Heading",
+          "text": "Finished 180° from entry"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 35
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

@@ -1,0 +1,89 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+// A row each; on a phone the label sits above its two numbers.
+.backup-sizes {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  margin: 12px 0 14px;
+  font-size: $text-compact;
+
+  > span {
+    padding: 6px 0;
+    border-bottom: $rule;
+  }
+
+  .head {
+    @include label;
+  }
+
+  .head,
+  .mono {
+    padding-left: 32px;
+  }
+
+  .what span {
+    display: block;
+  }
+
+  .mono {
+    white-space: nowrap;
+  }
+
+  .left-out {
+    color: var(--muted);
+  }
+
+  @include below(phone) {
+    grid-template-columns: 1fr 1fr;
+
+    .mono {
+      padding-left: 0;
+    }
+
+    .mono + .mono {
+      padding-left: 12px;
+    }
+
+    > span:empty,
+    .head {
+      display: none;
+    }
+
+    .what {
+      grid-column: 1 / -1;
+      border-bottom: none;
+    }
+
+    .mono::before {
+      content: attr(data-label) ' ';
+      @include label;
+    }
+  }
+}
+
+// A checkbox with its name and a line of explanation, as Profile draws them.
+.setting {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  cursor: pointer;
+
+  input {
+    margin-top: 6px;
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+h3 {
+  margin-top: 24px;
+}

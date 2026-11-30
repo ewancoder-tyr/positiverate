@@ -1,0 +1,45 @@
+{
+  "id": "adv-compass",
+  "kind": "effect",
+  "title": "Compass turning and acceleration errors",
+  "tagline": "See the magnetic compass lag, lead, and swing.",
+  "briefing": "The compass lags when turning from north and leads when turning from south. Accelerating on east or west headings swings it north, and decelerating swings it south.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL.",
+    "Use the wet compass, not the GPS track."
+  ],
+  "trials": [
+    {
+      "change": "Heading north, start a turn.",
+      "watch": "The compass lags, and may first show a turn the other way."
+    },
+    {
+      "change": "Heading south, start a turn.",
+      "watch": "The compass leads: it shows more turn than has been made."
+    },
+    {
+      "change": "Heading east, accelerate and then decelerate.",
+      "watch": "It swings toward north while accelerating and toward south while slowing."
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "context": {
+    "text": "The compass is your only heading source after a vacuum failure, so its errors are worth knowing first-hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Watching the magnetic compass, start a turn from north and then from south. Then, heading east, add power to accelerate and reduce it to slow down.",
+    "feel": "The compass is plainly wrong while the aircraft is turning or changing speed. From north it hesitates or starts the wrong way. From south it races ahead. It settles only in steady flight.",
+    "why": "The earth’s magnetic field dips toward the ground, and the compass card is weighted to hang level, so it swings when the aircraft banks or accelerates. In the northern hemisphere it lags in turns from north and leads in turns from south. On east and west headings: accelerate north, decelerate south."
+  }
+}

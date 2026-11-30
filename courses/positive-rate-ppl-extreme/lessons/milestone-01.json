@@ -1,0 +1,27 @@
+{
+  "id": "milestone-01",
+  "kind": "milestone",
+  "title": "You can fly at the edge",
+  "tagline": "Stage 1 complete: Extreme conditions.",
+  "briefing": "You can fly the Cessna 172 where the margins are small: off a short field and back onto it, down to a landing when the engine stops on the climb-out, and across a 15 knot wind in rough air.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Take off from a short field with flaps 10°: full power against the brakes, lift-off at 51 KIAS, and 56 KIAS to 50 ft.",
+      "Fly a 61 KIAS approach to a chosen point, touch down on it with the power off, and stop short.",
+      "Lower the nose at once when the engine stops on the climb-out, and land ahead under control.",
+      "Fly the turn back at 45° of bank with the ball centered, and say what height it costs you.",
+      "Track the centerline in a crab, then hold a wing-low sideslip to a touchdown on the upwind main wheel.",
+      "Land in the maximum demonstrated crosswind of 15 knots, and in turbulence.",
+      "Keep aileron into the wind through the landing roll."
+    ]
+  },
+  "exam": "stage-01",
+  "context": {
+    "text": "You can fly the Cessna 172 where the margins are small: off a short field and back onto it, down to a landing when the engine stops on the climb-out, and across a 15 knot wind in rough air.",
+    "readMore": []
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "adv-static-block",
+  "kind": "maneuver",
+  "title": "Blocked static system",
+  "tagline": "Recognize a static blockage, then use the alternate source.",
+  "briefing": "With static blocked, the altimeter freezes and the VSI reads zero. Airspeed errs with altitude. The alternate source restores the indications, with small errors.",
+  "setup": [
+    "Set this failure yourself, in X-Plane’s failure settings.",
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Set the failure in X-Plane’s failure settings. Fail the static system.",
+        "Climb or descend a few hundred feet. Confirm the altimeter and the vertical speed indicator do not respond.",
+        "Recognize the blockage.",
+        "Select the alternate static source, if fitted.",
+        "Note that the indications return, with the altimeter and airspeed reading slightly high."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "context": {
+    "text": "A frozen altimeter is easy to miss. Knowing the signature tells you which instruments you can still trust.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fail the static system in X-Plane and change altitude: the altimeter and the vertical speed indicator do not move. Select the alternate static source if the aircraft has one, and note the small errors it brings.",
+    "feel": "Everything looks normal, which is the trap. The altimeter simply stays where it was, and the vertical speed indicator shows zero whatever the aircraft does.",
+    "why": "The altimeter, vertical speed indicator, and airspeed indicator all use the static port. With it blocked, the pressure inside is trapped: the altimeter freezes and the vertical speed shows zero. The airspeed reads low above the altitude of the blockage and high below it. The alternate source takes cabin air, which is at slightly lower pressure, so the altimeter and airspeed read a little high."
+  }
+}

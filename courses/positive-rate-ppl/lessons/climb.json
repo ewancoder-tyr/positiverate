@@ -1,0 +1,95 @@
+{
+  "id": "climb",
+  "kind": "maneuver",
+  "title": "Climbs at VY and VX",
+  "tagline": "Full power, with pitch holding the climb airspeed: 75 KIAS for rate, 65 KIAS for angle. Turns at 20° of bank.",
+  "briefing": "Today we climb. Full power, right rudder, and pitch for 75 KIAS, the best rate of climb, then turns in the climb at 20° of bank. After that you raise the nose to 65 KIAS for the best angle, and level off on an altitude.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "sections": [
+    {
+      "title": "Climb at VY",
+      "steps": [
+        "Full power.",
+        "Right rudder.",
+        "Pitch for 75 KIAS and let the airspeed settle.",
+        "Hold 75 KIAS for 30 seconds.",
+        "Trim to relieve control pressure."
+      ]
+    },
+    {
+      "title": "Turns in the climb",
+      "steps": [
+        "Clear the area in the direction of turn.",
+        "Lower the pitch attitude slightly to maintain 75 KIAS.",
+        "Establish a 20° bank with coordinated controls.",
+        "Left turns: reduce right rudder. Right turns: increase right rudder.",
+        "Hold the bank for 18 seconds, about 90° of turn, then roll wings level."
+      ]
+    },
+    {
+      "title": "Clearing turns",
+      "steps": [
+        "Bank 15° left and hold it for ten seconds. Scan the area ahead that the nose was hiding.",
+        "Bank 15° right and hold it for ten seconds. Scan again.",
+        "Roll wings level on the climb heading.",
+        "Repeat at intervals throughout any long climb."
+      ]
+    },
+    {
+      "title": "Climb at VX",
+      "steps": [
+        "Keep full power.",
+        "Raise the nose and pitch for 65 KIAS.",
+        "More right rudder.",
+        "Hold 65 KIAS for 20 seconds, and retrim.",
+        "Compare the vertical speed with the climb at VY."
+      ]
+    },
+    {
+      "title": "Level-off",
+      "steps": [
+        "Begin the level-off about 50 ft before target altitude.",
+        "Lower the nose and accelerate toward cruise airspeed.",
+        "Reduce power to the cruise setting and reduce right rudder.",
+        "Retrim."
+      ]
+    }
+  ],
+  "standards": [
+    "VY: airspeed 75 kts ±5, held 30 seconds.",
+    "Turns in the climb: aim for bank 20° ±5° (a moment out to ±7° still passes), airspeed 75 kts ±5, at least 90° each way.",
+    "Clearing turns: bank no more than 20°, airspeed 65 to 90 kts, still climbing throughout.",
+    "VX: airspeed 65 kts ±5, held 20 seconds.",
+    "Ball centered.",
+    "Trimmed: no pressure needed on the yoke."
+  ],
+  "targets": [
+    "vy",
+    "vx",
+    "bank"
+  ],
+  "theory": [
+    "climbs-descents",
+    "elevator",
+    "power",
+    "rudder",
+    "collision-wake"
+  ],
+  "context": {
+    "text": "Aircraft climb because of extra power, and pitch is then used to hold the right speed. Two speeds matter. VY, best rate of climb, gains the most height per minute. VX, best angle of climb, gains the most height per distance, for clearing obstacles. Watch the airspeed indicator: if you climb too steeply, speed bleeds away. The course figures are 75 and 65 KIAS. The C172S POH gives VY as 74 KIAS at sea level, decreasing to 72 at 10,000 ft, and VX as 62 KIAS at sea level, increasing to 67 at 10,000 ft. The rate of climb itself falls with altitude, so expect far less at 9,000 ft than near sea level.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Full power, right rudder, raise the nose to 75 KIAS, let it settle, then hold it for 30 seconds and trim. Turn at 20° of bank each way, lowering the nose slightly to keep 75. Raise the nose a little more to 65 KIAS and hold that for 20 seconds. To level off, lead by about 50 ft, lower the nose, let the aircraft accelerate, then reduce power and retrim.",
+    "feel": "The nose is high and hides the view ahead. Your right foot works the whole time, most of all in a right turn, and the yoke needs nose-up trim. At 65 KIAS the nose is higher still and the vertical speed is lower than at 75.",
+    "why": "An aircraft climbs on the power it has left over after level flight. Pitch selects the airspeed. VY, 75 KIAS, has the most spare power and gains height fastest. VX, 65 KIAS, gains the most height over a distance. High power at low airspeed is where the left-turning tendencies are strongest."
+  }
+}

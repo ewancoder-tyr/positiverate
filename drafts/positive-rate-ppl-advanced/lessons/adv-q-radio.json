@@ -1,0 +1,70 @@
+{
+  "id": "adv-q-radio",
+  "kind": "drill",
+  "title": "ATC light signals and transponder",
+  "tagline": "Signals, codes, and key phrases.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "radio"
+  ],
+  "drill": [
+    {
+      "q": "Steady green in the air?",
+      "a": "Cleared to land."
+    },
+    {
+      "q": "Steady green on the ground?",
+      "a": "Cleared for takeoff."
+    },
+    {
+      "q": "Flashing green on the ground?",
+      "a": "Cleared to taxi."
+    },
+    {
+      "q": "Steady red in the air?",
+      "a": "Give way and continue circling."
+    },
+    {
+      "q": "Flashing red in the air?",
+      "a": "Airport unsafe. Do not land."
+    },
+    {
+      "q": "Flashing white on the ground?",
+      "a": "Return to the starting point."
+    },
+    {
+      "q": "Alternating red and green?",
+      "a": "Exercise extreme caution."
+    },
+    {
+      "q": "Codes 1200, 7500, 7600, 7700?",
+      "a": "VFR, hijack, lost communications, emergency."
+    },
+    {
+      "q": "What does “continue” mean on approach?",
+      "a": "Keep flying the approach. You are not yet cleared to land."
+    },
+    {
+      "q": "After “line up and wait”, how long without a takeoff clearance before calling?",
+      "a": "90 seconds (AIM)."
+    },
+    {
+      "q": "What goes in the initial call?",
+      "a": "Who you call, who you are, where you are, what you want, what information you have."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  }
+}

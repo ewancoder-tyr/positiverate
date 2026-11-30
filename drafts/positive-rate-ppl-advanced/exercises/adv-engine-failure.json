@@ -1,0 +1,192 @@
+{
+  "exerciseId": "adv-engine-failure",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "heightFtAgl",
+      "label": "Height above ground",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Simulated engine failure. Throttle to idle."
+        },
+        {
+          "after": "fail",
+          "say": "Pitch for best glide, {glide:words} knots, and trim."
+        },
+        {
+          "after": "glide",
+          "say": "Pick a field within gliding distance, into the wind if you can, and turn toward it."
+        },
+        {
+          "after": "field",
+          "say": "Restart checklist: fuel shutoff valve on, fuel selector both, fuel pump on, mixture rich, magnetos both."
+        },
+        {
+          "after": "restart",
+          "say": "Fly your approach to the field at {glide:words} knots. Plan to arrive high rather than low."
+        },
+        {
+          "after": "plan",
+          "say": "Five hundred feet. Recover: full power, climb away."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "fail",
+            "text": "Simulated engine failure. Throttle to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.12
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "glide",
+            "text": "Pitch for best glide, {glide:words} knots, and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "field",
+            "text": "Pick a field within gliding distance, into the wind if you can, and turn toward it.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "restart",
+            "text": "Restart checklist: fuel shutoff valve on, fuel selector both, fuel pump on, mixture rich, magnetos both.",
+            "conditions": [],
+            "holdSeconds": 20,
+            "manual": true
+          },
+          {
+            "id": "plan",
+            "text": "Fly your approach to the field at {glide:words} knots. Plan to arrive high rather than low.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "heightFtAgl",
+                "op": "<=",
+                "value": 550
+              }
+            ]
+          },
+          {
+            "id": "goaround",
+            "text": "Five hundred feet. Recover: full power, climb away.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": "near",
+                "value": 600,
+                "tol": 300
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "glide-check",
+          "type": "range",
+          "label": "Best glide 68 kts ±10",
+          "field": "airspeedKt",
+          "step": "plan",
+          "min": 58,
+          "max": 78,
+          "unit": " kts"
+        },
+        {
+          "id": "recover",
+          "type": "atStep",
+          "label": "Recovered by about 500 ft AGL",
+          "field": "heightFtAgl",
+          "step": "goaround",
+          "min": 300,
+          "max": 900,
+          "unit": " ft"
+        },
+        {
+          "id": "reach",
+          "type": "manual",
+          "label": "The field was within reach",
+          "text": "With the height you had, the chosen field was reachable, into the wind if possible."
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 100,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

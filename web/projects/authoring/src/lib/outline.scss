@@ -1,0 +1,234 @@
+@use 'tools' as *;
+@use './kinds' as *;
+
+:host {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stage {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  @include card;
+  border-left: 3px solid var(--amber);
+
+  &.loose {
+    border-left-color: var(--red);
+  }
+}
+
+header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.number {
+  flex: none;
+  @include label($text-label, var(--amber));
+
+  .loose & {
+    color: var(--red);
+  }
+}
+
+// Titles and summaries are typed over where they stand: a field shows its box only under the pointer or the caret.
+.title,
+.summary {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: $radius-s;
+  font: inherit;
+  color: var(--text);
+
+  &:hover {
+    border-color: var(--line);
+  }
+
+  &:focus {
+    background: var(--panel-2);
+    border-color: var(--muted);
+    outline: 0;
+  }
+}
+
+.title {
+  flex: 1;
+  font-weight: bold;
+}
+
+.stage > header .title {
+  font-size: $text-lead;
+}
+
+.summary {
+  font-size: $text-small;
+  color: var(--muted);
+  resize: none;
+  field-sizing: content;
+}
+
+.section {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 10px 12px 12px;
+  background: var(--bg);
+  border: $rule;
+  border-radius: $radius-m;
+}
+
+.acts {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.act {
+  padding: 3px 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: $radius-s;
+  font-size: $text-label;
+  color: var(--muted);
+  cursor: pointer;
+  @include disabled;
+
+  &:hover:not(:disabled) {
+    border-color: var(--line);
+    color: var(--text);
+  }
+
+  &.remove:hover:not(:disabled) {
+    border-color: var(--red);
+    color: var(--red);
+  }
+}
+
+.lessons {
+  display: grid;
+  margin: 4px 0 6px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 34px;
+    @include divided(3px 0 3px 8px, false);
+
+    @include below(phone) {
+      flex-wrap: wrap;
+    }
+  }
+
+  .none {
+    border-top: 0;
+    color: var(--amber);
+  }
+}
+
+.kind {
+  width: 84px;
+  text-align: center;
+  @include kind-chip;
+}
+
+.name {
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--amber);
+    text-decoration: underline;
+  }
+}
+
+.id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include below(narrow) {
+    display: none;
+  }
+}
+
+.add {
+  justify-self: start;
+  padding: 6px 14px;
+  background: none;
+  border: 1px dashed var(--line);
+  border-radius: $radius-m;
+  font-size: $text-small;
+  color: var(--muted);
+  cursor: pointer;
+  @include disabled;
+
+  &:hover:not(:disabled) {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  &.stage-add {
+    padding: 10px 18px;
+    font-size: $text-ui;
+  }
+}
+
+.new {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 4px;
+  padding: 12px;
+  border: 1px dashed var(--amber);
+  border-radius: $radius-m;
+
+  p {
+    margin: 0;
+  }
+}
+
+.kinds {
+  @include segmented;
+  flex-wrap: wrap;
+}
+
+.named {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 14px;
+  width: 100%;
+
+  label {
+    display: grid;
+    gap: 4px;
+  }
+
+  input {
+    @include field;
+    padding: 7px 10px;
+    font: inherit;
+  }
+}
+
+.adders {
+  display: flex;
+  gap: 10px;
+}
+
+.put {
+  @include field;
+  padding: 4px 8px;
+  font-size: $text-small;
+}

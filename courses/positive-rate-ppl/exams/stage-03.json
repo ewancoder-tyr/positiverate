@@ -1,0 +1,511 @@
+{
+  "id": "stage-03",
+  "title": "Stage 3 exam: stalls and the dive",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on the stall and its recovery, stalls in a turn, the airspeed limits of the C172, and the dive, with three questions from stages 1 and 2 that their exams did not ask. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "smooth",
+      "topic": "Review: stages 1 and 2",
+      "text": "Why is the elevator always moved smoothly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An abrupt, large input can overstress the aircraft",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A fast input makes the engine lose power"
+        },
+        {
+          "id": "c",
+          "text": "The elevator only works when moved slowly"
+        },
+        {
+          "id": "d",
+          "text": "A fast input causes adverse yaw"
+        }
+      ],
+      "why": "The load on the wings grows with how hard the aircraft is pitched. Every control input should be smooth."
+    },
+    {
+      "id": "lift-squared",
+      "topic": "Review: stages 1 and 2",
+      "text": "At the same angle of attack you fly twice as fast. How much lift does the wing make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Four times as much",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Twice as much"
+        },
+        {
+          "id": "c",
+          "text": "The same"
+        },
+        {
+          "id": "d",
+          "text": "Half as much"
+        }
+      ],
+      "why": "Lift grows with the square of the airspeed. The other way to make more lift is more angle of attack, up to the critical angle."
+    },
+    {
+      "id": "bank-60",
+      "topic": "Review: stages 1 and 2",
+      "text": "How much lift does a level turn at 60° of bank need, and what does that do to the stall speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Twice the weight, and the stall speed is about 41% higher",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "About 15% more than the weight, and the stall speed is about 7% higher"
+        },
+        {
+          "id": "c",
+          "text": "Twice the weight, and the stall speed is unchanged"
+        },
+        {
+          "id": "d",
+          "text": "The same as the weight, and the stall speed is lower"
+        }
+      ],
+      "why": "Lift needed is the weight divided by the cosine of the bank, and the stall speed rises with its square root. 30° costs 15% and 7%, which is why it is the usual bank."
+    },
+    {
+      "id": "critical-aoa",
+      "topic": "The stall",
+      "text": "What makes a wing stall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its angle of attack passing the critical angle, at whatever airspeed and attitude that happens",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The airspeed falling below the bottom of the green arc, whatever the angle of attack"
+        },
+        {
+          "id": "c",
+          "text": "The engine losing power"
+        },
+        {
+          "id": "d",
+          "text": "The nose being above the horizon"
+        }
+      ],
+      "why": "A stall is a matter of angle, not of airspeed or attitude. Past the critical angle the airflow leaves the upper surface. The airspeed at which that happens changes with load, weight, and flaps."
+    },
+    {
+      "id": "past-critical",
+      "topic": "The stall",
+      "text": "The throttle is at idle, the stall warning is sounding, and the aircraft is descending. You raise the nose a little more. What does the vertical speed do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The descent gets steeper",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The descent slows, as it would at cruise"
+        },
+        {
+          "id": "c",
+          "text": "Nothing changes until the airspeed reaches zero"
+        },
+        {
+          "id": "d",
+          "text": "The aircraft climbs briefly and then holds its altitude"
+        }
+      ],
+      "why": "The wing is at its maximum lift. More angle of attack now gives less lift and much more drag, so pulling makes the sink worse. That is why pulling can never be the way out."
+    },
+    {
+      "id": "signs",
+      "topic": "The stall",
+      "text": "Which of these announce an approaching stall? Choose every one that applies.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The stall warning horn",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A light buffet through the airframe",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Slack controls that need larger movements",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "The engine speeding up by itself"
+        }
+      ],
+      "why": "The horn, the buffet, and the soft controls, with the yoke a long way back and the aircraft beginning to sink. The engine has no part in it."
+    },
+    {
+      "id": "warning-speed",
+      "topic": "The stall",
+      "text": "When does the stall warning of the C172 sound, flaps up and power off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 5 to 10 knots before the stall, near 54 kts",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Exactly at the stall, at 48 kts"
+        },
+        {
+          "id": "c",
+          "text": "About 20 knots before the stall, near 68 kts"
+        },
+        {
+          "id": "d",
+          "text": "Only once the nose has dropped"
+        }
+      ],
+      "why": "The warning leaves a margin of 5 to 10 knots. The clean stall speed is the bottom of the green arc, 48 KIAS at maximum weight in the C172S POH, and the horn comes near 54."
+    },
+    {
+      "id": "nose-drop",
+      "topic": "The stall",
+      "text": "Why does the C172 lower its own nose when it stalls?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is stable in pitch: as it starts to sink, the tail turns the nose down into the relative wind",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The propeller pulls the nose down at low airspeed"
+        },
+        {
+          "id": "c",
+          "text": "The elevator stalls before the wing does"
+        },
+        {
+          "id": "d",
+          "text": "The stall warning system pushes the yoke forward"
+        }
+      ],
+      "why": "The stalled wing sends less air down onto the tail, and the sinking aircraft meets the air from below. The tail, still flying, swings the nose down like the feathers of an arrow. It is a built-in start of the recovery: nose down means less angle of attack and more airspeed. Not every aircraft is this gentle, so learn the stall characteristics of each type you fly."
+    },
+    {
+      "id": "first-action",
+      "topic": "Recovery",
+      "text": "The stall warning sounds, the controls are slack, and the aircraft begins to sink. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose to reduce the angle of attack",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Hold the altitude with back pressure and add full power"
+        },
+        {
+          "id": "c",
+          "text": "Level the wings with aileron, then look at the pitch"
+        },
+        {
+          "id": "d",
+          "text": "Lower the flaps for more lift"
+        }
+      ],
+      "why": "Angle of attack first, always. Then full power with right rudder, and a climb back at 75 kts."
+    },
+    {
+      "id": "power-role",
+      "topic": "Recovery",
+      "text": "What does full power do in a stall recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It limits the height lost. It does not unstall the wing",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It unstalls the wing, so the nose can stay where it is"
+        },
+        {
+          "id": "c",
+          "text": "It lowers the nose by itself"
+        },
+        {
+          "id": "d",
+          "text": "It is only needed when a wing has dropped"
+        }
+      ],
+      "why": "Only less angle of attack makes the wing fly again. Power shortens the descent and brings the climb back."
+    },
+    {
+      "id": "recovery-rudder",
+      "topic": "Recovery",
+      "text": "Which rudder goes with the throttle in a power-off stall: closing it for the entry, and opening it fully in the recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A little left rudder at idle, and right rudder with full power",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Right rudder at idle, and left rudder with full power"
+        },
+        {
+          "id": "c",
+          "text": "Right rudder both times"
+        },
+        {
+          "id": "d",
+          "text": "None: the rudder stays neutral near a stall"
+        }
+      ],
+      "why": "The aircraft is rigged for cruise power. Below it the nose tends right, and at full power and low airspeed it swings left hard. A stall with the ball off center is how a wing drops."
+    },
+    {
+      "id": "developed-order",
+      "topic": "Recovery",
+      "text": "The nose has dropped in a full stall, straight ahead. Which order is the recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let the nose go down, ailerons neutral, wings level as the airspeed returns, full power with right rudder, then climb at 75 kts",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Full power, pull back to stop the descent, then level the wings"
+        },
+        {
+          "id": "c",
+          "text": "Wings level with aileron, full power, then lower the nose"
+        },
+        {
+          "id": "d",
+          "text": "Throttle to idle, flaps down, then lower the nose"
+        }
+      ],
+      "why": "The wing must fly before the ailerons can be trusted. The standard here is no more than 500 ft lost, and 300 ft when recovering at the warning."
+    },
+    {
+      "id": "skid",
+      "topic": "Stalls in a turn",
+      "text": "In a turn you hold too much rudder into the turn, a skid, and the aircraft stalls. Which way does it roll?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Into the turn: the inside wing stalls first",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Out of the turn: the outside wing stalls first"
+        },
+        {
+          "id": "c",
+          "text": "Neither way: both wings always stall together"
+        },
+        {
+          "id": "d",
+          "text": "It cannot stall while the rudder is pressed"
+        }
+      ],
+      "why": "In a skid the inside wing stalls first and the aircraft rolls into the turn with the nose falling: the base-to-final accident. In a slip the outside wing goes first. With the ball centered both stall nearly together."
+    },
+    {
+      "id": "aileron-drop",
+      "topic": "Stalls in a turn",
+      "text": "At the stall the left wing drops, and you turn the yoke to the right to pick it up. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The left aileron goes down, raises the angle of attack of the stalled wing, and it drops further",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The wing comes up, as it would at cruise"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the ailerons are locked in a stall"
+        },
+        {
+          "id": "d",
+          "text": "The right wing stalls and the aircraft levels"
+        }
+      ],
+      "why": "A down-going aileron asks its wing for more angle of attack, and a stalled wing has none to give. Reduce the angle of attack first, keep the ailerons neutral, and stop the yaw with rudder. Level the wings once they are flying."
+    },
+    {
+      "id": "wing-drop-order",
+      "topic": "Stalls in a turn",
+      "text": "A wing has dropped in a stall in a gliding turn, and the nose is well below the horizon. Which order is the recovery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Release the back pressure, throttle idle, wings level as the airspeed builds, ease the nose up, then add power and climb",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Full power, then pull firmly to stop the descent"
+        },
+        {
+          "id": "c",
+          "text": "Wings level with full aileron, then full power, then lower the nose"
+        },
+        {
+          "id": "d",
+          "text": "Opposite rudder, and hold the back pressure to keep the altitude"
+        }
+      ],
+      "why": "Angle of attack first here too. With the nose low the airspeed builds very quickly, so the power stays off until the nose is coming up, and the pull is gentle."
+    },
+    {
+      "id": "why-idle",
+      "topic": "Stalls in a turn",
+      "text": "Why is the throttle closed in the recovery from a wing drop, when the recovery from a stall straight ahead uses full power at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nose is far below the horizon, and with power the airspeed would build toward the limits",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A stalled wing needs the propeller stopped"
+        },
+        {
+          "id": "c",
+          "text": "Power would stall the other wing"
+        },
+        {
+          "id": "d",
+          "text": "It is not: full power comes first there too"
+        }
+      ],
+      "why": "Power is used as needed. Nose high and slow, it saves height. Nose low and accelerating, it only adds airspeed, and a high airspeed with a hard pull is what overloads an aircraft."
+    },
+    {
+      "id": "va",
+      "topic": "Airspeed limits and the dive",
+      "text": "What is the maneuvering speed, VA, and what is it in this course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The highest speed at which one full, abrupt control movement will not overstress the aircraft: about 100 kts, and lower when the aircraft is light",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The highest speed for normal cruise: 128 kts, the top of the green arc"
+        },
+        {
+          "id": "c",
+          "text": "The speed never to be exceeded: 163 kts, the red line"
+        },
+        {
+          "id": "d",
+          "text": "The highest speed for a full control movement: about 100 kts, and higher when the aircraft is light"
+        }
+      ],
+      "why": "Below VA the wing stalls before the load can pass its limit. VA comes down with weight: the C172S POH gives 105 KIAS at 2,550 lb, 98 at 2,200, and 90 at 1,900. It covers one input on one control, not rapid reversals."
+    },
+    {
+      "id": "yellow-arc",
+      "topic": "Airspeed limits and the dive",
+      "text": "The airspeed indicator has a yellow arc from 128 to 163 kts. What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fly there only in smooth air and with caution. Its top, VNE, is never exceeded",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Normal cruise in any air, as long as the flaps are up"
+        },
+        {
+          "id": "c",
+          "text": "Forbidden: 128 kts is never exceeded"
+        },
+        {
+          "id": "d",
+          "text": "The range for full control movements"
+        }
+      ],
+      "why": "VNO, the top of the green arc, is the maximum structural cruising speed: 128 kts in this course, 129 KIAS in the C172S POH. VNE, 163 KIAS, is the red line."
+    },
+    {
+      "id": "dive-power",
+      "topic": "Airspeed limits and the dive",
+      "text": "Why is the dive flown at about 1500 RPM, and not at cruise power or at idle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The airflow drives a fixed-pitch propeller faster as the airspeed builds, so low power protects the engine from overspeeding, and some power is left to take off if VNE approaches too quickly",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The engine makes its best power at 1500 RPM"
+        },
+        {
+          "id": "c",
+          "text": "At idle the wing would stall in the dive"
+        },
+        {
+          "id": "d",
+          "text": "Cruise power would make the nose drop"
+        }
+      ],
+      "why": "Watch the RPM as well as the airspeed, and never add power in the dive."
+    },
+    {
+      "id": "dive-recovery",
+      "topic": "Airspeed limits and the dive",
+      "text": "You are stabilized at 155 kts in the dive. How do you recover?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Throttle smoothly to idle, raise the nose very gently to a climb attitude, add power near 100 kts, and climb at 75",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Full power, then pull firmly to stop the descent"
+        },
+        {
+          "id": "c",
+          "text": "Leave the throttle and pull briskly, to lose as little height as possible"
+        },
+        {
+          "id": "d",
+          "text": "Roll into a steep turn to lose the airspeed, then pull up"
+        }
+      ],
+      "why": "155 kts is far above VA, so a hard pull can overload the aircraft: the structure is built with a margin of only one and a half times its limit load. Power off first, and a gentle pull."
+    }
+  ]
+}

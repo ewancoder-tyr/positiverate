@@ -1,0 +1,437 @@
+{
+  "exerciseId": "controls",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 12.5,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "elevator-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "push",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "pull",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "ailerons-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 3034.162109375,
+      "endS": 3063.1953125,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 29 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "adverse",
+      "status": "unfinished",
+      "passed": false,
+      "score": 12.5,
+      "startS": 3068.2958984375,
+      "endS": 3068.2958984375,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "roll1",
+          "label": "Feet flat, rudder neutral. Roll right briskly with aileron only, to about twenty degrees. Watch the nose: it swings left first, away from the turn.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "roll2",
+          "label": "Now roll left the same way, aileron only. Watch the nose swing right, away from the turn.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "roll3",
+          "label": "Again, roll right. Keep your eyes on the nose against the horizon.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "roll4",
+          "label": "And left, the last one. Notice the swing is biggest right as the roll starts.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "yaw",
+          "label": "Note how far the nose swung away each time, and that it was strongest as each roll began.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "wings",
+          "label": "Roll wings level.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "no-rudder",
+          "label": "Rudder neutral",
+          "expected": "Moved under 15%",
+          "actual": "Moved 0%",
+          "status": "pass",
+          "score": 100
+        },
+        {
+          "id": "adverse-yaw",
+          "label": "Nose swung away from the roll (adverse yaw)",
+          "expected": "In at least 3 movements",
+          "actual": "Seen in 0 of 0",
+          "status": "fail",
+          "score": 0
+        }
+      ],
+      "current": {
+        "stepId": "roll1",
+        "heldS": 0.7,
+        "holdSeconds": 1,
+        "elapsedS": 207.8,
+        "minSeconds": 8,
+        "goals": [
+          {
+            "field": "bankDeg",
+            "op": "\u003E=",
+            "value": 15,
+            "actual": 15.665947914123535,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "rudderPedalRatio",
+            "op": "abs\u003C=",
+            "value": 0.15,
+            "actual": 0.000774085521697998,
+            "met": true,
+            "aim": true,
+            "throughout": true
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "rudder-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "yaw",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "together",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rocking",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 3034.162109375,
+      "endS": 3276.099853515625,
+      "grade": {
+        "exerciseId": "controls",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 12.5,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "ailerons-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 3034.162109375,
+            "endS": 3063.1953125,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 29 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "adverse",
+            "status": "unfinished",
+            "passed": false,
+            "score": 12.5,
+            "startS": 3068.2958984375,
+            "endS": 3068.2958984375,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "roll1",
+                "label": "Feet flat, rudder neutral. Roll right briskly with aileron only, to about twenty degrees. Watch the nose: it swings left first, away from the turn.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "roll2",
+                "label": "Now roll left the same way, aileron only. Watch the nose swing right, away from the turn.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "roll3",
+                "label": "Again, roll right. Keep your eyes on the nose against the horizon.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "roll4",
+                "label": "And left, the last one. Notice the swing is biggest right as the roll starts.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "yaw",
+                "label": "Note how far the nose swung away each time, and that it was strongest as each roll began.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "wings",
+                "label": "Roll wings level.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "no-rudder",
+                "label": "Rudder neutral",
+                "expected": "Moved under 15%",
+                "actual": "Moved 0%",
+                "status": "pass",
+                "score": 100
+              },
+              {
+                "id": "adverse-yaw",
+                "label": "Nose swung away from the roll (adverse yaw)",
+                "expected": "In at least 3 movements",
+                "actual": "Seen in 0 of 0",
+                "status": "fail",
+                "score": 0
+              }
+            ],
+            "current": {
+              "stepId": "roll1",
+              "heldS": 0.7,
+              "holdSeconds": 1,
+              "elapsedS": 207.8,
+              "minSeconds": 8,
+              "goals": [
+                {
+                  "field": "bankDeg",
+                  "op": "\u003E=",
+                  "value": 15,
+                  "actual": 15.665947914123535,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "rudderPedalRatio",
+                  "op": "abs\u003C=",
+                  "value": 0.15,
+                  "actual": 0.000774085521697998,
+                  "met": true,
+                  "aim": true,
+                  "throughout": true
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "ailerons"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "elevator",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "ailerons",
+      "bestTry": 1,
+      "passed": false,
+      "score": 12.5,
+      "tries": 1
+    },
+    {
+      "partId": "rudder",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "together",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    },
+    {
+      "partId": "rocking",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

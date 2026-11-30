@@ -1,0 +1,637 @@
+{
+  "exerciseId": "landing",
+  "syllabusVersion": 11,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "glidepathDeg",
+      "label": "Glidepath angle",
+      "unit": "°"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Final. {final:Words} knots until short final, flaps thirty, on the centerline, on the PAPI."
+        },
+        {
+          "after": "final",
+          "say": "Short final. Slow to sixty one knots: nose up a little, power back a little, the same rate of descent.",
+          "phase": "Short final"
+        },
+        {
+          "after": "s61",
+          "say": "{threshold:Words} knots now. Hold it, stable, to the threshold."
+        },
+        {
+          "after": "ann:thr",
+          "say": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle.",
+          "phase": "Landing"
+        },
+        {
+          "after": "ann:flare",
+          "say": "Flare."
+        },
+        {
+          "after": "flare",
+          "say": "Main wheels first. Hold the nose off."
+        },
+        {
+          "after": "down",
+          "say": "Ease off the back pressure. Lower the nosewheel gently."
+        },
+        {
+          "after": "nose",
+          "say": "Now brake, both, smoothly. Keep the centerline with rudder down to taxi speed."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "final",
+            "text": "Final. {final:Words} knots until short final, flaps thirty, on the centerline, on the PAPI.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$final",
+                "tol": 12
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 5,
+            "measure": true,
+            "until": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -900
+              }
+            ],
+            "aims": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              }
+            ]
+          },
+          {
+            "id": "s61",
+            "text": "Short final. Slow to sixty one knots: nose up a little, power back a little, the same rate of descent.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -450
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ]
+          },
+          {
+            "id": "held",
+            "text": "{threshold:Words} knots now. Hold it, stable, to the threshold.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -150
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$threshold",
+                "tol": 4
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ],
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 42.5,
+                "tol": 22.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 62,
+                "tol": 6
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "flare",
+            "text": "Flare.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 8
+              },
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 18
+              }
+            ],
+            "aims": [
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Main wheels first. Hold the nose off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.15
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -150
+              },
+              {
+                "field": "noseGearOnGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Ease off the back pressure. Lower the nosewheel gently.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "leftBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "rightBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "Now brake, both, smoothly. Keep the centerline with rudder down to taxi speed.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "speed",
+          "type": "range",
+          "label": "Airspeed 60 to 77 kts on final",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 60,
+          "max": 77,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "glidepath",
+          "type": "band",
+          "label": "Glidepath",
+          "field": "glidepathDeg",
+          "category": "attitude",
+          "target": 3,
+          "limit": 0.7,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "final-cl",
+          "type": "atStep",
+          "label": "Centerline on short final",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 30,
+          "unit": " m",
+          "step": "final",
+          "abs": true
+        },
+        {
+          "id": "s61-speed",
+          "type": "band",
+          "label": "Stable at {threshold} kts from short final to the threshold",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$threshold",
+          "limit": 4,
+          "unit": " kts",
+          "fromStep": "s61",
+          "step": "held"
+        },
+        {
+          "id": "thr-height",
+          "type": "atStep",
+          "label": "Threshold crossing height",
+          "field": "heightAboveRunwayFt",
+          "min": 20,
+          "max": 65,
+          "unit": " ft",
+          "step": "thr"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "min": 56,
+          "max": "$glide",
+          "unit": " kts",
+          "step": "thr"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "Centerline at threshold",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "thr",
+          "abs": true
+        },
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "min": 100,
+          "max": 450,
+          "unit": " m past threshold",
+          "step": "down"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "touchdown-bank",
+          "type": "atStep",
+          "label": "Wings level at touchdown",
+          "field": "bankDeg",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "touchdown-power",
+          "type": "atStep",
+          "label": "Power idle at touchdown",
+          "field": "throttleRatio",
+          "min": 0,
+          "max": 0.15,
+          "step": "down"
+        },
+        {
+          "id": "touchdown-flaps",
+          "type": "atStep",
+          "label": "Flaps 30° at touchdown",
+          "field": "flapRatio",
+          "min": 0.95,
+          "max": 1,
+          "step": "down"
+        },
+        {
+          "id": "flare-power",
+          "type": "maxRate",
+          "label": "Power to idle in the flare",
+          "field": "throttleRatio",
+          "category": "smoothness",
+          "limit": 0.2,
+          "unit": "/s",
+          "fromStep": "thr",
+          "step": "down",
+          "info": true
+        },
+        {
+          "id": "touchdown-sink",
+          "type": "maxAbs",
+          "label": "Gentle touchdown: sink rate at touchdown",
+          "field": "verticalSpeedFpm",
+          "category": "smoothness",
+          "limit": 150,
+          "ideal": 60,
+          "unit": " ft/min",
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-load",
+          "type": "sinkLoad",
+          "label": "Load factor from the sink rate",
+          "field": "verticalSpeedFpm",
+          "designSinkFpm": 510,
+          "designLoad": 2.67,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "touchdown-g",
+          "type": "maxAbs",
+          "label": "Load factor at touchdown",
+          "field": "loadFactorG",
+          "info": true,
+          "limit": 1.5,
+          "unit": " G",
+          "fromStep": "flare",
+          "step": "down"
+        },
+        {
+          "id": "mains-first",
+          "type": "range",
+          "label": "Main wheels first, the nosewheel held off",
+          "field": "noseGearOnGround",
+          "min": 0,
+          "max": 0,
+          "fromStep": "flare",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "no-early-brake",
+          "type": "range",
+          "label": "No left brake before the nosewheel is down",
+          "field": "leftBrakeRatio",
+          "min": 0,
+          "max": 0.1,
+          "fromStep": "thr",
+          "step": "nose",
+          "where": [
+            {
+              "field": "noseGearOnGround",
+              "op": "<=",
+              "value": 0
+            }
+          ],
+          "percent": true
+        },
+        {
+          "id": "no-early-brake-right",
+          "type": "range",
+          "label": "No right brake before the nosewheel is down",
+          "field": "rightBrakeRatio",
+          "min": 0,
+          "max": 0.1,
+          "fromStep": "thr",
+          "step": "nose",
+          "where": [
+            {
+              "field": "noseGearOnGround",
+              "op": "<=",
+              "value": 0
+            }
+          ],
+          "percent": true
+        },
+        {
+          "id": "rollout-cl",
+          "type": "maxAbs",
+          "label": "Centerline from the threshold to taxi speed",
+          "field": "centerlineOffsetM",
+          "category": "heading",
+          "limit": 3,
+          "unit": " m",
+          "fromStep": "thr",
+          "step": "roll"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 3
+  },
+  "allowGround": true
+}

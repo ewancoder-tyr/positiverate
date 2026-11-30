@@ -1,0 +1,234 @@
+{
+  "exerciseId": "stall-power-on",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "power-on",
+      "title": "Power-on stall straight ahead",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark straight ahead."
+        },
+        {
+          "after": "mark",
+          "say": "Full power, nose well up. Right rudder: keep it on the landmark."
+        },
+        {
+          "after": "power",
+          "say": "Keep raising the nose slowly, wings level, ball centered, until the stall warning."
+        },
+        {
+          "after": "warning",
+          "say": "Keep it coming, until the stall breaks and the nose drops."
+        },
+        {
+          "after": "break",
+          "say": "Ease the nose to the horizon. Wings level, coordinated."
+        },
+        {
+          "after": "out",
+          "say": "Lower the nose to the climb attitude and climb at {vy:words} knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "mark",
+            "text": "Pick a landmark straight ahead.",
+            "conditions": [],
+            "holdSeconds": 5,
+            "manual": true
+          },
+          {
+            "id": "power",
+            "text": "Full power, nose well up. Right rudder: keep it on the landmark.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "pitchDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "warning",
+            "text": "Keep raising the nose slowly, wings level, ball centered, until the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "break",
+            "text": "Keep it coming, until the stall breaks and the nose drops.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 0.3
+          },
+          {
+            "id": "out",
+            "text": "Ease the nose to the horizon. Wings level, coordinated.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Lower the nose to the climb attitude and climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Heading",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "fromStep": "mark",
+          "step": "break"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 20,
+          "unit": "°"
+        },
+        {
+          "id": "secondary",
+          "type": "maxAbs",
+          "label": "No second stall in the recovery",
+          "field": "stallWarning",
+          "category": "attitude",
+          "limit": 0.5,
+          "unit": "",
+          "fromStep": "out"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "headingDegTrue",
+          "op": "turned",
+          "value": 0,
+          "tol": 15
+        },
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 20
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "headingDegTrue",
+        "bankDeg",
+        "airspeedKt"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "power-on",
+      "title": "Power-on stall straight ahead",
+      "entry": "slow-clean",
+      "tasks": [
+        "power-on"
+      ],
+      "brief": {
+        "do": "From slow flight at {slow-flight} KIAS, pick a landmark, then full power and a steep climb attitude, with plenty of right rudder to keep the nose on the landmark. Raise the nose slowly until the warning and then the break. Ease the nose to the horizon, level the wings, and climb at Vy, {vy} KIAS (74 KIAS in the POH).",
+        "feel": "The nose is very high and the aircraft wants to turn left: the right foot works hard. If the ball is off center at the break, a wing drops sharply.",
+        "why": "This is the stall of a takeoff or go-around climbed too steeply. At high power and low airspeed, the propeller's torque and P-factor yaw the aircraft left, and an uncoordinated stall is how a wing drops and a spin begins. The power stays in: there is no height to spare after takeoff."
+      }
+    }
+  ]
+}

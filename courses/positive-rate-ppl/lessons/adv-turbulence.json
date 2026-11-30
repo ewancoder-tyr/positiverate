@@ -1,0 +1,43 @@
+{
+  "id": "adv-turbulence",
+  "kind": "maneuver",
+  "title": "Turbulence penetration",
+  "tagline": "Slow to maneuvering speed and hold attitude through rough air.",
+  "briefing": "Today the air is rough. You slow to 95 KIAS, hold the level attitude, let the altitude wander, and keep every input small.",
+  "setup": [
+    "Moderate turbulence: press Set the weather, or set it yourself in X-Plane’s weather settings.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Reduce power and slow to 95 KIAS. Trim.",
+        "Hold the level pitch attitude and keep the wings level with small, smooth inputs.",
+        "Accept changes in altitude and airspeed. Do not chase them.",
+        "Keep the seat belt tight, and leave the flaps up."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "va"
+  ],
+  "theory": [
+    "load-factors"
+  ],
+  "context": {
+    "text": "Rough air can load the wing beyond its limit at high airspeed. Slowing to maneuvering speed and flying attitude is the standard response.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "With moderate turbulence set, slow to 95 KIAS and hold the level attitude. Keep the wings level with small inputs, and let the altitude and airspeed wander.",
+    "feel": "The aircraft is thrown about, and the altimeter and airspeed needles swing. Chasing them makes it worse. Holding the picture in the windshield keeps the ride as smooth as it can be.",
+    "why": "A gust changes the angle of attack suddenly, which changes the load on the wing. At or below maneuvering speed the wing stalls before the load can exceed its limit. Large control inputs add their own load to the gust’s, so fly attitude, not altitude."
+  }
+}

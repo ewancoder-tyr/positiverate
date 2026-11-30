@@ -1,0 +1,95 @@
+{
+  "id": "engine-start",
+  "kind": "maneuver",
+  "title": "Engine start",
+  "tagline": "From a cold, dark cockpit to a running engine, by flow and then by checklist.",
+  "briefing": "Today you start the engine from cold, the way every flight begins. I call each item in order: the cockpit made safe, the engine primed, the start, and the first look at the oil pressure. Afterwards you read the checklist and confirm that nothing was missed.",
+  "setup": [
+    "Parked on the ramp, cold and dark: engine stopped, master switch off. In X-Plane, untick “Start with engines running”.",
+    "The Checklists page open: Cockpit setup, Before engine start, Engine is cold, Starting engine.",
+    "This is the cold start of the fuel-injected Cessna 172S. Refer to the POH for a hot or a flooded engine."
+  ],
+  "sections": [
+    {
+      "title": "Before start",
+      "steps": [
+        "Parking brake: set. Press the toe brakes first, then pull the handle.",
+        "Lights, avionics master, and fuel pump: off. Circuit breakers: in.",
+        "Fuel selector: both. Fuel shutoff valve: in.",
+        "Throttle: open ¼ inch. Mixture: idle cutoff.",
+        "Beacon: on.",
+        "Look all around the propeller, and call “Clear prop!”",
+        "Master switch: on."
+      ]
+    },
+    {
+      "title": "Prime, for a cold engine",
+      "steps": [
+        "Fuel pump: on.",
+        "Mixture: rich until the fuel flow is steady, three to five seconds, then back to idle cutoff.",
+        "Fuel pump: off."
+      ]
+    },
+    {
+      "title": "Start",
+      "steps": [
+        "Ignition: start. Release the key when the engine fires.",
+        "Mixture: smoothly to rich as it fires.",
+        "Oil pressure: rising into the green within 30 seconds. If not, shut down.",
+        "Throttle: 1000 RPM.",
+        "Ammeter: charging. Low voltage light: out.",
+        "Avionics master: on.",
+        "Now read the checklist and confirm each item."
+      ]
+    }
+  ],
+  "standards": [
+    "Avionics off from the prime until the oil pressure is checked.",
+    "Oil pressure checked within 30 seconds of the start.",
+    "Idle 1000 RPM ±200 after the start."
+  ],
+  "theory": [
+    "systems",
+    "ground-procedures"
+  ],
+  "instructorNotes": [
+    {
+      "text": "If the oil pressure has not registered within 30 seconds in warm weather, or 60 seconds in very cold weather, stop the engine and investigate.",
+      "source": "C172S POH, Section 4"
+    },
+    {
+      "text": "The starter is not built to run for long: crank in short bursts and let it cool between them. Refer to the POH for the limits of the aircraft in use.",
+      "source": "C172S POH, Section 4"
+    },
+    {
+      "text": "A glass-cockpit 172 tests and arms the standby battery before the master goes on, and checks the bus voltages on the display. A steam-gauge 172 has no standby battery: those lines of the checklist are skipped.",
+      "source": "C172S NAV III POH, Section 4"
+    }
+  ],
+  "commonMistakes": [
+    "Reading the checklist as a to-do list. Do the flow first, then use the list to catch what was missed.",
+    "The throttle well open: the engine starts and runs up to a high RPM with cold oil.",
+    "Leaving the mixture at cutoff after it fires: it runs for a second on the prime and dies.",
+    "Watching the tachometer and forgetting the oil pressure.",
+    "Starting with the avionics on. The voltage swings of the starter are hard on radios."
+  ],
+  "context": {
+    "text": "A flow is a path your hand follows across the panel from memory. The checklist is the written list read afterwards to confirm it. Airline crews work this way in every phase of flight, and it is worth learning here, on the ground, where there is time. The engine is at its most fragile in the first half minute: the oil has not yet reached every bearing, which is why oil pressure is the first instrument you look at.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "PHAK, Chapter 7: Aircraft Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Make the cockpit safe: brake set, switches off, fuel on both. Throttle a quarter inch, mixture at cutoff, beacon on, look around the propeller and call “Clear prop”, master on. Prime, start, mixture rich as it fires, check the oil pressure, set 1000 RPM, then avionics on.",
+    "feel": "The propeller turns a few blades, the engine catches, and the RPM jumps: your hand goes to the mixture, then to the throttle. The oil pressure needle should move within seconds.",
+    "why": "The battery turns the starter, and the magnetos, driven by the engine itself, supply the spark from then on. The mixture stays at cutoff during the crank so the engine gets all the air it can and fires on the prime alone. Oil pressure shows that the engine-driven pump is feeding the bearings. The alternator takes over the electrical load once the engine runs, which is what the ammeter confirms."
+  },
+  "targets": []
+}

@@ -1,0 +1,396 @@
+// This module can leave the app, so its stylesheet stands alone. All it takes from the page that hosts it
+// are the color and font tokens (--panel, --line, --amber, --mono, --sans, ...): no tools, no shared classes,
+// and no reset. What a reset would have given is written out below.
+
+$text-list: 14.5px;
+$text-note: 13px;
+$text-button: 12.5px;
+$radius: 4px;
+$radius-box: 8px;
+$rule: 1px solid var(--line);
+$ink: #000;
+$paper: #fff;
+
+@mixin small-button($padding, $hover: var(--muted)) {
+  padding: $padding;
+  background: none;
+  border: $rule;
+  border-radius: $radius;
+
+  &:hover {
+    border-color: $hover;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.check-section {
+  margin-bottom: 26px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+}
+
+.check-grid {
+  columns: 3 280px;
+  column-gap: 14px;
+
+  // Lists whose lines carry how and why.
+  .detailed & {
+    columns: 2 380px;
+  }
+}
+
+.check-list {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: $rule;
+  border-radius: $radius-box;
+
+  .when {
+    margin: 0 0 4px;
+    font-size: $text-note;
+    color: var(--muted);
+  }
+
+  &.complete h3 {
+    color: var(--green);
+  }
+
+  &.folded {
+    .list-head {
+      margin-bottom: 0;
+    }
+
+    // A folded list still prints in full.
+    @media screen {
+      .items,
+      .when {
+        display: none;
+      }
+    }
+  }
+}
+
+.list-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+
+  h3 {
+    flex: 1;
+    margin: 0;
+    font-size: $text-note;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+}
+
+.fold {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+
+  &::before {
+    content: '▾';
+    display: inline-block;
+    width: 1.3em;
+  }
+
+  &[aria-expanded='false']::before {
+    content: '▸';
+  }
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.print-title {
+  display: none;
+}
+
+.progress {
+  font-family: var(--mono);
+  font-size: $text-button;
+  color: var(--muted);
+}
+
+.reset {
+  @include small-button(0 8px);
+  font-size: $text-button;
+  color: var(--muted);
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+// A line is one button: the whole of it takes the click.
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items li {
+  border-top: 1px dotted var(--line);
+}
+
+.item {
+  position: relative;
+  display: block;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 4px 10px 4px 32px;
+  background: none;
+  border: 0;
+  border-radius: $radius;
+  text-align: left;
+  font-size: $text-list;
+  line-height: 1.35;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 7px;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 11px;
+    text-align: center;
+    color: var(--bg);
+  }
+
+  &:hover {
+    background: var(--panel-2);
+
+    &::before {
+      border-color: var(--muted);
+    }
+  }
+
+  &.done {
+    &::before {
+      content: '✓';
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .line,
+    .how {
+      opacity: 0.45;
+    }
+  }
+}
+
+// What to check on the left, what it should read on the right.
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  + .line {
+    margin-top: 4px;
+  }
+}
+
+.action {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: $text-note;
+
+  &.nf {
+    font-family: var(--sans);
+    color: var(--muted);
+  }
+}
+
+.how {
+  display: block;
+  margin-top: 2px;
+  font-size: $text-note;
+  color: var(--muted);
+
+  &.note {
+    padding-left: 8px;
+    border-left: 2px solid var(--amber);
+  }
+}
+
+// Which instruments a line is for: G1000 or steam.
+.tag {
+  display: inline-block;
+  min-width: 3.4em;
+  font-size: 0.72em;
+  letter-spacing: 0.04em;
+  color: var(--sky);
+}
+
+// What is checked so far, kept in view while anything is.
+.tally {
+  position: sticky;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 7px 8px 7px 16px;
+  background: var(--panel-2);
+  border: $rule;
+  border-radius: $radius-box;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+  font-size: 14px;
+}
+
+.clear {
+  @include small-button(5px 14px, $hover: var(--amber));
+}
+
+// On paper there are no marks: the printed copy is always a clean one.
+// Everything is measured in mm and em, from the size the sheet sets.
+@media print {
+  // What only makes sense on a screen: the marks' counters, the buttons, and the reason for a list.
+  .screen-only {
+    display: none;
+  }
+
+  .check-section {
+    margin-bottom: 3mm;
+
+    h2 {
+      margin-bottom: 1.5mm;
+      font-size: 1.35em;
+      color: $ink;
+    }
+  }
+
+  .check-grid {
+    columns: 3;
+    column-gap: 3mm;
+
+    .detailed & {
+      columns: 2;
+    }
+  }
+
+  .check-list {
+    margin-bottom: 2mm;
+    padding: 1.5mm 2mm;
+    background: $paper;
+    border: 0.3mm solid $ink;
+    border-radius: 0;
+
+    .when {
+      margin: 0;
+      font-size: 0.9em;
+      color: $ink;
+    }
+  }
+
+  .list-head,
+  .check-list.folded .list-head {
+    margin-bottom: 0.7mm;
+  }
+
+  .print-title {
+    display: inline;
+  }
+
+  .list-head h3,
+  .check-list.complete h3 {
+    font-size: 1.05em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: $ink;
+  }
+
+  .items li {
+    border-top: 0.1mm dotted #777;
+  }
+
+  .item {
+    width: 100%;
+    margin: 0;
+    padding: 0.55mm 0;
+    font-size: 1em;
+    line-height: 1.15;
+    color: $ink;
+
+    &:hover {
+      background: none;
+    }
+
+    &::before {
+      display: none;
+    }
+
+    &.done .line,
+    &.done .how {
+      opacity: 1;
+    }
+  }
+
+  .line {
+    gap: 2mm;
+
+    + .line {
+      margin-top: 0.55mm;
+    }
+  }
+
+  .action {
+    font-size: 0.95em;
+    font-weight: 700;
+    color: $ink;
+
+    &.nf {
+      font-weight: 400;
+      color: $ink;
+    }
+  }
+
+  .how,
+  .how.note {
+    margin-top: 0;
+    font-size: 0.92em;
+    font-weight: 400;
+    color: $ink;
+  }
+
+  .how.note {
+    padding-left: 1mm;
+    border-left: 0.4mm solid $ink;
+  }
+
+  .tag {
+    font-weight: 700;
+    color: $ink;
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410">
+  <rect x="222" y="303" width="470" height="30" rx="3" fill="#0c1115" stroke="#9aabb6" stroke-width="1.5"/>
+  <text x="457" y="296" text-anchor="middle" fill="#9aabb6" font-family="'B612 Mono', ui-monospace, monospace" font-size="13" letter-spacing="0.2em">RUNWAY</text>
+  <g fill="none" stroke="#74c6ea" stroke-width="3">
+    <path d="M 300 318 H 850 Q 880 318 880 288 V 92 Q 880 62 850 62 H 70 Q 40 62 40 92 V 288 Q 40 318 70 318 H 300"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 500 310 l 12 8 l -12 8"/>
+      <path d="M 872 150 l 8 -12 l 8 12"/>
+      <path d="M 500 54 l -12 8 l 12 8"/>
+      <path d="M 32 240 l 8 12 l 8 -12"/>
+    </g>
+  </g>
+</svg>

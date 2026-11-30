@@ -1,0 +1,42 @@
+{
+  "id": "adv-q-equipment",
+  "kind": "drill",
+  "title": "Required equipment",
+  "tagline": "Day and night VFR, by memory aid.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "vfr-weather"
+  ],
+  "drill": [
+    {
+      "q": "What does ATOMATO FLAMES stand for?",
+      "a": "Airspeed, Tachometer, Oil pressure, Manifold pressure, Altimeter, Temperature (liquid-cooled), Oil temperature, Fuel gauge, Landing gear position, Anti-collision lights, Magnetic compass, ELT, Safety belts."
+    },
+    {
+      "q": "What does FLAPS add for night?",
+      "a": "Fuses, Landing light (for hire), Anti-collision lights, Position lights, Source of power."
+    },
+    {
+      "q": "Position light colors?",
+      "a": "Red left, green right, white rear."
+    },
+    {
+      "q": "If equipment is inoperative, where do you look?",
+      "a": "14 CFR 91.213 and the POH."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "14 CFR (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-14"
+      }
+    ]
+  }
+}

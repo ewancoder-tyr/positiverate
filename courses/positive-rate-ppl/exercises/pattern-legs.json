@@ -1,0 +1,1065 @@
+{
+  "exerciseId": "pattern-legs",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flap lever",
+      "unit": "ratio"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "climbout",
+      "title": "Upwind and the crosswind turn",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "This altitude is your runway. Full power, right rudder, and pitch for seventy five knots."
+        },
+        {
+          "after": "power",
+          "say": "Climb at {vy:words} knots, and let it settle."
+        },
+        {
+          "after": "settle",
+          "say": "Hold seventy five knots. At seven hundred feet above where you began, you turn crosswind."
+        },
+        {
+          "after": "h700",
+          "say": "Seven hundred feet. Look left and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll left to twenty degrees, nose slightly lower, and keep climbing at {vy:words} knots. Turn ninety degrees. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Wings level on crosswind. Keep climbing."
+        },
+        {
+          "after": "wings",
+          "say": "A thousand feet above where you began: pattern altitude. Level off, twenty three hundred RPM, and trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "This altitude is your runway. Full power, right rudder, and pitch for seventy five knots.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "settle",
+            "text": "Climb at {vy:words} knots, and let it settle.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "h700",
+            "text": "Hold seventy five knots. At seven hundred feet above where you began, you turn crosswind.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 700,
+                "tol": 60,
+                "other": "power"
+              }
+            ],
+            "holdSeconds": 0.5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 75,
+                "tol": 5
+              }
+            ]
+          },
+          {
+            "id": "clear",
+            "text": "Seven hundred feet. Look left and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Roll left to twenty degrees, nose slightly lower, and keep climbing at {vy:words} knots. Turn ninety degrees. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -90,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 20,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 5
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "wings",
+            "text": "Wings level on crosswind. Keep climbing.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "level",
+            "text": "A thousand feet above where you began: pattern altitude. Level off, twenty three hundred RPM, and trim.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 1000,
+                "tol": 60,
+                "other": "power"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2450
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "climb-speed",
+          "type": "band",
+          "label": "Airspeed {vy} kts in the climbing turn",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$vy",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank 20° at most in the climbing turn",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 25,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "turn-height",
+          "type": "atStep",
+          "label": "Crosswind turn begun near 700 ft",
+          "field": "altitudeFtMsl",
+          "min": 620,
+          "max": 800,
+          "unit": " ft above the start",
+          "step": "clear",
+          "fromStep": "power"
+        },
+        {
+          "id": "pattern-altitude",
+          "type": "overshoot",
+          "label": "Pattern altitude not overshot",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "target": 1000,
+          "relativeTo": "power",
+          "beyond": 1,
+          "limit": 100,
+          "unit": " ft",
+          "fromStep": "wings"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "airspeedKt",
+        "bankDeg",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "abeam",
+      "title": "Downwind, slowing to 80 kts",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Downwind, level at about twenty three hundred RPM. Before landing flow: fuel selector both, mixture rich, landing light on."
+        },
+        {
+          "after": "flow",
+          "say": "Abeam the touchdown point. Two thousand RPM, and hold the altitude."
+        },
+        {
+          "after": "rpm",
+          "say": "Below a hundred and ten knots: flaps ten."
+        },
+        {
+          "after": "flaps",
+          "say": "Hold the altitude and let it slow to {pattern-abeam-speed:words} knots. Retrim."
+        },
+        {
+          "after": "settle",
+          "say": "Hold {pattern-abeam-speed:words} knots and the altitude for twenty seconds, trimmed. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "flow",
+            "text": "Downwind, level at about twenty three hundred RPM. Before landing flow: fuel selector both, mixture rich, landing light on.",
+            "conditions": [],
+            "holdSeconds": 8,
+            "manual": true
+          },
+          {
+            "id": "rpm",
+            "text": "Abeam the touchdown point. Two thousand RPM, and hold the altitude.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2150
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "flaps",
+            "text": "Below a hundred and ten knots: flaps ten.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.3
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "settle",
+            "text": "Hold the altitude and let it slow to {pattern-abeam-speed:words} knots. Retrim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-abeam-speed",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "hold",
+            "text": "Hold {pattern-abeam-speed:words} knots and the altitude for twenty seconds, trimmed. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-abeam-speed",
+                "tol": 8
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.3
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "flap-speed",
+          "type": "atStep",
+          "label": "Flaps 10° below VFE, {vfe-10} kts",
+          "field": "airspeedKt",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "step": "flaps"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {pattern-abeam-speed} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$pattern-abeam-speed",
+          "limit": 5,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held on downwind",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "fromStep": "flow"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "engineRpm",
+        "flapRatio"
+      ]
+    },
+    {
+      "id": "base",
+      "title": "The turn to base",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish the downwind configuration: flaps ten, about two thousand RPM, {pattern-abeam-speed:words} knots, level, and trimmed."
+        },
+        {
+          "after": "downwind",
+          "say": "Forty five degrees past the touchdown point. Seventeen hundred RPM, and let the nose lower slightly."
+        },
+        {
+          "after": "rpm",
+          "say": "Look left and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll left to thirty degrees, with positive back pressure as you roll in: the nose wants to drop. Turn ninety degrees, descending, at eighty knots or less. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Wings level on base. Flaps twenty."
+        },
+        {
+          "after": "wings",
+          "say": "{pattern-base-speed:Words} knots, descending. Retrim."
+        },
+        {
+          "after": "settle",
+          "say": "Hold {pattern-base-speed:words} knots in the descent for fifteen seconds, about five hundred feet a minute. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "downwind",
+            "text": "Establish the downwind configuration: flaps ten, about two thousand RPM, {pattern-abeam-speed:words} knots, level, and trimmed.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-abeam-speed",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": []
+          },
+          {
+            "id": "rpm",
+            "text": "Forty five degrees past the touchdown point. Seventeen hundred RPM, and let the nose lower slightly.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1850
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": []
+          },
+          {
+            "id": "clear",
+            "text": "Look left and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "manual": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -1000
+              }
+            ]
+          },
+          {
+            "id": "turn",
+            "text": "Roll left to thirty degrees, with positive back pressure as you roll in: the nose wants to drop. Turn ninety degrees, descending, at eighty knots or less. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -90,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 30
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -1000
+              }
+            ]
+          },
+          {
+            "id": "wings",
+            "text": "Wings level on base. Flaps twenty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -1000
+              }
+            ]
+          },
+          {
+            "id": "settle",
+            "text": "{pattern-base-speed:Words} knots, descending. Retrim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -1000
+              }
+            ]
+          },
+          {
+            "id": "hold",
+            "text": "Hold {pattern-base-speed:words} knots in the descent for fifteen seconds, about five hundred feet a minute. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 8
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -900
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true,
+            "aims": []
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "nose-drop",
+          "type": "range",
+          "label": "No nose drop: {vfe} kts or less from the power reduction on",
+          "field": "airspeedKt",
+          "min": 0,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "rpm",
+          "step": "hold"
+        },
+        {
+          "id": "sink",
+          "type": "range",
+          "label": "Descent no steeper than 1,000 ft/min",
+          "field": "verticalSpeedFpm",
+          "min": -1000,
+          "unit": " ft/min",
+          "fromStep": "rpm",
+          "step": "hold"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank 30° at most",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 33,
+          "unit": "°",
+          "fromStep": "clear",
+          "step": "wings"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered in the turn",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "clear",
+          "step": "turn"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {pattern-base-speed} kts on base",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$pattern-base-speed",
+          "limit": 5,
+          "unit": " kts",
+          "fromStep": "settle",
+          "step": "hold"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "bankDeg",
+        "flapRatio"
+      ]
+    },
+    {
+      "id": "final",
+      "title": "The turn to final",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Establish the base configuration: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending at about five hundred feet a minute, and trimmed."
+        },
+        {
+          "after": "base",
+          "say": "Look left, along final, and clear the turn."
+        },
+        {
+          "after": "clear",
+          "say": "Roll left, thirty degrees at the most, ball centered. Keep {pattern-base-speed:words} knots and keep descending. Turn ninety degrees. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Wings level on final. Flaps thirty."
+        },
+        {
+          "after": "wings",
+          "say": "Seventy knots, about four hundred feet a minute down, and trim for it."
+        },
+        {
+          "after": "settle",
+          "say": "Hold seventy knots, trimmed, for fifteen seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "hold",
+          "say": "Go around: full power, right rudder, flaps twenty, and climb."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "base",
+            "text": "Establish the base configuration: flaps twenty, about seventeen hundred RPM, {pattern-base-speed:words} knots, descending at about five hundred feet a minute, and trimmed.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -900
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "clear",
+            "text": "Look left, along final, and clear the turn.",
+            "conditions": [],
+            "holdSeconds": 4,
+            "manual": true
+          },
+          {
+            "id": "turn",
+            "text": "Roll left, thirty degrees at the most, ball centered. Keep {pattern-base-speed:words} knots and keep descending. Turn ninety degrees. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -90,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 0.5,
+            "measure": true,
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 30
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$pattern-base-speed",
+                "tol": 6
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "wings",
+            "text": "Wings level on final. Flaps thirty.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$glide"
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "settle",
+            "text": "Seventy knots, about four hundred feet a minute down, and trim for it.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -150
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "hold",
+            "text": "Hold seventy knots, trimmed, for fifteen seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 70,
+                "tol": 7
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -100
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "go",
+            "text": "Go around: full power, right rudder, flaps twenty, and climb.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.7
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Bank 30° at most in the turn to final",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 33,
+          "unit": "°",
+          "fromStep": "clear",
+          "step": "wings"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered in the turn",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "clear",
+          "step": "turn"
+        },
+        {
+          "id": "turn-speed",
+          "type": "range",
+          "label": "Airspeed 68 to {vfe} kts in the turn",
+          "field": "airspeedKt",
+          "min": "$glide",
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "clear",
+          "step": "wings"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Airspeed {final} kts on final",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$final",
+          "limit": 5,
+          "unit": " kts",
+          "fromStep": "settle",
+          "step": "hold"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "bankDeg",
+        "slipDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "upwind",
+      "title": "Upwind and the crosswind turn",
+      "entry": "level",
+      "tasks": [
+        "climbout"
+      ],
+      "brief": {
+        "do": "Take the altitude you are at as the runway. Full power and climb at 75 KIAS. At 700 ft above the start, clear left and turn 90° left at 20° of bank, still climbing. At 1,000 ft above the start, level off, set 2300 RPM, and trim.",
+        "feel": "The climbing turn takes a slightly lower nose than the straight climb to keep 75. The level-off comes quickly: lead it by about 50 ft.",
+        "why": "In the real pattern the crosswind turn comes low, with the runway behind you and other traffic around. Flown up here first, the attitude and the numbers are already known when it matters."
+      }
+    },
+    {
+      "id": "downwind",
+      "title": "Downwind, slowing to 80 kts",
+      "entry": "level",
+      "tasks": [
+        "abeam"
+      ],
+      "brief": {
+        "do": "Level at pattern power, run the before landing flow. Then, as if abeam the touchdown point: 2000 RPM, flaps 10° below 110 KIAS, hold the altitude, and slow to 80 KIAS. Hold 80 and the altitude for 20 seconds, trimmed.",
+        "feel": "Less power wants the nose down, the flaps want it up. Hold the altitude through both, and the airspeed comes back to 80 by itself.",
+        "why": "Abeam the touchdown point the descent has not begun yet. Slowing first, level, puts the aircraft at a known airspeed and configuration before the base turn."
+      }
+    },
+    {
+      "id": "base-turn",
+      "title": "The turn to base",
+      "tasks": [
+        "base"
+      ],
+      "brief": {
+        "do": "From the downwind configuration (flaps 10°, 80 KIAS, level): 1700 RPM, let the nose lower slightly, clear left, and turn 90° left at 30° of bank with positive back pressure. Never above 85 KIAS. Wings level, flaps 20°, and a descent at 75 KIAS, retrimmed.",
+        "feel": "With the power off and the bank on, the nose drops by itself and the airspeed climbs. The back pressure in the roll-in is what stops it.",
+        "why": "A nose that drops in this turn brings the airspeed above 85 KIAS, the limit for flaps 20°, and puts the aircraft below the glidepath. Forgetting the power reduction does the opposite: a high final."
+      }
+    },
+    {
+      "id": "final-turn",
+      "title": "The turn to final",
+      "tasks": [
+        "final"
+      ],
+      "brief": {
+        "do": "From the base configuration (flaps 20°, 75 KIAS, descending): clear left, turn 90° left at no more than 30° of bank, ball centered, still descending at 75. Wings level, flaps 30°, 70 KIAS, trimmed. Hold it for 15 seconds, then go around.",
+        "feel": "Low power and a lot of flaps: the airspeed drops quickly in the turn unless the nose comes down a little. The ball needs real rudder in the roll-in.",
+        "why": "This is the turn where pilots stall and spin: low, slow, and banked. Flown up here, the bank limit and the ball become a habit before the ground is close."
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "stall-trim",
+  "kind": "maneuver",
+  "title": "The go-around trim stall",
+  "tagline": "A go-around from a trimmed approach: full power, the nose wanting to rise, and a firm push.",
+  "briefing": "Today you practice the go-around that can stall: one begun from an approach trimmed for a slow descent with full flaps. Full power makes the nose rise hard. You hold it down with a firm push until the trim takes the load.",
+  "setup": [
+    "Straight-and-level, about 90 KIAS, trimmed.",
+    "High enough that every recovery is complete no lower than 1,500 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "The approach",
+      "steps": [
+        "Power to about 1500 RPM, hold the altitude, and slow below 85 KIAS.",
+        "Flaps in stages to 30°.",
+        "Descend at 65 KIAS and trim off all the pressure."
+      ]
+    },
+    {
+      "title": "The go-around",
+      "steps": [
+        "Full power, smoothly, and feel the nose rise.",
+        "Push firmly: the nose at a climb attitude, no higher.",
+        "Flaps 20° and trim nose down.",
+        "Climb at 60 KIAS, then above 65 KIAS flaps 10° and up, and climb at Vy, {vy} KIAS (74 KIAS in the POH)."
+      ]
+    }
+  ],
+  "standards": [
+    "Pitch no higher than 15° and no stall warning in the go-around.",
+    "Bank no more than 15°."
+  ],
+  "targets": [
+    "final",
+    "vfe",
+    "vy"
+  ],
+  "theory": [
+    "stalls",
+    "flaps"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The elevator trim stall is a demonstration task of the flight instructor's test; for the private pilot it is a hazard to know and avoid. The go-around follows the POH's balked landing. The 15° limit is the course's own figure.",
+      "source": "FAA Airplane Flying Handbook, Ch. 5; C172S POH, Section 4"
+    }
+  ],
+  "context": {
+    "text": "An approach is trimmed nose up. When you go around and add full power, the nose rises much more than you expect, and if you let it, the aircraft climbs into a stall at the worst height. This lesson builds the push into the go-around.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Full flaps, 65 KIAS, trimmed. Full power and push to hold a climb attitude. Flaps 20° and trim down, climb at 60, flaps up above 65.",
+    "feel": "A strong, sustained nose-up force that needs both hands at first, then disappears with the trim.",
+    "why": "The nose-up trim of an approach plus the pitch-up of full power can raise the nose to the stall in seconds. The push holds the attitude; the trim makes it sustainable."
+  }
+}

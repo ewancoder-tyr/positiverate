@@ -1,0 +1,51 @@
+{
+  "id": "navigraph-01",
+  "kind": "study",
+  "title": "Read and watch: Introduction and Aircraft Familiarization",
+  "tagline": "Navigraph Academy, lesson 1 of 14. Text and video.",
+  "briefing": "Navigraph's course opens with a short welcome video, then two longer videos on setting up Microsoft Flight Simulator 2020 and 2024. On X-Plane the two set-up videos are optional: watch them if you want everything Navigraph offers. Everything you need from them is listed below, and the next lesson checks all of it in X-Plane.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "elevator"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 1: Introduction & Aircraft Familiarization",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/Bti5Rn/introduction-aircraft-familiarization"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/Bti5Rn/introduction-aircraft-familiarization/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "An axis each for the elevator, the ailerons, the rudder, and the throttle, and one each for the left and the right toe brake. Without pedals, the rudder can go on a stick that twists, or on two triggers.",
+      "Trim, nose up and nose down. Two buttons on the yoke work well, and so does a hardware trim wheel if you have one. In X-Plane, give a wheel the mechanical trim commands (“Pitch trim up/down - Mechanical, not servo”), so it does not interfere with the autopilot.",
+      "Flaps, on an axis or on two buttons. An axis shows the selected setting at a glance. Mixture on an axis is a useful extra.",
+      "Leave the other cockpit switches to the mouse. Working them in the virtual cockpit teaches you where they are in the real aircraft. Put on buttons only what you use all the time.",
+      "Views, each on one key or button: forward, forward and a little higher with the cowling in sight, down at the instruments, left, right, and behind. Optional: 45° behind to the left and to the right.",
+      "The seating position matters: every attitude is judged against the same picture through the windshield, so your eye must be in the same place on every flight.",
+      "Head tracking is optional. If you have it, set up the views all the same, with a key that switches the tracking off, and use them now and then: a fixed view gives the same reference points every time.",
+      "Response curves make an axis less sensitive near its center, so a small movement of your hand moves the control less, while full travel still gives full deflection. Use one where a control is too twitchy to hold steady: a short stick, or a rudder on triggers. Start with none, and add only as much as you need."
+    ],
+    "then": [
+      "familiarization"
+    ],
+    "lookForTitle": "What to set up"
+  },
+  "context": {
+    "text": "Every later lesson is flown by reference to the same picture through the windshield. It only works if the seat, the view, and the controls are the same on every flight.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "adv-accelerated-stall",
+  "kind": "maneuver",
+  "title": "Accelerated stall awareness",
+  "tagline": "Reach the stall warning in a 45° bank, well above the 1 G stall speed.",
+  "briefing": "Today you practice the stall of a turn pulled too tight, as when the nose is hauled around after overshooting final. It comes well above the usual stall speed: in a 45° bank you add back pressure until the warning sounds, then release it at once.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "Entry altitude that permits recovery no lower than 1,500 ft AGL.",
+    "Airspeed at or below VA. Power reduced."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Clear the area: left, right, above, and below.",
+        "Reduce power and slow to 85 KIAS, well below VA.",
+        "Roll into 45° of bank, coordinated.",
+        "Increase back pressure smoothly and steadily until the stall warning. Note the airspeed."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Release the back pressure to reduce the angle of attack.",
+        "Roll wings level with coordinated controls.",
+        "Add full power and establish a climb.",
+        "Return to cruise and retrim."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "va",
+    "stall-warning"
+  ],
+  "theory": [
+    "stalls",
+    "load-factors"
+  ],
+  "context": {
+    "text": "A stall at an airspeed that looked safe is what happens in a tightened base-to-final turn. Seeing it at altitude makes the warning mean something.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At 85 KIAS with power reduced, roll into 45° of bank and increase back pressure smoothly until the stall warning sounds. Recover at once: release the back pressure, roll wings level, and add power.",
+    "feel": "The warning comes while the airspeed indicator still shows a comfortable number, well above the level-flight stall speed. The yoke is well back and heavy.",
+    "why": "A wing stalls at an angle of attack, not at an airspeed. In a 45° level turn the wing carries 1.41 times the weight, so it reaches the critical angle about 19 percent faster than in level flight. Pull harder and it stalls faster still."
+  }
+}

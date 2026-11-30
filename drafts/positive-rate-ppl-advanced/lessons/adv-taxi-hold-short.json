@@ -1,0 +1,45 @@
+{
+  "id": "adv-taxi-hold-short",
+  "kind": "maneuver",
+  "title": "Taxi and hold short",
+  "tagline": "Taxi by diagram, stop at the hold line, and read back the clearance.",
+  "briefing": "Trace the route on the airport diagram, read back all hold-short instructions, and stop short of the markings. Check both directions and final before crossing.",
+  "setup": [
+    "Large airport with named taxiways.",
+    "Marked airport diagram at hand."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Listen to the ATIS and note the runway in use.",
+        "Trace the expected route on the airport diagram. Mark every runway crossing and hot spot.",
+        "Call ground with your position, the ATIS code, and your request.",
+        "Read back the runway, the route, and every hold-short instruction.",
+        "Check the brakes as the aircraft starts to move. Taxi at a brisk walking pace.",
+        "Stop short of the hold line, with the whole aircraft behind it.",
+        "Before crossing or entering a runway, check both directions and the final approach.",
+        "Cross when cleared, without delay."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "airport-ops",
+    "radio"
+  ],
+  "context": {
+    "text": "Most runway incursions occur during routine taxi. A marked-up diagram is your cheapest safeguard.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Get the ATIS and trace the taxi route on the airport diagram. Call for taxi, read back the route and every hold-short instruction, taxi at a walking pace, and stop before the hold line. Look both ways and up the final approach before crossing.",
+    "feel": "Slower than it seems necessary. Signs and markings arrive quickly at a large airport, and the diagram on your knee is what keeps you ahead of them.",
+    "why": "A runway hold line is two solid and two dashed yellow lines: stop on the solid side. Crossing it without a clearance is a runway incursion. The readback is the last check that you and the controller mean the same thing."
+  }
+}

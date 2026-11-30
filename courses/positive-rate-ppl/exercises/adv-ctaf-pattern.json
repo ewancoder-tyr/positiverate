@@ -1,0 +1,208 @@
+{
+  "exerciseId": "adv-ctaf-pattern",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above runway",
+      "unit": "ft"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Centerline offset",
+      "unit": "m"
+    },
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along runway",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Pattern calls",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Call: departing, runway, staying in the pattern."
+        },
+        {
+          "after": "dep",
+          "say": "Take off."
+        },
+        {
+          "after": "ann:xw",
+          "say": "Call: turning crosswind."
+        },
+        {
+          "after": "ann:dw",
+          "say": "Call: left downwind."
+        },
+        {
+          "after": "ann:base",
+          "say": "Call: left base."
+        },
+        {
+          "after": "ann:fin",
+          "say": "Call: final."
+        },
+        {
+          "after": "fin",
+          "say": "Touch down and roll out."
+        },
+        {
+          "after": "ann:clr",
+          "say": "Call: clear of the runway."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "dep",
+            "text": "Call: departing, runway, staying in the pattern.",
+            "conditions": [],
+            "holdSeconds": 8,
+            "manual": true
+          },
+          {
+            "id": "air",
+            "text": "Take off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 100
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "xw",
+            "text": "Call: turning crosswind.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 650
+              }
+            ]
+          },
+          {
+            "id": "dw",
+            "text": "Call: left downwind.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true,
+            "announce": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 500
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "base",
+            "text": "Call: left base.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": "past45",
+                "value": 0.9,
+                "other": "centerlineOffsetM"
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "fin",
+            "text": "Call: final.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true,
+            "announce": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -300
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Touch down and roll out.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "clr",
+            "text": "Call: clear of the runway.",
+            "conditions": [],
+            "holdSeconds": 8,
+            "manual": true,
+            "announce": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 25
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "fmt",
+          "type": "manual",
+          "label": "Format",
+          "text": "Field, aircraft, position, intentions, field"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true
+}

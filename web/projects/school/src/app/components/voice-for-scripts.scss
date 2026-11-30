@@ -1,0 +1,26 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.scripts {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+// The instructions as they are copied. Long addresses wrap rather than widening the page.
+.brief {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  font: #{$text-small} var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  @include field(var(--bg));
+}

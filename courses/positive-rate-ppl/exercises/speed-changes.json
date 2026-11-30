@@ -1,0 +1,1032 @@
+{
+  "exerciseId": "speed-changes",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine RPM",
+      "unit": "rpm"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flap lever",
+      "unit": "ratio"
+    },
+    {
+      "field": "yokePitchRatio",
+      "label": "Yoke, pitch",
+      "unit": "ratio"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "tasks": [
+    {
+      "id": "speed-ladder",
+      "title": "Airspeed ladder",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cruise, level, nose on a landmark. Hold one hundred knots."
+        },
+        {
+          "after": "ready",
+          "say": "Reduce power to about two thousand RPM. Hold the altitude as the airspeed comes back to eighty knots: a little more back pressure, a little at a time."
+        },
+        {
+          "after": "to80",
+          "say": "Hold eighty knots, level, and trim. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "hold80",
+          "say": "Reduce power to about eighteen hundred RPM, and slow to sixty five knots, level."
+        },
+        {
+          "after": "to65",
+          "say": "Hold sixty five knots, level, and trim. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "hold65",
+          "say": "Add power to about two thousand RPM, and let it accelerate to eighty knots, level: a little forward pressure as it speeds up."
+        },
+        {
+          "after": "to80b",
+          "say": "Hold eighty knots, level, and trim. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "hold80b",
+          "say": "Cruise power, about twenty three hundred RPM, back to one hundred knots, level."
+        },
+        {
+          "after": "to100b",
+          "say": "Hold one hundred knots, level, and trim. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "ready",
+            "text": "Cruise, level, nose on a landmark. Hold one hundred knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 7.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "to80",
+            "text": "Reduce power to about two thousand RPM. Hold the altitude as the airspeed comes back to eighty knots: a little more back pressure, a little at a time.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "hold80",
+            "text": "Hold eighty knots, level, and trim. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "to65",
+            "text": "Reduce power to about eighteen hundred RPM, and slow to sixty five knots, level.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "hold65",
+            "text": "Hold sixty five knots, level, and trim. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "to80b",
+            "text": "Add power to about two thousand RPM, and let it accelerate to eighty knots, level: a little forward pressure as it speeds up.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "hold80b",
+            "text": "Hold eighty knots, level, and trim. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "to100b",
+            "text": "Cruise power, about twenty three hundred RPM, back to one hundred knots, level.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "hold100b",
+            "text": "Hold one hundred knots, level, and trim. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude through the whole ladder",
+          "field": "altitudeFtMsl",
+          "fromStep": "ready",
+          "limit": 100,
+          "ideal": 20,
+          "unit": " ft",
+          "category": "altitude"
+        },
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Nose on the landmark",
+          "field": "headingDegMag",
+          "fromStep": "ready",
+          "angle": true,
+          "limit": 10,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "speed-100",
+          "type": "band",
+          "label": "Airspeed 100 kts (first)",
+          "field": "airspeedKt",
+          "step": "ready",
+          "target": 100,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-80",
+          "type": "band",
+          "label": "Airspeed 80 kts (first)",
+          "field": "airspeedKt",
+          "step": "hold80",
+          "target": 80,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-65",
+          "type": "band",
+          "label": "Airspeed 65 kts",
+          "field": "airspeedKt",
+          "step": "hold65",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-80b",
+          "type": "band",
+          "label": "Airspeed 80 kts (second)",
+          "field": "airspeedKt",
+          "step": "hold80b",
+          "target": 80,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-100b",
+          "type": "band",
+          "label": "Airspeed 100 kts (second)",
+          "field": "airspeedKt",
+          "step": "hold100b",
+          "target": 100,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 150
+        },
+        {
+          "field": "headingDegMag",
+          "op": "turned",
+          "value": 0,
+          "tol": 15
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "pitchDeg",
+        "engineRpm",
+        "headingDegMag"
+      ]
+    },
+    {
+      "id": "flap-ladder",
+      "title": "Flap ladder",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Add a little power as you set flaps ten. Hold the altitude, then trim."
+        },
+        {
+          "after": "f10",
+          "say": "More power as you set flaps twenty, to hold sixty five knots, and the nose a little lower."
+        },
+        {
+          "after": "f20",
+          "say": "More power again as you set flaps thirty. Hold the altitude."
+        },
+        {
+          "after": "f30",
+          "say": "Flaps twenty. Back pressure as they come up, and a little less power."
+        },
+        {
+          "after": "f20b",
+          "say": "Flaps ten."
+        },
+        {
+          "after": "f10b",
+          "say": "Flaps up. Back pressure, and hold sixty five knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "f10",
+            "text": "Add a little power as you set flaps ten. Hold the altitude, then trim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.333,
+                "tol": 0.06
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "f20",
+            "text": "More power as you set flaps twenty, to hold sixty five knots, and the nose a little lower.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.667,
+                "tol": 0.06
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "f30",
+            "text": "More power again as you set flaps thirty. Hold the altitude.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "f20b",
+            "text": "Flaps twenty. Back pressure as they come up, and a little less power.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.667,
+                "tol": 0.06
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "f10b",
+            "text": "Flaps ten.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "near",
+                "value": 0.333,
+                "tol": 0.06
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          },
+          {
+            "id": "up",
+            "text": "Flaps up. Back pressure, and hold sixty five knots.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 65,
+                "tol": 7.5
+              }
+            ],
+            "holdSeconds": 6,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude through the whole ladder",
+          "field": "altitudeFtMsl",
+          "limit": 80,
+          "ideal": 20,
+          "unit": " ft",
+          "category": "altitude"
+        },
+        {
+          "id": "flap-limit",
+          "type": "range",
+          "label": "Airspeed with more than 10° of flaps (VFE {vfe} kts)",
+          "field": "airspeedKt",
+          "fromStep": "f10",
+          "step": "f10b",
+          "min": 0,
+          "max": "$vfe",
+          "unit": " kts"
+        },
+        {
+          "id": "speed-f10",
+          "type": "band",
+          "label": "Airspeed 65 kts, flaps 10",
+          "field": "airspeedKt",
+          "step": "f10",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-f20",
+          "type": "band",
+          "label": "Airspeed 65 kts, flaps 20",
+          "field": "airspeedKt",
+          "step": "f20",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-f30",
+          "type": "band",
+          "label": "Airspeed 65 kts, flaps 30",
+          "field": "airspeedKt",
+          "step": "f30",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-f20b",
+          "type": "band",
+          "label": "Airspeed 65 kts, flaps 20, coming up",
+          "field": "airspeedKt",
+          "step": "f20b",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-f10b",
+          "type": "band",
+          "label": "Airspeed 65 kts, flaps 10, coming up",
+          "field": "airspeedKt",
+          "step": "f10b",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "speed-up",
+          "type": "band",
+          "label": "Airspeed 65 kts, flaps up",
+          "field": "airspeedKt",
+          "step": "up",
+          "target": 65,
+          "limit": 5,
+          "unit": " kts",
+          "category": "speed"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 120
+        },
+        {
+          "field": "airspeedKt",
+          "op": "<=",
+          "value": "$vfe"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "airspeedKt",
+        "pitchDeg",
+        "flapRatio",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "trim-off",
+      "title": "Trimmed, hands off",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your altitude."
+        },
+        {
+          "after": "note1",
+          "say": "Slow to eighty knots, level, power about two thousand RPM. Trim until the yoke needs no pressure."
+        },
+        {
+          "after": "slow",
+          "say": "Let go of the pitch: a light hold on the yoke for the wings only, for twenty seconds."
+        },
+        {
+          "after": "hands1",
+          "say": "Cruise power, about twenty three hundred RPM, back to one hundred knots, level. Trim again."
+        },
+        {
+          "after": "cruise",
+          "say": "Let go of the pitch again, for twenty seconds."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "note1",
+            "text": "Note your altitude.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "slow",
+            "text": "Slow to eighty knots, level, power about two thousand RPM. Trim until the yoke needs no pressure.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "yokePitchRatio",
+                "op": "abs<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "hands1",
+            "text": "Let go of the pitch: a light hold on the yoke for the wings only, for twenty seconds.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": "abs<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 7.5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "id": "cruise",
+            "text": "Cruise power, about twenty three hundred RPM, back to one hundred knots, level. Trim again.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 4
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "yokePitchRatio",
+                "op": "abs<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "hands2",
+            "text": "Let go of the pitch again, for twenty seconds.",
+            "conditions": [
+              {
+                "field": "yokePitchRatio",
+                "op": "abs<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 7.5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "quick80",
+          "type": "maxDuration",
+          "label": "Trimmed quickly at 80 kts",
+          "fromStep": "note1",
+          "step": "slow",
+          "limit": 60,
+          "ideal": 30,
+          "category": "duration"
+        },
+        {
+          "id": "speed80",
+          "type": "deviation",
+          "label": "Airspeed hands off at 80 kts",
+          "field": "airspeedKt",
+          "step": "hands1",
+          "limit": 5,
+          "ideal": 1,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "alt80",
+          "type": "deviation",
+          "label": "Altitude hands off at 80 kts",
+          "field": "altitudeFtMsl",
+          "step": "hands1",
+          "limit": 80,
+          "ideal": 20,
+          "unit": " ft",
+          "category": "altitude"
+        },
+        {
+          "id": "quick100",
+          "type": "maxDuration",
+          "label": "Trimmed quickly at cruise",
+          "fromStep": "hands1",
+          "step": "cruise",
+          "limit": 60,
+          "ideal": 30,
+          "category": "duration"
+        },
+        {
+          "id": "speed100",
+          "type": "deviation",
+          "label": "Airspeed hands off at cruise",
+          "field": "airspeedKt",
+          "step": "hands2",
+          "limit": 5,
+          "ideal": 1,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "alt100",
+          "type": "deviation",
+          "label": "Altitude hands off at cruise",
+          "field": "altitudeFtMsl",
+          "step": "hands2",
+          "limit": 80,
+          "ideal": 20,
+          "unit": " ft",
+          "category": "altitude"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "yokePitchRatio",
+        "pitchDeg"
+      ]
+    },
+    {
+      "id": "catch-glide",
+      "title": "Catch the glide",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Throttle to idle. Hold the nose up as the power goes."
+        },
+        {
+          "after": "idle",
+          "say": "Pitch for sixty-eight knots, and trim."
+        },
+        {
+          "after": "settle",
+          "say": "Hold sixty-eight knots. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "glide",
+          "say": "Full power, nose to the level attitude, then cruise power and trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Throttle to idle. Hold the nose up as the power goes.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "settle",
+            "text": "Pitch for sixty-eight knots, and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "glide",
+            "text": "Hold sixty-eight knots. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$glide",
+                "tol": 6
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "recover",
+            "text": "Full power, nose to the level attitude, then cruise power and trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "caught",
+          "type": "maxDuration",
+          "label": "Glide caught quickly",
+          "fromStep": "idle",
+          "step": "settle",
+          "limit": 25,
+          "ideal": 12,
+          "category": "duration"
+        },
+        {
+          "id": "speed",
+          "type": "band",
+          "label": "Glide at {glide} kts",
+          "field": "airspeedKt",
+          "step": "glide",
+          "target": "$glide",
+          "limit": 4,
+          "ideal": 1,
+          "unit": " kts",
+          "category": "speed"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "pitchDeg",
+        "verticalSpeedFpm",
+        "throttleRatio"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "speed-ladder",
+      "title": "Airspeed ladder",
+      "tasks": [
+        "speed-ladder"
+      ],
+      "brief": {
+        "do": "From cruise, down to 80 knots, to 65, back to 80, and to 100, each held 8 seconds, at one altitude and on one landmark.",
+        "feel": "Power first, then the pitch follows the airspeed a little at a time: as it slows, a little more back pressure; as it speeds up, a little forward. Trim at each speed.",
+        "why": "Lift depends on airspeed and angle of attack. As the airspeed falls, the angle of attack must rise to keep the same lift, or the aircraft descends; as it grows, the nose comes down. Power sets whether you hold the altitude, pitch sets the airspeed."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "flap-ladder",
+      "title": "Flap ladder",
+      "tasks": [
+        "flap-ladder"
+      ],
+      "brief": {
+        "do": "At 65 knots and level: flaps 10, 20, 30, then 20, 10, and up, each held 6 seconds, at one altitude.",
+        "feel": "Each stage of flap going down lifts the aircraft and slows it: power with the flaps, the nose a little lower, and trim. Each stage coming up wants it to sink: a pull, less power.",
+        "why": "Flaps add camber and area, so the wing makes more lift at the same angle of attack and more drag. Holding the same altitude and airspeed takes a lower nose and more power with each stage. VFE: 110 KIAS up to 10°, 85 KIAS beyond (C172S POH)."
+      },
+      "entry": "slow-clean"
+    },
+    {
+      "id": "trim-off",
+      "title": "Trimmed, hands off",
+      "tasks": [
+        "trim-off"
+      ],
+      "brief": {
+        "do": "Slow to 80 knots and trim until the yoke needs no pressure, then let go of the pitch for 20 seconds. Back to cruise, trim, and let go again.",
+        "feel": "Trim in steps: hold the attitude, roll the wheel until the pressure is gone, wait, and check. Once it is right, the aircraft holds speed and altitude on its own.",
+        "why": "Trim moves a tab that holds the elevator where you want it, so the aircraft keeps the airspeed it is trimmed for. A trimmed aircraft frees your attention for outside; one held by force tires you and wanders the moment you look away."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "catch-glide",
+      "title": "Catch the glide",
+      "tasks": [
+        "catch-glide"
+      ],
+      "brief": {
+        "do": "Close the throttle, hold the nose up as the power goes, pitch for 68 knots and hold it 15 seconds; then full power and back to cruise.",
+        "feel": "With the power gone the nose wants to drop at once: hold it up, then let it down to the glide attitude, one movement to one place, and trim.",
+        "why": "68 KIAS is the C172S's best glide speed (POH, at maximum weight): the farthest the aircraft goes per foot of altitude. Caught quickly and held, it is the first thing an engine failure asks of you."
+      },
+      "entry": "level"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+@use 'tools' as *;
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.lesson-theory {
+  display: grid;
+  gap: 10px;
+
+  > div {
+    padding: 12px 14px;
+    background: var(--panel);
+    border-left: 2px solid var(--amber);
+    border-radius: 0 $radius-m $radius-m 0;
+  }
+
+  dt {
+    margin-bottom: 2px;
+    @include label($color: var(--amber));
+  }
+}

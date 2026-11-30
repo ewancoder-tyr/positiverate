@@ -1,0 +1,270 @@
+{
+  "exerciseId": "adv-bank-vs-rate",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "yawRateDegS",
+      "label": "Turn rate",
+      "unit": "°/s"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Hold one hundred five knots, level."
+        },
+        {
+          "after": "spd105",
+          "say": "Standard-rate turn: put the turn coordinator's wing on the mark, and hold it. Then read the bank on the attitude indicator. This is the fast turn, so it is the steeper of the two."
+        },
+        {
+          "after": "rate105",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "out105",
+          "say": "Reduce power and slow to eighty knots, holding your altitude."
+        },
+        {
+          "after": "spd80",
+          "say": "Trim off the back pressure, a little at a time, until the aircraft holds eighty knots with no pressure on the yoke. Take your time."
+        },
+        {
+          "after": "trim80",
+          "say": "Standard-rate turn again: the turn coordinator's wing on the mark, and hold it. Read the bank. Slower now, so it takes less bank than the turn at one hundred five knots."
+        },
+        {
+          "after": "rate80",
+          "say": "Roll wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "spd105",
+            "text": "Hold one hundred five knots, level.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 8
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "rate105",
+            "text": "Standard-rate turn: put the turn coordinator's wing on the mark, and hold it. Then read the bank on the attitude indicator. This is the fast turn, so it is the steeper of the two.",
+            "conditions": [
+              {
+                "field": "yawRateDegS",
+                "op": "absnear",
+                "value": 3,
+                "tol": 0.7
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true,
+            "grace": {
+              "seconds": 5,
+              "within": [
+                {
+                  "field": "yawRateDegS",
+                  "op": "absnear",
+                  "value": 3,
+                  "tol": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "id": "out105",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "spd80",
+            "text": "Reduce power and slow to eighty knots, holding your altitude.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "trim80",
+            "text": "Trim off the back pressure, a little at a time, until the aircraft holds eighty knots with no pressure on the yoke. Take your time.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 80,
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 10,
+            "minSeconds": 30
+          },
+          {
+            "id": "rate80",
+            "text": "Standard-rate turn again: the turn coordinator's wing on the mark, and hold it. Read the bank. Slower now, so it takes less bank than the turn at one hundred five knots.",
+            "conditions": [
+              {
+                "field": "yawRateDegS",
+                "op": "absnear",
+                "value": 3,
+                "tol": 0.7
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true,
+            "grace": {
+              "seconds": 5,
+              "within": [
+                {
+                  "field": "yawRateDegS",
+                  "op": "absnear",
+                  "value": 3,
+                  "tol": 1.5
+                }
+              ]
+            }
+          },
+          {
+            "id": "out80",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank105",
+          "type": "atStep",
+          "label": "Bank needed for standard rate at 105 kts",
+          "field": "bankDeg",
+          "step": "rate105",
+          "min": 0,
+          "max": 90,
+          "unit": "°",
+          "abs": true,
+          "info": true
+        },
+        {
+          "id": "bank80",
+          "type": "atStep",
+          "label": "Bank needed for standard rate at 80 kts",
+          "field": "bankDeg",
+          "step": "rate80",
+          "min": 0,
+          "max": 90,
+          "unit": "°",
+          "abs": true,
+          "info": true
+        },
+        {
+          "id": "compare",
+          "type": "manual",
+          "label": "Saw the bank grow with speed",
+          "text": "The same rate of turn needed more bank at 105 kts than at 80 kts."
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

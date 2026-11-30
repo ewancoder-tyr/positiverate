@@ -1,0 +1,223 @@
+{
+  "exerciseId": "stall-deep",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "yokePitchRatio",
+      "label": "Yoke, pitch",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "deep",
+      "title": "Past the critical angle",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a landmark. Reduce the power to idle, a little left rudder if the ball asks for it."
+        },
+        {
+          "after": "idle",
+          "say": "Hold the altitude as the airspeed decreases. Keep raising the nose, and trim. Wait for the stall warning."
+        },
+        {
+          "after": "slow",
+          "say": "Keep it buzzing, wings level with rudder. Note the vertical speed."
+        },
+        {
+          "after": "hold",
+          "say": "Now pull, all the way to the stop. Watch the vertical speed."
+        },
+        {
+          "after": "pull",
+          "say": "See the descent grow? Ease the nose just below the horizon."
+        },
+        {
+          "after": "release",
+          "say": "Full power, right rudder."
+        },
+        {
+          "after": "out",
+          "say": "Ease out of the descent, gently, and fly level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "idle",
+            "text": "Pick a landmark. Reduce the power to idle, a little left rudder if the ball asks for it.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.12
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "slow",
+            "text": "Hold the altitude as the airspeed decreases. Keep raising the nose, and trim. Wait for the stall warning.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "hold",
+            "text": "Keep it buzzing, wings level with rudder. Note the vertical speed.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 20
+              }
+            ],
+            "holdSeconds": 8
+          },
+          {
+            "id": "pull",
+            "text": "Now pull, all the way to the stop. Watch the vertical speed.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "drop",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 20
+              }
+            ]
+          },
+          {
+            "id": "release",
+            "text": "See the descent grow? Ease the nose just below the horizon.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "out",
+            "text": "Full power, right rudder.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "fly",
+            "text": "Ease out of the descent, gently, and fly level.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "seen",
+          "type": "manual",
+          "label": "What the vertical speed did",
+          "text": "With the yoke all the way back, the descent grew instead of stopping"
+        },
+        {
+          "id": "wings",
+          "type": "maxAbs",
+          "label": "Wings held with rudder",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 20,
+          "unit": "°",
+          "fromStep": "slow",
+          "step": "pull"
+        }
+      ],
+      "charts": [
+        "verticalSpeedFpm",
+        "pitchDeg",
+        "airspeedKt",
+        "bankDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "deep",
+      "title": "Past the critical angle",
+      "entry": "level",
+      "tasks": [
+        "deep"
+      ],
+      "brief": {
+        "do": "Slow to the horn with the power off and keep it sounding in a descent for a few seconds. Then try to stop the descent by pulling, more and more, all the way to the stop, with the wings level on the rudder. Watch the vertical speed. Then release the back pressure, full power, and fly level.",
+        "feel": "Every bit of extra pull makes the descent worse, not better: a mushing, buffeting sink with the nose high. The ailerons are vague, and the rudder still keeps the wings level.",
+        "why": "Up to the critical angle of attack, more angle gives more lift. Beyond it the airflow separates from the top of the wing, so more angle gives less lift and much more drag. Pulling cannot climb a stalled wing; it only deepens the stall."
+      }
+    }
+  ]
+}

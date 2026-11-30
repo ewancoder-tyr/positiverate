@@ -1,0 +1,138 @@
+{
+  "exerciseId": "adv-lost-comms",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above runway",
+      "unit": "ft"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Centerline offset",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "NORDO arrival",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Set transponder seven six zero zero."
+        },
+        {
+          "after": "code",
+          "say": "Transmit in the blind: type, position, altitude, intention to land."
+        },
+        {
+          "after": "call",
+          "say": "Remain above the pattern until the traffic direction is known."
+        },
+        {
+          "after": "alt",
+          "say": "Watch for the light signals from the tower."
+        },
+        {
+          "after": "look",
+          "say": "Enter the pattern at pattern altitude."
+        },
+        {
+          "after": "pat",
+          "say": "Touch down and roll out."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "code",
+            "text": "Set transponder seven six zero zero.",
+            "conditions": [
+              {
+                "field": "transponderCode",
+                "op": "near",
+                "value": 7600,
+                "tol": 0.5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "call",
+            "text": "Transmit in the blind: type, position, altitude, intention to land.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "alt",
+            "text": "Remain above the pattern until the traffic direction is known.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1400
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "look",
+            "text": "Watch for the light signals from the tower.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "pat",
+            "text": "Enter the pattern at pattern altitude.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "down",
+            "text": "Touch down and roll out.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "sig",
+          "type": "manual",
+          "label": "Light signals",
+          "text": "Interpreted the tower signals correctly"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0,
+    "place": "final",
+    "distanceNm": 6
+  },
+  "allowGround": true
+}

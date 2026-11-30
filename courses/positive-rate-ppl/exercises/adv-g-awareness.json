@@ -1,0 +1,159 @@
+{
+  "exerciseId": "adv-g-awareness",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Bank versus load factor",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Thirty degrees. Read the load factor."
+        },
+        {
+          "after": "b30",
+          "say": "Forty five degrees, with back pressure."
+        },
+        {
+          "after": "b45",
+          "say": "Sixty degrees. Two G."
+        },
+        {
+          "after": "b60",
+          "say": "Roll wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "b30",
+            "text": "Thirty degrees. Read the load factor.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 4
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.15,
+                "tol": 0.15
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "b45",
+            "text": "Forty five degrees, with back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 45,
+                "tol": 4
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 1.41,
+                "tol": 0.2
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "b60",
+            "text": "Sixty degrees. Two G.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 60,
+                "tol": 5
+              },
+              {
+                "field": "loadFactorG",
+                "op": "near",
+                "value": 2,
+                "tol": 0.3
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "g-limit",
+          "type": "maxAbs",
+          "label": "Load factor limit",
+          "category": "attitude",
+          "field": "loadFactorG",
+          "limit": 2.6,
+          "unit": " G"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "loadFactorG",
+          "op": "<=",
+          "value": 2.6
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

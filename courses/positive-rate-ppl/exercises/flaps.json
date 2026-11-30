@@ -1,0 +1,194 @@
+{
+  "exerciseId": "flaps",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "flapRatio",
+      "label": "Flap lever",
+      "unit": "ratio"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "lift",
+      "title": "Same attitude, same airspeed, more lift",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note where the horizon cuts the windshield, and the airspeed. You will keep both exactly as they are."
+        },
+        {
+          "after": "note",
+          "say": "Add power as you set flaps ten, to keep eighty five knots. Hold the nose exactly where it was."
+        },
+        {
+          "after": "out",
+          "say": "Same attitude, same airspeed. Watch the altimeter and the vertical speed."
+        },
+        {
+          "after": "watch",
+          "say": "Flaps up, and hold the attitude again. The climb stops."
+        },
+        {
+          "after": "in",
+          "say": "Set cruise power and level off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "note",
+            "text": "Note where the horizon cuts the windshield, and the airspeed. You will keep both exactly as they are.",
+            "conditions": [],
+            "holdSeconds": 6,
+            "manual": true
+          },
+          {
+            "id": "out",
+            "text": "Add power as you set flaps ten, to keep eighty five knots. Hold the nose exactly where it was.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "watch",
+            "text": "Same attitude, same airspeed. Watch the altimeter and the vertical speed.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 200
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 85,
+                "tol": 7
+              }
+            ],
+            "holdSeconds": 4
+          },
+          {
+            "id": "in",
+            "text": "Flaps up, and hold the attitude again. The climb stops.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "level",
+            "text": "Set cruise power and level off.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "seen",
+          "type": "manual",
+          "label": "What the flaps did",
+          "text": "With the attitude and the airspeed kept as they were, lowering the flaps made the aircraft climb"
+        },
+        {
+          "id": "attitude-kept",
+          "type": "atStep",
+          "label": "Pitch attitude in the climb, against the one noted",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "watch",
+          "fromStep": "note",
+          "min": -2,
+          "max": 2,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "limits",
+          "type": "range",
+          "label": "Airspeed within limits",
+          "field": "airspeedKt",
+          "min": 55,
+          "max": 110,
+          "unit": " kts"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 82.5,
+          "tol": 27.5
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "airspeedKt",
+        "verticalSpeedFpm",
+        "flapRatio"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "lift",
+      "title": "Same attitude, same airspeed, more lift",
+      "entry": "slow-85",
+      "tasks": [
+        "lift"
+      ],
+      "brief": {
+        "do": "At 85 KIAS, level and trimmed, note the attitude and the airspeed. Set flaps 10° and keep both exactly as they were: the yoke for the attitude, power for the airspeed. Watch the altimeter.",
+        "feel": "The aircraft rises, with the nose no higher than before. This is the ballooning of a flap extension on downwind.",
+        "why": "With flaps the wing makes more lift at the same attitude and airspeed. More lift than weight bends the flight path upward. In level flight the nose must therefore be lower with flaps than without, and the stall speed is lower: 40 KIAS with full flaps against 48 clean."
+      }
+    }
+  ]
+}

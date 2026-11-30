@@ -1,0 +1,73 @@
+{
+  "id": "adv-s-turns",
+  "kind": "maneuver",
+  "title": "S-turns across a road",
+  "tagline": "Two equal half circles on either side of a straight road, reversing directly over it.",
+  "briefing": "Cross a road at right angles to the wind, 600 to 1,000 ft AGL. Fly a half circle to one side, reverse with the wings level directly over the road, and fly an equal half circle to the other side. The bank is steepest with the wind behind you.",
+  "setup": [
+    "An area with fields and roads, clear of people, buildings, and towers.",
+    "A steady wind: press Set the weather for 10 kts from the north, or fly in the wind you have. Pick a road that runs east and west.",
+    "600 to 1,000 ft AGL, with a landing site within gliding distance."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Descend to 600 to 1,000 ft AGL, at about 95 KIAS.",
+        "Clear the area. Check for obstacles and people, and pick a landing site within gliding distance.",
+        "Choose a straight road or line at right angles to the wind. Approach it with the wind behind you."
+      ]
+    },
+    {
+      "title": "The turns",
+      "steps": [
+        "Cross the road with the wings level, and roll at once into the steepest bank.",
+        "Reduce the bank gradually as the aircraft turns into the wind.",
+        "Arrive back over the road with the wings level, at right angles to it.",
+        "Roll the other way, with a shallow bank at first, steepening as the wind comes behind.",
+        "Cross the road wings level again. Each half circle should be the same size."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft.",
+    "Airspeed ±10 kts.",
+    "Bank no more than 45°.",
+    "Wings level over the road; equal half circles."
+  ],
+  "targets": [],
+  "theory": [
+    "turns"
+  ],
+  "trials": [
+    {
+      "change": "Half circle to the right, then reverse over the road.",
+      "watch": "Bank changes all the way round to keep the circle round over the ground."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area V, Task B: ground reference maneuvers.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    }
+  ],
+  "context": {
+    "text": "Wind blows the aircraft across the ground, so a constant bank does not give a round circle. S-turns train you to change the bank continuously with groundspeed.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At about 800 ft above the ground, cross a straight road at right angles with the wind behind you. Fly a half circle one way, cross the road again with the wings level, and fly an equal half circle the other way.",
+    "feel": "The bank never stops changing. It is steep just after crossing downwind, eases as you turn into the wind, and the wings pass through level exactly over the road.",
+    "why": "For a round track over the ground, the rate of turn must match the groundspeed. Groundspeed is highest heading downwind and lowest heading upwind, so the bank is steepest downwind and shallowest upwind."
+  }
+}

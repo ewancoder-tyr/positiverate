@@ -1,0 +1,274 @@
+{
+  "exerciseId": "power",
+  "syllabusVersion": 3,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 0,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "pitch-establish",
+      "status": "complete",
+      "passed": true,
+      "score": 100,
+      "startS": 1283.2738037109375,
+      "endS": 1300.4736328125,
+      "milestones": [
+        "level"
+      ],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "At 17 s",
+          "status": "pass",
+          "score": 100
+        }
+      ],
+      "lapses": 0
+    },
+    {
+      "taskId": "pitch",
+      "status": "unfinished",
+      "passed": false,
+      "score": 0,
+      "startS": 1305.5740966796875,
+      "endS": 1305.5740966796875,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "more",
+          "label": "Increase power. Hold the controls neutral.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "up",
+          "label": "Observe the pitch up and left yaw.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "less",
+          "label": "Reduce power below the initial setting.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "down",
+          "label": "Watch the nose go down and the descent begin.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        },
+        {
+          "id": "restored",
+          "label": "Set cruise power. Level off.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        }
+      ],
+      "current": {
+        "stepId": "more",
+        "heldS": 0,
+        "holdSeconds": 2,
+        "elapsedS": 42.7,
+        "goals": [
+          {
+            "field": "throttleRatio",
+            "op": "rise",
+            "value": 0.1,
+            "actual": -0.3313782811164856,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "rudder-establish",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    },
+    {
+      "taskId": "rudder",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 1283.2738037109375,
+      "endS": 1348.241943359375,
+      "grade": {
+        "exerciseId": "power",
+        "syllabusVersion": 3,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 0,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "pitch-establish",
+            "status": "complete",
+            "passed": true,
+            "score": 100,
+            "startS": 1283.2738037109375,
+            "endS": 1300.4736328125,
+            "milestones": [
+              "level"
+            ],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "At 17 s",
+                "status": "pass",
+                "score": 100
+              }
+            ],
+            "lapses": 0
+          },
+          {
+            "taskId": "pitch",
+            "status": "unfinished",
+            "passed": false,
+            "score": 0,
+            "startS": 1305.5740966796875,
+            "endS": 1305.5740966796875,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "more",
+                "label": "Increase power. Hold the controls neutral.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "up",
+                "label": "Observe the pitch up and left yaw.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "less",
+                "label": "Reduce power below the initial setting.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "down",
+                "label": "Watch the nose go down and the descent begin.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              },
+              {
+                "id": "restored",
+                "label": "Set cruise power. Level off.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              }
+            ],
+            "current": {
+              "stepId": "more",
+              "heldS": 0,
+              "holdSeconds": 2,
+              "elapsedS": 42.7,
+              "goals": [
+                {
+                  "field": "throttleRatio",
+                  "op": "rise",
+                  "value": 0.1,
+                  "actual": -0.3313782811164856,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "pitch"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "pitch",
+      "bestTry": 1,
+      "passed": false,
+      "score": 0,
+      "tries": 1
+    },
+    {
+      "partId": "rudder",
+      "passed": false,
+      "score": 0,
+      "tries": 0
+    }
+  ],
+  "level": 1
+}

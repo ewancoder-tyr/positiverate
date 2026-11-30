@@ -1,0 +1,38 @@
+{
+  "id": "adv-preflight-instruments",
+  "kind": "ground",
+  "title": "Instrument preflight",
+  "tagline": "Verify pitot, static, gyros, and compass before you taxi.",
+  "briefing": "Check each instrument system before the flight and during taxi.",
+  "setup": [
+    "Parked aircraft."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instruments"
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Check pitot opening, drain, and static ports are clear.",
+        "ASI reads zero.",
+        "VSI reads zero.",
+        "Altimeter within 75 ft of field elevation at the local setting.",
+        "Compass fluid full, with no bubbles.",
+        "Heading indicator set to the compass.",
+        "During taxi: turn indicator shows the correct direction, and the ball moves to the outside.",
+        "Attitude indicator erect and stable."
+      ]
+    }
+  ],
+  "context": {
+    "text": "These checks catch most failures on the ground, where they are harmless.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+@use '../tools' as *;
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 20px;
+  font-size: $text-title;
+  color: var(--muted);
+
+  a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 5px;
+
+    &:hover {
+      color: var(--amber);
+      text-decoration-color: var(--amber);
+    }
+  }
+}
+
+.pager {
+  @include spread(16px);
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: $rule;
+  font-size: $text-ui;
+  color: var(--muted);
+
+  a:hover {
+    color: var(--amber);
+  }
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  @include card(14px 16px);
+
+  &:hover {
+    border-color: var(--amber);
+  }
+}
+
+.links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+
+  a {
+    color: var(--amber);
+  }
+}
+
+// The next lesson, on Home and the Flight plan.
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  @include card(20px, $border: 1px solid var(--amber));
+
+  .eyebrow {
+    color: var(--amber);
+  }
+}
+
+a.next:hover {
+  background: var(--panel-2);
+}
+
+.next-title {
+  font-size: $text-title;
+  font-weight: 700;
+  line-height: 1.3;
+
+  .mono {
+    color: var(--amber);
+    font-weight: 400;
+  }
+}
+
+.next-go {
+  margin-top: 6px;
+  font-size: $text-ui;
+  color: var(--amber);
+}

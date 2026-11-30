@@ -1,0 +1,79 @@
+{
+  "id": "adv-rectangular-course",
+  "kind": "maneuver",
+  "title": "Rectangular course",
+  "tagline": "Fly a constant ground track around a field, correcting for wind on every leg and in every turn.",
+  "briefing": "Enter at 45° to the downwind leg, 600 to 1,000 ft AGL. Crab into the wind on each leg to stay parallel to the field edge, and vary the bank in the turns: steepest with the wind behind you, shallowest into it. This is wind drift correction for the traffic pattern.",
+  "setup": [
+    "An area with fields and roads, clear of people, buildings, and towers.",
+    "A steady wind: press Set the weather for 10 kts from the north, or fly in the wind you have.",
+    "600 to 1,000 ft AGL, with a landing site within gliding distance."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Descend to 600 to 1,000 ft AGL, at about 95 KIAS.",
+        "Clear the area. Check for obstacles and people, and pick a landing site within gliding distance.",
+        "Choose a rectangular field with sides about a mile long. Note the wind.",
+        "Enter at 45° to the downwind leg, about half a mile from the field edge."
+      ]
+    },
+    {
+      "title": "Around the field",
+      "steps": [
+        "On each leg, crab into the wind so the track stays parallel to the edge.",
+        "With a tailwind before the turn: start promptly and use the steepest bank.",
+        "With a headwind before the turn: start later and use the shallowest bank.",
+        "Roll out of each turn already crabbed for the next leg.",
+        "Hold altitude and airspeed throughout, with the ball centered."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft.",
+    "Airspeed ±10 kts.",
+    "Bank no more than 45°.",
+    "Constant distance from the field edges."
+  ],
+  "targets": [],
+  "theory": [
+    "turns",
+    "traffic-pattern"
+  ],
+  "trials": [
+    {
+      "change": "Fly each leg parallel to the field edge.",
+      "watch": "The crab angle needed changes on every leg."
+    },
+    {
+      "change": "Turn at each corner.",
+      "watch": "Steeper bank when the groundspeed is higher."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area V, Task B: ground reference maneuvers.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    }
+  ],
+  "context": {
+    "text": "Flying a constant track over the ground in wind is exactly what the traffic pattern asks of you. The rectangular course is the pattern without the runway.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "At about 800 ft above the ground, fly a rectangle around a field, keeping the same distance from each edge. Point the nose into the wind on each leg as needed, and change the bank in each turn.",
+    "feel": "The nose rarely points where the aircraft is going. Turns with the wind behind you need a steep bank and come up quickly. Turns into the wind are slow and shallow.",
+    "why": "The aircraft flies through the air, and the air moves over the ground. Track over the ground is the sum of the two. Higher groundspeed needs a higher rate of turn to follow the same corner, so a steeper bank. This is the traffic pattern’s wind correction, without a runway."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "taxi-out",
+  "kind": "maneuver",
+  "title": "Taxi to the runway",
+  "tagline": "A briefed route, the brake check, and the stop at the hold line.",
+  "briefing": "Today you taxi from your parking spot to the runway by the airport diagram. You brief the route before the brakes come off, test the brakes in the first meters, and stop short of the hold line, turned so that the run-up will blow at nothing. At a busy airport this is where most of the mistakes of a flight are made.",
+  "setup": [
+    "Parked on the ramp with the engine running, after the Engine start lesson. Set up starts a stopped engine.",
+    "The airport diagram open, from any chart of the airport.",
+    "The runway in use chosen from the wind."
+  ],
+  "sections": [
+    {
+      "title": "Brief",
+      "steps": [
+        "Find your parking spot on the diagram.",
+        "Name each taxiway of the route in order, and the turn onto each.",
+        "Name where you stop: the hold line of the runway in use."
+      ]
+    },
+    {
+      "title": "Taxi",
+      "steps": [
+        "Taxi light: on. Navigation lights as required.",
+        "Hold the toe brakes, release the parking brake, look left and right.",
+        "A little power to roll, then idle and brake to a stop: the brake check.",
+        "Taxi at a brisk walk on the ramp, and no faster than 15 knots on the taxiway. Steer with the pedals. Slow down with the throttle first, the brakes second."
+      ]
+    },
+    {
+      "title": "Hold short",
+      "steps": [
+        "Stop before the hold line, turned about 45° to it.",
+        "Parking brake: set. Throttle: 1000 RPM. Taxi light: off."
+      ]
+    }
+  ],
+  "standards": [
+    "Taxi speed of 15 knots or less.",
+    "Taxi light on whenever the aircraft moves.",
+    "The whole aircraft short of the hold line."
+  ],
+  "theory": [
+    "ground-procedures",
+    "airport-ops"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The 15 knots is this course’s limit. The Airplane Flying Handbook gives no figure: it asks for a speed at which the aircraft can be stopped promptly, and a brisk walk on the ramp.",
+      "source": "Course figure; Airplane Flying Handbook, Chapter 2"
+    },
+    {
+      "text": "Run up clear of other aircraft, with the nose as nearly into the wind as practical.",
+      "source": "Airplane Flying Handbook, Chapter 2"
+    }
+  ],
+  "commonMistakes": [
+    "Taxiing without a route in mind, and working it out at each intersection.",
+    "Riding the brakes against the power. Reduce the power first.",
+    "Stopping with the tail toward an aircraft, a person, or an open hangar, and then running the engine up.",
+    "Stopping on the hold line, or past it. The line is the edge of the runway’s protected area."
+  ],
+  "context": {
+    "text": "Most runway incursions begin on a taxiway, with a pilot who was not sure where they were. The cure is the same at a grass strip and at an international airport: know the route before you move, and say where you will stop.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook, Chapter 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "AIM, Chapter 2, Section 3: Airport Marking Aids and Signs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_3.html"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Brief the route from the diagram. Taxi light on, parking brake off, roll, and test the brakes. Taxi the route at no more than 15 knots, stop short of the hold line turned about 45°, set the parking brake and 1000 RPM, and switch the taxi light off.",
+    "feel": "It takes more power to start rolling than to keep rolling. The nosewheel follows your feet with a small delay.",
+    "why": "The taxi light tells others that this aircraft is moving, so it goes off when you stop. Turning 45° at the hold line sends the propeller blast of the run-up away from whatever is behind you, and lets you see the final approach."
+  },
+  "targets": []
+}

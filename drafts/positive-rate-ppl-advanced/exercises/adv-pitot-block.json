@@ -1,0 +1,118 @@
+{
+  "exerciseId": "adv-pitot-block",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Pitot blockage",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Fail the pitot system in X-Plane."
+        },
+        {
+          "after": "fail",
+          "say": "Climb three hundred feet at constant pitch and power. Watch the airspeed rise."
+        },
+        {
+          "after": "climb",
+          "say": "Descend four hundred feet. Watch the airspeed fall."
+        },
+        {
+          "after": "desc",
+          "say": "Apply pitot heat. Fly by pitch and power."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "fail",
+            "text": "Fail the pitot system in X-Plane.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "climb",
+            "text": "Climb three hundred feet at constant pitch and power. Watch the airspeed rise.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "rise",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "desc",
+            "text": "Descend four hundred feet. Watch the airspeed fall.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "drop",
+                "value": 400
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "remedy",
+            "text": "Apply pitot heat. Fly by pitch and power.",
+            "conditions": [],
+            "holdSeconds": 12,
+            "manual": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "id",
+          "type": "manual",
+          "label": "Recognition",
+          "text": "Identified the blockage from the climb and descent"
+        },
+        {
+          "id": "bank",
+          "type": "maxAbs",
+          "label": "Control maintained",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 25,
+          "unit": "°"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 25
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

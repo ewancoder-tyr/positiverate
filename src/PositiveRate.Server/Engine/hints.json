@@ -1,0 +1,16 @@
+{
+  "SetUpSpec.place": { "choices": ["final", "base", "runway", "parked"] },
+  "CourseRequirement.counts": { "choices": ["all", "solo", "dual"] },
+  "SpeedArc.tone": { "choices": ["white", "green", "yellow"] },
+  "PageBlock.type": { "choices": ["text", "table", "image", "annotated-image", "speed-tape", "figures"] },
+  "CheckSpec.category": { "choices": ["altitude", "speed", "attitude", "heading", "smoothness", "duration"] },
+  "ExerciseSpec.entry": { "refers": "entry" },
+  "PartSpec.entry": { "refers": "entry" },
+  "PartSpec.tasks": { "refers": "task" },
+  "FailureSpec.step": { "refers": "step" },
+  "ScopedCheck.step": { "refers": "step" },
+  "ScopedCheck.fromStep": { "refers": "step" },
+  "CourseSection.lessons": { "refers": "lesson" },
+  "PracticeSkill.lessons": { "refers": "lesson" },
+  "Lesson.exam": { "refers": "exam" }
+}

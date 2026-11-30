@@ -1,0 +1,89 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+p {
+  margin: 0;
+}
+
+.presets {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+
+  .eyebrow {
+    width: 70px;
+  }
+}
+
+.preset {
+  padding: 5px 11px;
+  font-size: $text-small;
+  color: var(--text);
+  cursor: pointer;
+  @include outline-button($radius-pill);
+
+  &.on {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px 14px;
+  width: 100%;
+}
+
+label,
+.input {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+
+  &.wide {
+    grid-column: 1 / -1;
+  }
+}
+
+input,
+select {
+  @include field;
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+}
+
+.helped {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.input {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+
+  > input,
+  > select {
+    grid-column: 1 / -1;
+  }
+}
+
+// Beside the name of the input it fills, small: taking a reading is the rare way to give a value.
+.capture {
+  justify-self: end;
+  @include link-button(var(--amber));
+}

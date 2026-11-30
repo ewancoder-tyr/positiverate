@@ -1,0 +1,372 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "Before the flight",
+      "summary": "Fuel, instruments, required equipment, and the passenger briefing, then the views and the controls checked in the cockpit.",
+      "sections": [
+        {
+          "id": "preflight",
+          "title": "Preflight",
+          "summary": "Fuel, instruments, required equipment, and the passenger briefing.",
+          "theory": [
+            "systems",
+            "instruments",
+            "adm"
+          ],
+          "lessons": [
+            "adv-fuel-preflight",
+            "adv-preflight-instruments",
+            "adv-q-equipment",
+            "adv-safety-brief"
+          ]
+        },
+        {
+          "id": "cockpit-check",
+          "title": "In the cockpit",
+          "summary": "Views, flight controls, and the brakes, checked before the first taxi.",
+          "theory": [
+            "engine",
+            "systems"
+          ],
+          "lessons": [
+            "ground-check",
+            "milestone-01"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Ground reference and emergencies",
+      "summary": "Wind correction over the ground, slips to a landing, emergencies, and wake turbulence.",
+      "sections": [
+        {
+          "id": "ground-reference",
+          "title": "Ground reference maneuvers",
+          "summary": "Flying a chosen track over the ground in wind.",
+          "theory": [
+            "turns",
+            "traffic-pattern"
+          ],
+          "lessons": [
+            "adv-rectangular-course",
+            "adv-s-turns",
+            "adv-turns-around-point"
+          ]
+        },
+        {
+          "id": "emergencies",
+          "title": "Slip to a landing, and emergencies",
+          "summary": "Losing excess height on final without gaining airspeed, the engine failure, and the emergency descent.",
+          "theory": [
+            "rudder",
+            "takeoff-landing",
+            "climbs-descents",
+            "adm"
+          ],
+          "lessons": [
+            "adv-slip-landing",
+            "adv-engine-failure",
+            "adv-emergency-descent"
+          ]
+        },
+        {
+          "id": "wake",
+          "title": "Wake turbulence",
+          "summary": "Taking off and landing behind a larger aircraft.",
+          "theory": [
+            "collision-wake"
+          ],
+          "lessons": [
+            "adv-q-wake",
+            "adv-wake-takeoff",
+            "adv-wake-landing",
+            "milestone-02"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Soft fields, and performance",
+      "summary": "Takeoffs and landings on soft surfaces, and what weight, balance, and density altitude do to performance.",
+      "sections": [
+        {
+          "id": "soft-field",
+          "title": "Soft field",
+          "summary": "Grass, mud, and snow: keeping the weight off the wheels.",
+          "theory": [
+            "takeoff-landing"
+          ],
+          "lessons": [
+            "adv-soft-takeoff",
+            "adv-soft-landing"
+          ]
+        },
+        {
+          "id": "performance",
+          "title": "Weight, balance, and density altitude",
+          "summary": "The calculations before the flight, and a takeoff that shows what they mean.",
+          "theory": [
+            "weight-balance",
+            "atmosphere"
+          ],
+          "lessons": [
+            "adv-weight-balance",
+            "adv-da-calc",
+            "adv-density-altitude",
+            "milestone-03"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Instruments and systems",
+      "summary": "How the instruments work and fail, flying by them alone, and managing the engine and the electrical system.",
+      "sections": [
+        {
+          "id": "flight-instruments",
+          "title": "The flight instruments",
+          "summary": "Setting and cross-checking the instruments, the errors of the magnetic compass, and the four basic maneuvers without the horizon.",
+          "theory": [
+            "instruments",
+            "atmosphere",
+            "turns"
+          ],
+          "lessons": [
+            "adv-altimeter",
+            "adv-heading-sync",
+            "adv-compass",
+            "adv-instrument-basics"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Instrument and electrical failures",
+          "summary": "Recognizing a blocked pitot or static system, a vacuum failure, and an alternator failure.",
+          "theory": [
+            "instruments",
+            "systems"
+          ],
+          "lessons": [
+            "adv-pitot-block",
+            "adv-static-block",
+            "adv-vacuum",
+            "adv-alternator",
+            "adv-q-pitot"
+          ]
+        },
+        {
+          "id": "engine",
+          "title": "The engine",
+          "summary": "Carburetor heat.",
+          "theory": [
+            "engine",
+            "takeoff-landing"
+          ],
+          "lessons": [
+            "adv-carb-heat",
+            "adv-q-engine",
+            "milestone-04"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Airports and radio",
+      "summary": "Arriving at an airport from outside the pattern, light signals, a radio failure, and flying on VATSIM.",
+      "sections": [
+        {
+          "id": "pattern-entries",
+          "title": "Pattern entries",
+          "summary": "Joining the pattern from either side of the airport.",
+          "theory": [
+            "traffic-pattern",
+            "collision-wake"
+          ],
+          "lessons": [
+            "adv-entry-45",
+            "adv-entry-midfield"
+          ]
+        },
+        {
+          "id": "radio",
+          "title": "Radio failure and flying online",
+          "summary": "A taxi clearance read back and a runway crossed, what the tower’s light gun means, arriving with a failed radio, and a complete flight on VATSIM, in order.",
+          "theory": [
+            "radio",
+            "airport-ops",
+            "vatsim"
+          ],
+          "lessons": [
+            "adv-q-radio",
+            "adv-taxi-hold-short",
+            "adv-lost-comms",
+            "adv-vatsim-flow",
+            "milestone-05"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Weather and flight planning",
+      "summary": "Reading the weather, the rules for VFR flight, and deciding whether to go.",
+      "sections": [
+        {
+          "id": "weather",
+          "title": "Weather",
+          "summary": "Decoding a METAR, and briefing the weather for a route.",
+          "theory": [
+            "vfr-weather"
+          ],
+          "lessons": [
+            "adv-q-metar",
+            "adv-weather-brief"
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules and notices",
+          "summary": "VFR minimums, and NOTAMs.",
+          "theory": [
+            "vfr-weather",
+            "airport-ops"
+          ],
+          "lessons": [
+            "adv-q-vfr",
+            "adv-q-notam"
+          ]
+        },
+        {
+          "id": "risk",
+          "title": "Risk and decisions",
+          "summary": "Finding the hazards of a flight before it starts.",
+          "theory": [
+            "adm"
+          ],
+          "lessons": [
+            "adv-pave",
+            "adv-q-adm",
+            "milestone-06"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Cross-country navigation",
+      "summary": "Planning a route on the chart, flying it by landmarks, heading, and time, and what to do when lost or diverting.",
+      "sections": [
+        {
+          "id": "nav-planning",
+          "title": "Planning the flight",
+          "summary": "The route and its checkpoints, a safe altitude, and the navigation log: heading, time, and fuel for every leg.",
+          "theory": [
+            "navigation",
+            "vfr-weather"
+          ],
+          "lessons": [
+            "nav-log",
+            "nav-q-planning"
+          ]
+        },
+        {
+          "id": "nav-methods",
+          "title": "Pilotage and dead reckoning",
+          "summary": "Holding a heading against the clock, a local route flown by chart and compass, and the procedures for being lost and for diverting.",
+          "theory": [
+            "navigation",
+            "adm"
+          ],
+          "lessons": [
+            "nav-lost",
+            "nav-diversion",
+            "milestone-07"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Beyond the private certificate",
+      "summary": "A preview of what comes next: two commercial maneuvers, and high-speed flight.",
+      "sections": [
+        {
+          "id": "beyond",
+          "title": "Commercial maneuvers and high-speed flight",
+          "summary": "The chandelle and the lazy eight, and what changes as aircraft get faster.",
+          "theory": [
+            "load-factors",
+            "climbs-descents",
+            "high-speed"
+          ],
+          "lessons": [
+            "adv-chandelle",
+            "adv-lazy-eight",
+            "adv-q-highspeed",
+            "milestone-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "intro": "This course continues after C172 PPL: First Solo and assumes you can fly everything in it. It goes on to the maneuvers and knowledge of the private pilot practical test: each lesson opens with a short piece of theory, then you fly it and debrief.",
+  "later": "Not in the course yet: crosswind takeoffs, night flying, and the final check ride. Ground operations and the cross-country flights are in C172 PPL: Visual navigation. Short fields, the engine failure after takeoff, and crosswind landings are in C172 PPL: Extreme conditions.",
+  "links": [
+    {
+      "label": "Pilot’s Handbook of Aeronautical Knowledge (PHAK)",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "label": "Airplane Flying Handbook",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+    },
+    {
+      "label": "Navigraph Academy Virtual PPL (free account)",
+      "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "total",
+      "label": "Total flight time",
+      "hours": 40,
+      "counts": "all",
+      "source": "14 CFR 61.109(a)"
+    },
+    {
+      "id": "dual",
+      "label": "Flight training with an instructor",
+      "hours": 20,
+      "counts": "dual",
+      "source": "14 CFR 61.109(a)",
+      "note": "Every lesson not flown solo counts: the school is the instructor."
+    },
+    {
+      "id": "solo",
+      "label": "Solo flight",
+      "hours": 10,
+      "counts": "solo",
+      "source": "14 CFR 61.109(a)",
+      "note": "Lessons flown alone. The parts within these hours (cross-country, night, and instrument time) are not counted here."
+    }
+  ],
+  "welcome": {
+    "goal": "to the first solo and on to cross-country flying",
+    "path": "This course continues after C172 PPL: First Solo and assumes you can fly everything in it. It covers the rest of a private pilot’s skills: the preflight, ground reference maneuvers and emergencies, soft fields, instruments and systems, airports and radio, weather and planning, and cross-country navigation. Lessons open one at a time, as each one before is done.",
+    "after": [
+      {
+        "title": "Fly online",
+        "text": "Join VATSIM, a free network where real people act as air traffic controllers. Start at quiet airports, using the calls from the Radio communications theory."
+      },
+      {
+        "title": "Bigger aircraft",
+        "text": "Community courses, such as those of The Pilot Club, can take you further, and from there up through faster aircraft all the way to jets."
+      }
+    ]
+  }
+}

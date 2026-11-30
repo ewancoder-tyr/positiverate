@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page of the site, as the host serves it. Keep in step with PAGES in web/projects/site/src/app/pages.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://positiverate.typingrealm.org/</loc></url>
+  <url><loc>https://positiverate.typingrealm.org/features/</loc></url>
+  <url><loc>https://positiverate.typingrealm.org/course/</loc></url>
+  <url><loc>https://positiverate.typingrealm.org/docs/</loc></url>
+  <url><loc>https://positiverate.typingrealm.org/limits/</loc></url>
+  <url><loc>https://positiverate.typingrealm.org/download/</loc></url>
+  <url><loc>https://positiverate.typingrealm.org/creators/</loc></url>
+</urlset>

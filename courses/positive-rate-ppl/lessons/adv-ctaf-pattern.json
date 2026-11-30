@@ -1,0 +1,44 @@
+{
+  "id": "adv-ctaf-pattern",
+  "kind": "maneuver",
+  "title": "CTAF calls around the pattern",
+  "tagline": "Make every position call around a non-towered pattern.",
+  "briefing": "Today you fly the pattern and talk. Taxi, departure, every leg, and clear of the runway: each call says the field, who you are, where you are, what you intend, and the field again.",
+  "setup": [
+    "Non-towered airport.",
+    "Speak each call aloud, or make it on VATSIM."
+  ],
+  "sections": [
+    {
+      "title": "The calls",
+      "steps": [
+        "Before taking the runway: “[Airport] traffic, Skyhawk [callsign], departing runway [number], remaining in the pattern, [airport].”",
+        "Turning crosswind: “[Airport] traffic, Skyhawk [callsign], turning crosswind, runway [number], [airport].”",
+        "On downwind: “[Airport] traffic, Skyhawk [callsign], left downwind, runway [number], [airport].”",
+        "Turning base: “[Airport] traffic, Skyhawk [callsign], left base, runway [number], [airport].”",
+        "On final: “[Airport] traffic, Skyhawk [callsign], final, runway [number], full stop, [airport].”",
+        "After leaving the runway: “[Airport] traffic, Skyhawk [callsign], clear of runway [number], [airport].”"
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "radio",
+    "traffic-pattern"
+  ],
+  "context": {
+    "text": "Radio habits are built by repetition, and a pattern gives many repetitions in a few minutes.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly one pattern at a non-towered airport and make every call aloud: departing, crosswind, downwind, base, final, and clear of the runway.",
+    "feel": "The calls come fast, each one due just as the aircraft needs attention. Fly first, then talk. With practice the format becomes automatic.",
+    "why": "Without a tower, pilots separate themselves by saying where they are and what they will do. Every call has the same order: the airport’s name and “traffic”, who you are, where you are, what you intend, and the airport’s name again, so a pilot who hears only the end still knows which field it was about."
+  }
+}

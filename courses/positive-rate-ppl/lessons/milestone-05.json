@@ -1,0 +1,30 @@
+{
+  "id": "milestone-05",
+  "kind": "milestone",
+  "title": "You can take off and land",
+  "tagline": "Stage 5 complete: Takeoffs and landings.",
+  "briefing": "Takeoffs are optional, landings are mandatory. You can now take off on the centerline and climb out at VY, fly a stable approach and keep it stable with pitch and power, flare with the power coming smoothly to idle, and go around from any point, the flare included.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Take off with flaps 10° on the centerline, rotate gently at 55 KIAS, accelerate to VY, and climb out on the extended centerline, the flaps up at 300 ft.",
+      "Run the climb flow from memory, and confirm it with the checklist.",
+      "Fly final at 70 KIAS on the PAPI, and be stable at 61 KIAS before the threshold.",
+      "Correct a high or low approach with power, and a fast or slow one with pitch.",
+      "Be lined up with the runway well before short final.",
+      "Flare with the power smoothly to idle, and touch down gently on the main wheels in the touchdown zone.",
+      "Keep the brakes off until the nosewheel is down, and the centerline to taxi speed.",
+      "Feel the difference between a float with power, a touch with power, and the flare to idle.",
+      "Go around from 200 ft and from the flare with full flaps, without touching the runway.",
+      "Read the PAPI and the runway lights."
+    ]
+  },
+  "exam": "stage-05",
+  "context": {
+    "text": "Takeoffs are optional, landings are mandatory. You can now take off on the centerline and climb out at VY, fly a stable approach and keep it stable with pitch and power, flare with the power coming smoothly to idle, and go around from any point, the flare included.",
+    "readMore": []
+  }
+}

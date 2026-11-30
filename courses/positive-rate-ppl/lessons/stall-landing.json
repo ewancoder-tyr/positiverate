@@ -1,0 +1,76 @@
+{
+  "id": "stall-landing",
+  "kind": "maneuver",
+  "title": "Stall in the landing configuration",
+  "tagline": "The flare held too high, practiced at altitude: full flaps, the stall, and the go-around out of it.",
+  "briefing": "Today you practice the flare gone wrong, at a safe altitude: a landing flared too high, or an approach let get too slow, ends in a stall close to the ground. You descend at 65 KIAS with full flaps as on final, close the throttle and raise the nose as in the flare until the stall breaks, then recover and go around, raising the flaps in stages.",
+  "setup": [
+    "Straight-and-level, about 90 KIAS, trimmed.",
+    "High enough that every recovery is complete no lower than 1,500 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "The approach",
+      "steps": [
+        "Power to about 1500 RPM, hold the altitude, and slow below 85 KIAS.",
+        "Flaps in stages to 30°.",
+        "Descend at 65 KIAS, trimmed."
+      ]
+    },
+    {
+      "title": "The flare, held to the stall",
+      "steps": [
+        "Power to idle, and raise the nose as in the flare, then past the landing attitude.",
+        "Wings level, ball centered, until the warning and the break."
+      ]
+    },
+    {
+      "title": "Recovery and go-around",
+      "steps": [
+        "Ease the nose just below the horizon until the warning stops.",
+        "Full power, right rudder, and push against the nose-up trim.",
+        "Flaps 20° at once.",
+        "Climb at 60 KIAS.",
+        "Above 65 KIAS, flaps 10°, then up, and climb at Vy, {vy} KIAS (74 KIAS in the POH)."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude lost no more than 300 ft, from idle power to the lowest point of the recovery.",
+    "Bank no more than 20°.",
+    "No second stall warning once the recovery has begun.",
+    "Airspeed below 85 KIAS while the flaps are beyond 10°."
+  ],
+  "targets": [
+    "vso",
+    "stall-warning",
+    "final",
+    "vfe",
+    "vy"
+  ],
+  "theory": [
+    "stalls",
+    "flaps"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The go-around follows the POH's balked landing: full power, flaps to 20° at once, climb at 60 KIAS, flaps 10° until obstacles are cleared, then up after reaching a safe altitude and 65 KIAS. The practical test's power-off stall is entered from a stabilized descent in the approach or landing configuration.",
+      "source": "C172S POH, Section 4, Balked Landing; FAA Private Pilot ACS (FAA-S-ACS-6C), Power-Off Stalls"
+    }
+  ],
+  "context": {
+    "text": "Most stalls in real flying happen close to the ground, with the flaps down: an approach flown too slowly, or a flare held too high. Practising it at altitude puts the go-around in your hands: angle of attack first, then power, then the flaps a stage at a time.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Full flaps, 65 KIAS descent. Idle, raise the nose to the warning and the break. Release, full power, flaps 20°, climb at 60, then flaps 10° and up above 65.",
+    "feel": "The stall is softer and slower with flaps, the power pitches the nose up hard, and the aircraft sinks if the flaps come up all at once.",
+    "why": "Flaps lower the stall speed but add drag. Taking 10° off at once removes most of the drag and keeps most of the lift; the rest comes up as the airspeed builds."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "rudder-air",
+  "kind": "maneuver",
+  "title": "Rudder in the air",
+  "tagline": "The same feet as on the ground, now working with the hands and the throttle.",
+  "briefing": "Practice for the rudder in flight. You rock the wings with the nose on a point, change the power with the nose on a landmark, and hold a wing down with the nose kept on its point. You should be comfortable with the controls and with straight-and-level flight.",
+  "setup": [
+    "In the air, at least 3,000 ft above the ground, in clear and calm air, with room to turn and nobody near.",
+    "Cruise power, about 2300 RPM, trimmed, flaps up.",
+    "Look outside and clear the area before each drill."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Pick a point well ahead on the horizon: a mountain top, a cloud edge, a road far away.",
+        "Rudder goes in with the aileron, the same way and in proportion, and comes out with it.",
+        "Power in, right rudder in, at the same pace. Power off, right rudder off.",
+        "Watch the nose against the point, not the ball: the ball confirms what the nose already told you.",
+        "Feet rest on the pedals all the time, never off them."
+      ]
+    }
+  ],
+  "standards": [
+    "Wing rocking, six rolls of 30°: nose within 6° of the point, ball within 1.5°.",
+    "Power changes: nose within 4° of the landmark, ball within 2°.",
+    "Wing down: nose within 4° of the point, bank within 3° of 10°."
+  ],
+  "targets": [],
+  "theory": [
+    "rudder",
+    "ailerons",
+    "power"
+  ],
+  "commonMistakes": [
+    "Rudder after the aileron, not with it: the nose swings first and is caught late.",
+    "Holding rudder once the bank is steady, which skids the turn.",
+    "Forgetting the right foot as the power comes in, and leaving it in as the power comes off.",
+    "Looking at the ball and not outside."
+  ],
+  "instructorNotes": [
+    {
+      "text": "The limits of these drills are the course’s own and may still change. The heading and ball limits are tighter than those of the controls lesson on purpose: this is the place to refine the movement, not to learn it.",
+      "source": "Instructor"
+    }
+  ],
+  "context": {
+    "text": "Coordination is a reflex, not a calculation. These drills repeat the three movements of the feet that every later lesson takes for granted: rudder with the roll, rudder with the power, and rudder against the bank in a crosswind.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook, chapter 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Three drills on the instructor's call: rock the wings on a point, change power on a landmark, and hold a wing down with opposite rudder.",
+    "feel": "The feet move with the hands and the throttle, never after them. The nose stays where you put it.",
+    "why": "Adverse yaw from the ailerons and the yaw of the propeller with power both swing the nose. Rudder at the same moment cancels them; rudder a moment later only chases them."
+  }
+}

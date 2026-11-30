@@ -1,0 +1,72 @@
+@use 'tools' as *;
+
+// A long read beside a kneeboard: lessons and theory topics.
+// These rules are global because they reach into the components placed inside, which a component's own rules can't.
+.ex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 32px;
+
+  @include below(tablet) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    .kneeboard {
+      position: static;
+      order: -1;
+    }
+  }
+}
+
+.ex-main {
+  min-width: 0;
+  max-width: 68ch;
+
+  section {
+    margin-bottom: 32px;
+
+    > p + p {
+      margin-top: 10px;
+    }
+  }
+
+  h2 {
+    margin-bottom: 10px;
+
+    + .small {
+      margin: -6px 0 10px;
+    }
+  }
+}
+
+// Every page of a lesson (the lesson, what is graded, its recordings, a debrief) fills the site's own width,
+// like every other page, so nothing moves from tab to tab or from the stage to the lesson.
+.lesson-page {
+  display: block;
+
+  .ex-main {
+    max-width: none;
+  }
+}
+
+.kneeboard {
+  position: sticky;
+  top: $topbar-height + 20px;
+  max-height: calc(100vh - #{$topbar-height + 36px});
+  overflow-y: auto;
+}
+
+.board {
+  @include card(18px);
+
+  h2 {
+    margin-bottom: 8px;
+    @include label($text-small);
+
+    &:not(:first-child) {
+      margin-top: 20px;
+    }
+  }
+}

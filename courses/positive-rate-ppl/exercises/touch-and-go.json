@@ -1,0 +1,235 @@
+{
+  "exerciseId": "touch-and-go",
+  "syllabusVersion": 3,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flap lever",
+      "unit": "ratio"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Land on the main wheels, power idle."
+        },
+        {
+          "after": "down",
+          "say": "Nosewheel down."
+        },
+        {
+          "after": "nose",
+          "say": "Flaps up, all the way. A glance at the flap to see it moving."
+        },
+        {
+          "after": "clean",
+          "say": "Full power, right rudder for the centerline."
+        },
+        {
+          "after": "full",
+          "say": "Maintain the centerline."
+        },
+        {
+          "after": "centerline",
+          "say": "Fifty five knots. Rotate gently."
+        },
+        {
+          "after": "rot",
+          "say": "Seventy five knots, on the extended centerline. Flaps up checked at three hundred feet."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "down",
+            "text": "Land on the main wheels, power idle.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 275,
+                "tol": 175
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "nose",
+            "text": "Nosewheel down.",
+            "conditions": [
+              {
+                "field": "noseGearOnGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "clean",
+            "text": "Flaps up, all the way. A glance at the flap to see it moving.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.5
+              }
+            ]
+          },
+          {
+            "id": "full",
+            "text": "Full power, right rudder for the centerline.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "centerline",
+            "text": "Maintain the centerline.",
+            "conditions": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "rot",
+            "text": "Fifty five knots. Rotate gently.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 56.5,
+                "tol": 6.5
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Seventy five knots, on the extended centerline. Flaps up checked at three hundred feet.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 75,
+                "tol": 7
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "touchdown-zone",
+          "type": "atStep",
+          "label": "Touchdown zone",
+          "field": "runwayAlongM",
+          "min": 100,
+          "max": 450,
+          "unit": " m past threshold",
+          "step": "down"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "flaps-first",
+          "type": "atStep",
+          "label": "Flaps up before the power goes on",
+          "field": "throttleRatio",
+          "min": 0,
+          "max": 0.5,
+          "step": "clean"
+        },
+        {
+          "id": "rotate",
+          "type": "atStep",
+          "label": "Rotation near 55 kts",
+          "field": "airspeedKt",
+          "min": 50,
+          "max": 63,
+          "unit": " kts",
+          "step": "rot"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 70,
+    "pitchDeg": -2,
+    "elevatorTrim": -0.05,
+    "flapRatio": 1,
+    "place": "final",
+    "distanceNm": 1.5
+  },
+  "allowGround": true
+}

@@ -1,0 +1,38 @@
+@use 'tools' as *;
+
+:host {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+button {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: $rule;
+  border-radius: 50%;
+  color: var(--muted);
+
+  &:hover,
+  &.playing {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.source {
+  font: #{$text-tiny} var(--mono);
+  font-weight: 400;
+  color: var(--muted);
+}

@@ -1,0 +1,819 @@
+{
+  "exerciseId": "level-turn",
+  "syllabusVersion": 8,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball",
+      "unit": "°"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "drop",
+      "title": "A bank lowers the nose",
+      "entry": "level",
+      "tasks": [
+        "drop"
+      ],
+      "brief": {
+        "do": "Roll right to between 30° and 40° and add no back pressure. Watch the nose, the altimeter, and the airspeed for ten seconds, then roll level.",
+        "feel": "The nose lowers although you did nothing with the elevator, and may rise again as the airspeed builds.",
+        "why": "Lift acts at right angles to the wings. At 30° of bank only about 87% of it still points up, which no longer balances the weight, so the aircraft descends."
+      }
+    },
+    {
+      "id": "hold",
+      "title": "Back pressure holds the altitude",
+      "entry": "level",
+      "tasks": [
+        "hold"
+      ],
+      "brief": {
+        "do": "Roll right to 30° and hold the altitude with back pressure for 25 seconds. Leave the throttle alone and watch the airspeed.",
+        "feel": "A steady pull that grows as the airspeed decreases.",
+        "why": "More angle of attack restores the upward part of the lift and adds induced drag, so with the power unchanged the airspeed decreases. A slower wing needs still more angle of attack, so the pull grows. In a steeper turn this is why power is added."
+      }
+    },
+    {
+      "id": "pictures",
+      "title": "The banked picture, left and right",
+      "entry": "level",
+      "tasks": [
+        "pictures"
+      ],
+      "brief": {
+        "do": "Roll to 30° each way by looking outside, aileron and rudder together, and hold the altitude. Note where the cowling cuts the horizon, then confirm the bank and the ball with a glance.",
+        "feel": "The left and right pictures differ, because you sit left of the centerline. With the altitude held, the picture stands still.",
+        "why": "With the bank and the altitude both held, the horizon crosses the cowling at one fixed place. That place is the reference for every level turn, read without looking inside."
+      }
+    },
+    {
+      "id": "left",
+      "title": "Level turn left, 180°",
+      "entry": "level",
+      "tasks": [
+        "left"
+      ],
+      "brief": {
+        "do": "Look left and clear the area. Roll to 30° with aileron and rudder together, raising the nose a little. Neutralize the ailerons, ease off the rudder, and hold bank, altitude, and ball for 30 seconds. Roll out, relaxing the back pressure.",
+        "feel": "A slight pull through the turn, and a touch heavier in the seat, about 1.15 G. Roll out without relaxing the pull and the aircraft balloons up.",
+        "why": "The sideways part of the lift turns the aircraft. To keep the upward part equal to the weight, total lift must rise by about 15%, which takes more angle of attack and costs a few knots."
+      }
+    },
+    {
+      "id": "right",
+      "title": "Level turn right, 180°",
+      "entry": "level",
+      "tasks": [
+        "right"
+      ],
+      "brief": {
+        "do": "Look right and clear the area. Roll to 30° with aileron and rudder together, raising the nose a little. Neutralize the ailerons, ease off the rudder, and hold bank, altitude, and ball for 30 seconds. Roll out, relaxing the back pressure.",
+        "feel": "The same turn with a different picture over the cowling, and usually different feet: the propeller's turning tendencies do not change sides with the turn.",
+        "why": "The same balance as to the left. Only the references and the rudder needed differ."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drop",
+      "title": "Bank without back pressure: the nose lowers",
+      "how": [
+        "From trimmed level flight, roll right to between 30° and 40° of bank and neutralize the ailerons. A shallower bank lowers the nose too little to see.",
+        "Add no back pressure. Let the nose go where it wants.",
+        "Watch the nose against the horizon: it lowers by itself.",
+        "Keep the bank for ten seconds and watch the airspeed, the altimeter, and the nose. The nose may rise again as the airspeed builds.",
+        "Roll wings level, return the nose to the level attitude, and let the airspeed settle."
+      ],
+      "notice": [
+        {
+          "id": "nose",
+          "text": "With no back pressure, the nose lowered by itself and altitude was lost.",
+          "check": "altitude-lost"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Roll right to between thirty and forty degrees. Do not pull. Watch the nose lower by itself."
+        },
+        {
+          "after": "dip",
+          "say": "Keep the bank, still no back pressure. Watch the airspeed, the altimeter, and the nose."
+        },
+        {
+          "after": "watch",
+          "say": "Roll wings level. Nose back to the level attitude, and let the airspeed settle."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "dip",
+            "text": "Roll right to between thirty and forty degrees. Do not pull. Watch the nose lower by itself.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 30
+              },
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "watch",
+            "text": "Keep the bank, still no back pressure. Watch the airspeed, the altimeter, and the nose.",
+            "conditions": [],
+            "holdSeconds": 10
+          },
+          {
+            "id": "recover",
+            "text": "Roll wings level. Nose back to the level attitude, and let the airspeed settle.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude-lost",
+          "type": "maxLoss",
+          "label": "Altitude lost with no back pressure",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "info": true
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "pitchDeg",
+        "altitudeFtMsl",
+        "airspeedKt"
+      ]
+    },
+    {
+      "id": "hold",
+      "title": "Bank holding altitude: back pressure",
+      "how": [
+        "From level flight, roll right to 30° again. Leave the throttle alone.",
+        "As the bank goes on, add back pressure to keep the nose on the level-turn attitude and the altimeter still.",
+        "Hold the bank and the altitude for 25 seconds, with the vertical speed indicator near zero.",
+        "Watch the airspeed: it decreases, because the extra lift costs extra drag and the power is unchanged.",
+        "Notice the back pressure: as the airspeed decreases, it takes more to hold the altitude.",
+        "Roll wings level and relax the back pressure as the bank comes off, or the nose rises."
+      ],
+      "notice": [
+        {
+          "id": "airspeed",
+          "text": "With the power untouched, the airspeed decreased during the turn.",
+          "check": "airspeed-lost"
+        },
+        {
+          "id": "pressure",
+          "text": "Back pressure was needed to hold the altitude, and more of it as the airspeed decreased.",
+          "check": "pressure"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Roll right to thirty degrees again. This time hold the altitude with back pressure. Leave the throttle alone, and watch the airspeed. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level, and relax the back pressure as the bank comes off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "turn",
+            "text": "Roll right to thirty degrees again. This time hold the altitude with back pressure. Leave the throttle alone, and watch the airspeed. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 30,
+                "tol": 5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 25,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Roll wings level, and relax the back pressure as the bank comes off.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held in the bank",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "turn"
+        },
+        {
+          "id": "vertical-speed",
+          "type": "maxAbs",
+          "label": "Vertical speed in the bank",
+          "field": "verticalSpeedFpm",
+          "category": "altitude",
+          "limit": 300,
+          "unit": " ft/min",
+          "step": "turn"
+        },
+        {
+          "id": "airspeed-lost",
+          "type": "maxLoss",
+          "label": "Airspeed lost in the bank, power untouched",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "step": "turn",
+          "info": true
+        },
+        {
+          "id": "pressure",
+          "type": "manual",
+          "label": "Back pressure grew as the airspeed decreased",
+          "text": "You needed back pressure to hold the altitude, and more of it as the airspeed decreased."
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "airspeedKt"
+      ]
+    },
+    {
+      "id": "pictures",
+      "title": "Coordinated banks at constant altitude: the bank references",
+      "how": [
+        "Roll left to 30° by outside references, with aileron and rudder together, and add back pressure to hold the altitude.",
+        "Neutralize the ailerons and the rudder once the bank is set. Keep the ball centered.",
+        "With the altitude held, note where the cowling cuts the horizon. Confirm 30° on the attitude indicator.",
+        "Roll wings level, coordinated, relaxing the back pressure.",
+        "Do the same to the right. The picture differs, because you sit left of the centerline."
+      ],
+      "notice": [
+        {
+          "id": "picture",
+          "text": "With the altitude held, the horizon cut the cowling at a fixed place in each bank, and the left and right pictures differed.",
+          "check": "picture"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Roll left to thirty degrees, aileron and rudder together. Hold the altitude, ball centered. Note where the cowling cuts the horizon."
+        },
+        {
+          "after": "left",
+          "say": "Roll wings level, coordinated, and relax the back pressure."
+        },
+        {
+          "after": "left-out",
+          "say": "Roll right to thirty degrees, aileron and rudder together. Hold the altitude, ball centered. Note where the cowling cuts the horizon."
+        },
+        {
+          "after": "right",
+          "say": "Roll wings level, coordinated, and relax the back pressure."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "left",
+            "text": "Roll left to thirty degrees, aileron and rudder together. Hold the altitude, ball centered. Note where the cowling cuts the horizon.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -30,
+                "tol": 5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "left-out",
+            "text": "Roll wings level, coordinated, and relax the back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "right",
+            "text": "Roll right to thirty degrees, aileron and rudder together. Hold the altitude, ball centered. Note where the cowling cuts the horizon.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 30,
+                "tol": 5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 15,
+            "measure": true
+          },
+          {
+            "id": "right-out",
+            "text": "Roll wings level, coordinated, and relax the back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude-left",
+          "type": "deviation",
+          "label": "Altitude in the left bank",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "left"
+        },
+        {
+          "id": "altitude-right",
+          "type": "deviation",
+          "label": "Altitude in the right bank",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "right"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball in the thirty degree banks",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 1.5,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "picture",
+          "type": "manual",
+          "label": "Bank references learned",
+          "text": "You found where the cowling cuts the horizon in each bank, and confirmed 30° on the attitude indicator."
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "left",
+      "title": "Level turn left, 30°",
+      "how": [
+        "Look left to clear the area in the direction of turn.",
+        "Apply left aileron and rudder simultaneously.",
+        "Add back pressure as required to maintain altitude.",
+        "Approaching 30°, neutralize the ailerons and ease off the rudder, keeping what the ball asks for.",
+        "Maintain 30°, the altitude, and the ball centered for 30 seconds, about 180° of turn.",
+        "Roll out with coordinated aileron and rudder, relaxing the back pressure, and maintain wings level for 3 seconds."
+      ],
+      "notice": [
+        {
+          "id": "alt-held",
+          "text": "Back pressure was required to maintain altitude in the bank.",
+          "check": "altitude"
+        },
+        {
+          "id": "bank-held",
+          "text": "A constant 30° bank was maintained once established.",
+          "check": "bank"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area, then roll left to thirty degrees. Aileron and rudder together, and raise the nose a little as the bank goes in."
+        },
+        {
+          "after": "in",
+          "say": "Thirty degrees. Neutralize the ailerons and ease off the rudder. Hold the bank and the altitude, ball centered, for thirty seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll out, wings level. Relax the back pressure."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "in",
+            "text": "Clear the area, then roll left to thirty degrees. Aileron and rudder together, and raise the nose a little as the bank goes in.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "turn",
+            "text": "Thirty degrees. Neutralize the ailerons and ease off the rudder. Hold the bank and the altitude, ball centered, for thirty seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -30,
+                "tol": 5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Roll out, wings level. Relax the back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "target": 30,
+          "limit": 5,
+          "unit": "°",
+          "step": "turn"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude in the turn",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 100,
+          "unit": " ft",
+          "step": "turn"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed in the turn",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 10,
+          "unit": " kts",
+          "step": "turn"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "category": "attitude",
+          "field": "slipDeg",
+          "limit": 1.5,
+          "unit": "°",
+          "step": "turn"
+        },
+        {
+          "id": "clearing",
+          "type": "manual",
+          "label": "Clearing turn",
+          "text": "Area cleared before rolling"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "airspeedKt",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "right",
+      "title": "Level turn right, 30°",
+      "how": [
+        "Look right to clear the area in the direction of turn.",
+        "Apply right aileron and rudder simultaneously.",
+        "Add back pressure as required to maintain altitude.",
+        "Approaching 30°, neutralize the ailerons and ease off the rudder, keeping what the ball asks for.",
+        "Maintain 30°, the altitude, and the ball centered for 30 seconds, about 180° of turn.",
+        "Roll out with coordinated aileron and rudder, relaxing the back pressure, and maintain wings level for 3 seconds."
+      ],
+      "notice": [
+        {
+          "id": "alt-held",
+          "text": "Back pressure was required to maintain altitude in the bank.",
+          "check": "altitude"
+        },
+        {
+          "id": "bank-held",
+          "text": "A constant 30° bank was maintained once established.",
+          "check": "bank"
+        }
+      ],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area, then roll right to thirty degrees. Aileron and rudder together, and raise the nose a little as the bank goes in."
+        },
+        {
+          "after": "in",
+          "say": "Thirty degrees. Neutralize the ailerons and ease off the rudder. Hold the bank and the altitude, ball centered, for thirty seconds. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "turn",
+          "say": "Roll out, wings level. Relax the back pressure."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "in",
+            "text": "Clear the area, then roll right to thirty degrees. Aileron and rudder together, and raise the nose a little as the bank goes in.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "turn",
+            "text": "Thirty degrees. Neutralize the ailerons and ease off the rudder. Hold the bank and the altitude, ball centered, for thirty seconds. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 30,
+                "tol": 5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          },
+          {
+            "id": "out",
+            "text": "Roll out, wings level. Relax the back pressure.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank",
+          "type": "bandAbs",
+          "label": "Bank 30°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "target": 30,
+          "limit": 5,
+          "unit": "°",
+          "step": "turn"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude in the turn",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 100,
+          "unit": " ft",
+          "step": "turn"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed in the turn",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 10,
+          "unit": " kts",
+          "step": "turn"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "category": "attitude",
+          "field": "slipDeg",
+          "limit": 1.5,
+          "unit": "°",
+          "step": "turn"
+        },
+        {
+          "id": "clearing",
+          "type": "manual",
+          "label": "Clearing turn",
+          "text": "Area cleared before rolling"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "airspeedKt",
+        "slipDeg"
+      ]
+    }
+  ]
+}

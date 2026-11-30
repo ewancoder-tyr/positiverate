@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="../../src/PositiveRate.Grader/PositiveRate.Grader.csproj" />
+    <!-- Our courses, each with its own entries, variables, and exercises (TestSyllabus.OurCourses names the same four). -->
+    <EmbeddedResource Include="../../courses/positive-rate-ppl/entries.json" LogicalName="courses/positive-rate-ppl/entries.json" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl/variables.json" LogicalName="courses/positive-rate-ppl/variables.json" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl/exercises/*.json" LogicalName="courses/positive-rate-ppl/exercises/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../drafts/positive-rate-ppl-advanced/entries.json" LogicalName="courses/positive-rate-ppl-advanced/entries.json" />
+    <EmbeddedResource Include="../../drafts/positive-rate-ppl-advanced/variables.json" LogicalName="courses/positive-rate-ppl-advanced/variables.json" />
+    <EmbeddedResource Include="../../drafts/positive-rate-ppl-advanced/exercises/*.json" LogicalName="courses/positive-rate-ppl-advanced/exercises/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl-navigation/entries.json" LogicalName="courses/positive-rate-ppl-navigation/entries.json" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl-navigation/variables.json" LogicalName="courses/positive-rate-ppl-navigation/variables.json" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl-navigation/exercises/*.json" LogicalName="courses/positive-rate-ppl-navigation/exercises/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl-extreme/entries.json" LogicalName="courses/positive-rate-ppl-extreme/entries.json" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl-extreme/variables.json" LogicalName="courses/positive-rate-ppl-extreme/variables.json" />
+    <EmbeddedResource Include="../../courses/positive-rate-ppl-extreme/exercises/*.json" LogicalName="courses/positive-rate-ppl-extreme/exercises/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

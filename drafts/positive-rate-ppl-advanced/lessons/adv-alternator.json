@@ -1,0 +1,43 @@
+{
+  "id": "adv-alternator",
+  "kind": "maneuver",
+  "title": "Alternator failure",
+  "tagline": "Recognize a charging failure, and shed the electrical load.",
+  "briefing": "A discharging ammeter or a low-voltage alert means the battery is carrying the load. Shed non-essential load and land at the nearest suitable airport.",
+  "setup": [
+    "Set this failure yourself, in X-Plane’s failure settings.",
+    "Practice area clear of traffic, with a visible horizon."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Set the failure in X-Plane’s failure settings. Fail the alternator.",
+        "Confirm: the ammeter shows a discharge, or the low-voltage warning is on.",
+        "Follow the POH: reset the alternator once if the procedure allows it.",
+        "If it does not come back, switch off all non-essential electrical equipment.",
+        "Plan to land at the nearest suitable airport, and tell ATC while the radio still works.",
+        "Expect a landing without flaps if the battery is exhausted."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "systems"
+  ],
+  "context": {
+    "text": "The aircraft will keep flying, but your radios and glass panels will not. The clock starts when you notice.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fail the alternator in X-Plane. Find the sign of it on the ammeter or the low-voltage warning, follow the POH procedure, switch off what you do not need, and decide where to land.",
+    "feel": "Nothing changes at first. The engine runs as before, and only one needle or one annunciator shows the problem. The battery is now running down.",
+    "why": "The alternator powers the electrical system and charges the battery. Without it the battery supplies everything, for a limited time that depends on the load. The engine keeps running because the magnetos make their own spark. Radios, lights, electric flaps, and glass displays do not."
+  }
+}

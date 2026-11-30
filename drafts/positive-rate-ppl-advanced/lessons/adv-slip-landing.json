@@ -1,0 +1,42 @@
+{
+  "id": "adv-slip-landing",
+  "kind": "maneuver",
+  "title": "Forward slip to landing",
+  "tagline": "Remove excess height on final with a slip, and land on speed.",
+  "briefing": "From a high final, slip to regain the glidepath, remove the slip before the flare, and land on the centerline.",
+  "setup": [
+    "Runway at least 5,000 ft long, with a clear overrun.",
+    "Set up high on final, flaps up."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Set up high on final, flaps up, power at idle, at 70 KIAS.",
+        "Lower one wing, into any crosswind, and apply opposite rudder.",
+        "Keep the track on the extended centerline, and the airspeed with pitch.",
+        "As the normal approach path comes up, and no later than 500 ft, level the wings and release the rudder.",
+        "Continue a normal approach, flare, and touch down on the centerline."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "rudder",
+    "takeoff-landing"
+  ],
+  "context": {
+    "text": "A real-world tool when you arrive high with no go-around margin or at a short field.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From a final approach that is too high, with power at idle and flaps up, slip to lose the excess height while staying on the extended centerline. Take the slip out by 500 ft, then land normally.",
+    "feel": "The runway slides to the side of the windshield while the aircraft keeps tracking toward it. The descent is steep. As the slip comes out, the nose swings back to the runway and the descent eases.",
+    "why": "The slip adds drag without adding airspeed, so the approach steepens with no extra energy to lose in the flare. With a crosswind, lower the wing that is into the wind. The slip is removed early here so the last part of the approach is stabilized."
+  }
+}

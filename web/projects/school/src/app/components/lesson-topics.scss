@@ -1,0 +1,30 @@
+@use 'tools' as *;
+
+:host {
+  display: contents;
+}
+
+.topic {
+  margin-top: 10px;
+  @include card(12px 14px);
+
+  summary {
+    cursor: pointer;
+
+    .small {
+      margin-left: 6px;
+    }
+  }
+
+  &[open] summary {
+    margin-bottom: 12px;
+  }
+
+  .theory-figure {
+    background: var(--bg);
+  }
+
+  > .small {
+    margin-top: 12px;
+  }
+}

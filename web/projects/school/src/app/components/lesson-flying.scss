@@ -1,0 +1,121 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.place {
+  color: var(--muted);
+}
+
+// `.say`, `.also`, and `.overlay-note` are shared with the other in-flight views: styles/_flight.scss.
+.say {
+  margin-top: 6px;
+  font-size: clamp(22px, 5.6cqi, 32px);
+}
+
+.last {
+  margin-top: 4px;
+  color: var(--green);
+
+  &.failed {
+    color: var(--red);
+  }
+
+  &.noted {
+    color: var(--amber);
+  }
+}
+
+.missed {
+  margin-top: 4px;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 2px 0;
+  }
+
+  .mono {
+    color: var(--red);
+  }
+}
+
+.upcoming {
+  margin-top: 14px;
+  font-size: $text-compact;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+
+  > .primary,
+  > .stop {
+    @include button-large;
+  }
+}
+
+// Ending early leaves the lesson unfinished, so the button is red until nothing is left to fly;
+// then it is green and filled, the thing to press.
+.stop {
+  @include danger;
+  font-weight: 700;
+
+  &.ready,
+  &.ready:hover:not(:disabled) {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--on-accent);
+  }
+}
+
+.also .cancel {
+  @include danger;
+}
+
+.part-list {
+  margin-top: 26px;
+
+  li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto minmax(4.5em, auto);
+    gap: 10px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-top: $rule;
+    font-size: $text-compact;
+    color: var(--muted);
+
+    &.here {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    > :last-child {
+      text-align: right;
+      font-weight: 400;
+    }
+  }
+
+  .status {
+    @include outcome;
+  }
+
+  .link {
+    @include link-button;
+  }
+}
+
+// The lesson is passed: moving on is the first thing said, staying the optional one.
+.passed-note {
+  margin-top: 4px;
+  color: var(--muted);
+
+  b {
+    color: var(--green);
+  }
+}

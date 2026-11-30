@@ -1,0 +1,599 @@
+{
+ "id": "ab4efdb07a2e4af19caff3341f4247b5",
+ "courseId": "positive-rate-ppl",
+ "exerciseId": "straight-level",
+ "status": "finished",
+ "startedAt": "2026-11-10T22:58:22.0436276+00:00",
+ "finishedAt": "2026-11-10T23:00:25.2207981+00:00",
+ "startSimS": 987.0596923828125,
+ "aircraft": "Cessna Skyhawk + REP",
+ "grade": {
+  "exerciseId": "straight-level",
+  "syllabusVersion": 1,
+  "graderVersion": "7",
+  "strictness": "Realistic PPL",
+  "multipliers": {
+   "altitude": 1,
+   "speed": 1,
+   "attitude": 1,
+   "heading": 1,
+   "smoothness": 1,
+   "duration": 1
+  },
+  "passed": true,
+  "score": 98.4,
+  "integrity": {
+   "valid": true,
+   "issues": [],
+   "notes": []
+  },
+  "tasks": [
+   {
+    "taskId": "main",
+    "status": "complete",
+    "passed": true,
+    "score": 98.4,
+    "startS": 1070.9654541015625,
+    "endS": 1086.1666259765625,
+    "milestones": [
+     "level",
+     "hold"
+    ],
+    "refs": [
+     {
+      "field": "altitudeFtMsl",
+      "value": 4590.374244967192,
+      "label": "Start 4590"
+     },
+     {
+      "field": "headingDegTrue",
+      "value": 127.67290496826172,
+      "label": "Start 128"
+     },
+     {
+      "field": "airspeedKt",
+      "value": 98.35472106933594,
+      "label": "Start 98"
+     }
+    ],
+    "marks": [],
+    "checks": [
+     {
+      "id": "level",
+      "label": "Establish straight and level flight.",
+      "expected": "Done",
+      "actual": "At 10 s",
+      "status": "pass",
+      "score": 100
+     },
+     {
+      "id": "hold",
+      "label": "Maintain straight and level for thirty seconds.",
+      "expected": "Done",
+      "actual": "Skipped by you at 15 s",
+      "status": "not-checked"
+     },
+     {
+      "id": "altitude",
+      "label": "Altitude",
+      "expected": "Within 100 ft",
+      "actual": "3.8 ft from start",
+      "status": "pass",
+      "score": 98.8
+     },
+     {
+      "id": "heading",
+      "label": "Heading",
+      "expected": "Within 10\u00b0",
+      "actual": "0.9\u00b0 from start",
+      "status": "pass",
+      "score": 97.4
+     },
+     {
+      "id": "airspeed",
+      "label": "Airspeed",
+      "expected": "Within 10 kts",
+      "actual": "0.8 kts from start",
+      "status": "pass",
+      "score": 97.5
+     }
+    ]
+   }
+  ],
+  "tries": [
+   {
+    "number": 1,
+    "startS": 987.1597900390625,
+    "endS": 1070.8656005859375,
+    "grade": {
+     "exerciseId": "straight-level",
+     "syllabusVersion": 1,
+     "graderVersion": "7",
+     "strictness": "Realistic PPL",
+     "multipliers": {
+      "altitude": 1,
+      "speed": 1,
+      "attitude": 1,
+      "heading": 1,
+      "smoothness": 1,
+      "duration": 1
+     },
+     "passed": true,
+     "score": 95.4,
+     "integrity": {
+      "valid": true,
+      "issues": [],
+      "notes": []
+     },
+     "tasks": [
+      {
+       "taskId": "main",
+       "status": "complete",
+       "passed": true,
+       "score": 95.4,
+       "startS": 987.1597900390625,
+       "endS": 1052.0634765625,
+       "milestones": [
+        "level",
+        "hold"
+       ],
+       "refs": [
+        {
+         "field": "altitudeFtMsl",
+         "value": 4565.768157497145,
+         "label": "Start 4566"
+        },
+        {
+         "field": "headingDegTrue",
+         "value": 127.74343872070312,
+         "label": "Start 128"
+        },
+        {
+         "field": "airspeedKt",
+         "value": 101.43669128417969,
+         "label": "Start 101"
+        }
+       ],
+       "marks": [],
+       "checks": [
+        {
+         "id": "level",
+         "label": "Establish straight and level flight.",
+         "expected": "Done",
+         "actual": "At 35 s",
+         "status": "pass",
+         "score": 100
+        },
+        {
+         "id": "hold",
+         "label": "Maintain straight and level for thirty seconds.",
+         "expected": "Done",
+         "actual": "At 65 s",
+         "status": "pass",
+         "score": 100
+        },
+        {
+         "id": "altitude",
+         "label": "Altitude",
+         "expected": "Within 100 ft",
+         "actual": "21.9 ft from start",
+         "status": "pass",
+         "score": 93.4
+        },
+        {
+         "id": "heading",
+         "label": "Heading",
+         "expected": "Within 10\u00b0",
+         "actual": "1.2\u00b0 from start",
+         "status": "pass",
+         "score": 96.3
+        },
+        {
+         "id": "airspeed",
+         "label": "Airspeed",
+         "expected": "Within 10 kts",
+         "actual": "4.2 kts from start",
+         "status": "pass",
+         "score": 87.5
+        }
+       ]
+      }
+     ]
+    },
+    "possibleRepeats": []
+   },
+   {
+    "number": 2,
+    "startS": 1070.9654541015625,
+    "endS": 1110.2337646484375,
+    "grade": {
+     "exerciseId": "straight-level",
+     "syllabusVersion": 1,
+     "graderVersion": "7",
+     "strictness": "Realistic PPL",
+     "multipliers": {
+      "altitude": 1,
+      "speed": 1,
+      "attitude": 1,
+      "heading": 1,
+      "smoothness": 1,
+      "duration": 1
+     },
+     "passed": true,
+     "score": 98.4,
+     "integrity": {
+      "valid": true,
+      "issues": [],
+      "notes": []
+     },
+     "tasks": [
+      {
+       "taskId": "main",
+       "status": "complete",
+       "passed": true,
+       "score": 98.4,
+       "startS": 1070.9654541015625,
+       "endS": 1086.1666259765625,
+       "milestones": [
+        "level",
+        "hold"
+       ],
+       "refs": [
+        {
+         "field": "altitudeFtMsl",
+         "value": 4590.374244967192,
+         "label": "Start 4590"
+        },
+        {
+         "field": "headingDegTrue",
+         "value": 127.67290496826172,
+         "label": "Start 128"
+        },
+        {
+         "field": "airspeedKt",
+         "value": 98.35472106933594,
+         "label": "Start 98"
+        }
+       ],
+       "marks": [],
+       "checks": [
+        {
+         "id": "level",
+         "label": "Establish straight and level flight.",
+         "expected": "Done",
+         "actual": "At 10 s",
+         "status": "pass",
+         "score": 100
+        },
+        {
+         "id": "hold",
+         "label": "Maintain straight and level for thirty seconds.",
+         "expected": "Done",
+         "actual": "Skipped by you at 15 s",
+         "status": "not-checked"
+        },
+        {
+         "id": "altitude",
+         "label": "Altitude",
+         "expected": "Within 100 ft",
+         "actual": "3.8 ft from start",
+         "status": "pass",
+         "score": 98.8
+        },
+        {
+         "id": "heading",
+         "label": "Heading",
+         "expected": "Within 10\u00b0",
+         "actual": "0.9\u00b0 from start",
+         "status": "pass",
+         "score": 97.4
+        },
+        {
+         "id": "airspeed",
+         "label": "Airspeed",
+         "expected": "Within 10 kts",
+         "actual": "0.8 kts from start",
+         "status": "pass",
+         "score": 97.5
+        }
+       ]
+      }
+     ]
+    },
+    "possibleRepeats": []
+   }
+  ]
+ },
+ "marks": [],
+ "summary": {
+  "passed": true,
+  "waivedCount": 0,
+  "taskPassed": {
+   "main": true
+  },
+  "tries": [
+   {
+    "passed": true,
+    "waivedCount": 0,
+    "taskPassed": {
+     "main": true
+    }
+   },
+   {
+    "passed": true,
+    "waivedCount": 0,
+    "taskPassed": {
+     "main": true
+    }
+   }
+  ]
+ },
+ "fields": [
+  "wallTimeMs",
+  "simTimeS",
+  "latitudeDeg",
+  "longitudeDeg",
+  "altitudeFtMsl",
+  "heightFtAgl",
+  "airspeedKt",
+  "groundSpeedKt",
+  "verticalSpeedFpm",
+  "pitchDeg",
+  "bankDeg",
+  "headingDegTrue"
+ ],
+ "samples": [
+  {
+   "t": 987.16,
+   "values": {
+    "altitudeFtMsl": 4458.7,
+    "airspeedKt": 94.21,
+    "bankDeg": -1.64
+   }
+  },
+  {
+   "t": 991.16,
+   "values": {
+    "altitudeFtMsl": 4590.0,
+    "airspeedKt": 81.88,
+    "bankDeg": -10.64
+   }
+  },
+  {
+   "t": 995.16,
+   "values": {
+    "altitudeFtMsl": 4543.06,
+    "airspeedKt": 87.56,
+    "bankDeg": -4.15
+   }
+  },
+  {
+   "t": 999.16,
+   "values": {
+    "altitudeFtMsl": 4534.44,
+    "airspeedKt": 93.75,
+    "bankDeg": -0.96
+   }
+  },
+  {
+   "t": 1003.16,
+   "values": {
+    "altitudeFtMsl": 4537.68,
+    "airspeedKt": 95.84,
+    "bankDeg": -0.76
+   }
+  },
+  {
+   "t": 1007.16,
+   "values": {
+    "altitudeFtMsl": 4545.17,
+    "airspeedKt": 98.79,
+    "bankDeg": -0.58
+   }
+  },
+  {
+   "t": 1011.16,
+   "values": {
+    "altitudeFtMsl": 4553.44,
+    "airspeedKt": 101.04,
+    "bankDeg": -0.61
+   }
+  },
+  {
+   "t": 1015.16,
+   "values": {
+    "altitudeFtMsl": 4561.64,
+    "airspeedKt": 103.47,
+    "bankDeg": -0.35
+   }
+  },
+  {
+   "t": 1019.16,
+   "values": {
+    "altitudeFtMsl": 4564.73,
+    "airspeedKt": 102.09,
+    "bankDeg": -0.25
+   }
+  },
+  {
+   "t": 1023.16,
+   "values": {
+    "altitudeFtMsl": 4566.18,
+    "airspeedKt": 101.29,
+    "bankDeg": -0.31
+   }
+  },
+  {
+   "t": 1027.16,
+   "values": {
+    "altitudeFtMsl": 4568.54,
+    "airspeedKt": 100.68,
+    "bankDeg": -0.33
+   }
+  },
+  {
+   "t": 1031.16,
+   "values": {
+    "altitudeFtMsl": 4570.85,
+    "airspeedKt": 99.92,
+    "bankDeg": -0.48
+   }
+  },
+  {
+   "t": 1035.16,
+   "values": {
+    "altitudeFtMsl": 4573.27,
+    "airspeedKt": 98.86,
+    "bankDeg": -0.34
+   }
+  },
+  {
+   "t": 1039.16,
+   "values": {
+    "altitudeFtMsl": 4574.02,
+    "airspeedKt": 97.46,
+    "bankDeg": -0.48
+   }
+  },
+  {
+   "t": 1043.16,
+   "values": {
+    "altitudeFtMsl": 4576.18,
+    "airspeedKt": 97.78,
+    "bankDeg": -0.55
+   }
+  },
+  {
+   "t": 1047.16,
+   "values": {
+    "altitudeFtMsl": 4581.11,
+    "airspeedKt": 98.92,
+    "bankDeg": -0.6
+   }
+  },
+  {
+   "t": 1051.16,
+   "values": {
+    "altitudeFtMsl": 4586.65,
+    "airspeedKt": 100.92,
+    "bankDeg": -0.48
+   }
+  },
+  {
+   "t": 1055.16,
+   "values": {
+    "altitudeFtMsl": 4590.06,
+    "airspeedKt": 101.5,
+    "bankDeg": -0.4
+   }
+  },
+  {
+   "t": 1059.17,
+   "values": {
+    "altitudeFtMsl": 4593.38,
+    "airspeedKt": 102.91,
+    "bankDeg": -0.3
+   }
+  },
+  {
+   "t": 1063.17,
+   "values": {
+    "altitudeFtMsl": 4593.76,
+    "airspeedKt": 102.18,
+    "bankDeg": -0.26
+   }
+  },
+  {
+   "t": 1067.17,
+   "values": {
+    "altitudeFtMsl": 4592.94,
+    "airspeedKt": 100.59,
+    "bankDeg": -0.37
+   }
+  },
+  {
+   "t": 1071.17,
+   "values": {
+    "altitudeFtMsl": 4590.29,
+    "airspeedKt": 98.32,
+    "bankDeg": -0.38
+   }
+  },
+  {
+   "t": 1075.17,
+   "values": {
+    "altitudeFtMsl": 4590.22,
+    "airspeedKt": 97.78,
+    "bankDeg": -0.46
+   }
+  },
+  {
+   "t": 1079.17,
+   "values": {
+    "altitudeFtMsl": 4591.41,
+    "airspeedKt": 98.59,
+    "bankDeg": -0.38
+   }
+  },
+  {
+   "t": 1083.17,
+   "values": {
+    "altitudeFtMsl": 4593.11,
+    "airspeedKt": 98.82,
+    "bankDeg": -0.46
+   }
+  },
+  {
+   "t": 1087.13,
+   "values": {
+    "altitudeFtMsl": 4594.4,
+    "airspeedKt": 99.25,
+    "bankDeg": -0.52
+   }
+  },
+  {
+   "t": 1091.13,
+   "values": {
+    "altitudeFtMsl": 4596.03,
+    "airspeedKt": 100.07,
+    "bankDeg": -0.47
+   }
+  },
+  {
+   "t": 1095.13,
+   "values": {
+    "altitudeFtMsl": 4599.97,
+    "airspeedKt": 102.49,
+    "bankDeg": -0.36
+   }
+  },
+  {
+   "t": 1099.13,
+   "values": {
+    "altitudeFtMsl": 4600.85,
+    "airspeedKt": 102.26,
+    "bankDeg": -0.38
+   }
+  },
+  {
+   "t": 1103.13,
+   "values": {
+    "altitudeFtMsl": 4600.42,
+    "airspeedKt": 101.57,
+    "bankDeg": -0.29
+   }
+  },
+  {
+   "t": 1107.13,
+   "values": {
+    "altitudeFtMsl": 4598.51,
+    "airspeedKt": 100.28,
+    "bankDeg": -0.28
+   }
+  }
+ ],
+ "shownTries": [
+  1,
+  2
+ ]
+}

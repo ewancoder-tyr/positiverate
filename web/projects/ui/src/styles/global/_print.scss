@@ -1,0 +1,17 @@
+@use '../tools' as *;
+
+@include print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: $paper !important;
+    color: $ink;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

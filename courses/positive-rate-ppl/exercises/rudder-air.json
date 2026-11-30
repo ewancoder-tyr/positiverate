@@ -1,0 +1,607 @@
+{
+  "exerciseId": "rudder-air",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Ball (slip)",
+      "unit": "°"
+    },
+    {
+      "field": "rudderPedalRatio",
+      "label": "Rudder pedal",
+      "unit": "ratio"
+    },
+    {
+      "field": "yokeRollRatio",
+      "label": "Yoke, roll",
+      "unit": "ratio"
+    },
+    {
+      "field": "throttleRatio",
+      "label": "Throttle",
+      "unit": "ratio"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine RPM",
+      "unit": "rpm"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "tasks": [
+    {
+      "id": "rocking",
+      "title": "Wing rocking on a point",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Pick a point on the horizon and put the nose on it, wings level."
+        },
+        {
+          "after": "point",
+          "say": "Roll right to thirty degrees, rudder in with the aileron, nose on the point."
+        },
+        {
+          "after": "r1",
+          "say": "Roll left, thirty degrees."
+        },
+        {
+          "after": "l1",
+          "say": "Roll right, thirty degrees."
+        },
+        {
+          "after": "r2",
+          "say": "Roll left, thirty degrees."
+        },
+        {
+          "after": "l2",
+          "say": "Roll right, thirty degrees."
+        },
+        {
+          "after": "r3",
+          "say": "Roll left, thirty degrees."
+        },
+        {
+          "after": "l3",
+          "say": "Wings level, nose on the point. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "point",
+            "text": "Pick a point on the horizon and put the nose on it, wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "r1",
+            "text": "Roll right to thirty degrees, rudder in with the aileron, nose on the point.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 27
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "l1",
+            "text": "Roll left, thirty degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -27
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "r2",
+            "text": "Roll right, thirty degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 27
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "l2",
+            "text": "Roll left, thirty degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -27
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "r3",
+            "text": "Roll right, thirty degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 27
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "l3",
+            "text": "Roll left, thirty degrees.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -27
+              }
+            ],
+            "holdSeconds": 0
+          },
+          {
+            "id": "wings",
+            "text": "Wings level, nose on the point. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Nose on the point",
+          "field": "headingDegMag",
+          "fromStep": "point",
+          "step": "wings",
+          "angle": true,
+          "limit": 20,
+          "ideal": 12,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered while rolling",
+          "field": "slipDeg",
+          "fromStep": "point",
+          "step": "l3",
+          "limit": 1.5,
+          "unit": "°",
+          "category": "attitude"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "headingDegMag",
+          "op": "turned",
+          "value": 0,
+          "tol": 30
+        },
+        {
+          "field": "slipDeg",
+          "op": "abs<=",
+          "value": 2.25
+        }
+      ],
+      "charts": [
+        "headingDegMag",
+        "bankDeg",
+        "slipDeg",
+        "rudderPedalRatio",
+        "yokeRollRatio"
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power on a landmark",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Put the nose on a landmark, wings level."
+        },
+        {
+          "after": "point",
+          "say": "Throttle smoothly to idle, over about three seconds. Rudder off as the power goes, nose on the landmark."
+        },
+        {
+          "after": "idle1",
+          "say": "Smoothly to full power. Right rudder as it comes in."
+        },
+        {
+          "after": "full1",
+          "say": "Idle again, smoothly."
+        },
+        {
+          "after": "idle2",
+          "say": "Full power again, smoothly."
+        },
+        {
+          "after": "full2",
+          "say": "Cruise power, about twenty three hundred RPM, nose on the landmark. Eyes outside, with only a glance at the instruments."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "point",
+            "text": "Put the nose on a landmark, wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "idle1",
+            "text": "Throttle smoothly to idle, over about three seconds. Rudder off as the power goes, nose on the landmark.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "full1",
+            "text": "Smoothly to full power. Right rudder as it comes in.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "idle2",
+            "text": "Idle again, smoothly.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "full2",
+            "text": "Full power again, smoothly.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "cruise",
+            "text": "Cruise power, about twenty three hundred RPM, nose on the landmark. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Nose on the landmark",
+          "field": "headingDegMag",
+          "fromStep": "point",
+          "step": "cruise",
+          "angle": true,
+          "limit": 4,
+          "ideal": 1,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "ball",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "fromStep": "point",
+          "step": "cruise",
+          "limit": 2,
+          "unit": "°",
+          "category": "attitude"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "headingDegMag",
+          "op": "turned",
+          "value": 0,
+          "tol": 6
+        },
+        {
+          "field": "slipDeg",
+          "op": "abs<=",
+          "value": 3
+        }
+      ],
+      "charts": [
+        "headingDegMag",
+        "slipDeg",
+        "rudderPedalRatio",
+        "throttleRatio",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "wing-low",
+      "title": "Wing down, nose on the point",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Nose on a point, wings level."
+        },
+        {
+          "after": "point",
+          "say": "Left wing down ten degrees, and stop the turn with right rudder."
+        },
+        {
+          "after": "left-in",
+          "say": "Hold it there, nose on the point. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "left",
+          "say": "Straight across: right wing down ten degrees, and left rudder."
+        },
+        {
+          "after": "right-in",
+          "say": "Hold it there, nose on the point. Eyes outside, with only a glance at the instruments."
+        },
+        {
+          "after": "right",
+          "say": "Wings level, rudder neutral."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "point",
+            "text": "Nose on a point, wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "left-in",
+            "text": "Left wing down ten degrees, and stop the turn with right rudder.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -10,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "left",
+            "text": "Hold it there, nose on the point. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -10,
+                "tol": 4.5
+              }
+            ],
+            "holdSeconds": 10,
+            "measure": true
+          },
+          {
+            "id": "right-in",
+            "text": "Straight across: right wing down ten degrees, and left rudder.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 10,
+                "tol": 3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "right",
+            "text": "Hold it there, nose on the point. Eyes outside, with only a glance at the instruments.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 10,
+                "tol": 4.5
+              }
+            ],
+            "holdSeconds": 10,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Wings level, rudder neutral.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "heading",
+          "type": "deviation",
+          "label": "Nose on the point",
+          "field": "headingDegMag",
+          "fromStep": "point",
+          "step": "wings",
+          "angle": true,
+          "limit": 4,
+          "ideal": 1,
+          "unit": "°",
+          "category": "heading"
+        },
+        {
+          "id": "bank-left",
+          "type": "band",
+          "label": "Left wing down 10°",
+          "field": "bankDeg",
+          "step": "left",
+          "target": -10,
+          "limit": 3,
+          "unit": "°",
+          "category": "attitude"
+        },
+        {
+          "id": "bank-right",
+          "type": "band",
+          "label": "Right wing down 10°",
+          "field": "bankDeg",
+          "step": "right",
+          "target": 10,
+          "limit": 3,
+          "unit": "°",
+          "category": "attitude"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "headingDegMag",
+          "op": "turned",
+          "value": 0,
+          "tol": 6
+        }
+      ],
+      "charts": [
+        "headingDegMag",
+        "bankDeg",
+        "slipDeg",
+        "rudderPedalRatio",
+        "yokeRollRatio"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "rocking",
+      "title": "Wing rocking on a point",
+      "tasks": [
+        "rocking"
+      ],
+      "brief": {
+        "do": "Nose on a point, roll from 30° one way to 30° the other, six rolls without stopping, then wings level.",
+        "feel": "Hand and foot move together, the same way and as much: a bigger roll gets more rudder. The nose stays on the point, and the ball stays in the middle.",
+        "why": "The rising wing makes more lift and more drag, which yaws the nose away from the roll. Rudder with the aileron cancels that yaw. Without it the nose swings off the point each time a roll starts."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "power",
+      "title": "Power on a landmark",
+      "tasks": [
+        "power"
+      ],
+      "brief": {
+        "do": "Nose on a landmark, take the power to idle, to full, to idle, to full, and back to cruise, each over about three seconds and held five.",
+        "feel": "More power, more right rudder, at the same pace as the throttle. As the power comes off, the right foot eases off with it.",
+        "why": "The propeller's slipstream spirals round the fuselage and pushes the tail, and the propeller's torque and P-factor add to it: all of it yaws the nose left as power grows. A steady push of the right foot is what holds the nose straight."
+      },
+      "entry": "level"
+    },
+    {
+      "id": "wing-low",
+      "title": "Wing down, nose on the point",
+      "tasks": [
+        "wing-low"
+      ],
+      "brief": {
+        "do": "Lower the left wing 10° and stop the turn with right rudder, holding the nose on the point for 10 seconds; then the same with the right wing down.",
+        "feel": "Aileron one way, rudder the other, both held steady. The aircraft flies a little sideways, the ball is off center, and that is the point.",
+        "why": "This is the cross-control of a crosswind landing: the low wing keeps the aircraft from drifting, the opposite rudder keeps the nose along the runway. Here it is held long enough to learn how much of each it takes."
+      },
+      "entry": "level"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "adv-standard-rate",
+  "kind": "maneuver",
+  "title": "Standard-rate turn",
+  "tagline": "Turn at 3° per second, 360° in two minutes.",
+  "briefing": "Today you practice the turn of instrument flying, flown when there is no horizon to bank against. You turn by the clock: 3° per second, a full circle in two minutes, flown on the turn coordinator.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Clear the area: left, right, above, and below.",
+        "Roll into a turn and set the turn coordinator’s wing on the standard-rate mark.",
+        "Keep the ball centered and hold altitude with back pressure.",
+        "Hold the rate. Check the time against the heading: 30° every 10 seconds.",
+        "Roll wings level and release the back pressure."
+      ]
+    }
+  ],
+  "standards": [
+    "Rate of turn 3° per second ±0.5° for 30 seconds.",
+    "Moments of up to 5 seconds between 1.5° and 4.5° per second are accepted.",
+    "Altitude ±100 ft.",
+    "Ball within 3°."
+  ],
+  "targets": [],
+  "theory": [
+    "load-factors"
+  ],
+  "context": {
+    "text": "Standard rate is the basis of instrument flying, which comes later in your aircraft ladder.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From level cruise, roll into a turn until the turn coordinator’s wing sits on the standard-rate mark, with the ball centered. Hold it there through the turn, then roll wings level.",
+    "feel": "A gentle turn, about 15° to 17° of bank at cruise airspeed. It takes a little back pressure to hold altitude, and the heading moves 3° every second.",
+    "why": "Standard rate is 3° per second: 360° in two minutes. Rate of turn depends on bank and true airspeed, so the bank needed grows with airspeed. Rule of thumb: true airspeed ÷ 10, plus 7."
+  }
+}

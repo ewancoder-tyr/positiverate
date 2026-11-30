@@ -1,0 +1,73 @@
+{
+  "id": "stall-power-on",
+  "kind": "maneuver",
+  "title": "Power-on stall",
+  "tagline": "The stall of a climb too steep after takeoff: full power, the nose high, and a lot of right rudder.",
+  "briefing": "Today’s stall is the one of a climb held too steep after takeoff. Full power, the nose high, the airspeed falling away, and a lot of right rudder to keep the wings level. You recover with the power still in.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Flaps up (the takeoff configuration of the C172).",
+    "High enough that every recovery is complete no lower than 1,500 ft AGL. 5,000 ft AGL gives a comfortable margin.",
+    "Practice area clear of traffic, with a visible horizon. Clearing turns before each stall."
+  ],
+  "sections": [
+    {
+      "title": "Entry",
+      "steps": [
+        "Pick a landmark ahead.",
+        "Start in slow flight at {slow-flight} KIAS, flaps up, close to the lift-off airspeed. Pick a landmark straight ahead.",
+        "Full power, and raise the nose to a high climb attitude.",
+        "Right rudder to keep the nose on the landmark and the ball centered."
+      ]
+    },
+    {
+      "title": "The stall",
+      "steps": [
+        "Keep raising the nose slowly, wings level, until the warning.",
+        "Continue until the stall breaks."
+      ]
+    },
+    {
+      "title": "Recovery",
+      "steps": [
+        "Ease the nose just below the horizon until the warning stops.",
+        "Wings level with coordinated aileron and rudder.",
+        "Climb attitude, and climb at Vy, {vy} KIAS (74 KIAS in the POH)."
+      ]
+    }
+  ],
+  "standards": [
+    "Heading ±10° until the break.",
+    "Bank no more than 20°.",
+    "No second stall warning once the recovery has begun."
+  ],
+  "targets": [
+    "stall-warning",
+    "vr",
+    "vy"
+  ],
+  "theory": [
+    "stalls",
+    "power"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The practical test sets the power as the examiner assigns, no less than 65%, and asks for heading ±10° straight, or the specified bank ±10° turning, no more than 20°. The course flies it straight, at full power.",
+      "source": "FAA Private Pilot ACS (FAA-S-ACS-6C), Power-On Stalls"
+    }
+  ],
+  "context": {
+    "text": "A power-on stall is what happens when you climb too steeply after takeoff or in a go-around. Full power makes the nose swing to the left and the break sharper, so the rudder decides whether the wings stay level. Practice it high, so the reflex is ready near the ground.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 5: Maintaining Aircraft Control",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From slow flight at {slow-flight} KIAS, full power and a steep climb attitude with right rudder. Raise the nose until the warning and the break. Ease the nose to the horizon, level the wings, and climb at {vy} KIAS.",
+    "feel": "A very high nose, the aircraft pulling left, a busy right foot. The break can drop a wing quickly if the ball is off center.",
+    "why": "Torque and P-factor are strongest at full power and low airspeed. A stall with the ball off center stalls one wing first: that is how a spin begins."
+  }
+}

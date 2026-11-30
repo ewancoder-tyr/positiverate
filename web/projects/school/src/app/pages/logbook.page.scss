@@ -1,0 +1,90 @@
+@use 'tools' as *;
+
+.log-stats {
+  margin-bottom: 16px;
+}
+
+.log-progress h2 {
+  margin-bottom: 8px;
+}
+
+.log-progress-head {
+  @include spread(8px);
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.per-aircraft {
+  margin-top: 4px;
+
+  li {
+    @include spread;
+    max-width: 320px;
+    padding: 2px 0;
+  }
+}
+
+.log-table {
+  min-width: 860px;
+
+  tbody th {
+    font-size: $text-small;
+    font-weight: 400;
+  }
+
+  .block {
+    display: block;
+  }
+
+  // Names stay on one line, and the table scrolls sideways instead.
+  .name {
+    white-space: nowrap;
+  }
+
+  // A flight hidden from the totals.
+  tr.is-hidden {
+    td,
+    th {
+      opacity: 0.45;
+    }
+  }
+
+  .waive {
+    margin-top: 0;
+  }
+}
+
+// An exercise recorded on a flight, with how it went.
+.log-ex {
+  display: block;
+  @include outcome;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.log-courses {
+  margin-bottom: 16px;
+}
+
+.log-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  margin-top: 14px;
+
+  > div {
+    flex: 1 1 240px;
+    max-width: 320px;
+  }
+}
+
+.requirement {
+  margin: 12px 0;
+
+  .bar {
+    margin: 6px 0;
+  }
+}

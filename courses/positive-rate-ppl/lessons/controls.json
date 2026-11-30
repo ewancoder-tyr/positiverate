@@ -1,0 +1,80 @@
+{
+  "id": "controls",
+  "kind": "effect",
+  "title": "Effects of the controls",
+  "tagline": "What each control does first, and what follows a moment later.",
+  "briefing": "Today you find out what each control really does. One at a time you move the elevator, the ailerons, and the rudder, and watch what happens first and what follows a moment later. Then you use aileron and rudder together, and finish by rocking the wings with the nose held on a point.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: about 100 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon and adequate altitude."
+  ],
+  "trials": [
+    {
+      "change": "Elevator. With power fixed, hold the nose low enough that it takes forward pressure, then high enough that it takes back pressure.",
+      "watch": "Pitch changes at once. The airspeed follows a few seconds later, and returns by itself at the level attitude."
+    },
+    {
+      "change": "Ailerons. Feet flat, roll briskly one way and then the other.",
+      "watch": "The aircraft rolls, and as each roll begins the nose swings the wrong way: adverse yaw."
+    },
+    {
+      "change": "Rudder. Press half rudder with the wings left alone, then hold them level with aileron.",
+      "watch": "The nose yaws first, then the aircraft rolls the same way. Held level, it skids."
+    },
+    {
+      "change": "Together. Roll into and out of 15° of bank with rudder in the same direction as the yoke, and let the rudder go when the yoke is back at neutral.",
+      "watch": "The ball stays in the center, and the nose no longer swings away. In the held bank little or no rudder is needed."
+    },
+    {
+      "change": "Wing rocking. Roll right, left, right, left without pausing, nose on a point.",
+      "watch": "The point stays where it was. If it moves, the rudder was late, or too much."
+    }
+  ],
+  "standards": [
+    "Elevator: nose held low, then high, until the airspeed has changed by about 15 kts, power constant and wings level, then back to level until the airspeed returns.",
+    "Ailerons: four rolls past 15° of bank with the rudder neutral, at cruise airspeed.",
+    "Rudder: half rudder, then full rudder with the wings held level, then neutral.",
+    "Together: a roll each way to 15° of bank and 5 s held in each bank, with the ball within 1.5° throughout.",
+    "Wing rocking: four rolls without a pause, with the nose within 15° of its point."
+  ],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "elevator",
+    "ailerons",
+    "rudder"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The growing pressure is speed stability. The aircraft is trimmed for one airspeed and tries to return to it: faster, the tail pushes the nose up; slower, the nose drops. Control forces also grow with airspeed, since they scale with the airflow over the tail. The pressure fades as the airspeed returns to the trimmed speed, or when you re-trim.",
+      "source": "FAA Pilot’s Handbook of Aeronautical Knowledge, ch. 5 (longitudinal stability); Airplane Flying Handbook, ch. 3 (trim)"
+    },
+    {
+      "text": "Read bank on the attitude indicator, never the turn coordinator. The turn coordinator shows rate of turn: its wing on the L or R mark is a standard-rate turn, 3° per second or a full circle in 2 minutes. The bank that takes grows with speed, roughly true airspeed ÷ 10 + 7: about 15° at 80 kts and 18° at 105 kts.",
+      "source": "FAA Instrument Flying Handbook, ch. 5 (turn coordinator); Pilot’s Handbook of Aeronautical Knowledge, ch. 8"
+    },
+    {
+      "text": "Perform full-rudder inputs below VA, as a single smooth application. VA decreases with weight, and it does not protect against reversing or combined inputs.",
+      "source": "C172S POH, Airspeed Limitations"
+    }
+  ],
+  "context": {
+    "text": "Every maneuver is a combination of these three controls. The elevator sets the pitch, and with it the airspeed. The ailerons roll the aircraft, and drag the nose the wrong way while they do. The rudder is there to cancel that, not to turn the aircraft. Knowing what each does by itself, including the part nobody asked for, is what lets you fly coordinated.",
+    "readMore": [
+      {
+        "label": "PHAK Ch. 6: Flight Controls",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "One control at a time, from level flight: hold the nose low and then high, roll with your feet off the rudder, press the rudder alone, roll with aileron and rudder together, and last rock the wings with the nose on a point.",
+    "feel": "Each control answers at once with the movement you asked for. Then something you did not ask for follows: the airspeed changes, the nose swings away from the roll, or a wing goes down after the yaw.",
+    "why": "A control surface changes the lift on one part of the aircraft. That moves the aircraft about one axis, and the new airflow then acts on the rest of it. The second effect is the price of the first, and coordination is paying it in advance."
+  }
+}

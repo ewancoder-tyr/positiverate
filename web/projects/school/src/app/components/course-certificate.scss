@@ -1,0 +1,145 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+// A diploma in the school's colors: a double amber frame, everything centred, the name on a line of its own.
+.certificate {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 34px 40px 22px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, color-mix(in srgb, var(--amber) 9%, transparent), transparent 60%),
+    var(--panel);
+  border: 2px solid var(--amber);
+  border-radius: $radius-l;
+  outline: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+  outline-offset: -9px;
+
+  @include below(phone) {
+    padding: 26px 18px 18px;
+  }
+}
+
+.school {
+  margin: 0;
+  @include label($color: var(--amber));
+}
+
+h2 {
+  margin: 6px 0 18px;
+  font-size: $text-display;
+  letter-spacing: $tracking-label;
+  text-transform: uppercase;
+}
+
+.seal {
+  width: min(260px, 70%);
+  margin: 0 auto 14px;
+}
+
+.line {
+  margin: 10px 0 4px;
+  color: var(--muted);
+}
+
+// The name is typed on the certificate: a line to write on, no box.
+.name {
+  display: block;
+  width: min(420px, 100%);
+  margin: 0 auto;
+  padding: 4px 0 6px;
+  font: inherit;
+  font-size: $text-display;
+  text-align: center;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--amber);
+  }
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+  }
+}
+
+.course {
+  margin: 4px 0 4px;
+  font-size: $text-title;
+  color: var(--amber);
+}
+
+.facts {
+  margin: 0;
+  color: var(--muted);
+}
+
+.mastery {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 18px 0 0;
+
+  .title {
+    font-size: $text-lead;
+    font-weight: 700;
+    color: var(--green);
+
+    &.captain {
+      color: var(--amber);
+    }
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: $rule;
+  text-align: left;
+
+  .eyebrow {
+    margin-right: 6px;
+  }
+}
+
+@include print {
+  .certificate {
+    max-width: none;
+    color: $ink;
+    background: $paper;
+    border-color: $ink;
+    outline-color: $ink;
+    break-inside: avoid;
+  }
+
+  .school,
+  .course,
+  .mastery .title,
+  .line,
+  .facts {
+    color: $ink;
+  }
+
+  .name {
+    color: $ink;
+    border-bottom-color: $ink;
+
+    &::placeholder {
+      color: transparent;
+    }
+  }
+}

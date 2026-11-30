@@ -1,0 +1,85 @@
+{
+  "id": "nav-diversion",
+  "kind": "maneuver",
+  "title": "Diversion",
+  "tagline": "Turn toward an alternate at once, then work out heading, distance, time, and fuel.",
+  "briefing": "A diversion is a decision to land somewhere other than planned. The order matters: turn first, to an estimated heading, and refine the figures once the aircraft is going the right way.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "A chart of the area. Before starting, pick an airport roughly 90° to the right of your heading, 10 to 20 NM away.",
+    "A pencil and a straightedge."
+  ],
+  "sections": [
+    {
+      "title": "Turn",
+      "steps": [
+        "Note the time and your position.",
+        "Estimate the heading to the alternate by eye, and turn to it at once.",
+        "Roll out, and hold the heading and altitude."
+      ]
+    },
+    {
+      "title": "Calculate",
+      "steps": [
+        "Refine the heading: lay a straightedge from your position to the alternate, and move it to the nearest VOR compass rose to read the magnetic course.",
+        "Measure the distance against the chart’s scale, or against a known distance such as a 10 NM leg already flown.",
+        "Estimate the groundspeed from the wind, and the time: distance ÷ miles per minute.",
+        "Check the fuel: minutes remaining against minutes required.",
+        "Correct the heading by the few degrees the calculation shows."
+      ]
+    },
+    {
+      "title": "Tell someone",
+      "steps": [
+        "State the new destination to Flight Service or ATC, and amend the flight plan.",
+        "Look up the alternate: elevation, pattern altitude, runways, and frequency."
+      ]
+    }
+  ],
+  "standards": [
+    "Turned toward the alternate before calculating.",
+    "Altitude ±200 ft.",
+    "Heading ±15° once established."
+  ],
+  "targets": [
+    "level"
+  ],
+  "theory": [
+    "navigation",
+    "adm"
+  ],
+  "instructorNotes": [
+    {
+      "text": "On the practical test: select a suitable airport and route, make a reasonable estimate of heading, groundspeed, arrival time, and fuel, and maintain altitude ±200 ft and heading ±15°.",
+      "source": "FAA Private Pilot ACS, Diversion"
+    },
+    {
+      "text": "The exercise expects a turn of about 90° to the right, so choose an alternate on that side. A real diversion can be in any direction.",
+      "source": "Grader note"
+    }
+  ],
+  "commonMistakes": [
+    "Calculating on the old heading. Three minutes of arithmetic at 105 kts is five miles the wrong way.",
+    "Chasing precision. A heading within 10° and a time within a few minutes are enough to start, and are refined on the way.",
+    "Losing altitude while measuring on the chart.",
+    "Choosing the nearest airport without looking at its runway or the terrain in between."
+  ],
+  "context": {
+    "text": "Diverting is the decision that most often keeps a difficult flight from becoming an accident, and the one pilots most often make late. Practicing it removes the excuse that it is complicated. The whole procedure is a turn, three estimates, and a radio call. It is done in this order because the aircraft keeps moving while you think.",
+    "readMore": [
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge Ch. 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "From cruise, turn about 90° right toward the alternate you chose. Hold the new heading and your altitude for two minutes while you estimate the distance, the time, and the fuel, and say them aloud.",
+    "feel": "Turning before you have the numbers feels wrong at first. Holding altitude with your head down over the chart is the real difficulty: glance, fly, glance.",
+    "why": "An estimated heading, corrected later, loses almost nothing: an error of 10° over 15 NM is under 3 NM, and the airport is visible from further than that. Every minute spent calculating on the old heading costs nearly two miles that must be flown back."
+  }
+}

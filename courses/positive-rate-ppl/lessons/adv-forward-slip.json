@@ -1,0 +1,49 @@
+{
+  "id": "adv-forward-slip",
+  "kind": "maneuver",
+  "title": "Forward slip",
+  "tagline": "Use a slip to steepen the descent without gaining airspeed.",
+  "briefing": "Today you practice the way down when you are too high on final with no more flaps to add: losing height without gaining airspeed. With the flaps up you turn the side of the aircraft into the airflow, hold the airspeed with pitch, and watch the descent steepen.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 4,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Clear the area: left, right, above, and below.",
+        "Reduce power to idle and establish the glide at {glide} KIAS. Trim.",
+        "Lower one wing and apply opposite rudder together. Use enough rudder to keep the ground track straight.",
+        "Hold 70 KIAS with pitch. Note the rate of descent.",
+        "To recover, level the wings and release the rudder together.",
+        "Add power and return to level flight."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "rudder"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Some C172 POHs and placards restrict slips with flaps extended. Flaps stay up in this exercise. Check the POH for your aircraft before combining the two.",
+      "source": "C172 POH"
+    }
+  ],
+  "context": {
+    "text": "A forward slip is the classic way to lose excess height on approach, especially without flaps.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In a power-off glide at 70 KIAS, lower one wing and apply opposite rudder so the aircraft keeps its track over the ground. Hold the airspeed with pitch. Then level the wings, center the rudder, and add power.",
+    "feel": "The nose points off to one side while the aircraft keeps going where it was going. You lean toward the low wing, the airflow gets louder, and the descent rate rises sharply with no gain in airspeed.",
+    "why": "The slip turns the side of the fuselage into the airflow, which adds a great deal of drag. The glide steepens while the airspeed stays where pitch puts it. The airspeed indicator can misread in a slip, because the static port no longer faces the airflow squarely."
+  }
+}

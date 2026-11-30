@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+recordings/
+# The recorded flights the grader's tests replay are part of the repository.
+!/tests/fixtures/recordings/
+*.local
+/data/
+/tools/
+/release/
+# Copies of a data folder kept for regression checks (dev/regression/README.md).
+/dev/regression/kept-data/
+# Problem reports fetched from the website and unpacked to be looked at (dev/reports/README.md).
+/dev/reports/opened/
+/dev/reports/inbox/
+.claude/worktrees/
+# Personal Claude Code settings
+/.claude/settings.local.json
+# Course folders the school moved aside when they were removed or replaced, and an install in progress.
+courses/.removed/
+courses/.incoming/
+courses/.upload-*
+# Spoken lines are not kept in git: Piper's are made again, and the recorded voices are downloaded from the catalog.
+*.mp3
+*.opus
+*.ogg
+*.wav

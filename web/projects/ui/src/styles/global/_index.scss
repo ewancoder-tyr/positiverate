@@ -1,0 +1,12 @@
+// The order matters: a later file wins over an earlier one. The website takes all of it (`@use 'global';`);
+// the school lists these files one by one among its own (projects/school/src/styles.scss).
+// Anything only one component uses lives in that component's .scss file.
+@use 'tokens';
+@use 'reset';
+@use 'text';
+@use 'lists';
+@use 'buttons';
+@use 'navigation';
+@use 'boxes';
+@use 'tables';
+@use 'print';

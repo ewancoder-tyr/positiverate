@@ -1,0 +1,40 @@
+// The sizes the whole app is drawn from. They are fixed when the app is built.
+// Pick one of these before writing a number: a new size is a decision for this file.
+
+// Text. Body text is 16px (set on <body>), and everything else steps away from it.
+$text-tiny: 11px; // chart axes, readouts over the replay
+$text-label: 12px; // uppercase labels, chips, the smallest buttons
+$text-small: 13px; // notes and secondary lines
+$text-ui: 14px; // buttons, controls, tables
+$text-compact: 15px; // body text in lists and boxes
+$text-body: 16px;
+$text-lead: 17px; // ledes, large buttons
+$text-title: 20px; // headings inside a page
+$text-display: 24px; // figures and headings that lead a page
+
+$tracking-label: 0.09em;
+
+// Corners.
+$radius-xs: 2px; // marks a few pixels across
+$radius-s: 4px; // chips and small buttons
+$radius-m: 6px; // buttons and fields
+$radius-l: 8px; // boxes
+$radius-pill: 999px; // bars and anything fully rounded
+
+// Lines between and around things.
+$rule: 1px solid var(--line);
+$rule-bold: 1.5px solid var(--line);
+
+// The page frame.
+$topbar-height: 56px;
+$gutter: 24px;
+$gutter-phone: 16px;
+
+// What lies over what.
+$layer-raised: 2; // stays in view over the page's content
+$layer-topbar: 10;
+$layer-dock: 20; // the overlay's corner dock, over everything
+
+// Paper. A printed page never follows the screen's colors.
+$ink: #000;
+$paper: #fff;

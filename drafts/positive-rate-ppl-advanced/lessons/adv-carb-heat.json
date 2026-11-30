@@ -1,0 +1,44 @@
+{
+  "id": "adv-carb-heat",
+  "kind": "maneuver",
+  "title": "Carburetor heat in the descent",
+  "tagline": "Apply carburetor heat before reducing power, and clear the engine.",
+  "briefing": "Apply full carburetor heat before closing the throttle, clear the engine periodically, and return to cold before needing full power.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL.",
+    "Carbureted C172 only."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Carburetor heat ON, full.",
+        "Reduce power to idle and establish a glide.",
+        "Glide for 20 seconds.",
+        "Clear the engine: open the throttle smoothly for a few seconds, then close it.",
+        "Before a go-around or a level-off, carburetor heat COLD."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "engine"
+  ],
+  "incomplete": "Applies only to carbureted aircraft. The C172S is fuel injected and has no carburetor heat: use Skip step, or leave this exercise out.",
+  "context": {
+    "text": "Carburetor ice is a real cause of engine failures on carbureted aircraft.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "In a carbureted aircraft, apply full carburetor heat before closing the throttle. Glide for 20 seconds, open the throttle smoothly for a few seconds to clear the engine, and return the heat to cold before using full power.",
+    "feel": "The RPM drops a little as the heat goes on. If ice was present the engine runs rough for a moment as it melts, then recovers.",
+    "why": "Fuel evaporating in the carburetor, and air speeding up through its narrow throat, cool it by as much as 30 °C or more, so ice can form on a warm, humid day, most easily at low power. Carburetor heat feeds in hot air. Hot air is thinner, so full power needs the heat off. The fuel-injected Cessna 172S has no carburetor and no carburetor heat."
+  }
+}

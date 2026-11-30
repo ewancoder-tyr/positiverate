@@ -1,0 +1,89 @@
+@use 'tools' as *;
+
+:host {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+
+  &.wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.says {
+  grid-column: span 2;
+  align-self: end;
+  margin: 0 0 6px;
+
+  @include below(phone) {
+    grid-column: 1 / -1;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.helped {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+select {
+  @include field;
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+}
+
+.less {
+  @include link-button(var(--muted));
+  font-size: $text-label;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.more {
+  @include field;
+  justify-self: start;
+  padding: 5px 12px;
+  font-size: $text-small;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.advanced {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+
+  summary {
+    @include label;
+    cursor: pointer;
+
+    span {
+      margin-left: 6px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+  }
+
+  app-value-form {
+    margin-top: 12px;
+  }
+}

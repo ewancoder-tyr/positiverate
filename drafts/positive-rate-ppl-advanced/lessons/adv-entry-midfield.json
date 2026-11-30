@@ -1,0 +1,42 @@
+{
+  "id": "adv-entry-midfield",
+  "kind": "maneuver",
+  "title": "Midfield crossing entry",
+  "tagline": "Cross midfield 500 ft above pattern altitude, then descend outside and join.",
+  "briefing": "From the upwind side, cross midfield 500 ft above pattern altitude. About 2 miles clear, descend to pattern altitude, and turn back to join at 45° to downwind.",
+  "setup": [
+    "Approach the field from the upwind side at about 1,500 ft above the runway."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Approach from the upwind side, 500 ft above pattern altitude.",
+        "Announce your position and intentions.",
+        "Cross over midfield. Check the windsock and the traffic.",
+        "Continue about 2 miles beyond the downwind leg.",
+        "Descend to pattern altitude, scanning for traffic.",
+        "Turn back and join the downwind at 45°, abeam midfield."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "traffic-pattern",
+    "collision-wake"
+  ],
+  "context": {
+    "text": "The entry for arrivals on the wrong side of the field, without flying through the pattern.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Arriving from the side opposite the pattern, cross over the middle of the airport 500 ft above pattern altitude. Continue about 2 miles beyond, descend to pattern altitude, and turn back to join downwind at 45°.",
+    "feel": "The airport passes directly below, with the windsock and the traffic in plain view. Then you fly away from it to descend, which feels like a detour and is the safe part.",
+    "why": "Crossing 500 ft above the pattern keeps you clear of aircraft in it while you check the wind and the runway in use. Descending inside the pattern would put you on top of traffic you cannot see beneath the nose, so the descent is flown well clear."
+  }
+}

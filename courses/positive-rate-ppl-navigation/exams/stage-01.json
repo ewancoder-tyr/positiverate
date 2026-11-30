@@ -1,0 +1,509 @@
+{
+  "id": "stage-01",
+  "title": "Exam: ground operations",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on the aircraft’s systems, the engine start, the taxi, the run-up, the lights, and the shutdown. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "master-off",
+      "topic": "Systems",
+      "text": "In cruise, the master switch is switched off by mistake. What does the engine do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps running: the magnetos make their own spark",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It stops at once, because the spark plugs lose power"
+        },
+        {
+          "id": "c",
+          "text": "It runs until the battery is flat, then stops"
+        },
+        {
+          "id": "d",
+          "text": "It runs rough, on one magneto only"
+        }
+      ],
+      "why": "The magnetos are driven by the engine and need no battery or alternator. The radios, the flaps, and the lights are what you lose."
+    },
+    {
+      "id": "fuel-gravity",
+      "topic": "Systems",
+      "text": "The electric fuel pump is off in normal flight. How does the fuel get from the tanks to the engine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By air pressure in the tanks"
+        },
+        {
+          "id": "b",
+          "text": "By gravity from the high wings, then by the pump the engine drives",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "By the electric pump, which only looks off"
+        },
+        {
+          "id": "d",
+          "text": "By suction from the propeller"
+        }
+      ],
+      "why": "The tanks are above the engine. The electric pump is for priming and for a failure of the engine-driven pump."
+    },
+    {
+      "id": "volts-light",
+      "topic": "Systems",
+      "text": "Ten minutes after takeoff the red VOLTS light comes on and the ammeter shows a discharge. What has happened, and what does it mean for the flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The engine is about to stop"
+        },
+        {
+          "id": "b",
+          "text": "The battery is overcharging and may catch fire"
+        },
+        {
+          "id": "c",
+          "text": "The alternator has stopped charging: the battery now carries everything, for a limited time",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the light is normal in the climb"
+        }
+      ],
+      "why": "With the alternator off line the battery feeds every load until it is flat. The engine keeps running, so reduce the electrical load and land while the radios still work."
+    },
+    {
+      "id": "annunciators",
+      "topic": "Systems",
+      "text": "Master on, engine not started: the oil pressure, vacuum, and volts warnings are lit. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Switch the master off and have the aircraft checked"
+        },
+        {
+          "id": "b",
+          "text": "Reset the circuit breakers"
+        },
+        {
+          "id": "c",
+          "text": "Start at once, before the battery drains"
+        },
+        {
+          "id": "d",
+          "text": "Carry on: all three are expected with the engine stopped, and must go out after the start",
+          "correct": true
+        }
+      ],
+      "why": "No oil pressure, no vacuum, and no alternator output are exactly what a stopped engine gives. The check is that they go out once it runs."
+    },
+    {
+      "id": "avionics",
+      "topic": "Engine start",
+      "text": "Why is the avionics master off during the engine start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The starter makes the voltage swing, which is hard on radios",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The radios would drain the battery before the engine fires"
+        },
+        {
+          "id": "c",
+          "text": "It is a noise rule on the ramp"
+        },
+        {
+          "id": "d",
+          "text": "The engine will not start with it on"
+        }
+      ],
+      "why": "The starter draws a very large current. Sensitive electronics are kept off the bus until the alternator has steadied it."
+    },
+    {
+      "id": "clear-prop",
+      "topic": "Engine start",
+      "text": "You have called “Clear prop” and somebody walks toward the nose of the aircraft. What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Start anyway: they heard the call"
+        },
+        {
+          "id": "b",
+          "text": "Wait, hands off the key, until they are well clear, then look and call again",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Flash the landing light and start"
+        },
+        {
+          "id": "d",
+          "text": "Start with the throttle at idle, so the propeller turns slowly"
+        }
+      ],
+      "why": "The call is a warning, not a permission. The look around the propeller is what makes the start safe."
+    },
+    {
+      "id": "oil-pressure",
+      "topic": "Engine start",
+      "text": "The engine has been running for 30 seconds on a warm day and the oil pressure needle has not moved. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add power to help the pump"
+        },
+        {
+          "id": "b",
+          "text": "Wait another minute: oil is slow"
+        },
+        {
+          "id": "c",
+          "text": "Shut the engine down",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Taxi, and watch whether it comes up"
+        }
+      ],
+      "why": "Without oil pressure the bearings run dry. The POH allows 30 seconds in warm weather and 60 in very cold weather, then the engine is stopped."
+    },
+    {
+      "id": "mixture-crank",
+      "topic": "Engine start",
+      "text": "A cold engine is primed, then cranked with the mixture at idle cutoff. Why not at rich?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The starter cannot turn an engine with the mixture rich"
+        },
+        {
+          "id": "b",
+          "text": "Rich mixture damages the plugs when cold"
+        },
+        {
+          "id": "c",
+          "text": "It makes no difference: it is a habit"
+        },
+        {
+          "id": "d",
+          "text": "It fires on the prime with all the air it can get, and more fuel then would flood it",
+          "correct": true
+        }
+      ],
+      "why": "The prime puts the fuel for the first firing into the engine. The mixture goes to rich the moment it fires, to keep it running."
+    },
+    {
+      "id": "flow-list",
+      "topic": "Checklists",
+      "text": "What is the difference between a flow and a checklist, and which comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flow does the items from memory, then the checklist confirms them",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The checklist is read item by item, then the flow repeats it"
+        },
+        {
+          "id": "c",
+          "text": "They are the same thing"
+        },
+        {
+          "id": "d",
+          "text": "The flow is for emergencies, the checklist for normal flights"
+        }
+      ],
+      "why": "The hand follows a path across the panel, and the written list then catches what the hand missed."
+    },
+    {
+      "id": "interrupted",
+      "topic": "Checklists",
+      "text": "Halfway through the before-takeoff checklist the radio needs your attention for a minute. Where do you pick the checklist up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the next item"
+        },
+        {
+          "id": "b",
+          "text": "From the top",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "From two items back"
+        },
+        {
+          "id": "d",
+          "text": "It is done: what was missed does not matter"
+        }
+      ],
+      "why": "After an interruption you no longer know which item you had reached. Starting again costs a minute."
+    },
+    {
+      "id": "route",
+      "topic": "Taxi",
+      "text": "When is the taxi route worked out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At each intersection, from the signs"
+        },
+        {
+          "id": "b",
+          "text": "After the run-up"
+        },
+        {
+          "id": "c",
+          "text": "Before the brakes are released, from the airport diagram",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "While rolling slowly on the ramp"
+        }
+      ],
+      "why": "A pilot who reads the chart while moving is looking inside. Most runway incursions begin with a pilot who was not sure where they were."
+    },
+    {
+      "id": "sign-red",
+      "topic": "Taxi",
+      "text": "Taxiing on Alpha you come to a red sign with white numbers, 10-28. What is it, and what must you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A location sign: you are on taxiway 10-28"
+        },
+        {
+          "id": "b",
+          "text": "A direction sign: runways 10 and 28 are to either side, carry on"
+        },
+        {
+          "id": "c",
+          "text": "A distance sign: 1,028 ft remain"
+        },
+        {
+          "id": "d",
+          "text": "A runway hold position: stop short until you may enter or cross",
+          "correct": true
+        }
+      ],
+      "why": "White on red is always a mandatory instruction. Yellow on black tells you where you are, and black on yellow where things are."
+    },
+    {
+      "id": "hold-angle",
+      "topic": "Taxi",
+      "text": "Why is the aircraft stopped at an angle short of the hold line for the run-up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So the propeller blast goes where nothing is, and you can see the final approach",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "To use less taxiway"
+        },
+        {
+          "id": "c",
+          "text": "So the brakes hold better"
+        },
+        {
+          "id": "d",
+          "text": "To keep the sun off the panel"
+        }
+      ],
+      "why": "At 1800 RPM the blast behind the tail throws grit at whatever is there. Turned, you also see who is on final."
+    },
+    {
+      "id": "clear-runway",
+      "topic": "Taxi",
+      "text": "After landing, when may you raise the flaps and switch off the strobes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As soon as the nosewheel is down"
+        },
+        {
+          "id": "b",
+          "text": "When the whole aircraft is stopped past the hold line",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "When you turn off the centerline"
+        },
+        {
+          "id": "d",
+          "text": "At the parking spot"
+        }
+      ],
+      "why": "Until the tail is past the line you are on a runway. In the landing roll both hands and both eyes belong to the aircraft."
+    },
+    {
+      "id": "altimeter",
+      "topic": "Run-up",
+      "text": "At the reported setting your altimeter reads 120 ft above the published field elevation. What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: altimeters are only accurate in flight"
+        },
+        {
+          "id": "b",
+          "text": "Set the field elevation instead and go"
+        },
+        {
+          "id": "c",
+          "text": "The setting was mis-set or misheard, or the altimeter is faulty: find out which before flying",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Add 120 ft to every altitude in the pattern"
+        }
+      ],
+      "why": "A correctly set altimeter reads the field elevation on the field, within 75 ft (AIM 7-2-3). Check the setting first, then doubt the instrument."
+    },
+    {
+      "id": "no-setting",
+      "topic": "Run-up",
+      "text": "The airport reports no altimeter setting. How do you set the altimeter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it where the last pilot set it"
+        },
+        {
+          "id": "b",
+          "text": "Set 29.92 inches"
+        },
+        {
+          "id": "c",
+          "text": "Set zero, to read height above the runway"
+        },
+        {
+          "id": "d",
+          "text": "Turn the knob until it reads the field elevation",
+          "correct": true
+        }
+      ],
+      "why": "The field elevation is on the chart, and you are standing on it."
+    },
+    {
+      "id": "mag-none",
+      "topic": "Run-up",
+      "text": "At 1800 RPM you switch to the left magneto and the RPM does not change at all. What does that tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That magneto is not being switched off: its ground wire is broken, and it stays live with the key off",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The left magneto is in perfect condition"
+        },
+        {
+          "id": "c",
+          "text": "The tachometer is stuck"
+        },
+        {
+          "id": "d",
+          "text": "The engine is too warm for a drop"
+        }
+      ],
+      "why": "One plug per cylinder always burns a little slower than two. No drop means both magnetos are still firing, and the propeller can fire when someone moves it by hand."
+    },
+    {
+      "id": "mag-large",
+      "topic": "Run-up",
+      "text": "The right magneto gives a drop of 250 RPM and the engine runs rough on it. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take off: the left magneto is fine"
+        },
+        {
+          "id": "b",
+          "text": "Do not take off: taxi back and have it looked at",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Lean the mixture in the climb"
+        },
+        {
+          "id": "d",
+          "text": "Run on the left magneto for the flight"
+        }
+      ],
+      "why": "The limit is 150 RPM on either magneto. The flight is flown on both so that losing one costs a little power and not the engine."
+    },
+    {
+      "id": "strobes",
+      "topic": "Lights",
+      "text": "Which lights mark an aircraft that is on a runway, and when do they go on and off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The beacon: on at the hold line, off after takeoff"
+        },
+        {
+          "id": "b",
+          "text": "The taxi light: on for the takeoff roll only"
+        },
+        {
+          "id": "c",
+          "text": "Strobes and landing light: on as you enter the runway, strobes off once clear of it",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Navigation lights: on for takeoff, off in the pattern"
+        }
+      ],
+      "why": "The beacon says an engine is running. The taxi light says the aircraft is moving. Strobes say it is on a runway or flying, and on the ramp they blind everyone."
+    },
+    {
+      "id": "shutdown",
+      "topic": "Shutdown",
+      "text": "Why is the engine stopped with the mixture and not with the key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The key wears out"
+        },
+        {
+          "id": "b",
+          "text": "It is quieter"
+        },
+        {
+          "id": "c",
+          "text": "Turning the key off with the engine running damages the alternator"
+        },
+        {
+          "id": "d",
+          "text": "Idle cutoff burns off the fuel in the cylinders, so nothing is left to fire if the propeller is moved",
+          "correct": true
+        }
+      ],
+      "why": "A magneto with a broken ground wire is live with the key off. An engine with no fuel in it cannot fire either way."
+    }
+  ]
+}

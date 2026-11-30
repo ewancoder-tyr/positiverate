@@ -1,0 +1,58 @@
+{
+  "id": "adv-left-turning",
+  "kind": "effect",
+  "title": "Hands-off stability: power and rudder",
+  "tagline": "Let go at cruise, at climb power with feet off, and at climb power with the ball centered, and compare.",
+  "briefing": "Today you take your hands and feet off and see where the aircraft goes. At cruise it stays close to level. At climb power it yaws and rolls to the left, until you hold right rudder and center the ball.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 4,000 ft AGL."
+  ],
+  "standards": [
+    "Recover before 30° of bank: wings level with aileron and right rudder.",
+    "Airspeed 60 to 130 kts throughout.",
+    "Bank changes in each part are recorded, not graded: compare them in the debrief."
+  ],
+  "targets": [
+    "vy"
+  ],
+  "theory": [
+    "power",
+    "rudder"
+  ],
+  "trials": [
+    {
+      "change": "At cruise, trimmed, let go of the yoke and take your feet off the rudder for 30 seconds.",
+      "watch": "The wings stay close to level, with the ball near center."
+    },
+    {
+      "change": "At full power and 75 kts, trimmed, let go of the yoke and take your feet off the rudder.",
+      "watch": "The ball moves right and the left wing drops. Then the bank either settles into a steady turn or keeps steepening.",
+      "tip": "Recover before 30° of bank."
+    },
+    {
+      "change": "At the same power, center the ball with right rudder, then let go of the yoke only.",
+      "watch": "The wings stay close to level: the rudder removed the yaw that started the roll."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "The ball shows sideslip, not yaw direction. The engine’s left yaw makes the air arrive slightly from the right, and dihedral raises the windward wing, rolling the aircraft left. Banked, the aircraft slips toward the low wing, the ball moves toward the low side, and the same dihedral now opposes further bank. Whether the bank then settles or keeps creeping depends on power, airspeed, and the aircraft’s mild spiral instability, which is why this exercise measures it instead of predicting it.",
+      "source": "FAA Pilot’s Handbook of Aeronautical Knowledge, ch. 5 (left-turning tendencies, lateral and spiral stability)"
+    }
+  ],
+  "context": {
+    "text": "A single-engine propeller aircraft wants to turn left at high power and low speed, and barely at all at cruise. The ball shows it: off to the right means it needs right rudder. Left alone, the yaw turns into a roll. Center the ball with your feet, and the roll mostly goes away.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Let go, hands and feet, in trimmed cruise for 30 seconds. Do the same at full power and 75 kts. Then once more at full power, holding the ball centered with right rudder.",
+    "feel": "At cruise the aircraft stays put. In the climb the ball slides right, the left wing slowly drops, and a left turn develops. With the ball held centered, the climb stays wings level.",
+    "why": "The fin is set to cancel the engine’s yaw at cruise. At high power and low airspeed, the spiraling slipstream, P-factor, and torque yaw the nose left by more than that. The sideslip then rolls the aircraft left."
+  }
+}

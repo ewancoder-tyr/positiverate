@@ -1,0 +1,104 @@
+@use 'scale' as *;
+@use 'color' as *;
+
+@mixin disabled {
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    @content;
+  }
+}
+
+// The outline answers the pointer.
+@mixin outline-button($radius: $radius-m, $hover: var(--muted)) {
+  background: none;
+  border: $rule;
+  border-radius: $radius;
+
+  &:hover {
+    border-color: $hover;
+  }
+}
+
+@mixin link-button($color: var(--amber)) {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: $color;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// `.primary` and `.ghost` (global/_buttons.scss) are as wide as their text. These two change that where a place needs it.
+
+// The main button of a screen: the one to press next.
+@mixin button-large {
+  padding: 14px;
+  border-radius: $radius-l;
+  font-size: $text-lead;
+}
+
+// A button that fills its row, in a column of them.
+@mixin button-block {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  font-size: $text-body;
+  text-align: center;
+}
+
+@mixin field($background: var(--panel-2), $radius: $radius-m) {
+  background: $background;
+  color: var(--text);
+  border: $rule;
+  border-radius: $radius;
+}
+
+// A row of buttons of which one is on, joined into one control. Put it on the row.
+@mixin segmented {
+  display: inline-flex;
+  border: $rule;
+  border-radius: $radius-m;
+  overflow: hidden;
+
+  button {
+    padding: 7px 14px;
+    background: none;
+    border: 0;
+    font-size: $text-ui;
+    color: var(--muted);
+
+    &.on {
+      background: var(--panel-2);
+      color: var(--text);
+    }
+  }
+}
+
+// A tab in a row of tabs: the open one (`.active`) is underlined. Put it on the link.
+@mixin underline-tab {
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.active {
+    color: var(--text);
+    border-bottom-color: var(--amber);
+  }
+}
+
+// Something that ends, removes, or can't be undone: red, with a wash of red under the pointer.
+@mixin danger {
+  border-color: var(--red);
+  color: var(--red);
+
+  &:hover:not(:disabled) {
+    border-color: var(--red);
+    background: tint(var(--red), 12%);
+  }
+}

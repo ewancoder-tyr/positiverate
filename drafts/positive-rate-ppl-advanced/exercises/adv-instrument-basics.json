@@ -1,0 +1,318 @@
+{
+  "exerciseId": "adv-instrument-basics",
+  "syllabusVersion": 5,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "yawRateDegS",
+      "label": "Turn rate",
+      "unit": "°/s"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "From now on, look only at the instruments, as if in cloud. Keep your eyes on the panel."
+        },
+        {
+          "after": "eyes",
+          "say": "Straight and level by instruments for sixty seconds."
+        },
+        {
+          "after": "sl",
+          "say": "Constant airspeed climb: full power, {vy:words} knots. Climb five hundred feet."
+        },
+        {
+          "after": "climb",
+          "say": "Level off and hold the new altitude. Cruise power."
+        },
+        {
+          "after": "lvl",
+          "say": "Standard-rate turn to the left: the turn coordinator's wing on the mark."
+        },
+        {
+          "after": "rate",
+          "say": "Roll out on the heading ninety degrees left of where you began the turn."
+        },
+        {
+          "after": "rollout",
+          "say": "Constant airspeed descent: reduce power, ninety knots, five hundred feet per minute down. Descend five hundred feet."
+        },
+        {
+          "after": "desc",
+          "say": "Level off. Cruise power. Now you may look outside again."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "eyes",
+            "text": "From now on, look only at the instruments, as if in cloud. Keep your eyes on the panel.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "sl",
+            "text": "Straight and level by instruments for sixty seconds.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 200
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 20
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 60,
+            "measure": true
+          },
+          {
+            "id": "climb",
+            "text": "Constant airspeed climb: full power, {vy:words} knots. Climb five hundred feet.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 10
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "rise",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "lvl",
+            "text": "Level off and hold the new altitude. Cruise power.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.85
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "rate",
+            "text": "Standard-rate turn to the left: the turn coordinator's wing on the mark.",
+            "conditions": [
+              {
+                "field": "yawRateDegS",
+                "op": "near",
+                "value": -3,
+                "tol": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 10,
+            "measure": true,
+            "grace": {
+              "seconds": 5,
+              "within": [
+                {
+                  "field": "yawRateDegS",
+                  "op": "near",
+                  "value": -3,
+                  "tol": 1.5
+                },
+                {
+                  "field": "altitudeFtMsl",
+                  "op": "within",
+                  "value": 300
+                }
+              ]
+            }
+          },
+          {
+            "id": "rollout",
+            "text": "Roll out on the heading ninety degrees left of where you began the turn.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -90,
+                "tol": 10,
+                "other": "lvl"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "desc",
+            "text": "Constant airspeed descent: reduce power, ninety knots, five hundred feet per minute down. Descend five hundred feet.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 90,
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 200
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "drop",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "lvl2",
+            "text": "Level off. Cruise power. Now you may look outside again.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "sl-alt",
+          "type": "deviation",
+          "label": "Straight and level: altitude ±200 ft",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 200,
+          "unit": " ft",
+          "step": "sl"
+        },
+        {
+          "id": "sl-hdg",
+          "type": "deviation",
+          "label": "Straight and level: heading ±20°",
+          "category": "heading",
+          "field": "headingDegTrue",
+          "limit": 20,
+          "unit": "°",
+          "angle": true,
+          "step": "sl"
+        },
+        {
+          "id": "sl-ias",
+          "type": "deviation",
+          "label": "Straight and level: airspeed ±10 kts",
+          "category": "speed",
+          "field": "airspeedKt",
+          "limit": 10,
+          "unit": " kts",
+          "step": "sl"
+        },
+        {
+          "id": "climb-ias",
+          "type": "range",
+          "label": "Climb: airspeed {vy} kts ±10",
+          "field": "airspeedKt",
+          "step": "climb",
+          "min": 65,
+          "max": 85,
+          "unit": " kts"
+        },
+        {
+          "id": "turn-alt",
+          "type": "deviation",
+          "label": "Turn: altitude ±200 ft",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 200,
+          "unit": " ft",
+          "step": "rate"
+        },
+        {
+          "id": "desc-ias",
+          "type": "range",
+          "label": "Descent: airspeed 90 kts ±10",
+          "field": "airspeedKt",
+          "step": "desc",
+          "min": 80,
+          "max": 100,
+          "unit": " kts"
+        },
+        {
+          "id": "eyes-check",
+          "type": "manual",
+          "label": "Eyes on the instruments only",
+          "text": "Flew every part by the instruments, without looking outside."
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

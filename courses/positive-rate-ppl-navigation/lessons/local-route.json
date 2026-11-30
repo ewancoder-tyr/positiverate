@@ -1,0 +1,96 @@
+{
+  "id": "local-route",
+  "kind": "maneuver",
+  "title": "A local route by landmarks",
+  "tagline": "Fly your planned route from the home airport and back, by the chart, the clock, and the heading indicator.",
+  "briefing": "Today you fly the route you planned: take off, climb to your altitude, find each checkpoint by eye, fly the leg without landmarks by heading and time, and come back to land. You fly by hand the whole way, and no moving map shows you where you are.",
+  "setup": [
+    "Your route, checkpoints, times, and altitude from the planning lesson.",
+    "Parked on the ramp at your home airport, cold and dark.",
+    "Every moving map closed or disconnected from the sim: the aircraft’s GPS, the position on a chart app, and map programs such as Little Navmap or Volanta.",
+    "No route loaded in the GPS, and the autopilot off.",
+    "A timer, and a pencil for the actual times."
+  ],
+  "sections": [
+    {
+      "title": "Departure",
+      "steps": [
+        "Start up, taxi, and complete the run-up by the checklists.",
+        "Take off, and leave the pattern the way you planned.",
+        "Climb to your planned altitude toward the first checkpoint, level off, and trim."
+      ]
+    },
+    {
+      "title": "En route",
+      "steps": [
+        "Turn the chart so that your course points away from you.",
+        "Before each checkpoint is due, read from the chart what it should look like, then look for it.",
+        "Confirm each checkpoint by its second feature. If the country around it does not match the chart, it is not your checkpoint.",
+        "Pass each checkpoint with it on your left, and begin looking for the next one before you reach it.",
+        "On the leg without landmarks, set the heading bug, hold the heading, and start the clock."
+      ]
+    },
+    {
+      "title": "Return",
+      "steps": [
+        "Before the last checkpoint: descent checklist, mixture rich, altimeter set to the airport’s setting.",
+        "Plan the pattern entry before the airport is in sight.",
+        "Enter the pattern, complete the before-landing checklist, and land.",
+        "Taxi back to the ramp, and shut down by the checklist.",
+        "In the debrief, compare the track you flew on the replay with the route you drew."
+      ]
+    }
+  ],
+  "standards": [
+    "Flown by hand: autopilot off from takeoff to touchdown.",
+    "At least 8 NM from the airport, and a landing back at it.",
+    "Altitude ±200 ft in cruise.",
+    "Never below 500 ft above the ground en route.",
+    "Each checkpoint identified by two features."
+  ],
+  "targets": [
+    "level",
+    "vy"
+  ],
+  "theory": [
+    "navigation"
+  ],
+  "instructorNotes": [
+    {
+      "text": "On the practical test: arrive at checkpoints within 5 minutes of the estimate, remain within 3 NM of the planned route, altitude ±200 ft, heading ±15°.",
+      "source": "FAA Private Pilot ACS, Pilotage and Dead Reckoning"
+    },
+    {
+      "text": "Except for takeoff and landing: 500 ft above the surface, and over a congested area 1,000 ft above the highest obstacle within 2,000 ft horizontally.",
+      "source": "14 CFR 91.119"
+    },
+    {
+      "text": "The school measures how far you flew from the airport and your return to it. It does not know your checkpoints: you mark those yourself in the debrief.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "Looking at the ground first and searching the chart for a match. Read the chart first.",
+    "Deciding that a lake is your lake because one is due. Find the second feature that confirms it.",
+    "Following a road or a shoreline instead of the heading, and arriving somewhere else.",
+    "Letting the altitude wander while reading the chart."
+  ],
+  "context": {
+    "text": "This is the first flight that goes somewhere. Nothing about handling the aircraft is new, but part of your attention is now on the country below, for a purpose. Expect to feel busy, and expect to doubt a checkpoint or two. The plan in your lap answers both: it says what should appear next, and when. Fly the lesson again on any other route you plan.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "SkyVector: free sectional charts and route planning",
+        "url": "https://skyvector.com"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Take off, climb to your planned altitude, and fly your route. Confirm each checkpoint by two features, fly one leg by heading and clock, and return to land at the airport you left.",
+    "feel": "The first checkpoint arriving where the chart said, when the clock said, is one of the best moments in training. Between checkpoints there is little to do except hold the heading, and that is the hard part.",
+    "why": "Heading and time say roughly where you are, and landmarks say exactly. Each confirmed checkpoint cancels the error built up since the last one, so a small error in heading never has long to grow."
+  }
+}

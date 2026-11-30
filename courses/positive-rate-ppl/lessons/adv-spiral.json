@@ -1,0 +1,54 @@
+{
+  "id": "adv-spiral",
+  "kind": "maneuver",
+  "title": "The spiral and the nose-low recovery",
+  "tagline": "Fly a steep, nose-low spiral, then recover: power, wings, nose.",
+  "briefing": "Today you let a bank grow into a steep, nose-low spiral, then get out of it in the right order: power to idle, wings level, then the nose up. Pulling while still banked only tightens it.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 4,000 ft AGL, about where the dive leaves you. Expect to lose 1,000 ft or more."
+  ],
+  "standards": [
+    "Bank no more than 60°.",
+    "Airspeed below VNE, 163 KIAS, throughout.",
+    "Load factor no more than 2.5 G.",
+    "Wings level before back pressure."
+  ],
+  "targets": [],
+  "theory": [
+    "rudder",
+    "load-factors"
+  ],
+  "context": {
+    "text": "A slow spiral is what catches pilots who are distracted or who lose the horizon. Recovery order is everything.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Trimmed in level flight, bank 15° and let go of the yoke and the rudder for 15 seconds. Then lower the nose and steepen the bank to about 45°, until 130 KIAS. Recover in order: power to idle, roll the wings level, then ease the nose to the horizon while returning to cruise power.",
+    "feel": "Hands off, not much happens at a shallow bank: the aircraft may hold it for a long time. Nose low and steeper, the airspeed and the sound of the airflow build quickly, and the instinct is to pull. Once the wings are level, the nose rises almost by itself and a gentle pull is enough.",
+    "why": "In a bank the nose slides toward the low wing and the outer wing, moving faster, makes more lift, so the bank grows. The tilted lift no longer carries the weight, so the nose drops and airspeed rises. Pulling back while still banked tightens the turn and adds load without stopping the descent. Level wings put the lift back under the weight."
+  },
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Clear the area: left, right, above, and below.",
+        "Bank 15° and release the yoke and the rudder. Watch the bank and the airspeed for 15 seconds.",
+        "Lower the nose and steepen the bank to about 45°, until 130 KIAS.",
+        "Recognize: nose low, banked, airspeed increasing.",
+        "Power to idle.",
+        "Roll wings level with coordinated aileron and rudder.",
+        "Ease the nose up to the horizon, smoothly, and return to cruise power as it comes up. Without the power the aircraft sinks again at the horizon. Retrim."
+      ]
+    }
+  ]
+}

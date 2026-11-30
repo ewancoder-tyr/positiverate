@@ -1,0 +1,54 @@
+{
+  "id": "adv-q-highspeed",
+  "kind": "drill",
+  "title": "High-speed flight",
+  "tagline": "A preview for the jet ladder.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "high-speed"
+  ],
+  "drill": [
+    {
+      "q": "What is Mach number?",
+      "a": "True airspeed divided by the local speed of sound."
+    },
+    {
+      "q": "Why does Mach matter more at altitude?",
+      "a": "The speed of sound falls with temperature, and a fixed indicated airspeed means a higher true airspeed."
+    },
+    {
+      "q": "What is critical Mach?",
+      "a": "The free-stream Mach at which local airflow first reaches M1.0."
+    },
+    {
+      "q": "How does sweep help?",
+      "a": "Only the airflow perpendicular to the leading edge drives shock formation."
+    },
+    {
+      "q": "Sweep’s stall disadvantage?",
+      "a": "Tip stall first, with a nose-up tendency."
+    },
+    {
+      "q": "What is Mach tuck?",
+      "a": "A nose-down moment from aft movement of the center of pressure."
+    },
+    {
+      "q": "What is the coffin corner?",
+      "a": "Where the low-speed stall margin and high-speed Mach limit converge."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

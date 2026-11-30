@@ -1,0 +1,28 @@
+{
+  "id": "milestone-06",
+  "kind": "milestone",
+  "title": "You can fly the traffic pattern",
+  "tagline": "Stage 6 complete: The traffic pattern.",
+  "briefing": "Takeoff, climb, level flight, slowing, two descending turns, a stable final, and a landing, in about six minutes and in a fixed order. You can now fly that order from memory, with the power, flaps, and airspeed of every leg, and land back on the runway you left.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Climb out at 75 KIAS and turn crosswind at 700 ft or more, past the end of the runway.",
+      "Level at pattern altitude, and fly downwind parallel to the runway at the right distance.",
+      "Abeam the touchdown point, set 2000 RPM, flaps 10°, and 80 KIAS without losing altitude.",
+      "Turn base with 1700 RPM and positive back pressure, never above 85 KIAS with flaps 20°.",
+      "Turn final at no more than 30° of bank, ball centered, and correct an overshoot or an undershoot without steepening the turn.",
+      "Arrive on a stable final: wings level, on the extended centerline, two white and two red.",
+      "Fly a touch-and-go: flaps fully up, full power with right rudder, rotate at 55 KIAS.",
+      "Fly a low approach over the runway, and make the calls around a non-towered pattern."
+    ]
+  },
+  "exam": "stage-06",
+  "context": {
+    "text": "Takeoff, climb, level flight, slowing, two descending turns, a stable final, and a landing, in about six minutes and in a fixed order. You can now fly that order from memory, with the power, flaps, and airspeed of every leg, and land back on the runway you left.",
+    "readMore": []
+  }
+}

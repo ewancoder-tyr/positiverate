@@ -1,0 +1,226 @@
+{
+  "exerciseId": "straight-level",
+  "syllabusVersion": 5,
+  "graderVersion": "18",
+  "strictness": "Standard",
+  "multipliers": {},
+  "passed": false,
+  "score": 0,
+  "integrity": {
+    "valid": true,
+    "issues": [],
+    "notes": []
+  },
+  "tasks": [
+    {
+      "taskId": "establish",
+      "status": "unfinished",
+      "passed": false,
+      "score": 0,
+      "startS": 473.9777526855469,
+      "endS": 473.9777526855469,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [
+        {
+          "id": "level",
+          "label": "Establish straight and level flight.",
+          "expected": "Done",
+          "actual": "Not reached",
+          "status": "fail",
+          "score": 0
+        }
+      ],
+      "current": {
+        "stepId": "level",
+        "heldS": 0,
+        "holdSeconds": 10,
+        "elapsedS": 169.9,
+        "goals": [
+          {
+            "field": "airspeedKt",
+            "op": "near",
+            "value": 100,
+            "tol": 10,
+            "actual": 80.1094970703125,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "airspeedKt",
+            "op": "steady",
+            "value": 3,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "verticalSpeedFpm",
+            "op": "abs\u003C=",
+            "value": 150,
+            "actual": 286.3804626464844,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "bankDeg",
+            "op": "abs\u003C=",
+            "value": 3,
+            "actual": -2.0399622917175293,
+            "met": true,
+            "aim": false,
+            "throughout": false
+          },
+          {
+            "field": "pitchDeg",
+            "op": "steady",
+            "value": 1.5,
+            "met": false,
+            "aim": false,
+            "throughout": false
+          }
+        ],
+        "ahead": false
+      },
+      "lapses": 0
+    },
+    {
+      "taskId": "main",
+      "status": "not-performed",
+      "passed": false,
+      "score": 0,
+      "milestones": [],
+      "refs": [],
+      "marks": [],
+      "checks": [],
+      "lapses": 0
+    }
+  ],
+  "tries": [
+    {
+      "number": 1,
+      "startS": 473.9777526855469,
+      "endS": 643.9121704101562,
+      "grade": {
+        "exerciseId": "straight-level",
+        "syllabusVersion": 5,
+        "graderVersion": "18",
+        "strictness": "Standard",
+        "multipliers": {},
+        "passed": false,
+        "score": 0,
+        "integrity": {
+          "valid": true,
+          "issues": [],
+          "notes": []
+        },
+        "tasks": [
+          {
+            "taskId": "establish",
+            "status": "unfinished",
+            "passed": false,
+            "score": 0,
+            "startS": 473.9777526855469,
+            "endS": 473.9777526855469,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [
+              {
+                "id": "level",
+                "label": "Establish straight and level flight.",
+                "expected": "Done",
+                "actual": "Not reached",
+                "status": "fail",
+                "score": 0
+              }
+            ],
+            "current": {
+              "stepId": "level",
+              "heldS": 0,
+              "holdSeconds": 10,
+              "elapsedS": 169.9,
+              "goals": [
+                {
+                  "field": "airspeedKt",
+                  "op": "near",
+                  "value": 100,
+                  "tol": 10,
+                  "actual": 80.1094970703125,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "airspeedKt",
+                  "op": "steady",
+                  "value": 3,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "verticalSpeedFpm",
+                  "op": "abs\u003C=",
+                  "value": 150,
+                  "actual": 286.3804626464844,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "bankDeg",
+                  "op": "abs\u003C=",
+                  "value": 3,
+                  "actual": -2.0399622917175293,
+                  "met": true,
+                  "aim": false,
+                  "throughout": false
+                },
+                {
+                  "field": "pitchDeg",
+                  "op": "steady",
+                  "value": 1.5,
+                  "met": false,
+                  "aim": false,
+                  "throughout": false
+                }
+              ],
+              "ahead": false
+            },
+            "lapses": 0
+          },
+          {
+            "taskId": "main",
+            "status": "not-performed",
+            "passed": false,
+            "score": 0,
+            "milestones": [],
+            "refs": [],
+            "marks": [],
+            "checks": [],
+            "lapses": 0
+          }
+        ],
+        "slips": true,
+        "level": 1
+      },
+      "possibleRepeats": [],
+      "partId": "main"
+    }
+  ],
+  "slips": true,
+  "parts": [
+    {
+      "partId": "main",
+      "bestTry": 1,
+      "passed": false,
+      "score": 0,
+      "tries": 1
+    }
+  ],
+  "level": 1
+}

@@ -1,0 +1,91 @@
+@use 'tools' as *;
+
+section {
+  margin-top: 36px;
+}
+
+.note {
+  margin-top: 14px;
+  @include card(12px 14px, $radius: $radius-m);
+  font-size: $text-ui;
+}
+
+.welcome-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+
+  .primary {
+    padding: 11px 22px;
+  }
+}
+
+// The stages as a route, top to bottom, with a dashed line from each fix to the next.
+.career {
+  margin-top: 16px;
+
+  li {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding: 0 0 22px;
+    @include fix-states;
+
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 30px;
+      bottom: 2px;
+      border-left: 2px dashed var(--line);
+    }
+
+    &.later b {
+      color: var(--muted);
+    }
+  }
+
+  .body {
+    flex: 1;
+    min-width: 0;
+
+    p {
+      margin: 2px 0 0;
+    }
+  }
+
+  .head {
+    @include spread(2px 12px);
+    flex-wrap: wrap;
+
+    a:hover {
+      color: var(--amber);
+    }
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 18px;
+  margin-top: 12px;
+
+  @include below(phone) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  color: var(--muted);
+
+  @include below(phone) {
+    margin-bottom: 10px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "Mock stage",
+      "summary": "Two mock exercises.",
+      "sections": [
+        {
+          "id": "mock",
+          "title": "Mock exercises",
+          "summary": "Level flight, held for thirty seconds and for ten.",
+          "lessons": [
+            "mock-level-30",
+            "mock-level-10"
+          ]
+        }
+      ]
+    }
+  ]
+}

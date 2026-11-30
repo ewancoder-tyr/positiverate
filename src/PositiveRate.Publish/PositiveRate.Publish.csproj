@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>positiverate-publish</AssemblyName>
+    <RootNamespace>PositiveRate.Publish</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PositiveRate.Publishing/PositiveRate.Publishing.csproj" />
+    <!-- Only for the lines every school speaks (EngineLines), which reading a course needs. -->
+    <ProjectReference Include="../PositiveRate.Server/PositiveRate.Server.csproj" />
+    <Using Include="PositiveRate.Courses" />
+    <Using Include="PositiveRate.Publishing" />
+  </ItemGroup>
+</Project>

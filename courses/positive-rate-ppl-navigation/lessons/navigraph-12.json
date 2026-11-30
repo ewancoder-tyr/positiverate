@@ -1,0 +1,53 @@
+{
+  "id": "navigraph-12",
+  "kind": "study",
+  "title": "Read and watch: Local Navigation",
+  "tagline": "Navigraph Academy, lesson 12 of 14. Text and video.",
+  "briefing": "Finding the way by looking outside: choosing landmarks, planning a route on the chart, picking an altitude, and flying a leg by heading and time. Their route is one particular place. The lessons here use the same methods on a route you plan yourself.",
+  "theory": [
+    "navigation"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 12: Local Navigation",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/R9kJ2j/local-navigation"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/R9kJ2j/local-navigation/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows, in a G1000 aircraft: read what it asks for, then fly the lessons here instead, on their route or on one of your own."
+      }
+    ],
+    "lookFor": [
+      "What makes a landmark a good checkpoint, and what makes a poor one.",
+      "How to keep from seeing the lake you expect instead of the lake that is there.",
+      "Why about 2,000 ft above the ground suits navigation by eye, and how the terrain heights on the chart turn that into an altitude.",
+      "How a point with nothing on it, such as one over open water, is fixed by two landmarks.",
+      "On which side a checkpoint is passed, and why.",
+      "Miles per minute from the groundspeed, and the time for a leg from that.",
+      "How a leg with no landmarks is flown.",
+      "Why the chart is turned the way you fly.",
+      "Why the moving map stays off."
+    ],
+    "then": [
+      "route-plan",
+      "timed-legs",
+      "local-route"
+    ]
+  },
+  "context": {
+    "text": "Navigation by landmark, heading, and clock works when everything else has failed, and it is what the private pilot test asks for.",
+    "readMore": [
+      {
+        "label": "PHAK, Chapter 16: Navigation",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  "setup": [],
+  "standards": [],
+  "targets": []
+}

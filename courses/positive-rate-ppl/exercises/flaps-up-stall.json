@@ -1,0 +1,207 @@
+{
+  "exerciseId": "flaps-up-stall",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "noLadder": true,
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "flapRatio",
+      "label": "Flaps",
+      "unit": "ratio"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "flaps-up",
+      "title": "Flaps up at fifty knots",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "We see why the flaps never come up all at once at low airspeed. Hold the altitude and slow to fifty knots, flaps still thirty."
+        },
+        {
+          "after": "slow",
+          "say": "Flaps up, all at once. Hold the nose where it is."
+        },
+        {
+          "after": "raise",
+          "say": "Watch it sink."
+        },
+        {
+          "after": "sink",
+          "say": "Ease the nose just below the horizon. Full power, right rudder."
+        },
+        {
+          "after": "out",
+          "say": "Climb at {vy:words} knots."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "slow",
+            "text": "We see why the flaps never come up all at once at low airspeed. Hold the altitude and slow to fifty knots, flaps still thirty.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 52
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "raise",
+            "text": "Flaps up, all at once. Hold the nose where it is.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "sink",
+            "text": "Watch it sink.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -500
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "out",
+            "text": "Ease the nose just below the horizon. Full power, right rudder.",
+            "conditions": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "climb",
+            "text": "Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 100
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 60
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "stallWarning",
+                "op": "<=",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "wings-max",
+          "type": "maxAbs",
+          "label": "Bank",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 30,
+          "unit": "°"
+        },
+        {
+          "id": "secondary",
+          "type": "maxAbs",
+          "label": "No second stall in the recovery",
+          "field": "stallWarning",
+          "category": "attitude",
+          "limit": 0.5,
+          "unit": "",
+          "fromStep": "out"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 30
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "flapRatio",
+        "verticalSpeedFpm"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 5000,
+    "airspeedKt": 90,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.05,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "demo",
+      "title": "Flaps up at fifty knots",
+      "entry": "slow-flaps30",
+      "tasks": [
+        "flaps-up"
+      ],
+      "caution": "Flown at altitude only, with at least 3,000 ft between you and the ground. Close to the ground this leaves no room to recover.",
+      "brief": {
+        "do": "From slow flight with flaps 30°, hold the altitude and slow to 50 KIAS. Raise the flaps all the way at once and hold the nose where it is. When the aircraft sinks, ease the nose just below the horizon, full power with right rudder, and climb at {vy} KIAS.",
+        "feel": "The lift goes with the flaps: the aircraft settles under you, the warning sounds, and holding the nose up only makes it sink faster.",
+        "why": "With flaps 30° the wing still flies at 50 KIAS. Clean, it stalls at about {vs1} KIAS, so taking the flaps away at this airspeed takes the wing to its limit. In a go-around the flaps come up a stage at a time, each stage only once the airspeed is there."
+      }
+    }
+  ]
+}

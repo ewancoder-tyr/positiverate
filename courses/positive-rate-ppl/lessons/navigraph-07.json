@@ -1,0 +1,71 @@
+{
+  "id": "navigraph-07",
+  "kind": "study",
+  "title": "Read and watch: Take-Off, and Landings",
+  "tagline": "Navigraph Academy, lessons 7 and 8 of 14. Read both, then fly. One video for the two.",
+  "briefing": "The takeoff from the first movement to the climb, and the landing from the approach to the rollout, with the go-around. Navigraph splits them into two lessons around one video, each with its own flight; read both, then fly the lessons here: the takeoff, the landing, the go-around, then the approach corrections and the flare practiced on their own.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "takeoff-landing",
+    "airport-lighting"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lessons 7 and 8: Take-Off, and Landings",
+    "links": [
+      {
+        "label": "Lesson 7: lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/Ir6Ntb/take-off"
+      },
+      {
+        "label": "Lesson 7: pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/Ir6Ntb/take-off/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      },
+      {
+        "label": "Lesson 8: lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/lNpSfL/landings"
+      },
+      {
+        "label": "Lesson 8: pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/lNpSfL/landings/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "The four parts of a takeoff, and the airspeed and attitude of each.",
+      "Why the aircraft pulls left on the roll, and why less rudder is needed as it accelerates.",
+      "The rotation speed and the climb speed, and what to do just after liftoff while the airspeed is still low.",
+      "What happens at 300 ft and at 500 ft in the climb.",
+      "Flow and checklist: which comes first, and what each is for.",
+      "The approach airspeed, the airspeed over the threshold, and where the slowing down between them belongs.",
+      "What the approach path lights show, and why excess speed or height is never accepted.",
+      "Which to change first, pitch or power, when the path is wrong and when the airspeed is wrong.",
+      "Where to look in the flare, the attitude to hold, and how the power comes off.",
+      "When the brakes may be used after touchdown.",
+      "The go-around with full flaps: power, pitch, and the flaps in stages."
+    ],
+    "then": [
+      "takeoff",
+      "landing",
+      "go-around",
+      "approach-corrections",
+      "flare"
+    ]
+  },
+  "context": {
+    "text": "The takeoff is short and everything in it happens in a fixed order. A good landing is a stable approach that is allowed to finish, and the corrections learned here are what keep it stable.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 6: Takeoffs and Departure Climbs",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "milestone-03",
+  "kind": "milestone",
+  "title": "You can get in and out of difficult runways",
+  "tagline": "Stage 3 complete: Soft fields, and performance.",
+  "briefing": "Soft surfaces, heavy loads, and thin air all take performance away. You can now fly the soft-field takeoff and landing, and work out beforehand whether the runway is long enough.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Fly a soft-field takeoff and landing, keeping the weight off the nosewheel.",
+      "Calculate weight and balance, and say whether the aircraft is within its limits.",
+      "Work out density altitude and what it does to the takeoff and the climb."
+    ]
+  },
+  "context": {
+    "text": "Soft surfaces, heavy loads, and thin air all take performance away. You can now fly the soft-field takeoff and landing, and work out beforehand whether the runway is long enough.",
+    "readMore": []
+  }
+}

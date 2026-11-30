@@ -1,0 +1,337 @@
+{
+  "exerciseId": "local-route",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "startPlace": {
+    "name": "St. Gallen-Altenrhein (LSZR), on the general aviation apron",
+    "latitudeDeg": 47.487151,
+    "longitudeDeg": 9.562412,
+    "headingDegTrue": 277.4
+  },
+  "focus": [
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "heightFtAgl",
+      "label": "Height above the ground",
+      "unit": "ft"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    }
+  ],
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The route",
+      "how": [
+        "Read the chart first, then look outside for what it shows.",
+        "Confirm each checkpoint by a second feature before you turn.",
+        "On the leg without landmarks, hold the heading and watch the clock."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Start up, taxi, and take off.",
+          "phase": "Departure"
+        },
+        {
+          "after": "airborne",
+          "say": "Climb to your planned altitude, toward the first checkpoint."
+        },
+        {
+          "after": "cruise",
+          "say": "Hold your altitude, and fly the first leg.",
+          "phase": "En route"
+        },
+        {
+          "after": "leg",
+          "say": "Fly your route. Confirm each checkpoint by two features."
+        },
+        {
+          "after": "out",
+          "say": "Continue around your route, back to the airport.",
+          "phase": "Return"
+        },
+        {
+          "after": "home",
+          "say": "Enter the pattern, and land.",
+          "phase": "Arrival"
+        },
+        {
+          "after": "down",
+          "say": "Clear the runway, after landing flow, and taxi to parking. Set the parking brake.",
+          "phase": "Taxi in"
+        },
+        {
+          "after": "parked",
+          "say": "Shut down, by the checklist."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "airborne",
+            "text": "Start up, taxi, and take off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "cruise",
+            "text": "Climb to your planned altitude, toward the first checkpoint.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 1500
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "leg",
+            "text": "Hold your altitude, and fly the first leg.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 120,
+            "measure": true,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "text": "Fly your route. Confirm each checkpoint by two features.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "traveled",
+                "value": 8,
+                "other": "airborne"
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "home",
+            "text": "Continue around your route, back to the airport.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "backWithin",
+                "value": 3,
+                "other": "airborne"
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Enter the pattern, and land.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "id": "parked",
+            "text": "Clear the runway, after landing flow, and taxi to parking. Set the parking brake.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.5
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 45
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "dark",
+            "text": "Shut down, by the checklist.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 200
+              },
+              {
+                "field": "batteryOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "throughout": [
+        {
+          "field": "autopilotServosOn",
+          "op": "<=",
+          "value": 0
+        }
+      ],
+      "checks": [
+        {
+          "id": "by-hand",
+          "type": "range",
+          "label": "Flown by hand, autopilot off",
+          "field": "autopilotServosOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "airborne",
+          "step": "down"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude in cruise",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 200,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "label": "At least 500 ft above the ground en route",
+          "field": "heightFtAgl",
+          "min": 500,
+          "unit": " ft",
+          "category": "altitude",
+          "fromStep": "cruise",
+          "step": "home"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "map",
+          "type": "manual",
+          "label": "No moving map",
+          "text": "Navigated by the chart and the view outside, with no moving map and no GPS route"
+        },
+        {
+          "id": "two",
+          "type": "manual",
+          "label": "Checkpoints",
+          "text": "Identified every checkpoint by two features"
+        },
+        {
+          "id": "timed",
+          "type": "manual",
+          "label": "The leg by heading and time",
+          "text": "Flew one leg by heading and clock, and found its checkpoint within two minutes of the estimate"
+        },
+        {
+          "id": "lists",
+          "type": "manual",
+          "label": "Flows and checklists",
+          "text": "A flow, then the checklist, at every phase, from start to shutdown"
+        }
+      ]
+    }
+  ]
+}

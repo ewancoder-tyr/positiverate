@@ -1,0 +1,896 @@
+[
+  {
+    "id": "hold-steady",
+    "group": "Hold",
+    "title": "Hold it where it is",
+    "summary": "A reading stays near where it was when the step began, for a time: hold altitude within 100 ft for 30 seconds.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "hold",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Hold this altitude for thirty seconds."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "altitudeFtMsl"
+      },
+      {
+        "name": "limit",
+        "label": "Graded within",
+        "type": "number",
+        "start": "100",
+        "help": "The limit of the check: how far the reading may move from where it started."
+      },
+      {
+        "name": "band",
+        "label": "Step starts again beyond",
+        "type": "number",
+        "start": "150",
+        "help": "Wider than the graded limit: leaving this band starts the hold time again."
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "30"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Altitude"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "altitude",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": " ft"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "within",
+          "value": "{band}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "deviation",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "limit": "{limit}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "hold-value",
+    "group": "Hold",
+    "title": "Hold a value",
+    "summary": "A reading is brought to a value and kept within a tolerance of it, for a time: 75 knots, within 5, for 20 seconds.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "speed",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Hold seventy five knots."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "airspeedKt"
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "number",
+        "start": "75",
+        "help": "A number, or a variable of the course by its name: $vy",
+        "capture": true
+      },
+      {
+        "name": "tolerance",
+        "label": "Within",
+        "type": "number",
+        "start": "5",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "20"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Airspeed"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "speed",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": " kts"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "near",
+          "value": "{value}",
+          "tol": "{tolerance}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "band",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "target": "{value}",
+        "limit": "{tolerance}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "stay-under",
+    "group": "Hold",
+    "title": "Stay under a limit",
+    "summary": "A reading stays within a limit either side of zero, for a time: the ball within 3° of center, the bank under 10°.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "steady",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Wings level. Keep the bank under ten degrees."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "bankDeg"
+      },
+      {
+        "name": "limit",
+        "label": "Under, either side of zero",
+        "type": "number",
+        "start": "10",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "20"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Bank"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "attitude",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": "°"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "abs<=",
+          "value": "{limit}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "maxAbs",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "limit": "{limit}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "hold-bank",
+    "group": "Hold",
+    "title": "Hold a value either side of zero",
+    "summary": "A reading is held at a value to the left or to the right, within a tolerance, for a time: a bank of 30° either way for 30 seconds.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "bank",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Thirty degrees of bank. Hold it."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "bankDeg"
+      },
+      {
+        "name": "value",
+        "label": "Value, either side",
+        "type": "number",
+        "start": "30",
+        "capture": true
+      },
+      {
+        "name": "tolerance",
+        "label": "Within",
+        "type": "number",
+        "start": "5",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "30"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Bank"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "attitude",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": "°"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "absnear",
+          "value": "{value}",
+          "tol": "{tolerance}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "bandAbs",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "target": "{value}",
+        "limit": "{tolerance}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "stay-between",
+    "group": "Hold",
+    "title": "Stay between two values",
+    "summary": "Every reading stays between a lowest and a highest value, for a time: airspeed between 60 and 85 knots.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "range",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Keep the airspeed between sixty and eighty five knots."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "airspeedKt"
+      },
+      {
+        "name": "min",
+        "label": "At least",
+        "type": "number",
+        "start": "60"
+      },
+      {
+        "name": "max",
+        "label": "At most",
+        "type": "number",
+        "start": "85",
+        "help": "A number, or a variable of the course by its name: $vfe"
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "20"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Airspeed"
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": " kts"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": ">=",
+          "value": "{min}"
+        },
+        {
+          "field": "{field}",
+          "op": "<=",
+          "value": "{max}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "range",
+        "label": "{label}",
+        "field": "{field}",
+        "min": "{min}",
+        "max": "{max}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "reach-value",
+    "group": "Reach or change",
+    "title": "Reach a value",
+    "summary": "A reading is brought to a value and is there for a moment: slow to 65 knots. The step moves on as soon as it has held for a few seconds.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "slow",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Slow to sixty five knots."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "airspeedKt"
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "number",
+        "start": "65",
+        "capture": true,
+        "help": "A number, or a variable of the course by its name: $vy"
+      },
+      {
+        "name": "tolerance",
+        "label": "Within",
+        "type": "number",
+        "start": "5",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "Held for seconds",
+        "type": "number",
+        "start": "3"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Airspeed reached"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "speed",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": " kts"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "near",
+          "value": "{value}",
+          "tol": "{tolerance}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "band",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "target": "{value}",
+        "limit": "{tolerance}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "change-by",
+    "group": "Reach or change",
+    "title": "Change by an amount",
+    "summary": "A reading ends up a set amount above or below where it was when the step before was done: climb 500 ft, at any airport and any altitude. Negative is down.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "climb",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Climb five hundred feet, and level off."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "altitudeFtMsl"
+      },
+      {
+        "name": "value",
+        "label": "Change (negative is down)",
+        "type": "number",
+        "start": "500"
+      },
+      {
+        "name": "tolerance",
+        "label": "Within",
+        "type": "number",
+        "start": "100",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "Held for seconds",
+        "type": "number",
+        "start": "5"
+      },
+      {
+        "name": "previous",
+        "label": "The step before",
+        "type": "previous",
+        "start": ""
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Altitude gained"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "altitude",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": " ft"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "changed",
+          "value": "{value}",
+          "tol": "{tolerance}",
+          "other": "{previous}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "band",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "target": "{value}",
+        "limit": "{tolerance}",
+        "unit": "{unit}",
+        "step": "{id}",
+        "relativeTo": "{previous}"
+      }
+    ]
+  },
+  {
+    "id": "turn-by",
+    "group": "Reach or change",
+    "title": "Turn by so many degrees",
+    "summary": "The heading ends up a set number of degrees from where it was when the step before was done: a 90° turn to the left, from any heading. Negative is left.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "turn",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Turn left ninety degrees, and roll out."
+      },
+      {
+        "name": "field",
+        "label": "Heading",
+        "type": "field",
+        "start": "headingDegMag"
+      },
+      {
+        "name": "value",
+        "label": "Degrees (negative is left)",
+        "type": "number",
+        "start": "-90"
+      },
+      {
+        "name": "tolerance",
+        "label": "Within",
+        "type": "number",
+        "start": "10",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "Held for seconds",
+        "type": "number",
+        "start": "3"
+      },
+      {
+        "name": "previous",
+        "label": "The step before",
+        "type": "previous",
+        "start": ""
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Rolled out on the heading"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "heading",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": "°"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "turned",
+          "value": "{value}",
+          "tol": "{tolerance}",
+          "other": "{previous}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "band",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "target": "{value}",
+        "limit": "{tolerance}",
+        "unit": "{unit}",
+        "step": "{id}",
+        "relativeTo": "{previous}",
+        "angle": true
+      }
+    ]
+  },
+  {
+    "id": "lose-no-more",
+    "group": "Reach or change",
+    "title": "Lose no more than",
+    "summary": "A reading drops no more than a limit below where it was when the step began, for a time: no more than 100 ft lost in a recovery.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "recover",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Recover. Lose as little altitude as you can."
+      },
+      {
+        "name": "field",
+        "label": "Reading",
+        "type": "field",
+        "start": "altitudeFtMsl"
+      },
+      {
+        "name": "limit",
+        "label": "Lose no more than",
+        "type": "number",
+        "start": "100",
+        "help": "The step's target and the check's limit: both are this, so what is graded is what is shown."
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "10"
+      },
+      {
+        "name": "label",
+        "label": "Shown in the debrief as",
+        "type": "text",
+        "start": "Altitude lost"
+      },
+      {
+        "name": "category",
+        "label": "Strictness category",
+        "type": "category",
+        "start": "altitude",
+        "help": "Which of the student's strictness settings scales the limit. Left empty, none does."
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "unit",
+        "start": " ft"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [
+        {
+          "field": "{field}",
+          "op": "lost<=",
+          "value": "{limit}"
+        }
+      ],
+      "holdSeconds": "{seconds}",
+      "measure": true
+    },
+    "checks": [
+      {
+        "id": "{id}-check",
+        "type": "maxLoss",
+        "label": "{label}",
+        "field": "{field}",
+        "category": "{category}",
+        "limit": "{limit}",
+        "unit": "{unit}",
+        "step": "{id}"
+      }
+    ]
+  },
+  {
+    "id": "wait-for-done",
+    "group": "Without a reading",
+    "title": "Something to do, confirmed by the student",
+    "summary": "A step nothing can measure: the instructor says what to do and waits for the student to press Done, however long that takes. For the ground: a look around the cockpit, a checklist item. Nothing is graded.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "look",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Find the fuel selector, and set it to both."
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [],
+      "holdSeconds": 0,
+      "manual": true,
+      "confirm": true
+    },
+    "checks": []
+  },
+  {
+    "id": "wait-a-while",
+    "group": "Without a reading",
+    "title": "Something to do, for a set time",
+    "summary": "A step nothing can measure that moves on by itself after a time: the instructor says what to do or to watch, and the next step is called when the time is up. Nothing is graded.",
+    "inputs": [
+      {
+        "name": "id",
+        "label": "Step id",
+        "type": "id",
+        "start": "watch",
+        "help": "Names the step in the exercise. Lower-case letters, digits, and hyphens."
+      },
+      {
+        "name": "text",
+        "label": "The instructor says",
+        "type": "text",
+        "start": "Watch the nose against the horizon."
+      },
+      {
+        "name": "seconds",
+        "label": "For seconds",
+        "type": "number",
+        "start": "10"
+      }
+    ],
+    "step": {
+      "id": "{id}",
+      "text": "{text}",
+      "conditions": [],
+      "holdSeconds": "{seconds}",
+      "manual": true
+    },
+    "checks": []
+  }
+]

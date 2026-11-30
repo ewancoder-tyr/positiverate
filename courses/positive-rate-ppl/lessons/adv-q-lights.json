@@ -1,0 +1,62 @@
+{
+  "id": "adv-q-lights",
+  "kind": "drill",
+  "title": "Airport lighting and PAPI",
+  "tagline": "Beacons, runway lights, and glidepath pictures.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "airport-lighting"
+  ],
+  "drill": [
+    {
+      "q": "Beacon: white and green?",
+      "a": "Civil land airport."
+    },
+    {
+      "q": "Two white flashes between greens?",
+      "a": "Military airport."
+    },
+    {
+      "q": "PAPI on glidepath?",
+      "a": "Two white, two red."
+    },
+    {
+      "q": "PAPI four white?",
+      "a": "Above about 3.5°."
+    },
+    {
+      "q": "PAPI four red?",
+      "a": "Below about 2.5°."
+    },
+    {
+      "q": "Taxiway edge lights?",
+      "a": "Blue."
+    },
+    {
+      "q": "Taxiway centerline?",
+      "a": "Green."
+    },
+    {
+      "q": "Runway edge lights in the last 2,000 ft of an instrument runway?",
+      "a": "Amber."
+    },
+    {
+      "q": "Runway centerline lights in the last 1,000 ft?",
+      "a": "Red."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Aeronautical Information Manual",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  }
+}

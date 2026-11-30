@@ -1,0 +1,84 @@
+{
+  "id": "pattern-legs",
+  "kind": "maneuver",
+  "title": "The pattern at altitude",
+  "diagram": "pattern",
+  "tagline": "Each leg of the pattern and its numbers, flown high above the ground, one transition at a time.",
+  "briefing": "Today we fly the traffic pattern high above the ground, around an imaginary runway. One leg at a time: the climb and the crosswind turn, slowing to 80 KIAS on downwind, the turn to base, and the turn to final.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: 105 KIAS, 2300 RPM.",
+    "Practice area clear of traffic, with a visible horizon.",
+    "An altitude that keeps the whole lesson no lower than 1,500 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Upwind and crosswind",
+      "steps": [
+        "Full power, climb at 75 KIAS.",
+        "At 700 ft above the start, clear left and turn 90° left at 20° of bank, still climbing.",
+        "At 1,000 ft above the start, level off, 2300 RPM, and trim."
+      ]
+    },
+    {
+      "title": "Downwind",
+      "steps": [
+        "Before landing flow: fuel selector both, mixture rich, landing light on.",
+        "Abeam the touchdown point: 2000 RPM.",
+        "Below 110 KIAS, flaps 10°.",
+        "Hold the altitude, slow to 80 KIAS, and retrim."
+      ]
+    },
+    {
+      "title": "The turn to base",
+      "steps": [
+        "At 45° past the touchdown point: 1700 RPM, and let the nose lower slightly.",
+        "Clear left, roll to 30° with positive back pressure, and turn 90°, descending.",
+        "Never above 85 KIAS.",
+        "Wings level, flaps 20°, 75 KIAS, retrim."
+      ]
+    },
+    {
+      "title": "The turn to final",
+      "steps": [
+        "Clear left along final.",
+        "Turn 90° left at no more than 30° of bank, ball centered, still descending at 75 KIAS.",
+        "Wings level, flaps 30°, 70 KIAS, trimmed.",
+        "Go around: full power, right rudder, flaps 20°, climb."
+      ]
+    }
+  ],
+  "standards": [
+    "Climb and climbing turn: 75 kts ±7, bank 20° (no more than 25°), the crosswind turn begun 620 to 800 ft above the start, pattern altitude overshot by 100 ft at most.",
+    "Downwind: flaps 10° below 110 kts, 80 kts ±5 held 20 seconds, altitude ±100 ft.",
+    "Base turn: 85 kts or less from the power reduction on, descent no steeper than 1,000 ft/min, bank 30° at most, then 75 kts ±5.",
+    "Final turn: bank 30° at most, 68 to 85 kts in the turn, then 70 kts ±5.",
+    "Ball centered in every turn."
+  ],
+  "targets": [
+    "vy",
+    "pattern-abeam",
+    "pattern-base",
+    "vfe",
+    "final",
+    "bank"
+  ],
+  "theory": [
+    "traffic-pattern",
+    "climbs-descents",
+    "flaps"
+  ],
+  "context": {
+    "text": "Instructors often teach the pattern first in the practice area, as a rectangle in the sky. The numbers and the feel of each transition are learned with nothing else to watch, so that in the real pattern there is attention left for the runway and the traffic.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 8: Airport Traffic Patterns",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly each leg of the pattern high above the ground: climb at 75 and turn crosswind at 700 ft, level at 1,000 ft above the start; slow to 80 with 2000 RPM and flaps 10°; 1700 RPM and the turn to base at 30° with back pressure, flaps 20° and 75; the turn to final at 30° at most, flaps 30° and 70.",
+    "feel": "Every change of power or flaps moves the nose, and each one needs a retrim. In the base turn the nose drops by itself.",
+    "why": "The pattern is a chain of known states. Learned one link at a time with room underneath, each becomes automatic before it has to be flown near the ground."
+  }
+}

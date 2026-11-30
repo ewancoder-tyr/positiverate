@@ -1,0 +1,29 @@
+// A color thinned out: over nothing by default, or mixed into another color.
+//   tint(var(--red), 12%)                 a wash of red
+//   tint(var(--amber), 16%, var(--panel)) a panel warmed with amber
+@function tint($color, $amount, $onto: transparent) {
+  @return #{'color-mix(in srgb, #{$color} #{$amount}, #{$onto})'};
+}
+
+// How a result reads: failed unless it says otherwise.
+@mixin outcome {
+  color: var(--red);
+
+  &.pass {
+    color: var(--green);
+  }
+
+  &.some,
+  &.noted {
+    color: var(--amber);
+  }
+
+  &.skip {
+    color: var(--muted);
+  }
+
+  // A fail the student accepted as a pass: information, not a pass the grader gave.
+  &.accepted {
+    color: var(--sky);
+  }
+}

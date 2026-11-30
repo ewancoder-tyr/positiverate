@@ -1,0 +1,114 @@
+{
+  "exerciseId": "adv-wake-takeoff",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "runwayAlongM",
+      "label": "Distance along runway",
+      "unit": "m"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Early rotation",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Full power."
+        },
+        {
+          "after": "power",
+          "say": "Rotate at fifty five knots."
+        },
+        {
+          "after": "off",
+          "say": "Climb at seventy five knots. Stay above the path."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "Full power.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "off",
+            "text": "Rotate at fifty five knots.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "runwayAlongM",
+                "op": "near",
+                "value": 228.5,
+                "tol": 228.5
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Climb at seventy five knots. Stay above the path.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "off-pt",
+          "type": "atStep",
+          "label": "Lift-off before the rotation point",
+          "field": "runwayAlongM",
+          "min": 0,
+          "max": 457,
+          "unit": " m",
+          "step": "off"
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 60,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "runway"
+  },
+  "allowGround": true
+}

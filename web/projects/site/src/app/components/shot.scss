@@ -1,0 +1,27 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: $rule;
+  border-radius: $radius-l;
+  background: var(--panel);
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: $text-small;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.credit {
+  display: block;
+  margin-top: 2px;
+  font-size: $text-label;
+}

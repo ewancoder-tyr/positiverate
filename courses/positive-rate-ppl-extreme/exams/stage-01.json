@@ -1,0 +1,509 @@
+{
+  "id": "stage-01",
+  "title": "Exam: extreme conditions",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on the short field, the engine failure after takeoff, crosswind landings, and turbulence. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "sf-start",
+      "topic": "Short field",
+      "text": "Where does a short-field takeoff begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the very beginning of the runway, with the flaps already set",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Wherever the taxiway joins the runway"
+        },
+        {
+          "id": "c",
+          "text": "A third of the way along, to leave room to stop"
+        },
+        {
+          "id": "d",
+          "text": "Anywhere, since full power is used"
+        }
+      ],
+      "why": "Runway behind the aircraft is of no use. The flaps are set before the roll so that nothing takes attention from it."
+    },
+    {
+      "id": "sf-config",
+      "topic": "Short field",
+      "text": "Cessna 172S short-field takeoff: which flaps, and how is the power applied?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flaps 10°, full throttle against the brakes, then the brakes released",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flaps up, power added during the roll"
+        },
+        {
+          "id": "c",
+          "text": "Flaps 30°, full throttle against the brakes"
+        },
+        {
+          "id": "d",
+          "text": "Flaps 10°, power added slowly to protect the engine"
+        }
+      ],
+      "why": "The POH’s short-field takeoff: flaps 10°, brakes applied, throttle full open, brakes released."
+    },
+    {
+      "id": "sf-liftoff",
+      "topic": "Short field",
+      "text": "At which airspeeds does the Cessna 172S lift off and then climb until the obstacle is cleared?",
+      "options": [
+        {
+          "id": "a",
+          "text": "51 KIAS, then 56 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "55 KIAS, then 75 KIAS"
+        },
+        {
+          "id": "c",
+          "text": "45 KIAS, then 51 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "61 KIAS, then 68 KIAS"
+        }
+      ],
+      "why": "Lift-off at 51 KIAS and 56 KIAS to 50 ft, with flaps 10°, at maximum weight (POH)."
+    },
+    {
+      "id": "sf-early",
+      "topic": "Short field",
+      "text": "What happens when the aircraft is pulled off the runway too early?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stays in ground effect at high drag, climbs flat, or settles back onto the runway",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It climbs more steeply than at the obstacle speed"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, as long as full power is set"
+        },
+        {
+          "id": "d",
+          "text": "The stall warning prevents it"
+        }
+      ],
+      "why": "Below the proper airspeed the drag is high and the climb is flat, which is the opposite of what an obstacle needs."
+    },
+    {
+      "id": "sf-vx-vy",
+      "topic": "Short field",
+      "text": "What is the difference between VX and VY?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VX gains the most height over a distance, VY the most height in a time",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "VX is for the flaps up, VY for the flaps down"
+        },
+        {
+          "id": "c",
+          "text": "VX is the fastest climb speed, VY the slowest"
+        },
+        {
+          "id": "d",
+          "text": "VX is for obstacles on landing, VY for takeoff"
+        }
+      ],
+      "why": "An obstacle is cleared by angle, so by VX or the POH’s obstacle speed. After it, VY gains height fastest."
+    },
+    {
+      "id": "sf-flaps",
+      "topic": "Short field",
+      "text": "When are the flaps raised after a short-field takeoff?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Slowly, once the obstacle is cleared and the airspeed has reached 60 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At lift-off, to cut drag"
+        },
+        {
+          "id": "c",
+          "text": "At 500 ft, never before"
+        },
+        {
+          "id": "d",
+          "text": "Passing 51 KIAS, in one movement"
+        }
+      ],
+      "why": "Raising the flaps takes lift away. The POH raises them slowly after reaching 60 KIAS."
+    },
+    {
+      "id": "sf-approach",
+      "topic": "Short field",
+      "text": "Cessna 172S short-field approach: which configuration and airspeed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flaps 30° and 61 KIAS until the flare",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flaps 20° and 70 KIAS"
+        },
+        {
+          "id": "c",
+          "text": "Flaps 30° and 51 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "Flaps up and 65 KIAS"
+        }
+      ],
+      "why": "61 KIAS with full flaps is the POH’s short-field approach speed in smooth air."
+    },
+    {
+      "id": "sf-fast",
+      "topic": "Short field",
+      "text": "The approach to a short field is flown 8 knots fast. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A long float in ground effect, and a touchdown well past the point",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A shorter landing roll, since the brakes work better"
+        },
+        {
+          "id": "c",
+          "text": "A firmer touchdown on the point"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the flaps absorb the extra airspeed"
+        }
+      ],
+      "why": "Extra airspeed is extra energy, and it is lost by floating down the runway."
+    },
+    {
+      "id": "sf-roll",
+      "topic": "Short field",
+      "text": "After a short-field touchdown, what gives the most braking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nosewheel down, heavy braking, flaps up, and the yoke held full back",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flaps left down and the yoke forward"
+        },
+        {
+          "id": "c",
+          "text": "Light braking until the aircraft has slowed to taxi speed"
+        },
+        {
+          "id": "d",
+          "text": "Full flaps and full power against the brakes"
+        }
+      ],
+      "why": "Flaps up and the yoke back put the weight onto the main wheels, where the brakes are."
+    },
+    {
+      "id": "ef-first",
+      "topic": "Engine failure after takeoff",
+      "text": "The engine stops at 300 ft in the climb. What is the first action?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose at once to the glide attitude",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Turn back toward the runway"
+        },
+        {
+          "id": "c",
+          "text": "Try a restart"
+        },
+        {
+          "id": "d",
+          "text": "Extend full flaps"
+        }
+      ],
+      "why": "In the climb attitude without power the airspeed falls toward the stall within seconds."
+    },
+    {
+      "id": "ef-speeds",
+      "topic": "Engine failure after takeoff",
+      "text": "Cessna 172S, engine failure immediately after takeoff: which airspeeds?",
+      "options": [
+        {
+          "id": "a",
+          "text": "70 KIAS with the flaps up, 65 KIAS with the flaps down",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "61 KIAS with the flaps up, 56 KIAS with the flaps down"
+        },
+        {
+          "id": "c",
+          "text": "75 KIAS in any configuration"
+        },
+        {
+          "id": "d",
+          "text": "85 KIAS with the flaps up, 70 KIAS with the flaps down"
+        }
+      ],
+      "why": "The POH’s emergency procedure. Best glide, for distance, is 68 KIAS."
+    },
+    {
+      "id": "ef-where",
+      "topic": "Engine failure after takeoff",
+      "text": "Where is the landing made after an engine failure at low height?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Straight ahead, with only small turns to avoid obstacles",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Back on the runway, with a steep turn"
+        },
+        {
+          "id": "c",
+          "text": "On the nearest road, whatever the turn it takes"
+        },
+        {
+          "id": "d",
+          "text": "Wherever the wind is on the nose"
+        }
+      ],
+      "why": "A landing under control ahead is far more survivable than a stall in a steep turn near the ground."
+    },
+    {
+      "id": "ef-180",
+      "topic": "Engine failure after takeoff",
+      "text": "Why does a turn back take more than 180° of turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After a half turn the aircraft is beside the runway and must turn further to line up",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The wind always blows the aircraft away from the runway"
+        },
+        {
+          "id": "c",
+          "text": "The compass lags in a turn"
+        },
+        {
+          "id": "d",
+          "text": "It does not: 180° is enough"
+        }
+      ],
+      "why": "The turn has a radius, so the aircraft ends displaced to one side of the runway."
+    },
+    {
+      "id": "ef-when",
+      "topic": "Engine failure after takeoff",
+      "text": "When may a turn back be attempted, according to the Airplane Flying Handbook?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when it is certain to succeed: the height it costs is known from practice, and the runway can be reached",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Whenever the engine fails above 300 ft"
+        },
+        {
+          "id": "c",
+          "text": "Whenever the runway is still in sight"
+        },
+        {
+          "id": "d",
+          "text": "Never, under any conditions"
+        }
+      ],
+      "why": "The handbook leaves it to a pilot who has trained it and knows the altitude loss for the aircraft. Otherwise the landing is made ahead."
+    },
+    {
+      "id": "xw-component",
+      "topic": "Crosswind landings",
+      "text": "The wind blows at 16 knots from 30° off the runway. What is the crosswind component?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 8 knots",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "16 knots"
+        },
+        {
+          "id": "c",
+          "text": "About 14 knots"
+        },
+        {
+          "id": "d",
+          "text": "About 4 knots"
+        }
+      ],
+      "why": "At 30° the crosswind is half the wind. At 45° it is about 0.7, at 60° about 0.9, at 90° all of it."
+    },
+    {
+      "id": "xw-winglow",
+      "topic": "Crosswind landings",
+      "text": "In the wing-low method, what does each control do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bank into the wind stops the drift, and opposite rudder keeps the nose along the runway",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The rudder stops the drift, and the ailerons keep the wings level"
+        },
+        {
+          "id": "c",
+          "text": "The bank turns the aircraft into the wind, and the rudder helps the turn"
+        },
+        {
+          "id": "d",
+          "text": "The elevator stops the drift, and the rudder holds the airspeed"
+        }
+      ],
+      "why": "It is a sideslip: banked, with the nose held straight, so the aircraft moves along the centerline."
+    },
+    {
+      "id": "xw-wheel",
+      "topic": "Crosswind landings",
+      "text": "Which wheel touches first in a wing-low crosswind landing, and what do the ailerons do in the landing roll?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The upwind main wheel; aileron into the wind, more as the aircraft slows",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The downwind main wheel; ailerons neutral"
+        },
+        {
+          "id": "c",
+          "text": "The nosewheel; aileron away from the wind"
+        },
+        {
+          "id": "d",
+          "text": "Both main wheels together; aileron into the wind, less as the aircraft slows"
+        }
+      ],
+      "why": "The correction is held through the touchdown. As the airspeed falls the ailerons lose effect, so more is needed."
+    },
+    {
+      "id": "xw-max",
+      "topic": "Crosswind landings",
+      "text": "What is the maximum demonstrated crosswind of the Cessna 172S, and what does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 knots: what was shown in certification, not a limitation",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "15 knots: a limit that may never be exceeded"
+        },
+        {
+          "id": "c",
+          "text": "8 knots: the limit for student pilots"
+        },
+        {
+          "id": "d",
+          "text": "25 knots: the structural limit of the landing gear"
+        }
+      ],
+      "why": "Beyond it nobody has shown that the rudder can keep the nose along the runway."
+    },
+    {
+      "id": "tb-va",
+      "topic": "Turbulence",
+      "text": "Why is the aircraft slowed to maneuvering speed in turbulence, and how does VA change with weight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Below VA the wing stalls before a gust can overload the structure; VA is lower when the aircraft is lighter",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Slower flight makes the gusts weaker; VA is higher when lighter"
+        },
+        {
+          "id": "c",
+          "text": "The engine runs cooler; VA does not change with weight"
+        },
+        {
+          "id": "d",
+          "text": "The stall warning works better; VA is lower when heavier"
+        }
+      ],
+      "why": "Cessna 172S: 105 KIAS at 2,550 lb, 98 at 2,200 lb, 90 at 1,900 lb."
+    },
+    {
+      "id": "tb-approach",
+      "topic": "Turbulence",
+      "text": "How is the approach airspeed changed for gusty air?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Half the gust factor is added to the normal approach speed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing is changed"
+        },
+        {
+          "id": "c",
+          "text": "The whole gust speed is added"
+        },
+        {
+          "id": "d",
+          "text": "The approach is flown 10 knots slower, to shorten the float"
+        }
+      ],
+      "why": "The margin keeps the controls effective when a gust dies. Too much of it floats the aircraft down the runway."
+    }
+  ]
+}

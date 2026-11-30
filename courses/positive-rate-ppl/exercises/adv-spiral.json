@@ -1,0 +1,211 @@
+{
+  "exerciseId": "adv-spiral",
+  "syllabusVersion": 4,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "loadFactorG",
+      "label": "Load factor",
+      "unit": "G"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Spiral into a nose-low attitude, and the recovery",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Establish fifteen degrees of bank."
+        },
+        {
+          "after": "bank",
+          "say": "Release the yoke and the rudder. Watch the bank and the airspeed."
+        },
+        {
+          "after": "watch",
+          "say": "Lower the nose and steepen the bank to forty five degrees, until one hundred thirty knots."
+        },
+        {
+          "after": "push",
+          "say": "Power to idle."
+        },
+        {
+          "after": "power",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "wings",
+          "say": "Ease the nose to the horizon, and return to cruise power."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "bank",
+            "text": "Establish fifteen degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "watch",
+            "text": "Release the yoke and the rudder. Watch the bank and the airspeed.",
+            "conditions": [],
+            "holdSeconds": 15,
+            "manual": true
+          },
+          {
+            "id": "push",
+            "text": "Lower the nose and steepen the bank to forty five degrees, until one hundred thirty knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 130
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 35
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "power",
+            "text": "Power to idle.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 8
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "pull",
+            "text": "Ease the nose to the horizon, and return to cruise power.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": -200
+              },
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank-max",
+          "type": "maxAbs",
+          "label": "Bank kept under 60°",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 60,
+          "unit": "°"
+        },
+        {
+          "id": "g-limit",
+          "type": "maxAbs",
+          "label": "Load factor limit",
+          "category": "attitude",
+          "field": "loadFactorG",
+          "limit": 2.5,
+          "unit": " G"
+        },
+        {
+          "id": "ias",
+          "type": "range",
+          "label": "Airspeed below VNE",
+          "field": "airspeedKt",
+          "min": 50,
+          "max": "$vne",
+          "unit": " kts"
+        },
+        {
+          "id": "order",
+          "type": "manual",
+          "label": "Recovery order",
+          "text": "Wings leveled before back pressure"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 60
+        },
+        {
+          "field": "loadFactorG",
+          "op": "<=",
+          "value": 2.5
+        },
+        {
+          "field": "airspeedKt",
+          "op": "near",
+          "value": 106.5,
+          "tol": 56.5
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

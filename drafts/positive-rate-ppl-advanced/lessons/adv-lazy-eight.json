@@ -1,0 +1,47 @@
+{
+  "id": "adv-lazy-eight",
+  "kind": "maneuver",
+  "title": "Lazy eight (commercial preview)",
+  "tagline": "Linked climbing and descending turns, with constantly changing pitch and bank.",
+  "briefing": "Fly two symmetrical 180° loops. Bank reaches 30° at the steepest point, and pitch and bank change continuously.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL.",
+    "Enter near VA."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed. At or below VA.",
+        "Clear the area: left, right, above, and below.",
+        "Begin a gentle climbing turn.",
+        "At 45° of turn: highest pitch, about 15° of bank.",
+        "At 90° of turn: 30° of bank, the nose passing down through the horizon, lowest airspeed.",
+        "At 135° of turn: lowest pitch, bank reducing through 15°.",
+        "At 180°: wings level, at the entry altitude and airspeed.",
+        "Continue straight into the same maneuver in the opposite direction."
+      ]
+    }
+  ],
+  "standards": [],
+  "targets": [
+    "va"
+  ],
+  "theory": [
+    "load-factors"
+  ],
+  "context": {
+    "text": "A commercial pilot maneuver, included as a preview. It trains coordination and timing, and is not required for the private certificate.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly a slow climbing turn that becomes a descending turn, ending 180° later at the entry altitude and airspeed, then do the same the other way. Pitch and bank change all the time, and bank reaches 30° at the 90° point.",
+    "feel": "Unhurried. The nose draws a loop above and then below the horizon, and the control pressures never stay the same for more than a moment.",
+    "why": "Airspeed is traded for altitude in the first half of each turn and back again in the second. Because the airspeed changes throughout, so does the rudder and elevator pressure needed. That makes it a pure test of coordination and planning."
+  }
+}

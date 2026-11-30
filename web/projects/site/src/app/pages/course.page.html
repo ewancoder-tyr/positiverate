@@ -1,0 +1,122 @@
+<header class="page-head prose">
+  <span class="eyebrow">The course</span>
+  <h1>C172 PPL: First Solo</h1>
+  <p class="lede">
+    The private pilot course in a steam-gauge Cessna 172, up to the first solo: seven stages, from the first look at the controls to
+    flying the traffic pattern alone. You fly from the first lesson.
+  </p>
+</header>
+
+<section class="prose">
+  <p class="note">
+    <b>Practice in a simulator.</b> This course is practice for flight training, flown in X-Plane. It is not approved flight training,
+    the time logged in it counts toward no pilot certificate, and it does not replace a certificated flight instructor or the
+    aircraft’s Pilot’s Operating Handbook.
+  </p>
+</section>
+
+<section class="section prose">
+  <h2>How it is taught</h2>
+  <p>
+    <b>Practice first.</b> A flown lesson opens with a short briefing: a few sentences on what you are going to fly. The rest you learn
+    in the air, and read about in the debrief.
+  </p>
+  <p>
+    <b>Two kinds of flown lesson.</b> Effects show one physical effect on its own. Maneuvers are full procedures
+    with a measurable standard.
+  </p>
+  <p>
+    <b>Alongside a ground course.</b> The course is meant to be flown alongside an online private pilot ground course. Where that
+    course has a lesson on what comes next, this one has a study lesson: nothing to fly, only what to read and watch there. You come back,
+    mark it done, and fly the lessons that build on it.
+  </p>
+  <p>
+    <b>By the FAA’s book.</b> Regulations, airspace, and phraseology are those of the United States. Each speed is named once for the
+    whole course and the lessons hold you to it exactly; check them against the handbook of the aircraft you fly.
+  </p>
+</section>
+
+<section class="section prose">
+  <h2>The seven stages</h2>
+  <p>
+    The course has 72 lessons: 52 flown, 9 study lessons, 4 knowledge checks, and 7 milestones, one ending each stage. Lessons open
+    one at a time, as each one before is done.
+  </p>
+  <ol class="stages">
+    @for (stage of stages; track stage.number) {
+      <li>
+        <span class="number">{{ stage.number }}</span>
+        <div>
+          <span class="stage-title">{{ stage.title }}</span>
+          <p>{{ stage.covers }}</p>
+        </div>
+        @if (stage.exam) { <span class="exam">✓ Exam</span> } @else { <span class="exam none">No exam yet</span> }
+      </li>
+    }
+  </ol>
+  <app-shot class="plan-shot" name="plan" [width]="1400" [height]="1280"
+    alt="The Flight plan page of the school: the stages of the course listed one under the other, the first complete, the second in progress, with the next lesson offered at the top.">
+    The flight plan in the school, with the first stage done.
+  </app-shot>
+</section>
+
+<section class="section prose">
+  <h2>What it does not cover</h2>
+  <p>
+    The course ends with the first solo. It is not the whole private pilot syllabus: ground operations, emergencies, navigation,
+    crosswind landings, and night flying are not in it.
+  </p>
+</section>
+
+<section class="section prose" id="extreme">
+  <h2>After the solo: C172 PPL: Extreme conditions</h2>
+  <p>
+    A second course, for hard conditions: one stage of three flown lessons, ended by an exam of twenty questions. It is
+    downloaded from the course catalog on the school’s Courses page. It reads the FAA’s Airplane Flying Handbook, and its numbers are those of the Cessna 172S handbook.
+  </p>
+  <ol class="stages">
+    @for (lesson of extreme; track lesson.title; let i = $index) {
+      <li>
+        <span class="number">{{ i + 1 }}</span>
+        <div>
+          <span class="stage-title">{{ lesson.title }}</span>
+          <p>{{ lesson.covers }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+  <p>
+    The turn back is flown because a simulator allows it. The lesson says what holds in a real aircraft before you begin: land ahead.
+  </p>
+  <app-shot class="plan-shot" name="crosswind" [width]="1400" [height]="1007"
+    alt="The lesson Crosswind landing in turbulence: four parts, a crosswind of 8 knots, the maximum demonstrated crosswind of 15 knots, calm wind in turbulence, and 15 knots across in turbulence, with the buttons Begin exercise, Reposition and begin, and Set the weather.">
+    The crosswind lesson: each part has its own wind.
+  </app-shot>
+</section>
+
+<section class="section prose">
+  <h2>Who made it</h2>
+  <p>
+    I’m a senior software developer and a sim pilot. I’m not a real-world pilot or a flight instructor; I fly only in X-Plane 12.
+    Positive Rate is AI-assisted, and I’ve spent many hours testing it by hand, tuning the lessons, and keeping the code to the
+    standard of my professional work. Where it disagrees with your instructor or your aircraft’s handbook, they are right.
+  </p>
+  <p>
+    The ground course it was built alongside is Navigraph Academy’s Virtual PPL. Positive Rate is not affiliated with or endorsed by
+    Navigraph, and uses none of its material.
+  </p>
+</section>
+
+<section class="section prose">
+  <h2>The aircraft</h2>
+  <p>
+    The course is written for a steam-gauge Cessna 172, and its numbers are that aircraft’s own. It was made with X-Plane’s Cessna 172
+    and the Reality Expansion Pack; other steam-gauge Cessna 172s are expected to work. A recording flown in another aircraft still
+    counts, with a note.
+  </p>
+  <p>Another aircraft is meant to be another course with its own lessons.</p>
+  <div class="actions">
+    <a class="ghost" routerLink="/features">Features</a>
+    <a class="ghost" routerLink="/limits">Limits and credits</a>
+  </div>
+</section>

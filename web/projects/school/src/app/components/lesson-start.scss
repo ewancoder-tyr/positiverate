@@ -1,0 +1,115 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.part-choice {
+  display: grid;
+  gap: 6px;
+
+  button {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: baseline;
+    @include card(11px 14px);
+    text-align: left;
+
+    &:hover {
+      border-color: var(--muted);
+    }
+
+    &.on {
+      border-color: var(--amber);
+
+      .n {
+        color: var(--amber);
+      }
+    }
+  }
+
+  .n {
+    color: var(--muted);
+  }
+
+  .pass {
+    font-size: $text-ui;
+    color: var(--green);
+  }
+}
+
+.parts-note {
+  margin-top: 8px;
+}
+
+.all-passed {
+  color: var(--green);
+}
+
+.before {
+  display: grid;
+  gap: 4px;
+  font-size: $text-compact;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+// A part's safety caution, the one thing on the start screen read for the real aircraft's sake: amber, as the thing to look at.
+.caution {
+  margin-top: 22px;
+  padding: 10px 14px;
+  font-size: $text-compact;
+  line-height: 1.45;
+  border-left: 3px solid var(--amber);
+  background: tint(var(--amber), 8%, var(--bg));
+
+  b {
+    color: var(--amber);
+  }
+}
+
+.before,
+.offline,
+.grounded,
+.agree,
+.go {
+  margin-top: 22px;
+}
+
+.agree {
+  display: block;
+  font-size: $text-compact;
+  line-height: 1.45;
+}
+
+.go p {
+  margin-top: 10px;
+}
+
+.begin {
+  width: 100%;
+  @include button-large;
+}
+
+// `.also` and `.overlay-note` are shared with the in-flight view: styles/_flight.scss.
+.also {
+  margin-top: 10px;
+}
+
+.mastery {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.level-choice {
+  @include segmented;
+  margin-top: 8px;
+  justify-self: start;
+  flex-wrap: wrap;
+
+  button.on {
+    color: var(--sky);
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "adv-emergency-descent",
+  "kind": "maneuver",
+  "title": "Emergency descent",
+  "tagline": "Lose altitude fast and safely: idle, steep bank, 120 kts.",
+  "briefing": "For a fire, a medical emergency, or a pressurization problem in larger aircraft. Power idle, roll into 30° to 45° of bank to keep a positive load factor and look for traffic below, and hold 120 kts. Level off 1,000 ft below the entry altitude.",
+  "setup": [
+    "Practice area clear of traffic, with a visible horizon.",
+    "At least 3,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish straight-and-level cruise, trimmed.",
+        "Clear the area: left, right, above, and below.",
+        "Throttle to idle.",
+        "Roll into 30° to 45° of bank.",
+        "Lower the nose and hold 120 KIAS. Stay below VNO, 129 KIAS.",
+        "Lead the level-off by about 100 ft: wings level, raise the nose, cruise power at the target altitude.",
+        "Complete the checklist for the emergency, and state where you will land."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 120 kts +0/−10, below Vno.",
+    "Bank between 30° and 45°.",
+    "Level off at the specified altitude ±100 ft."
+  ],
+  "targets": [
+    "vno"
+  ],
+  "theory": [
+    "load-factors"
+  ],
+  "trials": [
+    {
+      "change": "Idle, steep bank, nose down for 120 kts.",
+      "watch": "A fast descent at a moderate airspeed."
+    },
+    {
+      "change": "Level off 1,000 ft lower.",
+      "watch": "Plan the level-off early."
+    }
+  ],
+  "instructorNotes": [
+    {
+      "text": "Private Pilot ACS, Area IX, Task A: emergency descent.",
+      "source": "FAA Private Pilot ACS, FAA-S-ACS-6C"
+    },
+    {
+      "text": "The C172S POH has no emergency descent procedure. The course uses 120 KIAS clean, below Vno 129 KIAS: in turbulence, stay at or below maneuvering speed.",
+      "source": "Course setting, C172S POH airspeed limitations"
+    }
+  ],
+  "context": {
+    "text": "When you need to be on the ground soon, for example a fire or a passenger emergency, this gets you down quickly without overspeeding the aircraft.",
+    "readMore": [
+      {
+        "label": "FAA Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Close the throttle, roll into 30° to 45° of bank, and lower the nose to hold 120 KIAS. Level off 1,000 ft below where you started, then say what you would do next.",
+    "feel": "A steep, fast, turning descent, with the vertical speed far beyond anything normal. The level-off needs to start early, about 100 ft before the target altitude.",
+    "why": "With the engine at idle, drag is what brings the aircraft down, and drag grows quickly with airspeed. The bank keeps a positive load on the aircraft, steepens the descent, and lets you see below. The airspeed stays below VNO, the top of the green arc, and in rough air at or below maneuvering speed."
+  }
+}

@@ -1,0 +1,12 @@
+@use 'tools' as *;
+
+// The panel sits among the page's own, spaced as they are.
+:host {
+  display: contents;
+}
+
+.quit {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}

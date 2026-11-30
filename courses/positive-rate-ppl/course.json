@@ -1,0 +1,411 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "The controls and the four forces",
+      "summary": "What each control does first, and what follows it. Lift, weight, thrust, and drag, seen from the cockpit.",
+      "sections": [
+        {
+          "id": "cockpit",
+          "title": "The cockpit",
+          "summary": "The view from the seat and every control, checked on the ground before the first flight.",
+          "theory": [
+            "elevator",
+            "ailerons",
+            "rudder"
+          ],
+          "lessons": [
+            "navigraph-01",
+            "familiarization"
+          ]
+        },
+        {
+          "id": "controls",
+          "title": "Effects of the controls",
+          "summary": "Each control by itself: what it does first, and what follows. Then aileron and rudder together, and what the aircraft does after a rudder input is released.",
+          "theory": [
+            "lift",
+            "elevator",
+            "ailerons",
+            "rudder"
+          ],
+          "lessons": [
+            "navigraph-02",
+            "controls",
+            "adv-yaw-disturbance",
+            "milestone-01"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Basic flying",
+      "summary": "The four fundamentals in clear air: straight-and-level, turns, climbs, and descents.",
+      "sections": [
+        {
+          "id": "level-flight",
+          "title": "Straight and level",
+          "summary": "Trimmed level flight and the level attitude by the horizon, holding altitude, heading, and airspeed, how the aircraft returns to its trimmed attitude, and what less airspeed does to the controls.",
+          "theory": [
+            "power",
+            "equilibrium",
+            "elevator",
+            "lift"
+          ],
+          "lessons": [
+            "navigraph-03",
+            "level-flight",
+            "straight-level",
+            "adv-static-stability",
+            "slowing-down"
+          ]
+        },
+        {
+          "id": "turns",
+          "title": "Level turns",
+          "summary": "Why a banked aircraft turns and descends, level turns at 30° of bank, the slipping and the skidding turn, what a bank does when the ailerons are neutral, and the load that a bank puts on the wing.",
+          "theory": [
+            "turns",
+            "ailerons",
+            "rudder",
+            "load-factors"
+          ],
+          "lessons": [
+            "level-turn",
+            "adv-slip-skid",
+            "adv-bank-tendencies",
+            "adv-g-awareness"
+          ]
+        },
+        {
+          "id": "rate-of-turn",
+          "title": "Rate and radius of turn",
+          "summary": "The standard-rate turn, and how bank and airspeed set the rate and the radius of a turn.",
+          "theory": [
+            "turns"
+          ],
+          "lessons": [
+            "adv-standard-rate",
+            "adv-bank-vs-rate",
+            "adv-turn-radius"
+          ]
+        },
+        {
+          "id": "climbs",
+          "title": "Power and climbs",
+          "summary": "What a power change does to pitch and yaw, and the rudder that goes with it. Then full power with pitch holding the climb airspeed, turns in the climb, and the level-off. Last, the climb flown hands off: what the engine does when nobody corrects for it, and how trim holds the airspeed.",
+          "theory": [
+            "climbs-descents",
+            "power",
+            "rudder",
+            "elevator",
+            "collision-wake"
+          ],
+          "lessons": [
+            "navigraph-04",
+            "power",
+            "climb",
+            "adv-left-turning",
+            "adv-trimmed-climb"
+          ]
+        },
+        {
+          "id": "descents",
+          "title": "Descents",
+          "summary": "What pitch and power each do in a descent, with power and in the glide, each with its turns and its return to level flight.",
+          "theory": [
+            "climbs-descents"
+          ],
+          "lessons": [
+            "power-on-descent",
+            "power-off-descent",
+            "milestone-02"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Stalls and the dive",
+      "summary": "Both ends of the speed range: the stall, from flying on the warning to a wing dropping in a turn, and a dive toward the maximum airspeed with a gentle recovery.",
+      "sections": [
+        {
+          "id": "stalls",
+          "title": "Stalls",
+          "summary": "Flying on the stall warning, the stall and its recovery, pulling past the critical angle, the stall in a turn, the ailerons at the stall, and, as bonus, the power-on stall and what the center of gravity does to all of it.",
+          "theory": [
+            "stalls",
+            "load-factors",
+            "weight-balance"
+          ],
+          "lessons": [
+            "navigraph-05",
+            "stall-horn",
+            "stall-recovery",
+            "stall-deep",
+            "stall-turning",
+            "stall-ailerons",
+            "stall-power-on",
+            "adv-cg"
+          ]
+        },
+        {
+          "id": "high-airspeed",
+          "title": "The dive and high airspeed",
+          "summary": "A dive toward the never-exceed speed, recovery from a nose-low attitude and from the spiral that a bank can become, and rough air.",
+          "theory": [
+            "dives-slow-flight",
+            "load-factors",
+            "turns"
+          ],
+          "lessons": [
+            "dive",
+            "adv-spiral",
+            "adv-turbulence",
+            "milestone-03"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Slow flight and flaps",
+      "summary": "Flying accurately close to the stall, with the flaps up and down, what the flaps do to the wing, and the stall with them down. Then, as bonus, the slips, the steep turn, and stalls under load.",
+      "sections": [
+        {
+          "id": "slow-flight",
+          "title": "Slow flight and flaps",
+          "summary": "Slow flight with the flaps up, what the flaps add and cost, slow flight as they go down in stages, the stall in the landing configuration, what raising the flaps too soon does, and the markings of the airspeed indicator.",
+          "theory": [
+            "dives-slow-flight",
+            "flaps",
+            "instruments",
+            "stalls"
+          ],
+          "lessons": [
+            "navigraph-06",
+            "slow-flight",
+            "flaps",
+            "slow-flight-flaps",
+            "stall-landing",
+            "flaps-up-stall",
+            "adv-q-airspeeds"
+          ]
+        },
+        {
+          "id": "steep-turns",
+          "title": "Slips and steep turns",
+          "summary": "Flying straight with a wing down, losing height quickly without gaining airspeed, and the 45° steep turn to the practical test standard with the numbers behind it.",
+          "theory": [
+            "rudder",
+            "load-factors",
+            "turns"
+          ],
+          "lessons": [
+            "adv-banked-straight",
+            "adv-forward-slip",
+            "adv-steep-turn",
+            "adv-q-load"
+          ]
+        },
+        {
+          "id": "stalls-load",
+          "title": "Stalls under load, and review",
+          "summary": "Bonus after the steep turn: why a wing can stall at any airspeed, the go-around that a nose-up trim can turn into a stall, and the aerodynamics so far, from memory.",
+          "theory": [
+            "stalls",
+            "load-factors",
+            "lift"
+          ],
+          "lessons": [
+            "adv-accelerated-stall",
+            "stall-trim",
+            "adv-q-aero",
+            "milestone-04"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Takeoffs and landings",
+      "summary": "The takeoff, the stabilized approach, the flare, and the go-around, then the corrections of an approach and the flare practiced on their own.",
+      "sections": [
+        {
+          "id": "takeoff-landing",
+          "title": "Takeoff, landing, and go-around",
+          "summary": "The four segments of a takeoff, a stabilized approach to a landing on the main wheels, and the go-around from 200 ft and from the flare.",
+          "theory": [
+            "takeoff-landing"
+          ],
+          "lessons": [
+            "navigraph-07",
+            "takeoff",
+            "landing",
+            "go-around"
+          ]
+        },
+        {
+          "id": "landing-practice",
+          "title": "Approach and flare practice",
+          "summary": "Off the glidepath, off the airspeed, and off the centerline and back, then the flare felt across its range, and the runway lights.",
+          "theory": [
+            "takeoff-landing",
+            "airport-lighting"
+          ],
+          "lessons": [
+            "approach-corrections",
+            "flare",
+            "adv-q-lights",
+            "milestone-05"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "The traffic pattern",
+      "summary": "Every leg of the pattern and its numbers, the turn to final and its overshoot, then the whole pattern and the touch-and-go.",
+      "sections": [
+        {
+          "id": "pattern-legs",
+          "title": "The pattern, leg by leg",
+          "summary": "Each leg of the pattern and its numbers, flown at altitude one transition at a time, then the turn to final on time, overshot, and undershot.",
+          "theory": [
+            "traffic-pattern",
+            "flaps",
+            "stalls"
+          ],
+          "lessons": [
+            "navigraph-09",
+            "pattern-legs",
+            "final-turn"
+          ]
+        },
+        {
+          "id": "pattern",
+          "title": "Around the pattern",
+          "summary": "The whole pattern from the runway to a full stop, the touch-and-go, the low approach, and the calls at a non-towered airport.",
+          "theory": [
+            "traffic-pattern",
+            "radio"
+          ],
+          "lessons": [
+            "traffic-pattern",
+            "touch-and-go",
+            "adv-low-approach",
+            "adv-ctaf-pattern",
+            "milestone-06"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "First solo",
+      "summary": "Three patterns flown alone and judged on every leg: two touch-and-goes and a full stop. The end of the course.",
+      "sections": [
+        {
+          "id": "check-ride",
+          "title": "The solo check ride",
+          "summary": "Two touch-and-goes and a full stop, nothing new, everything to the standard.",
+          "theory": [
+            "traffic-pattern",
+            "takeoff-landing"
+          ],
+          "lessons": [
+            "navigraph-10",
+            "solo-check",
+            "milestone-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "feet",
+      "title": "Rudder pedals and brakes",
+      "summary": "Your feet on the ground and in the air: steering exactly, stopping without a swing, and the rudder that goes with the hands and the throttle.",
+      "lessons": [
+        "taxi-patterns",
+        "braking",
+        "rudder-air"
+      ]
+    },
+    {
+      "id": "yoke",
+      "title": "Bank and pitch by hand",
+      "summary": "Putting the aircraft on a bank, a heading, or the level attitude, and stopping there without hunting.",
+      "lessons": [
+        "attitude-stops"
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "Pitch, power, and trim",
+      "summary": "Changing airspeed and leveling off without the altitude wandering, and trimming so it stays.",
+      "lessons": [
+        "speed-changes",
+        "level-offs"
+      ]
+    }
+  ],
+  "intro": "From your first minutes at the controls to a solo check ride in the traffic pattern. You fly from the first lesson: each one opens with a short piece of theory, then you fly it and debrief.",
+  "later": "This course ends with the first solo. It is not the whole private pilot syllabus: C172 PPL: Visual navigation goes on from here, with ground operations first and then flights to other airports.",
+  "links": [
+    {
+      "label": "Pilot’s Handbook of Aeronautical Knowledge (PHAK)",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+    },
+    {
+      "label": "Airplane Flying Handbook",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+    },
+    {
+      "label": "Navigraph Academy Virtual PPL (free account)",
+      "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "total",
+      "label": "Total flight time",
+      "hours": 40,
+      "counts": "all",
+      "source": "14 CFR 61.109(a)",
+      "note": "The hours the private pilot certificate asks for. This course ends with the first solo, so its lessons fill only a part of them."
+    },
+    {
+      "id": "dual",
+      "label": "Flight training with an instructor",
+      "hours": 20,
+      "counts": "dual",
+      "source": "14 CFR 61.109(a)",
+      "note": "Every lesson not flown solo counts: the school is the instructor."
+    },
+    {
+      "id": "solo",
+      "label": "Solo flight",
+      "hours": 10,
+      "counts": "solo",
+      "source": "14 CFR 61.109(a)",
+      "note": "The lesson flown alone: the solo check ride. The parts within these hours (cross-country, night, and instrument time) are not counted here."
+    }
+  ],
+  "welcome": {
+    "goal": "to flying a Cessna 172 around an airport on your own",
+    "path": "The course starts with what each control does, moves on to basic flying, stalls, slow flight and flaps, then takeoffs and landings, the traffic pattern, and a solo check ride. It ends there: the rest of a private pilot’s skills are not in this course. Lessons open one at a time, as each one before is done.",
+    "after": [
+      {
+        "title": "Fly online",
+        "text": "Join VATSIM, a free network where real people act as air traffic controllers. Start at quiet airports, using the calls from the Radio communications theory."
+      },
+      {
+        "title": "Bigger aircraft",
+        "text": "Community courses, such as those of The Pilot Club, can take you further, and from there up through faster aircraft all the way to jets."
+      }
+    ]
+  }
+}

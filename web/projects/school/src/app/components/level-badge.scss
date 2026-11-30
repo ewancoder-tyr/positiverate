@@ -1,0 +1,58 @@
+@use 'tools' as *;
+
+// Sky, as the level chosen on the lesson page: information about how the try is graded.
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  max-width: 100%;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  color: var(--sky);
+  border: $rule;
+  border-color: var(--sky);
+  border-radius: $radius-s;
+  background: tint(var(--sky), 12%, var(--bg));
+}
+
+.pips {
+  display: inline-flex;
+  gap: 3px;
+
+  i {
+    width: 12px;
+    height: 7px;
+    border: $rule;
+    border-color: var(--sky);
+    border-radius: $radius-xs;
+
+    &.on {
+      background: var(--sky);
+    }
+  }
+}
+
+.name {
+  font-weight: 700;
+}
+
+.note {
+  font-size: $text-label;
+  color: var(--muted);
+}
+
+// Mastery: the top of the ladder, in amber like the thing to look at.
+:host(.top) {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: tint(var(--amber), 12%, var(--bg));
+
+  .pips i {
+    border-color: var(--amber);
+
+    &.on {
+      background: var(--amber);
+    }
+  }
+}

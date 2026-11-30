@@ -1,0 +1,299 @@
+{
+  "exerciseId": "adv-bank-tendencies",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "yokeRollRatio",
+      "label": "Aileron input",
+      "unit": "ratio"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The exercise",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Clear the area. Left, right, above, and below."
+        },
+        {
+          "after": "clear",
+          "say": "Roll to fifteen degrees, then center the aileron. Hold altitude with the elevator only."
+        },
+        {
+          "after": "b15",
+          "say": "Aileron neutral. Watch the bank for twenty seconds: does it shallow, hold, or steepen?"
+        },
+        {
+          "after": "w15",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "l15",
+          "say": "Roll to thirty degrees, then center the aileron. Hold altitude with the elevator only."
+        },
+        {
+          "after": "b30",
+          "say": "Aileron neutral. Watch the bank for twenty seconds: does it shallow, hold, or steepen?"
+        },
+        {
+          "after": "w30",
+          "say": "Roll wings level."
+        },
+        {
+          "after": "l30",
+          "say": "Roll to fifty degrees, then center the aileron. Hold altitude with the elevator only."
+        },
+        {
+          "after": "b50",
+          "say": "Aileron neutral. Watch the bank for ten seconds: does it shallow, hold, or steepen? Recover if it passes sixty degrees."
+        },
+        {
+          "after": "w50",
+          "say": "Roll wings level."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "clear",
+            "text": "Clear the area. Left, right, above, and below.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "manual": true
+          },
+          {
+            "id": "b15",
+            "text": "Roll to fifteen degrees, then center the aileron. Hold altitude with the elevator only.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 15,
+                "tol": 4
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "w15",
+            "text": "Aileron neutral. Watch the bank for twenty seconds: does it shallow, hold, or steepen?",
+            "conditions": [],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "l15",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "b30",
+            "text": "Roll to thirty degrees, then center the aileron. Hold altitude with the elevator only.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 30,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "w30",
+            "text": "Aileron neutral. Watch the bank for twenty seconds: does it shallow, hold, or steepen?",
+            "conditions": [],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "l30",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "b50",
+            "text": "Roll to fifty degrees, then center the aileron. Hold altitude with the elevator only.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "absnear",
+                "value": 50,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "w50",
+            "text": "Aileron neutral. Watch the bank for ten seconds: does it shallow, hold, or steepen? Recover if it passes sixty degrees.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "measure": true
+          },
+          {
+            "id": "l50",
+            "text": "Roll wings level.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "t15",
+          "type": "atStep",
+          "label": "Bank after watching, from 15°",
+          "field": "bankDeg",
+          "step": "w15",
+          "min": 0,
+          "max": 90,
+          "unit": "°",
+          "abs": true,
+          "info": true
+        },
+        {
+          "id": "t30",
+          "type": "atStep",
+          "label": "Bank after watching, from 30°",
+          "field": "bankDeg",
+          "step": "w30",
+          "min": 0,
+          "max": 90,
+          "unit": "°",
+          "abs": true,
+          "info": true
+        },
+        {
+          "id": "t50",
+          "type": "atStep",
+          "label": "Bank after watching, from 50°",
+          "field": "bankDeg",
+          "step": "w50",
+          "min": 0,
+          "max": 90,
+          "unit": "°",
+          "abs": true,
+          "info": true
+        },
+        {
+          "id": "s15",
+          "type": "spread",
+          "label": "Bank change while watching, from 15°",
+          "field": "bankDeg",
+          "step": "w15",
+          "limit": 5,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "s30",
+          "type": "spread",
+          "label": "Bank change while watching, from 30°",
+          "field": "bankDeg",
+          "step": "w30",
+          "limit": 5,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "s50",
+          "type": "spread",
+          "label": "Bank change while watching, from 50°",
+          "field": "bankDeg",
+          "step": "w50",
+          "limit": 5,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "bank-max",
+          "type": "maxAbs",
+          "label": "Recovered before sixty-five degrees",
+          "category": "attitude",
+          "field": "bankDeg",
+          "limit": 65,
+          "unit": "°"
+        },
+        {
+          "id": "g",
+          "type": "maxAbs",
+          "label": "Load factor",
+          "field": "loadFactorG",
+          "limit": 2.5,
+          "unit": " G"
+        },
+        {
+          "id": "alt",
+          "type": "maxLoss",
+          "label": "Altitude held with the elevator",
+          "category": "altitude",
+          "field": "altitudeFtMsl",
+          "limit": 300,
+          "unit": " ft"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "bankDeg",
+          "op": "abs<=",
+          "value": 65
+        },
+        {
+          "field": "loadFactorG",
+          "op": "<=",
+          "value": 2.5
+        },
+        {
+          "field": "altitudeFtMsl",
+          "op": "lost<=",
+          "value": 300
+        }
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  }
+}

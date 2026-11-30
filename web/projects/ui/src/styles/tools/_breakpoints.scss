@@ -1,0 +1,43 @@
+@use 'sass:map';
+
+// The widths at which a layout changes. `narrow` is where a four-column table stops fitting.
+$breakpoints: (
+  phone: 560px,
+  narrow: 640px,
+  tablet: 860px,
+);
+
+// Styles for a window up to the named width: @include below(phone) { ... }
+@mixin below($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}". Known: #{map.keys($breakpoints)}.';
+  }
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// A short window, such as one floating over the sim.
+@mixin short-window {
+  @media (max-height: 520px) {
+    @content;
+  }
+}
+
+@mixin print {
+  @media print {
+    @content;
+  }
+}
+
+@mixin screen {
+  @media screen {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

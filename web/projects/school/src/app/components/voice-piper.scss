@@ -1,0 +1,45 @@
+@use 'tools' as *;
+
+:host {
+  display: block;
+}
+
+.piper {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+
+  h2 {
+    margin-bottom: 0;
+  }
+
+  .bar {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+}
+
+.quiet {
+  @include link-button(var(--muted));
+  font-size: $text-small;
+  text-align: left;
+  @include disabled;
+}
+
+.systems {
+  display: grid;
+  gap: 4px;
+}
+
+// A place on disk is long and has no spaces: it breaks anywhere rather than widening the page.
+.path {
+  overflow-wrap: anywhere;
+}

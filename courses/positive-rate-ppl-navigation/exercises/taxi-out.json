@@ -1,0 +1,226 @@
+{
+  "exerciseId": "taxi-out",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 0,
+    "airspeedKt": 0,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0,
+    "place": "parked"
+  },
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Taxi to the runway",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Trace the taxi route on the airport diagram, to the hold line of the runway in use."
+        },
+        {
+          "after": "brief",
+          "say": "Taxi light on."
+        },
+        {
+          "after": "light",
+          "say": "Hold the toe brakes. Release the parking brake."
+        },
+        {
+          "after": "release",
+          "say": "A little power. Roll forward."
+        },
+        {
+          "after": "roll",
+          "say": "Throttle idle. Test the brakes: stop."
+        },
+        {
+          "after": "brakes",
+          "say": "Taxi your route."
+        },
+        {
+          "after": "taxi",
+          "say": "At the runway: stop short of the hold line, turned about forty five degrees. Parking brake set."
+        },
+        {
+          "after": "hold",
+          "say": "One thousand RPM. Taxi light off."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "brief",
+            "text": "Trace the taxi route on the airport diagram, to the hold line of the runway in use.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "manual": true,
+            "confirm": true
+          },
+          {
+            "id": "light",
+            "text": "Taxi light on.",
+            "conditions": [
+              {
+                "field": "taxiLightOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "engineRpm",
+                "op": ">=",
+                "value": 450
+              }
+            ],
+            "holdSeconds": 0.5
+          },
+          {
+            "id": "release",
+            "text": "Hold the toe brakes. Release the parking brake.",
+            "conditions": [
+              {
+                "field": "parkingBrakeRatio",
+                "op": "<=",
+                "value": 0.1
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "roll",
+            "text": "A little power. Roll forward.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "brakes",
+            "text": "Throttle idle. Test the brakes: stop.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "throttleRatio",
+                "op": "<=",
+                "value": 0.2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "taxi",
+            "text": "Taxi your route.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 20
+          },
+          {
+            "id": "hold",
+            "text": "At the runway: stop short of the hold line, turned about forty five degrees. Parking brake set.",
+            "conditions": [
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "idle",
+            "text": "One thousand RPM. Taxi light off.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 1000,
+                "tol": 150
+              },
+              {
+                "field": "taxiLightOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "taxi-speed",
+          "type": "range",
+          "label": "Taxi speed of 15 kts or less",
+          "field": "groundSpeedKt",
+          "min": 0,
+          "max": 15,
+          "unit": " kts",
+          "category": "speed"
+        },
+        {
+          "id": "taxi-light",
+          "type": "atStep",
+          "label": "Taxi light on while moving",
+          "field": "taxiLightOn",
+          "min": 1,
+          "max": 1,
+          "step": "taxi"
+        },
+        {
+          "id": "line",
+          "type": "manual",
+          "label": "Stopped short",
+          "text": "The whole aircraft stopped before the solid lines, turned so the propeller blast went where nothing was"
+        },
+        {
+          "id": "route",
+          "type": "manual",
+          "label": "The briefed route",
+          "text": "Taxied the route you briefed, by the signs, without stopping to work it out"
+        }
+      ],
+      "throughout": [
+        {
+          "field": "groundSpeedKt",
+          "op": "<=",
+          "value": 15
+        }
+      ]
+    }
+  ]
+}

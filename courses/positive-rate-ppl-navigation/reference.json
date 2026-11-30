@@ -1,0 +1,403 @@
+{
+  "title": "Cessna 172 reference",
+  "lede": "Course figures from Navigraph Academy. POH figures are from the C172S POH, shown where they differ. Always refer to the POH for the aircraft being flown.",
+  "blocks": [
+    {
+      "type": "speed-tape",
+      "title": "Airspeed indicator",
+      "tape": {
+        "min": 30,
+        "max": 175,
+        "arcs": [
+          {
+            "label": "Flaps range",
+            "from": "$vso",
+            "to": "$vfe",
+            "tone": "white"
+          },
+          {
+            "label": "Normal range",
+            "from": "$vs1",
+            "to": "$vno",
+            "tone": "green"
+          },
+          {
+            "label": "Smooth air only",
+            "from": "$vno",
+            "to": "$vne",
+            "tone": "yellow"
+          }
+        ],
+        "neverExceed": "$vne",
+        "marks": [
+          {
+            "label": "Vr",
+            "knots": "$vr"
+          },
+          {
+            "label": "Thr",
+            "knots": "$threshold"
+          },
+          {
+            "label": "Vx",
+            "knots": "$vx"
+          },
+          {
+            "label": "Glide",
+            "knots": "$glide"
+          },
+          {
+            "label": "Vy",
+            "knots": "$vy"
+          },
+          {
+            "label": "Va",
+            "knots": "$va"
+          },
+          {
+            "label": "Cruise",
+            "knots": "$cruise"
+          },
+          {
+            "label": "Vfe 10°",
+            "knots": "$vfe-10"
+          },
+          {
+            "label": "Vno",
+            "knots": "$vno"
+          },
+          {
+            "label": "Vne",
+            "knots": "$vne"
+          }
+        ]
+      }
+    },
+    {
+      "type": "annotated-image",
+      "id": "pattern",
+      "title": "Traffic pattern SOP",
+      "src": "pattern.svg",
+      "alt": "Left-hand traffic pattern with the power, flap, and speed settings at each point.",
+      "width": 960,
+      "height": 410,
+      "points": [
+        {
+          "x": 640,
+          "y": 318,
+          "labelX": 560,
+          "labelY": 352,
+          "title": "300 ft",
+          "lines": [
+            "Flaps up"
+          ]
+        },
+        {
+          "x": 770,
+          "y": 318,
+          "labelX": 690,
+          "labelY": 352,
+          "title": "500 ft",
+          "lines": [
+            "Climb flow"
+          ]
+        },
+        {
+          "x": 850,
+          "y": 318,
+          "labelX": 815,
+          "labelY": 352,
+          "title": "700 ft",
+          "lines": [
+            "Crosswind turn",
+            "20° bank"
+          ]
+        },
+        {
+          "x": 880,
+          "y": 190,
+          "labelX": 738,
+          "labelY": 178,
+          "title": "1000 ft",
+          "lines": [
+            "Level off",
+            "2300 RPM"
+          ]
+        },
+        {
+          "x": 660,
+          "y": 62,
+          "labelX": 590,
+          "labelY": 22,
+          "title": "On downwind",
+          "lines": [
+            "Before landing flow"
+          ]
+        },
+        {
+          "x": 340,
+          "y": 62,
+          "labelX": 300,
+          "labelY": 100,
+          "title": "Abeam touchdown",
+          "lines": [
+            "2000 RPM, flaps 10",
+            "Hold altitude, {pattern-abeam-speed} kts"
+          ]
+        },
+        {
+          "x": 100,
+          "y": 62,
+          "labelX": 66,
+          "labelY": 22,
+          "title": "45° to the runway",
+          "lines": [
+            "1700 RPM, turn base"
+          ]
+        },
+        {
+          "x": 40,
+          "y": 190,
+          "labelX": 62,
+          "labelY": 178,
+          "title": "On base",
+          "lines": [
+            "Flaps 20",
+            "{pattern-base-speed} kts"
+          ]
+        },
+        {
+          "x": 90,
+          "y": 318,
+          "labelX": 30,
+          "labelY": 352,
+          "title": "On final",
+          "lines": [
+            "Flaps 30",
+            "{final} kts"
+          ]
+        },
+        {
+          "x": 230,
+          "y": 318,
+          "labelX": 210,
+          "labelY": 352,
+          "title": "Over threshold",
+          "lines": [
+            "{threshold} kts"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Steam and G1000 panels",
+      "note": "Same aircraft and performance, different instruments.",
+      "columns": [
+        "What",
+        "Steam gauges",
+        "G1000"
+      ],
+      "rows": [
+        [
+          "Airspeed",
+          "Airspeed indicator, top left",
+          "Speed tape, left of the PFD"
+        ],
+        [
+          "Pitch",
+          "Attitude indicator, top center",
+          "Horizon on the PFD, pitch ladder"
+        ],
+        [
+          "Bank",
+          "Attitude indicator, roll scale (marks at 10, 20, 30, and 60°). Not the turn coordinator: it shows rate of turn",
+          "Horizon on the PFD, roll pointer and arc"
+        ],
+        [
+          "Rate of turn",
+          "Turn coordinator: the wing on the L or R mark is a standard-rate turn, 3° per second, about 15° of bank at 80 kts",
+          "Turn rate trend bar on the HSI"
+        ],
+        [
+          "Altitude",
+          "Altimeter, top right",
+          "Altitude tape, right of the PFD"
+        ],
+        [
+          "Vertical speed",
+          "VSI, bottom right",
+          "Scale right of the altitude tape"
+        ],
+        [
+          "Heading",
+          "Heading indicator, bottom center. Set it to the compass first",
+          "HSI, bottom of the PFD"
+        ],
+        [
+          "Ball",
+          "Inclinometer on the turn coordinator, bottom left",
+          "Slip bar under the roll pointer, top of the PFD"
+        ],
+        [
+          "Glidepath",
+          "PAPI, 2 white 2 red",
+          "PAPI, 2 white 2 red"
+        ],
+        [
+          "Engine RPM",
+          "Tachometer",
+          "Engine strip, left of the MFD"
+        ],
+        [
+          "Flaps",
+          "Flap lever and its indicator",
+          "Flap lever and its indicator"
+        ],
+        [
+          "Stall warning",
+          "Horn",
+          "Horn"
+        ],
+        [
+          "Oil and fuel",
+          "Small gauges",
+          "Engine strip, left of the MFD"
+        ]
+      ]
+    },
+    {
+      "type": "figures",
+      "title": "Numbers",
+      "figures": [
+        {
+          "id": "vso",
+          "label": "Vso",
+          "value": "{vso} kts",
+          "note": "Stall speed, fully configured (flaps out). Bottom of the white arc."
+        },
+        {
+          "id": "vs1",
+          "label": "Vs1",
+          "value": "about {vs1} kts",
+          "note": "Stall speed, clean. Bottom of the green arc."
+        },
+        {
+          "id": "stall-warning",
+          "label": "Clean stall warning",
+          "value": "{stall-warning} kts"
+        },
+        {
+          "id": "vr",
+          "label": "Vr",
+          "value": "{vr} kts",
+          "note": "Rotate."
+        },
+        {
+          "id": "threshold",
+          "label": "Threshold",
+          "value": "{threshold} kts",
+          "note": "Lower speeds reduce the stall margin, and higher speeds increase landing distance."
+        },
+        {
+          "id": "vx",
+          "label": "Vx",
+          "value": "{vx} kts",
+          "note": "Best angle of climb: most altitude per distance, but slower.",
+          "source": "POH: 62 KIAS at sea level (C172S POH)"
+        },
+        {
+          "id": "slow-flight",
+          "label": "Slow flight",
+          "value": "{slow-flight} kts",
+          "note": "Around 1800 RPM with flaps up, more with flaps extended. The practical test asks for a lower airspeed, just above the stall warning."
+        },
+        {
+          "id": "glide",
+          "label": "Best glide",
+          "value": "{glide} kts",
+          "note": "Best lift/drag ratio: maximum gliding distance."
+        },
+        {
+          "id": "final",
+          "label": "Final approach",
+          "value": "{final} kts"
+        },
+        {
+          "id": "vy",
+          "label": "Vy / climb",
+          "value": "{vy} kts",
+          "note": "Best rate of climb: most altitude per time.",
+          "source": "POH: 74 KIAS at sea level (C172S POH)"
+        },
+        {
+          "id": "vfe",
+          "label": "Vfe",
+          "value": "{vfe-10} kts to 10°, {vfe} kts beyond",
+          "note": "Maximum flaps-extended speed. The {vfe-10} KIAS limit is not marked on the airspeed indicator."
+        },
+        {
+          "id": "pattern-abeam",
+          "label": "Pattern, abeam touchdown",
+          "value": "2000 RPM, flaps 10, {pattern-abeam-speed} kts",
+          "note": "Maintain altitude. Then 1700 RPM at 45° to the runway, before the turn to base."
+        },
+        {
+          "id": "pattern-base",
+          "label": "Pattern, base",
+          "value": "Flaps 20, {pattern-base-speed} kts",
+          "note": "Above {vfe} kts you risk overspeeding 20° flaps."
+        },
+        {
+          "id": "va",
+          "label": "Va",
+          "value": "{va} kts",
+          "note": "Maneuvering speed: full deflection of a single control is safe, not rapid back-and-forth. Drops as the aircraft gets lighter: C172S POH gives 105 kts at 2550 lb, 98 at 2200, 90 at 1900. Use the figure for the actual weight."
+        },
+        {
+          "id": "vno",
+          "label": "Vno",
+          "value": "{vno} kts",
+          "note": "Maximum structural cruise, top of the green arc. Above it: smooth air only, with caution.",
+          "source": "POH: 129 KIAS (C172S POH)"
+        },
+        {
+          "id": "vne",
+          "label": "Vne",
+          "value": "{vne} kts",
+          "note": "Never exceed. Red line."
+        },
+        {
+          "id": "level",
+          "label": "Level flight",
+          "value": "{cruise} kts, 2300 RPM",
+          "note": "At 1500 ft. Pitch attitude: about three finger-widths between cowling and horizon."
+        },
+        {
+          "id": "power-on-descent",
+          "label": "Power-on descent",
+          "value": "95–105 kts, −500 ft/min",
+          "note": "Cruise speed, about 1800 RPM. Adjust power to hold the rate: the setting varies with the aircraft and its weight."
+        },
+        {
+          "id": "final-descent",
+          "label": "Final descent",
+          "value": "−400 ft/min",
+          "note": "Standard 3° glidepath at {final} kts."
+        },
+        {
+          "id": "critical-aoa",
+          "label": "Critical AOA",
+          "value": "about 13° (academy)",
+          "note": "Maximum lift. Light-aircraft wings usually stall nearer 15–18°, so treat as approximate."
+        },
+        {
+          "id": "bank",
+          "label": "Bank",
+          "value": "30° normal, 20° climbing, 15° slow",
+          "note": "Do not exceed 15° in slow flight."
+        }
+      ]
+    }
+  ]
+}

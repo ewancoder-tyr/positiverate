@@ -1,0 +1,994 @@
+{
+  "exerciseId": "level-flight",
+  "syllabusVersion": 2,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine",
+      "unit": "RPM"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "elevatorTrimRatio",
+      "label": "Elevator trim",
+      "unit": "ratio"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 3000,
+    "airspeedKt": 90,
+    "pitchDeg": 0,
+    "elevatorTrim": 0,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "power",
+      "title": "Power for level cruise",
+      "tasks": [
+        "power"
+      ],
+      "brief": {
+        "do": "Set about 2300 RPM, hold the altitude with the yoke, and wait for the airspeed to settle. Then add power, take some off, and come back, holding the altitude each time.",
+        "feel": "Nothing happens quickly. After each power change the airspeed takes ten seconds or more to settle, and the pressure you hold on the yoke changes with it.",
+        "why": "In steady level flight thrust equals drag. More thrust speeds the aircraft up until drag has grown to equal it again, so each power setting has its own level airspeed. The slipstream over the tail is why the nose and the ball move with the throttle."
+      }
+    },
+    {
+      "id": "picture",
+      "title": "The level attitude, by the horizon",
+      "tasks": [
+        "picture"
+      ],
+      "brief": {
+        "do": "In level flight, note how far the horizon sits above the cowling. Raise the nose and hold it, then put it back on the level attitude looking outside only. Do the same from nose low.",
+        "feel": "The picture is small: a finger width of horizon is a few hundred feet per minute. From nose high the aircraft has slowed, so the level attitude sits a touch higher until the airspeed is back.",
+        "why": "At one power setting and airspeed, one pitch attitude gives level flight. The horizon against the cowling shows that attitude at once, while the vertical speed indicator and the altimeter only show the result a few seconds later. It reads the same only from the same eye position."
+      }
+    },
+    {
+      "id": "trim",
+      "title": "Trim the pressure away",
+      "tasks": [
+        "trim"
+      ],
+      "brief": {
+        "do": "Hold level flight. Roll the trim a long way nose up and push to stay level. Trim the push away in small amounts, then stop holding the pitch and watch, keeping the wings level with roll only. If the nose moves, hold level and trim again.",
+        "feel": "A firm push at first, fading until the yoke seems to weigh nothing fore and aft. With the pitch let go, a well-trimmed aircraft drifts only slowly, and a poorly trimmed one sets off up or down within a few seconds.",
+        "why": "The trim tab moves the opposite way to the elevator, and the air pressing on it holds the elevator deflected. In effect trim selects an airspeed: let go, and the aircraft pitches to return to the airspeed it is trimmed for."
+      }
+    },
+    {
+      "id": "attitude",
+      "title": "Trim for a new attitude",
+      "entry": "level",
+      "tasks": [
+        "attitude"
+      ],
+      "brief": {
+        "do": "Set a new pitch attitude with the elevator and hold it. Roll the trim until the pressure is gone, and keep trimming in small amounts while the airspeed is still changing. When the airspeed has settled, stop holding the pitch.",
+        "feel": "The pressure in your hand fades, creeps back as the aircraft slows, and fades again with each small turn of the wheel, until the nose stays where you put it. Trim before the attitude is set and you end up chasing it.",
+        "why": "The trim tab is a small surface on the elevator. The airflow on it holds the elevator in its new position for you. In effect, trim selects the airspeed the aircraft holds on its own."
+      }
+    },
+    {
+      "id": "routine",
+      "title": "The routine, hands off",
+      "tasks": [
+        "routine"
+      ],
+      "brief": {
+        "do": "Power: about 2300 RPM. Attitude: nose level, wings level, and wait for about 100 KIAS. Trim: until the yoke needs no pressure. Center the ball, then let go for 20 seconds.",
+        "feel": "A minute of patient small corrections, then very little to do. Hands off, the nose stays on the horizon and the wings stay level or lean only slowly.",
+        "why": "With lift equal to weight and thrust equal to drag, the aircraft has no reason to change what it is doing. The Cessna 172 is stable: disturbed a little, it returns to the airspeed it is trimmed for by itself."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "power",
+      "title": "Power sets the airspeed",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Set cruise power, about twenty three hundred RPM."
+        },
+        {
+          "after": "cruise",
+          "say": "Hold your altitude with the yoke, wings level, and wait. The airspeed settles near one hundred knots."
+        },
+        {
+          "after": "settled",
+          "say": "Add power, about two hundred RPM more. Keep holding your altitude."
+        },
+        {
+          "after": "more",
+          "say": "Hold the altitude. The airspeed climbs, the nose wants to rise, and the ball slides a little right."
+        },
+        {
+          "after": "faster",
+          "say": "Reduce power to about twenty one hundred RPM. Keep holding your altitude."
+        },
+        {
+          "after": "less",
+          "say": "Hold the altitude. The airspeed falls, and the nose wants to drop."
+        },
+        {
+          "after": "slower",
+          "say": "Back to cruise power, about twenty three hundred RPM. Hold your altitude until the airspeed is steady again."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "cruise",
+            "text": "Set cruise power, about twenty three hundred RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "settled",
+            "text": "Hold your altitude with the yoke, wings level, and wait. The airspeed settles near one hundred knots.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 150
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "more",
+            "text": "Add power, about two hundred RPM more. Keep holding your altitude.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "rise",
+                "value": 120
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "faster",
+            "text": "Hold the altitude. The airspeed climbs, the nose wants to rise, and the ball slides a little right.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "rise",
+                "value": 4
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 3,
+            "minSeconds": 10
+          },
+          {
+            "id": "less",
+            "text": "Reduce power to about twenty one hundred RPM. Keep holding your altitude.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2100,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "slower",
+            "text": "Hold the altitude. The airspeed falls, and the nose wants to drop.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "drop",
+                "value": 4
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 3,
+            "minSeconds": 10
+          },
+          {
+            "id": "back",
+            "text": "Back to cruise power, about twenty three hundred RPM. Hold your altitude until the airspeed is steady again.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 150
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 10,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude, back at cruise power",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "scope": "hold"
+        },
+        {
+          "id": "altitude-all",
+          "type": "deviation",
+          "label": "Altitude through the power changes",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 200,
+          "unit": " ft",
+          "info": true
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "engineRpm",
+        "altitudeFtMsl",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "picture",
+      "title": "Back to the level attitude, from nose high and nose low",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cruise power. Hold level flight and look outside. Note how far the horizon sits above the cowling."
+        },
+        {
+          "after": "level",
+          "say": "Raise the nose well above the level attitude, and hold it there."
+        },
+        {
+          "after": "up",
+          "say": "Eyes outside. Lower the nose back to the level attitude and hold it. Only then glance at the vertical speed."
+        },
+        {
+          "after": "from-up",
+          "say": "Lower the nose well below the level attitude, and hold it there."
+        },
+        {
+          "after": "down",
+          "say": "Eyes outside. Raise the nose back to the level attitude and hold it. Only then glance at the vertical speed."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "level",
+            "text": "Cruise power. Hold level flight and look outside. Note how far the horizon sits above the cowling.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "up",
+            "text": "Raise the nose well above the level attitude, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "from-up",
+            "text": "Eyes outside. Lower the nose back to the level attitude and hold it. Only then glance at the vertical speed.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "down",
+            "text": "Lower the nose well below the level attitude, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "drop",
+                "value": 4
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "from-down",
+            "text": "Eyes outside. Raise the nose back to the level attitude and hold it. Only then glance at the vertical speed.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "outside",
+          "type": "manual",
+          "label": "Found by the horizon",
+          "text": "You put the nose back by the picture outside both times, and looked at the instruments only afterwards"
+        },
+        {
+          "id": "pitch-from-up",
+          "type": "atStep",
+          "label": "Pitch attitude found from nose high, against the level one",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "from-up",
+          "fromStep": "level",
+          "min": -2,
+          "max": 2,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "pitch-from-down",
+          "type": "atStep",
+          "label": "Pitch attitude found from nose low, against the level one",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "from-down",
+          "fromStep": "level",
+          "min": -2,
+          "max": 2,
+          "unit": "°",
+          "info": true
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "verticalSpeedFpm",
+        "altitudeFtMsl"
+      ]
+    },
+    {
+      "id": "trim",
+      "title": "Out of trim, and back",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Cruise power. Hold level flight with the yoke."
+        },
+        {
+          "after": "hold",
+          "say": "Now put it out of trim. Roll the trim wheel a long way nose up, and push on the yoke to stay level."
+        },
+        {
+          "after": "detrim",
+          "say": "Keep holding level. Feel the push it takes. Trim nose down a little at a time, until the yoke needs no pressure."
+        },
+        {
+          "after": "trim",
+          "say": "Stop pushing and pulling: let the pitch go for twenty seconds, and watch the nose. Keep the wings level with roll only."
+        },
+        {
+          "after": "release",
+          "say": "Take the pitch back. If the nose rose or sank, put it back on the level attitude and trim once more."
+        },
+        {
+          "after": "again",
+          "say": "Let the pitch go again for twenty seconds, wings level with roll only. The nose should stay where you left it."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "hold",
+            "text": "Cruise power. Hold level flight with the yoke.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              }
+            ],
+            "holdSeconds": 8
+          },
+          {
+            "id": "detrim",
+            "text": "Now put it out of trim. Roll the trim wheel a long way nose up, and push on the yoke to stay level.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              },
+              {
+                "field": "elevatorTrimRatio",
+                "op": "rise",
+                "value": 0.15
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "trim",
+            "text": "Keep holding level. Feel the push it takes. Trim nose down a little at a time, until the yoke needs no pressure.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 10,
+            "minSeconds": 15
+          },
+          {
+            "id": "release",
+            "text": "Stop pushing and pulling: let the pitch go for twenty seconds, and watch the nose. Keep the wings level with roll only.",
+            "conditions": [],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "again",
+            "text": "Take the pitch back. If the nose rose or sank, put it back on the level attitude and trim once more.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 12
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 10,
+            "minSeconds": 10
+          },
+          {
+            "id": "release2",
+            "text": "Let the pitch go again for twenty seconds, wings level with roll only. The nose should stay where you left it.",
+            "conditions": [],
+            "holdSeconds": 20,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "hands-off",
+          "type": "manual",
+          "label": "Pitch let go",
+          "text": "No push or pull on the yoke on both tries, only roll to keep the wings level"
+        },
+        {
+          "id": "first",
+          "type": "deviation",
+          "label": "Altitude, pitch let go, first try",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "release",
+          "info": true
+        },
+        {
+          "id": "second",
+          "type": "deviation",
+          "label": "Altitude, pitch let go, second try",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "release2"
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "elevatorTrimRatio",
+        "verticalSpeedFpm",
+        "altitudeFtMsl"
+      ]
+    },
+    {
+      "id": "attitude",
+      "title": "Nose up, trimmed",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Raise the nose a little, until the vertical speed shows about five hundred feet per minute up, and hold it there."
+        },
+        {
+          "after": "nose",
+          "say": "Hold the attitude and trim off the pressure. The airspeed is still falling, so the pressure comes back: keep trimming, a little at a time, until the airspeed has stopped falling. If it falls toward seventy knots, add power, with right rudder to keep the ball centered."
+        },
+        {
+          "after": "trimmed",
+          "say": "Airspeed steady. Now stop pushing and pulling for ten seconds, wings level with roll only. The attitude and the airspeed should hold."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "nose",
+            "text": "Raise the nose a little, until the vertical speed shows about five hundred feet per minute up, and hold it there.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "rise",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "trimmed",
+            "text": "Hold the attitude and trim off the pressure. The airspeed is still falling, so the pressure comes back: keep trimming, a little at a time, until the airspeed has stopped falling. If it falls toward seventy knots, add power, with right rudder to keep the ball centered.",
+            "conditions": [
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 10,
+            "minSeconds": 15
+          },
+          {
+            "id": "release",
+            "text": "Airspeed steady. Now stop pushing and pulling for ten seconds, wings level with roll only. The attitude and the airspeed should hold.",
+            "conditions": [],
+            "holdSeconds": 10,
+            "measure": true,
+            "aims": [
+              {
+                "field": "pitchDeg",
+                "op": "within",
+                "value": 2
+              },
+              {
+                "field": "airspeedKt",
+                "op": "within",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "no-pressure",
+          "type": "manual",
+          "label": "Control pressure relieved",
+          "text": "No pressure needed to hold the new attitude once the airspeed had settled"
+        },
+        {
+          "id": "attitude",
+          "type": "deviation",
+          "label": "Pitch attitude, pitch let go",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "limit": 2,
+          "unit": "°",
+          "step": "release"
+        },
+        {
+          "id": "airspeed",
+          "type": "deviation",
+          "label": "Airspeed, pitch let go",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 5,
+          "unit": " kts",
+          "step": "release"
+        }
+      ],
+      "charts": [
+        "pitchDeg",
+        "airspeedKt",
+        "elevatorTrimRatio"
+      ]
+    },
+    {
+      "id": "routine",
+      "title": "Power, attitude, trim, hands off",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Power. Set cruise power, about twenty three hundred RPM."
+        },
+        {
+          "after": "power",
+          "say": "Attitude. Nose on the level attitude, wings level. Hold it there while the airspeed settles near one hundred knots."
+        },
+        {
+          "after": "level",
+          "say": "Trim. A little at a time, until the yoke needs no pressure."
+        },
+        {
+          "after": "trim",
+          "say": "Check the ball. If it sits to one side, press the pedal on that side until it is centered."
+        },
+        {
+          "after": "ball",
+          "say": "Let go of the yoke for twenty seconds. The aircraft should fly on by itself."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "Power. Set cruise power, about twenty three hundred RPM.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "level",
+            "text": "Attitude. Nose on the level attitude, wings level. Hold it there while the airspeed settles near one hundred knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 10
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "trim",
+            "text": "Trim. A little at a time, until the yoke needs no pressure.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              },
+              {
+                "field": "pitchDeg",
+                "op": "steady",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 10,
+            "minSeconds": 10
+          },
+          {
+            "id": "ball",
+            "text": "Check the ball. If it sits to one side, press the pedal on that side until it is centered.",
+            "conditions": [
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 0.7
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 3
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "release",
+            "text": "Let go of the yoke for twenty seconds. The aircraft should fly on by itself.",
+            "conditions": [],
+            "holdSeconds": 20,
+            "measure": true,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 100
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "hands-off",
+          "type": "manual",
+          "label": "Hands off the yoke",
+          "text": "The yoke was released completely for the twenty seconds"
+        },
+        {
+          "id": "off-altitude",
+          "type": "deviation",
+          "label": "Altitude, hands off",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "release"
+        },
+        {
+          "id": "off-bank",
+          "type": "maxAbs",
+          "label": "Bank, hands off",
+          "field": "bankDeg",
+          "category": "attitude",
+          "limit": 10,
+          "unit": "°",
+          "step": "release"
+        },
+        {
+          "id": "off-heading",
+          "type": "deviation",
+          "label": "Heading, hands off",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "release",
+          "info": true
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "airspeedKt",
+        "bankDeg",
+        "engineRpm"
+      ]
+    }
+  ]
+}

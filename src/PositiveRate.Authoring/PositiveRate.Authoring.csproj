@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- The constructor knows a course, and nothing of the school that mounts it: no server, no sim, no students. -->
+    <ProjectReference Include="../PositiveRate.Courses/PositiveRate.Courses.csproj" />
+    <Using Include="PositiveRate.Courses" />
+    <EmbeddedResource Include="Presets/presets.json" LogicalName="presets.json" />
+    <EmbeddedResource Include="Starters/*.json" LogicalName="Starters/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Template/**/*.json" LogicalName="Template/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

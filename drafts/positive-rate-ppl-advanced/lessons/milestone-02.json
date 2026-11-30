@@ -1,0 +1,24 @@
+{
+  "id": "milestone-02",
+  "kind": "milestone",
+  "title": "You can handle wind and emergencies",
+  "tagline": "Stage 2 complete: Ground reference and emergencies.",
+  "briefing": "A pilot flying alone must control the aircraft's path over the ground and deal with an emergency. You have now done both. Together with C172 PPL: First Solo, that covers the FAA's list of training before a first solo.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Correct for wind over the ground in a rectangular course, S-turns, and turns around a point.",
+      "Slip to a landing when too high on final.",
+      "Fly an emergency approach after a simulated engine failure: best glide, a field, the checks.",
+      "Fly an emergency descent.",
+      "Avoid wake turbulence on takeoff and on landing behind a larger aircraft."
+    ]
+  },
+  "context": {
+    "text": "A pilot flying alone must control the aircraft's path over the ground and deal with an emergency. You have now done both. Together with C172 PPL: First Solo, that covers the FAA's list of training before a first solo.",
+    "readMore": []
+  }
+}

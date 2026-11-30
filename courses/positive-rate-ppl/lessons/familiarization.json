@@ -1,0 +1,77 @@
+{
+  "id": "familiarization",
+  "kind": "effect",
+  "title": "Cockpit familiarization",
+  "tagline": "Your views, every control in the right direction, and a first roll and stop.",
+  "briefing": "Today we stay on the ground. You go through your views, move every control and see that it goes the right way, then let the aircraft roll a few meters and stop it. Nothing here is hard: it proves that your setup works before we take it into the air.",
+  "setup": [
+    "Parked on the ramp, parking brake set.",
+    "On an axis: elevator, ailerons, rudder, throttle, and the left and right toe brakes. Without pedals, the rudder can go on a twist stick or on two triggers.",
+    "Trim, nose up and nose down: on two yoke buttons, on a hardware trim wheel, or both. In X-Plane, give a wheel the mechanical trim commands (“Pitch trim up/down - Mechanical, not servo”), so it does not interfere with the autopilot.",
+    "Flaps on an axis or on two buttons. An axis shows the selected setting at a glance.",
+    "Optional: mixture on an axis.",
+    "Views, each on one key or button: forward, forward a little higher with the cowling in sight, down at the instruments, left, right, and behind. Optional: 45° behind left and right. Head tracking is optional. If you use it, set the views all the same, with a key that switches it off.",
+    "Engine running for the last part."
+  ],
+  "trials": [
+    {
+      "change": "Call up each view in turn, and return to the standard view.",
+      "watch": "One press gives exactly the same picture every time.",
+      "tip": "Every later lesson judges attitude by where the nose sits against the horizon, so the view must repeat."
+    },
+    {
+      "change": "Yoke fully back, forward, left, and right. Each pedal. Each toe brake.",
+      "watch": "Elevator up with the yoke back. The aileron on the side you turn toward goes up. The rudder follows the pedal you press.",
+      "tip": "The tops of the pedals are the brakes. The pedals themselves are the rudder, and on the ground they steer the nosewheel."
+    },
+    {
+      "change": "Trim up and down, flaps down and up, throttle to half and back with the parking brake set.",
+      "watch": "The trim wheel turns, the flaps travel through each setting, and the throttle moves through its range without a jump or a dead zone."
+    },
+    {
+      "change": "Release the parking brake, add a little power, then idle and brake to a stop.",
+      "watch": "The aircraft rolls, stops straight, and holds on the parking brake."
+    }
+  ],
+  "standards": [
+    "Every control moves freely, to at least 70% of its travel, and in the correct direction.",
+    "The aircraft rolls and stops again at no more than 10 kts.",
+    "Views and the direction of each surface are confirmed by you in the debrief."
+  ],
+  "targets": [],
+  "theory": [
+    "elevator",
+    "ailerons",
+    "rudder"
+  ],
+  "commonMistakes": [
+    "Checking only that a control moves, not which way. Reversed controls have caused real accidents after maintenance.",
+    "A view that is a little different on each flight, so the horizon references learned later never repeat.",
+    "Reaching for the keyboard for trim or flaps. Put them on a wheel, a lever, or buttons you can find without looking.",
+    "Putting cockpit switches on buttons. Working them with the mouse in the virtual cockpit teaches where they are in the real aircraft. Keep buttons for what your hands do all the time."
+  ],
+  "context": {
+    "text": "Every pilot checks the controls “free and correct” before every flight, and you will too, as a checklist item. This first time it is also a check of your own setup: an axis assigned the wrong way round, a dead zone, a brake that does not hold. Ten minutes here saves a confusing first flight. The view matters as much as the controls, because in the lessons that follow you fly by where the nose sits against the horizon.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 2: Ground Operations",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "On the ground: go through your views, move every control to its limit and back, then roll a few meters and stop.",
+    "feel": "Nothing is judged for accuracy. You are learning where each control is by hand, and seeing which surface answers.",
+    "why": "Seeing each surface move the right way is the only proof that the control in your hand is connected the way you think, and a recording of it is the proof that the school sees what you do."
+  },
+  "instructorNotes": [
+    {
+      "text": "Response curves. X-Plane lets you bend an axis so that small movements near the center do less. It can help with a short-throw stick or a rudder on triggers. Try the lesson without first, and add only as much as you need.",
+      "source": "X-Plane joystick settings (Control Sensitivity and response curves)"
+    },
+    {
+      "text": "Limiting an axis to match a small yoke. If your yoke travels less than the real one, capping the axis at about 80% keeps one centimeter at your hand equal to one centimeter in the aircraft. The price is that full deflection is no longer available, and some maneuvers need it: the flare, a stall, a crosswind landing, a soft-field takeoff. This lesson accepts 70% of travel, so it passes either way. If a later lesson cannot be flown, this is the first thing to undo.",
+      "source": "Course setting"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+@use 'scale' as *;
+
+// A short line or square of color beside a name, in a legend. Its color is set where it is used.
+@mixin swatch($width, $height, $lift: 3px) {
+  display: inline-block;
+  width: $width;
+  height: $height;
+  margin-right: 6px;
+  vertical-align: $lift;
+}
+
+// A fix (the diamond, `.fix` in the school's styles/_parts.scss) along a route of stages: amber where the student is, green once behind them.
+// Put it on the item that carries `.current` or `.complete`.
+@mixin fix-states($fix: '.fix') {
+  &.current #{$fix} {
+    color: var(--amber);
+
+    &::before {
+      border-color: var(--amber);
+    }
+  }
+
+  &.complete #{$fix} {
+    color: var(--bg);
+
+    &::before {
+      background: var(--green);
+      border-color: var(--green);
+    }
+  }
+}
+
+// A small rounded tag beside a button or a name: a download's size, what a course is to the catalog. Its color is the text's and its border's.
+@mixin chip($color: var(--muted)) {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: $text-label;
+  line-height: 1.4;
+  color: $color;
+  white-space: nowrap;
+  border: 1px solid currentcolor;
+  border-radius: $radius-s;
+}

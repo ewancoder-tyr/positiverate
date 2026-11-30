@@ -1,0 +1,54 @@
+{
+  "id": "navigraph-04",
+  "kind": "study",
+  "title": "Read and watch: Climbs and Descents",
+  "tagline": "Navigraph Academy, lesson 4 of 14. Text and video.",
+  "briefing": "How a climb and a descent are entered and left, what pitch and power each control, why the nose swings when the power changes, and how each is flown in a turn. The lessons here take the power change first, then the climb, then the two kinds of descent, each with its turns and its level-off.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "climbs-descents",
+    "power"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Lesson 4: Climbs & Descents",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/CnDdpE/climbs-descents"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/CnDdpE/climbs-descents/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lessons here instead, at any airport you like."
+      }
+    ],
+    "lookFor": [
+      "What pitch controls and what power controls in a climb, and in a descent at a fixed airspeed.",
+      "The climb speed for the best rate, and the speed for the glide.",
+      "Which rudder a power increase needs, and which a power reduction needs.",
+      "The order of the steps into and out of a climb and a descent.",
+      "Why the bank in a climbing turn is shallower, and how the rudder differs between a left and a right turn in the climb.",
+      "The three corrections in a descent: too fast, too slow, and the right airspeed at the wrong rate."
+    ],
+    "then": [
+      "power",
+      "climb",
+      "adv-left-turning",
+      "adv-trimmed-climb",
+      "power-on-descent",
+      "power-off-descent"
+    ]
+  },
+  "context": {
+    "text": "Climbs and descents are the other two fundamentals. The pitch-and-power habit learned here is the one that later flies the approach.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 3: Basic Flight Maneuvers",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ]
+  }
+}

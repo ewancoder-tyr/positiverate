@@ -1,0 +1,56 @@
+{
+  "id": "go-around",
+  "kind": "maneuver",
+  "title": "Go-around",
+  "tagline": "Apply full power, control the pitch, and retract flaps in stages: from 200 ft and from the flare.",
+  "briefing": "Today you learn to give up a landing. Full power, a firm push against the rising nose, and the flaps up in stages. First from 200 feet, then from the flare with full flaps, the hardest case.",
+  "setup": [
+    "On approach with flaps 30°."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Apply full power smoothly, with right rudder, using forward pressure to control pitch.",
+        "Retract flaps to 20° and check the airspeed.",
+        "Passing 60 KIAS, retract flaps to 10° and establish a positive rate of climb.",
+        "Climb at 75 KIAS and retrim.",
+        "At 300 ft AGL, retract the flaps fully and retrim.",
+        "At 500 ft AGL, complete the climb flow."
+      ]
+    }
+  ],
+  "standards": [
+    "From 200 ft: altitude loss no more than 150 ft.",
+    "From the flare: no more than 15 ft lost and the wheels kept off the runway.",
+    "Airspeed within limits.",
+    "Within 60 m of the centerline."
+  ],
+  "targets": [
+    "vy",
+    "vfe"
+  ],
+  "theory": [
+    "takeoff-landing",
+    "flaps"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Balked landing: full throttle, flaps 20° immediately, climb at 60 KIAS, flaps 10° until obstacles are cleared, and up after reaching a safe altitude and 65 KIAS. The course flies its own sequence, with the flaps up at 300 ft and the climb at 75.",
+      "source": "C172S POH, Section 4, Balked Landing"
+    }
+  ],
+  "context": {
+    "text": "A go-around means abandoning a landing, climbing away, and trying again. It is always available and it is a normal procedure, not a failure. Full power with full flaps pushes the nose up strongly, so hold it down and raise the flaps in stages. If an approach feels wrong, go around.",
+    "readMore": [
+      {
+        "label": "Airplane Flying Handbook Ch. 9: Approaches and Landings",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Apply full power smoothly with right rudder while holding the nose down with forward pressure. Flaps 20°, then 10° passing 60 KIAS once climbing, climb at 75 KIAS, flaps up at 300 ft, climb flow at 500 ft.",
+    "feel": "A strong nose-up push and a yaw to the left, needing a firm hand and right rudder. Each stage of flap retracted brings a slight sink.",
+    "why": "The aircraft is trimmed for a slow approach with full flaps. Full power on that trim pitches the nose up, toward a stall. The last stage of flap is mostly drag, so it comes off first. The rest comes off in stages, because retracting flaps removes lift."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "adv-q-adm",
+  "kind": "drill",
+  "title": "Decision-making",
+  "tagline": "Hazardous attitudes and risk models.",
+  "briefing": "Answer each question from memory, then reveal the answer.",
+  "setup": [
+    "No aircraft needed."
+  ],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "adm"
+  ],
+  "drill": [
+    {
+      "q": "Antidote to anti-authority?",
+      "a": "Follow the rules. They are usually right."
+    },
+    {
+      "q": "Antidote to impulsivity?",
+      "a": "Not so fast. Think first."
+    },
+    {
+      "q": "Antidote to invulnerability?",
+      "a": "It could happen to me."
+    },
+    {
+      "q": "Antidote to macho?",
+      "a": "Taking chances is foolish."
+    },
+    {
+      "q": "Antidote to resignation?",
+      "a": "I’m not helpless. I can make a difference."
+    },
+    {
+      "q": "IMSAFE?",
+      "a": "Illness, Medication, Stress, Alcohol, Fatigue, Emotion."
+    },
+    {
+      "q": "PAVE?",
+      "a": "Pilot, Aircraft, enVironment, External pressures."
+    },
+    {
+      "q": "CARE?",
+      "a": "Consequences, Alternatives, Reality, External factors."
+    },
+    {
+      "q": "TEAM?",
+      "a": "Transfer, Eliminate, Accept, Mitigate."
+    },
+    {
+      "q": "DECIDE?",
+      "a": "Detect, Estimate, Choose, Identify, Do, Evaluate."
+    },
+    {
+      "q": "What does “probably OK” mean?",
+      "a": "Treat it as not OK."
+    }
+  ],
+  "context": {
+    "text": "A few minutes of recall, done often, keeps this at hand.",
+    "readMore": [
+      {
+        "label": "FAA Pilot’s Handbook of Aeronautical Knowledge",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+}

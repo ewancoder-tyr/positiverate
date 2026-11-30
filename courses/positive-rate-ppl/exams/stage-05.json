@@ -1,0 +1,509 @@
+{
+  "id": "stage-05",
+  "title": "Stage 5 exam: takeoffs and landings",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on the takeoff, the approach, the flare and the rollout, and the go-around, with two questions from stage 4 that its exam did not ask. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "power-rudder",
+      "topic": "Review: stage 4",
+      "text": "Near 65 kts you bring the power back in to hold the airspeed. What does the nose do, and what stops it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It swings left, and right rudder stops it: more than the same power would need at cruise",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It swings right, and left rudder stops it"
+        },
+        {
+          "id": "c",
+          "text": "It stays straight: the turning tendencies only act at full power"
+        },
+        {
+          "id": "d",
+          "text": "It swings left, and right aileron stops it"
+        }
+      ],
+      "why": "The left-turning tendencies grow with power and are strongest at low airspeed and a high angle of attack. Rudder corrects yaw, never aileron."
+    },
+    {
+      "id": "flaps-cost",
+      "topic": "Review: stage 4",
+      "text": "Why are the flaps not left down all the time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They add a lot of drag, which costs power and fuel, and they can be damaged at high airspeed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "They wear out the electric motor"
+        },
+        {
+          "id": "c",
+          "text": "They make the aircraft unstable in cruise"
+        },
+        {
+          "id": "d",
+          "text": "They reduce the lift at high airspeed"
+        }
+      ],
+      "why": "More drag means more power for the same flight. Above VFE the airloads can damage the flaps and their mechanism."
+    },
+    {
+      "id": "vr",
+      "topic": "The takeoff",
+      "text": "At what airspeed do you rotate in the C172?",
+      "options": [
+        {
+          "id": "a",
+          "text": "55 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "48 KIAS, the stall speed"
+        },
+        {
+          "id": "c",
+          "text": "65 KIAS"
+        },
+        {
+          "id": "d",
+          "text": "75 KIAS, VY"
+        }
+      ],
+      "why": "VR is 55 KIAS in the C172 (POH, flaps 0° to 10°). Rotating later keeps the weight on the nosewheel at high speed; rotating earlier lifts off too close to the stall."
+    },
+    {
+      "id": "roll-yaw",
+      "topic": "The takeoff",
+      "text": "On the takeoff roll at full power the nose yaws left. Why, and how does the rudder you need change as you accelerate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The slipstream strikes the left side of the fin; right rudder, less of it as the airspeed builds and the rudder gains authority",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A crosswind from the right; left rudder, more of it as you accelerate"
+        },
+        {
+          "id": "c",
+          "text": "The torque of the engine rolls the aircraft; right aileron, held all the way"
+        },
+        {
+          "id": "d",
+          "text": "The nosewheel is rigged to the left; right rudder, the same amount throughout"
+        }
+      ],
+      "why": "The propeller's spiral slipstream strikes the fin from the left, with P-factor and torque adding to it. More airflow gives the rudder more authority, so less deflection does the same work."
+    },
+    {
+      "id": "rotation-pitch",
+      "topic": "The takeoff",
+      "text": "What does too much pitch at rotation cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A tail strike, and a longer takeoff from the extra drag",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing, as long as the airspeed is above VR"
+        },
+        {
+          "id": "c",
+          "text": "Only a slower climb once airborne"
+        },
+        {
+          "id": "d",
+          "text": "A loss of nosewheel steering"
+        }
+      ],
+      "why": "Raise the nose only to the takeoff attitude. Beyond it the tail can strike the runway, and the high angle of attack adds drag that prolongs the run."
+    },
+    {
+      "id": "after-liftoff",
+      "topic": "The takeoff",
+      "text": "Just after liftoff you are at about 60 KIAS with a high nose. What next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the nose slightly to accelerate to VY, then raise it to the climb attitude",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Hold the attitude to climb as steeply as possible"
+        },
+        {
+          "id": "c",
+          "text": "Raise the nose further to reach VY sooner"
+        },
+        {
+          "id": "d",
+          "text": "Extend a stage of flaps to help the climb"
+        }
+      ],
+      "why": "At 60 KIAS with the nose high the climb is slow and the margin over the stall slim, so an engine failure leaves no time. At 75 the climb is better and there is airspeed to lower the nose."
+    },
+    {
+      "id": "climb-heights",
+      "topic": "The takeoff",
+      "text": "In the climb after takeoff, what happens at 300 ft AGL and at 500 ft AGL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 300 ft the flaps are checked up; at 500 ft the climb flow",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At 300 ft the climb flow; at 500 ft the flaps are lowered"
+        },
+        {
+          "id": "c",
+          "text": "At 300 ft the throttle is reduced to cruise; at 500 ft the climb checklist"
+        },
+        {
+          "id": "d",
+          "text": "Nothing before 1,000 ft, the pattern altitude"
+        }
+      ],
+      "why": "Flaps up by 300 ft, then at 500 ft the climb flow from memory: throttle full, mixture rich, engine instruments. The checklist confirms it at a safe altitude."
+    },
+    {
+      "id": "flow-checklist",
+      "topic": "The takeoff",
+      "text": "What is the difference between a flow and a checklist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A flow is done from memory; the checklist is read after it to confirm nothing was missed",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A flow is read item by item; a checklist is done from memory"
+        },
+        {
+          "id": "c",
+          "text": "They are the same thing under two names"
+        },
+        {
+          "id": "d",
+          "text": "A flow is only for emergencies; a checklist for normal operations"
+        }
+      ],
+      "why": "The flow is fast, in one movement around the cockpit. The checklist follows and catches what the flow missed. A flow is always followed by its checklist."
+    },
+    {
+      "id": "speeds",
+      "topic": "The approach",
+      "text": "What are the airspeeds of the course's normal approach in the C172?",
+      "options": [
+        {
+          "id": "a",
+          "text": "70 KIAS on final, 61 KIAS over the threshold",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "61 KIAS on final, 55 KIAS over the threshold"
+        },
+        {
+          "id": "c",
+          "text": "75 KIAS on final, 70 KIAS over the threshold"
+        },
+        {
+          "id": "d",
+          "text": "80 KIAS on final, 65 KIAS over the threshold"
+        }
+      ],
+      "why": "70 on final until short final, then 61 over the threshold. The POH gives 60 to 70 KIAS with flaps 30°, and 61 KIAS is its short-field figure."
+    },
+    {
+      "id": "when-61",
+      "topic": "The approach",
+      "text": "When should the airspeed reach 61 kts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On short final, stable some distance before the threshold, and then held",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Exactly as you cross the threshold, while still slowing down"
+        },
+        {
+          "id": "c",
+          "text": "In the flare, after the power is at idle"
+        },
+        {
+          "id": "d",
+          "text": "On base, before turning final"
+        }
+      ],
+      "why": "Slowing through 61 as the threshold passes is an approach that is still changing. Slow on short final, with the same rate of descent, and arrive at the threshold already stable at 61."
+    },
+    {
+      "id": "papi-high",
+      "topic": "The approach",
+      "text": "Stable at 70 KIAS with flaps 30°, the PAPI shows three white and one red. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduce the power, and lower the nose just enough to keep 70 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Raise the nose to slow down and descend"
+        },
+        {
+          "id": "c",
+          "text": "Add power and lower the nose to dive back onto the path"
+        },
+        {
+          "id": "d",
+          "text": "Keep everything as it is and plan a longer flare"
+        }
+      ],
+      "why": "The airspeed is right, so the path is corrected with power, and pitch keeps the airspeed. Back on two and two, the power comes back in to hold the path."
+    },
+    {
+      "id": "fast-path",
+      "topic": "The approach",
+      "text": "You are on the 3° path, but at 75 kts instead of 70. What is the correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the nose slightly to slow down, then reduce the power to hold the path",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Reduce the power and lower the nose"
+        },
+        {
+          "id": "c",
+          "text": "Add power and pitch up"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: 75 kts is still safe"
+        }
+      ],
+      "why": "The path is right and the airspeed is off, so pitch leads. Raising the nose alone would take the aircraft above the path, so the power comes back to stay on it."
+    },
+    {
+      "id": "low-fast",
+      "topic": "The approach",
+      "text": "The PAPI shows three red and the airspeed is 75 kts: low and fast. What is the correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the nose slightly and keep the power: the extra airspeed buys back the height",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Add power and pitch up"
+        },
+        {
+          "id": "c",
+          "text": "Reduce the power and lower the nose"
+        },
+        {
+          "id": "d",
+          "text": "Continue as you are: low and fast cancel out"
+        }
+      ],
+      "why": "The excess airspeed is exactly what is needed to climb back onto the path. Trade it, and both errors go together."
+    },
+    {
+      "id": "excess",
+      "topic": "The approach",
+      "text": "What does crossing the threshold too fast or too high do to the landing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer float and a later touchdown, so a longer landing",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "A shorter landing, because there is more energy to flare with"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, as long as the flare is started earlier"
+        },
+        {
+          "id": "d",
+          "text": "It only matters on a short runway"
+        }
+      ],
+      "why": "The landing roll grows with the square of the touchdown speed, and each 10 ft too high on a 3° path is about 190 ft more runway. Excess speed or three white is corrected, never accepted."
+    },
+    {
+      "id": "aim",
+      "topic": "The approach",
+      "text": "Where do you aim on final?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shortly before the two large rectangles, so the flare floats the aircraft onto them",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At the threshold itself"
+        },
+        {
+          "id": "c",
+          "text": "At the far end of the runway"
+        },
+        {
+          "id": "d",
+          "text": "At the runway numbers"
+        }
+      ],
+      "why": "The flare carries the aircraft some distance past the aiming point. Aim just short of the large rectangles and the touchdown comes at them."
+    },
+    {
+      "id": "flare-height",
+      "topic": "The flare and rollout",
+      "text": "At about what height does the flare begin in the C172?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 15 ft, roughly half the wingspan",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "About 50 ft, the threshold height"
+        },
+        {
+          "id": "c",
+          "text": "About 2 ft, just before the wheels touch"
+        },
+        {
+          "id": "d",
+          "text": "About 100 ft, on short final"
+        }
+      ],
+      "why": "Half the C172's 36 ft wingspan is about 18 ft; the course calls the flare at about 15 ft. Ground effect begins within one wingspan."
+    },
+    {
+      "id": "flare-power",
+      "topic": "The flare and rollout",
+      "text": "What happens to the power in the flare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It comes smoothly to idle over the flare",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "It is cut to idle at once as the flare begins"
+        },
+        {
+          "id": "c",
+          "text": "It is left in until the main wheels touch"
+        },
+        {
+          "id": "d",
+          "text": "It is increased to soften the touchdown"
+        }
+      ],
+      "why": "Taken off smoothly, the sink grows only as fast as the nose can be raised to stop it. Cut at once, the sink comes back faster than the flare can catch it and the wheels meet the runway hard."
+    },
+    {
+      "id": "brakes",
+      "topic": "The flare and rollout",
+      "text": "When may you brake after landing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Once the nosewheel is on the runway",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "As soon as the main wheels touch"
+        },
+        {
+          "id": "c",
+          "text": "While still in the flare, to shorten the landing"
+        },
+        {
+          "id": "d",
+          "text": "Only below 10 kts"
+        }
+      ],
+      "why": "Braking with the nose still up pitches it down onto the runway. Hold the attitude, ease off the back pressure, lower the nosewheel, then brake with both, smoothly but firmly."
+    },
+    {
+      "id": "go-around-full",
+      "topic": "The go-around",
+      "text": "From short final with full flaps you decide to go around. What is the right first sequence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Full power with right rudder, the pitch held against the balloon, flaps 20°, then 10° passing about 60 KIAS",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "All flaps up at once, then full power and pitch up"
+        },
+        {
+          "id": "c",
+          "text": "Full power and a steep pull to climb, flaps left down"
+        },
+        {
+          "id": "d",
+          "text": "Nose-up trim first, then power, then the flaps a little at a time"
+        }
+      ],
+      "why": "Full power on an approach trim pitches the nose up hard, so it takes a firm push. The last 10° of flaps is mostly drag and comes off first; the rest stays until the airspeed grows, or the aircraft sinks."
+    },
+    {
+      "id": "unstable",
+      "topic": "The go-around",
+      "text": "When should you go around?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whenever the approach is unstable or the landing in doubt, at any stage",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Only if the runway is blocked"
+        },
+        {
+          "id": "c",
+          "text": "Only above 200 ft; below it the landing must be completed"
+        },
+        {
+          "id": "d",
+          "text": "Only when the tower tells you to"
+        }
+      ],
+      "why": "A go-around is always available, from the flare too. The rule is simple: unstable, go around."
+    }
+  ]
+}
