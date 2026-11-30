@@ -23,7 +23,8 @@ out="$root/release"
 cache="$root/tools/release-cache"
 piper_archive="https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz"
 piper_archive_sha256="a50cb45f355b7af1f6d758c1b360717877ba0a398cc8cbe6d2a7a3a26e225992"
-voice="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx"
+# Named by the commit that holds the voice every release was spoken with: the voice at "main" has been trained again since.
+voice="https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/ryan/medium/en_US-ryan-medium.onnx"
 voice_sha256="abf4c274862564ed647ba0d2c47f8ee7c9b717d27bdad9219100eb310db4047a"
 voice_json_sha256="44034c056cb15681b2ad494307c7f3f2e4499d1253c700c711fa0a4607ffe78d"
 # The address of a school started only to list the lines to speak.
@@ -56,11 +57,12 @@ libfuse_source_sha256="70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401
 
 # fetch <address> <file> [sha256]: downloads the file unless the cache has it. With a checksum, the file is checked every
 # time, a cached one too: what runs in this build or goes into a download must be the file that was looked at, whatever
-# the address serves today.
+# the address serves today. A cached file that fails the check is downloaded once more before the build gives up.
 fetch() {
+  if [ -n "${3:-}" ] && [ -f "$2" ] && ! echo "$3  $2" | sha256sum -c --status -; then rm -f "$2"; fi
   [ -f "$2" ] || { mkdir -p "$(dirname "$2")" && curl -fsSL -o "$2.part" "$1" && mv "$2.part" "$2"; }
-  [ -z "${3:-}" ] || echo "$3  $2" | sha256sum -c --quiet - || {
-    echo "$2 is not the file this build expects: its checksum differs. Delete it to download it again; if it still differs, $1 has changed." >&2
+  [ -z "${3:-}" ] || echo "$3  $2" | sha256sum -c --status - || {
+    echo "$2 is not the file this build expects: its checksum differs, so $1 has changed." >&2
     exit 1
   }
 }
