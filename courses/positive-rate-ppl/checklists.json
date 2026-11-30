@@ -27,7 +27,7 @@
                   "action": "OFF"
                 },
                 {
-                  "item": "Avionics switches (BUS 1 and 2)",
+                  "item": "Avionics switches (BUS 1 & 2)",
                   "action": "OFF",
                   "steamItem": "Avionics master"
                 },
@@ -293,6 +293,10 @@
                   "action": "ON"
                 },
                 {
+                  "item": "Landing light",
+                  "action": "ON"
+                },
+                {
                   "item": "Parking brake",
                   "action": "RELEASED"
                 },
@@ -301,7 +305,7 @@
                   "action": "CLEAR"
                 }
               ],
-              "why": "Strobes make you visible. Check that the runway and the approach path are clear before you enter the runway."
+              "why": "Strobes and the landing light make you visible. Check that the runway and the approach path are clear before you enter the runway."
             },
             {
               "title": "Climb",
@@ -393,6 +397,10 @@
                 },
                 {
                   "item": "Strobe light",
+                  "action": "OFF"
+                },
+                {
+                  "item": "Landing light",
                   "action": "OFF"
                 }
               ],
@@ -617,7 +625,8 @@
                   "action": "TAKEOFF"
                 },
                 {
-                  "item": "Avionics master",
+                  "item": "Avionics switches (BUS 1 & 2)",
+                  "steamItem": "Avionics master",
                   "action": "OFF",
                   "how": "Protects avionics from the starter voltage surge."
                 },
@@ -658,7 +667,8 @@
                   "how": "Avionics on briefly. A much quieter hum than the gyro."
                 },
                 {
-                  "item": "Avionics master",
+                  "item": "Avionics switches (BUS 1 & 2)",
+                  "steamItem": "Avionics master",
                   "action": "OFF"
                 },
                 {
@@ -1078,7 +1088,8 @@
                   "action": "OFF"
                 },
                 {
-                  "item": "Avionics master",
+                  "item": "Avionics switches (BUS 1 & 2)",
+                  "steamItem": "Avionics master",
                   "action": "OFF"
                 },
                 {
@@ -1110,6 +1121,17 @@
                   "action": "COLD",
                   "how": "Carbureted aircraft only.",
                   "note": "The fuel-injected C172S has no carburetor heat."
+                },
+                {
+                  "item": "Standby battery",
+                  "action": "TEST 10 SEC, THEN ARM",
+                  "steam": "Not fitted",
+                  "how": "Hold at TEST: the test light stays lit for 10 seconds. Then ARM: the PFD comes alive on it."
+                },
+                {
+                  "item": "Bus voltages",
+                  "action": "E MIN 24 V, M MAX 1.5 V",
+                  "steam": "Not fitted"
                 },
                 {
                   "item": "Master and alternator",
@@ -1293,7 +1315,8 @@
                   "how": "0–10°. Normal 0°, short field 10°."
                 },
                 {
-                  "item": "Avionics master",
+                  "item": "Avionics switches (BUS 1 & 2)",
+                  "steamItem": "Avionics master",
                   "action": "ON"
                 },
                 {
@@ -1658,6 +1681,11 @@
                   "action": "OFF"
                 },
                 {
+                  "item": "Landing light",
+                  "action": "OFF",
+                  "how": "Not in the POH's list: it dazzles pilots on the ground and taxiing, so it goes off with the strobes. The taxi light takes over."
+                },
+                {
                   "item": "Carburetor heat",
                   "action": "COLD",
                   "how": "Carbureted aircraft only."
@@ -1685,7 +1713,8 @@
                   "action": "OFF"
                 },
                 {
-                  "item": "Avionics master",
+                  "item": "Avionics switches (BUS 1 & 2)",
+                  "steamItem": "Avionics master",
                   "action": "OFF"
                 },
                 {
@@ -1701,6 +1730,11 @@
                 {
                   "item": "Master switch",
                   "action": "OFF"
+                },
+                {
+                  "item": "Standby battery",
+                  "action": "OFF",
+                  "steam": "Not fitted"
                 },
                 {
                   "item": "Control lock",

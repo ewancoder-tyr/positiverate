@@ -4,6 +4,7 @@ Every release of Positive Rate, newest first.
 
 ## Unreleased
 
+- Checklists: the Line up list has the landing light, and the full set lists the G1000's standby battery, its bus voltages, and both avionics switches wherever the quick set does.
 - For course authors: an exercise can be another way to fly a lesson (`alternativeOf`), and each way names its `variant`. The course format is 16.
 
 ## Beta 0.6 (2026-11-30)
