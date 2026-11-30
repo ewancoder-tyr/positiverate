@@ -89,24 +89,16 @@
 @if (changelog.length) {
   <section class="section prose changelog" id="changelog">
     <h2>What’s new</h2>
-    <ng-container *ngTemplateOutlet="entryTpl; context: { $implicit: changelog[0] }" />
-    @if (changelog.length > 1) {
+    @for (entry of changelog; track entry.title) {
       <details class="other">
-        <summary>Earlier versions</summary>
-        @for (entry of changelog.slice(1); track entry.title) {
-          <ng-container *ngTemplateOutlet="entryTpl; context: { $implicit: entry }" />
+        <summary>{{ entry.title }}</summary>
+        @for (p of entry.paragraphs; track $index) { <p>{{ p }}</p> }
+        @if (entry.items.length) {
+          <ul class="plain">
+            @for (item of entry.items; track $index) { <li>{{ item }}</li> }
+          </ul>
         }
       </details>
     }
   </section>
 }
-
-<ng-template #entryTpl let-entry>
-  <h3>{{ entry.title }}</h3>
-  @for (p of entry.paragraphs; track $index) { <p>{{ p }}</p> }
-  @if (entry.items.length) {
-    <ul class="plain">
-      @for (item of entry.items; track $index) { <li>{{ item }}</li> }
-    </ul>
-  }
-</ng-template>

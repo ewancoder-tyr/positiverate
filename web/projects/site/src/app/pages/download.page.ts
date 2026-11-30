@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CHANGELOG } from '../changelog';
 import { RELEASE } from '../release';
@@ -8,7 +7,7 @@ import { Download } from '../release-types';
 /** The files are served under /downloads/, where the deployment mirrors them from the published release (site/downloads). */
 @Component({
   selector: 'app-download-page',
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [RouterLink],
   templateUrl: './download.page.html',
   styleUrl: './download.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
