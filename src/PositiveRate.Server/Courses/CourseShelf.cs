@@ -53,7 +53,10 @@ public sealed class CourseShelf(CourseLibrary library, ShownCourses shown, IStud
         var laddered = course.Curriculum.Lessons.Where(l => l.IsFlown && course.Find(l.Id) is { NoLadder: false }).Select(l => l.Id).ToList();
         if (laddered.Count == 0) return null;
         var standings = mastery.Of(userId, course.Id);
-        var each = laddered.Select(id => standings.GetValueOrDefault(id) ?? new MasteryStanding(0, false)).ToList();
+        // A lesson flown in several ways stands where its best way stands.
+        var byLesson = standings.GroupBy(s => course.Curriculum.LessonOf(s.Key))
+            .ToDictionary(g => g.Key, g => g.MaxBy(s => (s.Value.Level, s.Value.Captain)).Value);
+        var each = laddered.Select(id => byLesson.GetValueOrDefault(id) ?? new MasteryStanding(0, false)).ToList();
         return new MasteryStanding(each.Min(m => m.Level), each.All(m => m.Captain));
     }
 }

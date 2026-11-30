@@ -29,7 +29,7 @@ public class OurCourseTests
         Assert.Equal([.. Enumerable.Range(1, stages)], curriculum.Course.Stages.Select(s => s.Number));
         Assert.Equal("1.1", curriculum.Lessons[0].Code);
         Assert.Equal(curriculum.Lessons.Count, curriculum.Lessons.Select(l => l.Id).Distinct().Count());
-        Assert.Equal(course.All.Count, curriculum.Lessons.Concat(curriculum.Practice).Count(l => l.IsFlown));
+        Assert.Equal(course.All.Count(e => e.AlternativeOf is null), curriculum.Lessons.Concat(curriculum.Practice).Count(l => l.IsFlown));
         Assert.All(curriculum.Course.Stages, stage => Assert.Contains(curriculum.Lessons, l => l.Stage == stage.Number));
     }
 

@@ -97,7 +97,7 @@ const ANALYZE = 'debrief.analyze';
       <p class="muted small">Graded at {{ a.grade?.strictness }} strictness, grader version {{ a.grade?.graderVersion }}, syllabus version {{ a.grade?.syllabusVersion }}. The full telemetry is kept with the flight.</p>
 
       <nav class="pager">
-        <a [routerLink]="['/exercises', a.exerciseId]">← Back to {{ exerciseTitle() }}</a>
+        <a [routerLink]="['/exercises', lessonOf(a.exerciseId)]">← Back to {{ exerciseTitle() }}</a>
         @if (place()?.next; as n) {
           @if (nextOpen()) {
             <a [routerLink]="['/exercises', n.id]">Next: <span class="mono">{{ n.code }}</span> {{ n.title }} →</a>
@@ -135,7 +135,7 @@ export class AttemptPage {
   /** Known before the recording arrives where a page has said so (DebriefLessons), so the trail and tabs stay up while the rest loads. */
   protected readonly lessonId = computed(() => {
     const id = this.attempt()?.exerciseId ?? this.lessons.of(this.id());
-    return id && this.syllabus.exerciseById(id) ? id : undefined;
+    return id && this.syllabus.exerciseById(id) ? this.syllabus.lessonOf(id) : undefined;
   });
   protected readonly loadError = signal<string | null>(null);
   private readonly courses = inject(CoursesService);
@@ -186,6 +186,7 @@ export class AttemptPage {
 
   protected readonly exerciseTitle = computed(() => this.syllabus.exerciseById(this.attempt()?.exerciseId ?? '')?.title ?? 'Exercise');
   protected readonly spec = computed(() => this.syllabus.spec(this.attempt()?.exerciseId ?? ''));
+  protected readonly lessonOf = (exerciseId: string): string => this.syllabus.lessonOf(exerciseId);
   protected readonly split = computed(() => !!this.spec() && inParts(this.spec()!));
   /** The short theory of what was flown: of the part of the try on show, or of the lesson when it isn't flown in parts. */
   protected readonly brief = computed(() => {
@@ -206,7 +207,7 @@ export class AttemptPage {
 
   /** Only for a recording of an exercise the course doesn't have: every other debrief has the lesson's trail and tabs. */
   protected readonly crumbs = computed<Crumb[]>(() => {
-    const exerciseId = this.attempt()?.exerciseId ?? '';
+    const exerciseId = this.syllabus.lessonOf(this.attempt()?.exerciseId ?? '');
     const place = this.place();
     return [
       ...(place ? [{ label: 'Flight plan', link: '/plan' }] : []),
@@ -244,7 +245,7 @@ export class AttemptPage {
       const attempt = this.attempt();
       const spec = this.spec();
       untracked(() => {
-        if (attempt?.summary?.passed) this.progress.markDone(attempt.exerciseId);
+        if (attempt?.summary?.passed) this.progress.markDone(this.syllabus.lessonOf(attempt.exerciseId));
         if (attempt && spec && inParts(spec)) void this.partsProgress.refresh(spec);
       });
     });

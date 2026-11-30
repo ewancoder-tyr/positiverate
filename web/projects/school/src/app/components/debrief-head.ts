@@ -10,7 +10,7 @@ import { PartsProgressService } from '../parts-progress.service';
 import { ProgressService } from '../progress.service';
 import { RecordingService } from '../recording.service';
 import { RequestState } from '../request-state';
-import { Exercise } from '../syllabus.service';
+import { Exercise, SyllabusService } from '../syllabus.service';
 import { LevelBadge } from './level-badge';
 import { inParts, partsOf } from './parts';
 
@@ -53,7 +53,7 @@ import { inParts, partsOf } from './parts';
           }
           @if (next(); as n) { <a class="ghost" [routerLink]="['/exercises', n.id]">Next: <span class="mono">{{ n.code }}</span> {{ n.title }} →</a> }
         }
-        <a class="ghost" [routerLink]="['/exercises', a.exerciseId]">Back to the exercise</a>
+        <a class="ghost" [routerLink]="['/exercises', lesson()]">Back to the exercise</a>
         @if (a.telemetryKept !== false) { <button type="button" class="ghost" [disabled]="control.readOnly()" (click)="regrade()">Reassess with current profile</button> }
         <button type="button" class="ghost delete" [disabled]="control.readOnly() || requests.busy()" (click)="remove()">Delete this recording</button>
       </div>
@@ -81,6 +81,9 @@ export class DebriefHead {
   private readonly progress = inject(ProgressService);
   private readonly recordings = inject(RecordingService);
   private readonly partsProgress = inject(PartsProgressService);
+  private readonly syllabus = inject(SyllabusService);
+  /** The lesson this recording's exercise passes, for the links back to it. */
+  protected readonly lesson = computed(() => this.syllabus.lessonOf(this.attempt().exerciseId));
   protected readonly control = inject(ControlService);
   protected readonly requests = new RequestState();
 
@@ -129,7 +132,7 @@ export class DebriefHead {
   }
 
   protected remove(): Promise<boolean> {
-    const { id, exerciseId, summary } = this.attempt();
+    const { id, summary } = this.attempt();
     const spec = this.spec();
     // The recording that passed a lesson in parts: with it gone and no other like it, the lesson is no longer passed.
     const wasComplete = !!spec && this.split() && !!summary?.passed;
@@ -139,16 +142,19 @@ export class DebriefHead {
     return this.requests.run(async () => {
       if (!window.confirm(`Delete this recording?\n\nIts debrief, grade, and your marks on it are removed for good. ${consequence} The flight stays in your logbook.\n\nThis can't be undone.`)) return;
       await this.api.deleteAttempt(id);
-      if (wasComplete && spec && !(await this.partsProgress.refresh(spec)) && this.progress.isDone(exerciseId)) this.progress.toggle(exerciseId);
-      await this.router.navigate(['/exercises', exerciseId]);
+      const lesson = this.lesson();
+      // The lesson stays passed while another way of flying it still holds a passed recording.
+      const stillPassed = wasComplete && (await Promise.all(this.syllabus.waysOf(lesson).map((way) => this.partsProgress.refresh(way)))).some(Boolean);
+      if (wasComplete && !stillPassed && this.progress.isDone(lesson)) this.progress.toggle(lesson);
+      await this.router.navigate(['/exercises', lesson]);
     });
   }
 
   protected continueRecording(): Promise<boolean> {
-    const { id, exerciseId } = this.attempt();
+    const { id } = this.attempt();
     return this.requests.run(async () => {
       await this.recordings.resume(id, this.left()[0].id);
-      await this.router.navigate(['/exercises', exerciseId]);
+      await this.router.navigate(['/exercises', this.lesson()]);
     });
   }
 
@@ -157,7 +163,7 @@ export class DebriefHead {
     const { exerciseId, grade } = this.attempt();
     const level = grade?.tries?.[0]?.grade.level ?? grade?.level ?? 1;
     return this.requests.run(async () => {
-      if (await this.recordings.begin(exerciseId, false, undefined, this.spec()?.setUp?.place === 'parked', level)) await this.router.navigate(['/exercises', exerciseId]);
+      if (await this.recordings.begin(exerciseId, false, undefined, this.spec()?.setUp?.place === 'parked', level)) await this.router.navigate(['/exercises', this.lesson()]);
     });
   }
 }

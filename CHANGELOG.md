@@ -4,6 +4,8 @@ Every release of Positive Rate, newest first.
 
 ## Unreleased
 
+- For course authors: an exercise can be another way to fly a lesson (`alternativeOf`), and each way names its `variant`. The course format is 16.
+
 ## Beta 0.6 (2026-11-30)
 
 - A new course, C172 PPL: Visual navigation, follows First Solo. Its first stage is ground operations: every switch found in a cold cockpit, the engine start, the taxi by the airport diagram, the run-up, the shutdown, and a whole flight from your parking spot around the pattern and back to it. The lessons grade what you do with the switches: avionics off through the start, each magneto's drop, the taxi light, the strobes and landing light at the runway, and the order of the shutdown. A written exam ends the stage.

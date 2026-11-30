@@ -4,7 +4,9 @@ import { LessonTrail } from '../components/lesson-trail';
 import { LessonTabs } from '../components/lesson-tabs';
 import { GradedSteps } from '../components/graded-steps';
 import { PageBlocks } from '../components/page-blocks';
+import { LessonVariants } from '../components/lesson-variants';
 import { SyllabusService } from '../syllabus.service';
+import { VariantService } from '../variant.service';
 
 /**
  * What a flown lesson is graded on: every step with its targets, the standards, and the aircraft's numbers it uses.
@@ -13,7 +15,7 @@ import { SyllabusService } from '../syllabus.service';
 @Component({
   selector: 'app-lesson-graded',
   host: { class: 'lesson-page' },
-  imports: [RouterLink, LessonTrail, GradedSteps, PageBlocks, LessonTabs],
+  imports: [RouterLink, LessonTrail, GradedSteps, PageBlocks, LessonTabs, LessonVariants],
   template: `
     @if (lesson(); as e) {
       <app-lesson-trail [id]="e.id" />
@@ -39,6 +41,7 @@ import { SyllabusService } from '../syllabus.service';
           </section>
         }
         @if (syllabus.block(e.diagram); as shown) { <app-page-blocks [blocks]="[shown]" [panels]="false" /> }
+        <app-lesson-variants [lesson]="id()" />
         @if (spec(); as sp) { <app-graded-steps [spec]="sp" /> }
       </article>
     } @else {
@@ -52,6 +55,7 @@ export class LessonGradedPage {
   protected readonly syllabus = inject(SyllabusService);
 
   protected readonly lesson = computed(() => this.syllabus.exerciseById(this.id()));
-  protected readonly spec = computed(() => this.syllabus.spec(this.id()));
+  private readonly variants = inject(VariantService);
+  protected readonly spec = computed(() => this.variants.wayFor(this.id()));
   protected readonly numbers = computed(() => this.syllabus.figures(this.lesson()?.targets ?? []));
 }

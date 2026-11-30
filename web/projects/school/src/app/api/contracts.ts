@@ -643,6 +643,8 @@ export interface ExerciseSpec {
   setUp?: SetUpSpec;
   weather?: WeatherSpec;
   startPlace?: StartPlaceSpec;
+  alternativeOf?: string;
+  variant?: string;
   entry?: string;
   tasks: TaskSpec[];
   parts?: PartSpec[];

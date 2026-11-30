@@ -161,7 +161,7 @@ public sealed class CoursePackageTests : IDisposable
         { "lessons/read.json", """{"id": "Read/../Me", "kind": "ground", "title": "Read", "tagline": "", "briefing": "", "sections": [{"steps": ["Read."]}]}""", "lower-case" },
         { "course.json", """{"stages": [{"number": 1, "title": "Only", "summary": "", "sections": [{"id": "s", "title": "S", "summary": "", "lessons": ["read", "mock-level-10"]}]}], "links": [{"label": "Run", "url": "javascript:alert(1)"}]}""", "web address" },
         { "course.json", """{"stages": [{"number": 1, "title": "Only", "summary": "", "sections": [{"id": "s", "title": "S", "summary": "", "lessons": ["read", "mock-level-10"]}]}], "links": [{"label": "Run", "Url": "steam://run/1"}]}""", "web address" },
-        { "manifest.json", """{"id": "tiny", "format": 16, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "somethingNew": true}""", "reads up to format 15" },
+        { "manifest.json", """{"id": "tiny", "format": 17, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "somethingNew": true}""", "reads up to format 16" },
         { "manifest.json", """{"id": "tiny", "format": 1, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "unfinished": "yes"}""", "manifest.json" },
         { "manifest.json", """{"id": "tiny", "format": 1, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "unfinished": 1}""", "manifest.json" },
         { "manifest.json", """{"id": "tiny", "format": 1, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "unfinished": null}""", "manifest.json" },

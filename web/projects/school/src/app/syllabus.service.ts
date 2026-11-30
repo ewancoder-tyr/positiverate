@@ -101,8 +101,21 @@ export class SyllabusService {
     return this.specs.get(exerciseId);
   }
 
+  /** The lesson an exercise passes: its own id, or the lesson it is another way to fly. */
+  lessonOf(exerciseId: string): string {
+    return this.specs.get(exerciseId)?.alternativeOf ?? exerciseId;
+  }
+
+  /** Every exercise that passes the lesson, its own first. One for nearly every flown lesson, none for one that isn't flown. */
+  waysOf(lessonId: string): ExerciseSpec[] {
+    const own = this.specs.get(lessonId);
+    return own ? [own, ...[...this.specs.values()].filter((e) => e.alternativeOf === lessonId)] : [];
+  }
+
+  /** The lesson, found by its id or by the id of any of its exercises. */
   exerciseById(id: string): Exercise | undefined {
-    return this.exercises.find((e) => e.id === id) ?? this.practice.find((e) => e.id === id);
+    const lesson = this.lessonOf(id);
+    return this.exercises.find((e) => e.id === lesson) ?? this.practice.find((e) => e.id === lesson);
   }
 
   isPractice(id: string): boolean {
@@ -121,7 +134,8 @@ export class SyllabusService {
     return this.stages.find((s) => s.number === stage)?.title;
   }
 
-  placeOf(id: string): ExercisePlace | undefined {
+  placeOf(exerciseId: string): ExercisePlace | undefined {
+    const id = this.lessonOf(exerciseId);
     if (this.isPractice(id)) return { listPath: '/practice', listLabel: 'Practice' };
     const index = this.exercises.findIndex((e) => e.id === id);
     if (index < 0) return undefined;

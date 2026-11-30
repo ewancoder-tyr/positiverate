@@ -29,7 +29,8 @@ export class MasteryService {
 
   /** Level 0 until a recording has passed the lesson. */
   of(id: string): MasteryStanding {
-    return this.levels()[id] ?? UNRANKED;
+    const ways = this.syllabus.waysOf(id).map((e) => this.levels()[e.exerciseId]).filter((m) => m !== undefined);
+    return ways.reduce((best, m) => (m.level > best.level || (m.level === best.level && m.captain) ? m : best), this.levels()[id] ?? UNRANKED);
   }
 
   /**

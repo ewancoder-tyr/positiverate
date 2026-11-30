@@ -74,7 +74,7 @@ public sealed class DraftLessons(DraftFolders folders, DraftFiles files)
         files.Write(id, CourseFile, course.ToJsonString(Indented));
     }
 
-    /// <summary>Takes a lesson out of every section that names it, and deletes its file and its exercise.</summary>
+    /// <summary>Takes a lesson out of every section that names it, and deletes its file and its exercises, the other ways to fly it included.</summary>
     /// <exception cref="AuthoringException">The course has no such lesson.</exception>
     public void Remove(string id, string lesson)
     {
@@ -90,7 +90,17 @@ public sealed class DraftLessons(DraftFolders folders, DraftFiles files)
         }
         files.Delete(id, $"lessons/{lesson}.json");
         if (File.Exists(Path.Combine(folder, "exercises", lesson + ".json"))) files.Delete(id, $"exercises/{lesson}.json");
+        foreach (var other in OtherWays(folder, lesson)) files.Delete(id, $"exercises/{other}.json");
     }
+
+    /// <summary>The ids of the exercises that name the lesson as the one they are another way to fly.</summary>
+    private static List<string> OtherWays(string folder, string lesson) =>
+        Directory.Exists(Path.Combine(folder, "exercises"))
+            ? Directory.GetFiles(Path.Combine(folder, "exercises"), "*.json")
+                .Select(path => (Id: Path.GetFileNameWithoutExtension(path), Json: Parsed(path)))
+                .Where(e => CourseIds.IsPlain(e.Id) && e.Json is not null && Text(e.Json, "alternativeOf") == lesson)
+                .Select(e => e.Id).ToList()
+            : [];
 
     private static IEnumerable<JsonObject> Sections(JsonObject course) =>
         (course["stages"] as JsonArray ?? []).OfType<JsonObject>().SelectMany(stage => (stage["sections"] as JsonArray ?? []).OfType<JsonObject>());

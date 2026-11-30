@@ -25,6 +25,8 @@
   "ExerciseSpec.entry": "The shared opening task the exercise starts from, by its name in entries.json. With parts, the entry is named on each part.",
   "ExerciseSpec.parts": "The parts the exercise is flown in, each graded alone. Left out, the whole exercise is one part.",
   "ExerciseSpec.unaided": "Flown without help unless the student turns it on in flight: no cues from the instructor, and on screen only the call and the names of the targets a step still waits for, no readings or limits. Graded the same. For a check ride.",
+  "ExerciseSpec.alternativeOf": "The lesson this exercise is another way to fly, such as on a G1000 instead of steam gauges. The student chooses the way, and a pass of either passes the lesson. Left out for the lesson's own exercise.",
+  "ExerciseSpec.variant": "What the student chooses this way of flying by, such as Steam gauges or G1000. Given on every exercise of a lesson that has more than one.",
   "ExerciseSpec.noLadder": "The exercise is passed or not, with no mastery levels above: for one with nothing to fly more exactly.",
   "ExerciseSpec.allowGround": "Being on the ground does not void the exercise. Set for exercises that include the ground.",
   "PartSpec.entry": "The shared opening task this part starts from, by its name in entries.json. It is flown first and not scored.",

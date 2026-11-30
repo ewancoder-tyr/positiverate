@@ -81,6 +81,26 @@ public class CurriculumTests
     }
 
     [Fact]
+    public void A_lesson_may_be_flown_in_several_ways_each_named_by_its_variant()
+    {
+        var own = Checkout.ThreeLines.Find("mock-level-10")! with { ExerciseId = "a", Variant = "Steam gauges" };
+        var other = own with { ExerciseId = "a-g1000", AlternativeOf = "a", Variant = "G1000" };
+        var flown = Lesson("a", LessonKind.Maneuver);
+        string Refusal(params ExerciseSpec[] exercises) =>
+            Assert.Throws<InvalidDataException>(() => new Curriculum(Course("a"), [flown], exercises)).Message;
+
+        var curriculum = new Curriculum(Course("a"), [flown], [own, other]);
+
+        Assert.Equal("a", curriculum.LessonOf("a-g1000"));
+        Assert.Equal("a", curriculum.Title("a-g1000"));
+        Assert.Contains("'a' has several exercises, and each must name its variant", Refusal(own with { Variant = null }, other), StringComparison.Ordinal);
+        Assert.Contains("'a' has the variant 'G1000' twice", Refusal(own with { Variant = "G1000" }, other), StringComparison.Ordinal);
+        Assert.Contains("'a-g1000' is another way to fly 'b'", Refusal(own, other with { AlternativeOf = "b" }), StringComparison.Ordinal);
+        Assert.Contains("'a' names a variant, but its lesson has no other exercise", Refusal(own), StringComparison.Ordinal);
+        Assert.Contains("'a' is flown but has no exercise", Refusal(other), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void An_exam_belongs_to_exactly_one_milestone()
     {
         string Refusal(string[] exams, params Lesson[] lessons) =>

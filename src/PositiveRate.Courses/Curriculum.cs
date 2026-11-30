@@ -23,7 +23,9 @@ public sealed class Curriculum
             byId.TryGetValue(id, out var lesson) ? new PlacedLesson(lesson, 0, $"P{s + 1}.{l + 1}", skill.Id) : Missing(id, skill.Id, problems)))
             .OfType<PlacedLesson>().ToList();
 
+        _lessonOf = exercises.GroupBy(e => e.ExerciseId).ToDictionary(g => g.Key, g => g.First().LessonId);
         problems.AddRange(Problems(course, lessons, exercises));
+        problems.AddRange(AlternativeProblems(exercises));
         problems.AddRange(ExamProblems(lessons, exams ?? []));
         if (problems.Count > 0) throw new InvalidDataException("The syllabus doesn't fit together. " + string.Join(" ", problems));
     }
@@ -36,13 +38,39 @@ public sealed class Curriculum
     /// <summary>Stand beside the course: never locked, and not counted in its progress.</summary>
     public IReadOnlyList<PlacedLesson> Practice { get; }
 
+    private readonly Dictionary<string, string> _lessonOf;
+
     public bool Has(string lessonId) => Lessons.Concat(Practice).Any(l => l.Id == lessonId);
 
-    /// <summary>A lesson flown alone, so its time counts as solo.</summary>
-    public bool IsSolo(string lessonId) => Lessons.Concat(Practice).Any(l => l.Id == lessonId && l.Solo);
+    /// <summary>The lesson an exercise passes: its own id, or the lesson it is another way to fly. An unknown id is taken as it is.</summary>
+    public string LessonOf(string exerciseId) => _lessonOf.GetValueOrDefault(exerciseId, exerciseId);
 
-    /// <summary>Null when there is no such lesson.</summary>
-    public string? Title(string lessonId) => Lessons.Concat(Practice).FirstOrDefault(l => l.Id == lessonId)?.Title;
+    /// <summary>The lesson an exercise belongs to is flown alone, so its time counts as solo.</summary>
+    public bool IsSolo(string exerciseId) => Lessons.Concat(Practice).Any(l => l.Id == LessonOf(exerciseId) && l.Solo);
+
+    /// <summary>The title of the lesson an exercise belongs to. Null when there is no such lesson.</summary>
+    public string? Title(string exerciseId) => Lessons.Concat(Practice).FirstOrDefault(l => l.Id == LessonOf(exerciseId))?.Title;
+
+    /// <summary>Another way to fly a lesson stands beside the lesson's own exercise, and the student tells them apart by their variants.</summary>
+    private IEnumerable<string> AlternativeProblems(IReadOnlyCollection<ExerciseSpec> exercises)
+    {
+        var own = exercises.Where(e => e.AlternativeOf is null).Select(e => e.ExerciseId).ToHashSet();
+        var flown = Lessons.Where(l => l.IsFlown).Select(l => l.Id).ToHashSet();
+        foreach (var e in exercises.Where(e => e.AlternativeOf is { } lesson && (lesson == e.ExerciseId || !own.Contains(lesson) || !flown.Contains(lesson))))
+            yield return $"Exercise '{e.ExerciseId}' is another way to fly '{e.AlternativeOf}', which isn't a flown lesson of the course with an exercise of its own.";
+        foreach (var lesson in exercises.GroupBy(e => e.LessonId))
+        {
+            var ways = lesson.ToList();
+            if (ways.Count == 1)
+            {
+                if (ways[0].Variant is not null) yield return $"Exercise '{ways[0].ExerciseId}' names a variant, but its lesson has no other exercise to choose from.";
+                continue;
+            }
+            if (ways.Any(e => string.IsNullOrWhiteSpace(e.Variant))) yield return $"Lesson '{lesson.Key}' has several exercises, and each must name its variant.";
+            foreach (var variant in Repeated(ways.Select(e => e.Variant).OfType<string>())) yield return $"Lesson '{lesson.Key}' has the variant '{variant}' twice.";
+            if (Practice.Any(l => l.Id == lesson.Key)) yield return $"Practice lesson '{lesson.Key}' has several exercises: a drill is one movement.";
+        }
+    }
 
     private static PlacedLesson? Missing(string id, string group, List<string> problems)
     {
@@ -86,7 +114,7 @@ public sealed class Curriculum
         foreach (var lesson in lessons.Where(l => !placed.Contains(l.Id))) yield return $"Lesson '{lesson.Id}' is in no section of the course and in no practice skill.";
 
         // A flown lesson is graded, so it needs an exercise. A lesson read or walked through on the ground must not have one.
-        var graded = exercises.Select(e => e.ExerciseId).ToHashSet();
+        var graded = exercises.Where(e => e.AlternativeOf is null).Select(e => e.ExerciseId).ToHashSet();
         foreach (var lesson in lessons.Where(l => l.IsFlown != graded.Contains(l.Id)))
             yield return lesson.IsFlown ? $"Lesson '{lesson.Id}' is flown but has no exercise." : $"Lesson '{lesson.Id}' isn't flown but has an exercise.";
         foreach (var id in graded.Except(lessons.Select(l => l.Id))) yield return $"Exercise '{id}' has no lesson.";
