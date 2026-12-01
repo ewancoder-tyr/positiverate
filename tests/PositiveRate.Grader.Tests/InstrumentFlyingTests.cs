@@ -333,4 +333,56 @@ public class InstrumentFlyingTests
         Assert.False(grade.Passed);
         Assert.Contains("waits at off", Why(grade));
     }
+
+    /// <summary>A whole flight northbound, with a stretch for each step: takeoff, the climb, the autopilot on the course, cruise, the rest of the route, and the landing.</summary>
+    private static List<TelemetrySample> IfrFlight(double cruiseDots)
+    {
+        var samples = new List<TelemetrySample>();
+        var t = 100.0;
+        var latitude = 47.0;
+        void Fly(double seconds, bool ground, double gs, double agl, bool autopilot = false, double dots = 0, double centerline = 0, double brake = 0)
+        {
+            for (var i = 0; i < (int)(seconds * 10); i++)
+            {
+                t += 0.1;
+                latitude += gs / 3600 / 60 / 10;
+                samples.Add(new TelemetrySample
+                {
+                    SimTimeS = t, LatitudeDeg = latitude, LongitudeDeg = -122, OnGround = ground, GroundSpeedKt = gs, AirspeedKt = Math.Max(gs, 0), HeightFtAgl = agl,
+                    HeightAboveRunwayFt = agl, AltitudeFtMsl = 500 + agl, VerticalSpeedFpm = 0, BankDeg = 0, PitchDeg = 2, HeadingDegTrue = 0, SlipDeg = 0,
+                    AutopilotServosOn = autopilot, GpsCdiDots = dots, CenterlineOffsetM = centerline, ParkingBrakeRatio = brake, MixtureRatio = 1, FlapRatio = 0,
+                    EngineRpm = 2300, ThrottleRatio = 0.7, StallWarning = false, LoadFactorG = 1, Paused = false, SimRate = 1,
+                });
+            }
+        }
+        Fly(20, ground: true, gs: 40, agl: 0);
+        Fly(5, ground: false, gs: 70, agl: 300);
+        Fly(12, ground: false, gs: 90, agl: 3000);
+        Fly(12, ground: false, gs: 110, agl: 3000, autopilot: true, dots: 0.2);
+        Fly(185, ground: false, gs: 110, agl: 3000, autopilot: true, dots: cruiseDots);
+        Fly(700, ground: false, gs: 110, agl: 3000, autopilot: true, dots: 0.2);
+        Fly(5, ground: true, gs: 20, agl: 0, centerline: 2);
+        Fly(5, ground: true, gs: 0, agl: 0, centerline: 40, brake: 1);
+        return samples;
+    }
+
+    private static GradeResult GradeIfrFlight(double cruiseDots) =>
+        ExerciseGrader.Grade(IfrFlight(cruiseDots), TestSyllabus.Instrument.Specs["instrument-route"], Strictness.Standard);
+
+    [Fact]
+    public void An_ifr_flight_on_the_gps_and_the_autopilot_to_an_airport_thirty_miles_away_passes()
+    {
+        var grade = GradeIfrFlight(0.3);
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_cruise_more_than_a_dot_off_the_gps_course_fails_on_the_course()
+    {
+        var grade = GradeIfrFlight(1.3);
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "gps-course").Status);
+    }
 }

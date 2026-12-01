@@ -1,0 +1,379 @@
+{
+  "exerciseId": "instrument-route",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "gpsCdiDots",
+      "label": "GPS course deviation",
+      "unit": "dots"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "heightFtAgl",
+      "label": "Height above the ground",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegMag",
+      "label": "Magnetic heading",
+      "unit": "°"
+    },
+    {
+      "field": "groundSpeedKt",
+      "label": "Ground speed",
+      "unit": "kts"
+    }
+  ],
+  "allowGround": true,
+  "tasks": [
+    {
+      "id": "main",
+      "title": "The flight",
+      "how": [
+        "Fly every leg at or above its minimum altitude.",
+        "Read the mode annunciator after every change of mode.",
+        "At every level-off, set the power yourself."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Taxi, and take off. Fly the departure by the instruments.",
+          "phase": "Departure"
+        },
+        {
+          "after": "airborne",
+          "say": "Climb on the departure, to its altitudes. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading."
+        },
+        {
+          "after": "climbed",
+          "say": "Autopilot on, following the GPS course. Check the mode annunciator.",
+          "phase": "En route"
+        },
+        {
+          "after": "on-course",
+          "say": "Cruise checklist. Lean the mixture if you are above three thousand feet."
+        },
+        {
+          "after": "leg",
+          "say": "Fly your route, each leg at its planned altitude.",
+          "phase": "Arrival"
+        },
+        {
+          "after": "far",
+          "say": "Descend below the cloud, and land by sight.",
+          "phase": "Taxi in"
+        },
+        {
+          "after": "down",
+          "say": "Clear the runway, after landing flow, and taxi to parking. Set the parking brake."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "airborne",
+            "text": "Taxi, and take off. Fly the departure by the instruments.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "climbed",
+            "text": "Climb on the departure, to its altitudes. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 2000
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "on-course",
+            "text": "Autopilot on, following the GPS course. Check the mode annunciator.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 10
+          },
+          {
+            "id": "leg",
+            "text": "Cruise checklist. Lean the mixture if you are above three thousand feet.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 180,
+            "measure": true,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "far",
+            "text": "Fly your route, each leg at its planned altitude.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "traveled",
+                "value": 25,
+                "other": "airborne"
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "heightFtAgl",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Descend below the cloud, and land by sight.",
+            "conditions": [
+              {
+                "field": "latitudeDeg",
+                "op": "traveled",
+                "value": 25,
+                "other": "airborne"
+              },
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 10
+              },
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ]
+          },
+          {
+            "id": "parked",
+            "text": "Clear the runway, after landing flow, and taxi to parking. Set the parking brake.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 0.5
+              },
+              {
+                "field": "parkingBrakeRatio",
+                "op": ">=",
+                "value": 0.5
+              },
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs>=",
+                "value": 30
+              }
+            ],
+            "holdSeconds": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "autopilot",
+          "type": "range",
+          "label": "Autopilot engaged in cruise",
+          "field": "autopilotServosOn",
+          "min": 1,
+          "max": 1,
+          "step": "leg"
+        },
+        {
+          "id": "gps-course",
+          "type": "maxAbs",
+          "label": "On the GPS course in cruise, within one dot",
+          "field": "gpsCdiDots",
+          "category": "heading",
+          "limit": 1,
+          "unit": " dots",
+          "step": "leg"
+        },
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude in cruise",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "leg"
+        },
+        {
+          "id": "floor",
+          "type": "range",
+          "label": "At least 1,000 ft above the ground en route",
+          "field": "heightFtAgl",
+          "min": 1000,
+          "unit": " ft",
+          "category": "altitude",
+          "fromStep": "climbed",
+          "step": "far"
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 10,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "mixture-rich",
+          "type": "range",
+          "label": "Mixture full rich at touchdown, below 6,000 ft",
+          "field": "mixtureRatio",
+          "min": 0.9,
+          "max": 1,
+          "percent": true,
+          "fromStep": "far",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "field": "altitudeFtMsl",
+              "op": "<=",
+              "value": 6000
+            }
+          ],
+          "first": true
+        },
+        {
+          "id": "weather",
+          "type": "manual",
+          "label": "Weather",
+          "text": "Read the METAR of the departure and the destination before the flight, and checked the freezing level against your altitudes"
+        },
+        {
+          "id": "departure",
+          "type": "manual",
+          "label": "Departure",
+          "text": "Briefed the departure chart: its route, its altitudes, and its climb gradient against your aircraft"
+        },
+        {
+          "id": "plan",
+          "type": "manual",
+          "label": "Flight plan",
+          "text": "Checked the flight plan in the GPS point by point against the chart, from a current database"
+        },
+        {
+          "id": "minimums",
+          "type": "manual",
+          "label": "Minimum altitudes",
+          "text": "Every leg at or above its minimum altitude: the departure's, the airway's, or the grid's off the airways"
+        },
+        {
+          "id": "annunciator",
+          "type": "manual",
+          "label": "Mode annunciator",
+          "text": "Read the annunciator after every mode change, and set the power by hand at every level-off"
+        },
+        {
+          "id": "by-instruments",
+          "type": "manual",
+          "label": "Flown by the instruments",
+          "text": "From entering the cloud to leaving it, flown by the panel alone"
+        },
+        {
+          "id": "fuel",
+          "type": "manual",
+          "label": "Fuel",
+          "text": "Took off with fuel to the destination, on to an alternate, and 45 minutes more, and landed with the reserve intact"
+        }
+      ]
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}

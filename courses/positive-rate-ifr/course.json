@@ -52,7 +52,19 @@
           ],
           "lessons": [
             "navigraph-ifr-02",
-            "instrument-autopilot",
+            "instrument-autopilot"
+          ]
+        },
+        {
+          "id": "route",
+          "title": "The IFR flight",
+          "summary": "The weather and the departure procedure, then a flight of 30 NM or more in cloud, landed below it.",
+          "theory": [
+            "departure",
+            "minimum-altitudes"
+          ],
+          "lessons": [
+            "instrument-route",
             "milestone-02"
           ]
         }

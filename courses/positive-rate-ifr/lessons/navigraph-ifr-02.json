@@ -44,7 +44,8 @@
       "Why the power is yours at every level-off."
     ],
     "then": [
-      "instrument-autopilot"
+      "instrument-autopilot",
+      "instrument-route"
     ]
   },
   "context": {

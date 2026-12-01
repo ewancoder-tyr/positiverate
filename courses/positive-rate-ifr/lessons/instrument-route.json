@@ -1,0 +1,114 @@
+{
+  "id": "instrument-route",
+  "kind": "maneuver",
+  "title": "An IFR flight",
+  "tagline": "From one airport to another, 30 NM or more away: a departure procedure, the route on the GPS and the autopilot, and the landing below the cloud.",
+  "briefing": "Today you fly a whole flight in cloud: a published departure, the route loaded in the GPS, cruise on the autopilot at a safe altitude, and a descent below the cloud to land at another airport. You plan it the way an IFR flight is planned, from the minimum altitudes and the weather. It is the flight every later lesson in this course builds on.",
+  "setup": [
+    "A destination 30 NM or more in a straight line from the departure airport, at about the departure’s elevation: the cloud has the same base everywhere.",
+    "A departure procedure out of your airport, and a route of airways or GPS points to the destination.",
+    "A minimum altitude for every leg, from the departure chart, the airways, or the grid between them, and a cruise altitude at or above all of them.",
+    "The METARs of both airports read, and the freezing level above your highest altitude.",
+    "Fuel for the flight, on to an alternate, and 45 minutes more.",
+    "The flight plan loaded in the GPS and checked point by point against the chart.",
+    "On the ramp, engine running. Set the weather here: a solid layer from 1,000 ft above the ground."
+  ],
+  "sections": [
+    {
+      "title": "Departure",
+      "steps": [
+        "Before taxi: brief the departure chart once more, its route, its altitudes, and its climb gradient.",
+        "Set the altitude selector to the departure’s first altitude.",
+        "Take off. You enter the cloud at about 1,000 ft above the ground: from there, the panel alone.",
+        "Fly the departure as published, by hand or on the autopilot."
+      ]
+    },
+    {
+      "title": "En route",
+      "steps": [
+        "Autopilot on, following the GPS course. Read the annunciator.",
+        "Cruise checklist: cruise power, and the mixture leaned above 3,000 ft.",
+        "Before each leg, check its minimum altitude against yours.",
+        "Read the annunciator after every change of mode, and set the power yourself at every level-off.",
+        "Check the outside air temperature before every climb, and keep clear of freezing in cloud."
+      ]
+    },
+    {
+      "title": "Arrival",
+      "steps": [
+        "Before the descent: the destination’s weather, its altimeter setting, the descent checklist, and the arrival briefed.",
+        "Descend on the autopilot, no lower than the minimum altitude of the leg, until the airport is close.",
+        "Below the base of the cloud, find the airport and fly a visual approach, clear of the cloud.",
+        "Mixture rich, land, clear the runway, and taxi to parking."
+      ]
+    }
+  ],
+  "standards": [
+    "Autopilot engaged in cruise.",
+    "Within one dot of the GPS course in cruise.",
+    "Altitude ±100 ft in cruise.",
+    "Never below 1,000 ft above the ground en route.",
+    "A landing 30 NM or more in a straight line from the departure airport.",
+    "Mixture full rich at touchdown, at a field below 6,000 ft.",
+    "Every leg at or above its minimum altitude."
+  ],
+  "targets": [],
+  "theory": [
+    "minimum-altitudes",
+    "rnav",
+    "departure",
+    "autopilot"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Where no other minimum is published, an IFR flight stays at least 1,000 ft above the highest obstacle within 4 NM of the course, 2,000 ft in designated mountainous areas.",
+      "source": "14 CFR 91.177"
+    },
+    {
+      "text": "IFR fuel: enough to fly to the destination, then to the alternate if one is needed, then for 45 minutes at normal cruise.",
+      "source": "14 CFR 91.167"
+    },
+    {
+      "text": "ATC can clear a visual approach when the reported ceiling at the airport is at least 1,000 ft and the visibility at least 3 SM. The cloud this lesson sets is at that limit: lower, and the arrival is an instrument approach.",
+      "source": "AIM 5-4-23"
+    },
+    {
+      "text": "The C172S is not approved for flight in known icing. Visible moisture at or below freezing is where ice forms.",
+      "source": "C172S POH"
+    },
+    {
+      "text": "The school measures the autopilot, the GPS course, the altitude, the height above the ground, the distance, and the landing. It does not know your chart, your minimum altitudes, or your plan: you mark those yourself in the debrief.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "Accepting a departure without checking that the aircraft can make its climb gradient.",
+    "Leaving a published route on a direct leg without knowing the minimum altitude off it.",
+    "A flight plan in the GPS that differs from the chart by one point.",
+    "Engaging the autopilot without reading which modes it engaged in.",
+    "Leveling off with the power still at the climb or descent setting.",
+    "Descending below the leg’s minimum altitude because the airport is close."
+  ],
+  "context": {
+    "text": "An IFR flight is the same cross-country as before, with the view replaced by a chart and a set of numbers. The ground is cleared by flying at or above an altitude someone has already checked, the route is followed on a needle, and the destination is found by the GPS before it is ever seen. The weather this lesson sets breaks out low enough to land by sight. The next stages fly the approaches for the days it doesn’t.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Procedures Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "Aeronautical Information Manual (AIM)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "14 CFR 91.177: Minimum altitudes for IFR operations",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.177"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly a published departure into the cloud, join your route on the GPS, and cruise on the autopilot at or above every leg’s minimum altitude. Read the annunciator after every mode change and set the power at every level-off. Descend below the cloud near the destination and land by sight.",
+    "feel": "A busy first ten minutes, then long quiet stretches watching the needle and the annunciator. The ground appears all at once below the base, close and suddenly very real.",
+    "why": "In cloud, the only protection from the ground is an altitude chosen before the flight. The GPS and the autopilot keep the aircraft on the route very precisely, but only on the route and at the altitude they were given, which is why both are checked against the chart and the annunciator."
+  }
+}
