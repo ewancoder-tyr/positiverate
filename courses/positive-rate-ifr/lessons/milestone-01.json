@@ -1,0 +1,28 @@
+{
+  "id": "milestone-01",
+  "kind": "milestone",
+  "title": "You can fly by the instruments",
+  "tagline": "Stage 1 complete: Basic instrument flying.",
+  "briefing": "You can fly the Cessna 172 with no horizon: level, turning at standard rate, climbing and descending to an altitude, and in slow flight, with the attitude indicator as your reference and a scan that keeps moving.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Say what VMC, IMC, VFR, and IFR each mean, and which of them is a choice.",
+      "Hold an altitude within 100 ft and a heading within 10° with the view outside hidden.",
+      "Keep your eyes on the attitude indicator, and choose the glances the maneuver needs.",
+      "Turn at standard rate through 180° and roll out on a heading.",
+      "Climb at 75 KIAS and descend at 500 ft per minute to a chosen altitude, and level off on it.",
+      "Turn while climbing and while descending.",
+      "Slow to 65 KIAS, extend and retract the flaps in stages, and return to cruise, without losing the altitude or the heading.",
+      "Say why the body misleads in cloud, and how a spiral is stopped."
+    ]
+  },
+  "exam": "stage-01",
+  "context": {
+    "text": "You can fly the Cessna 172 with no horizon: level, turning at standard rate, climbing and descending to an altitude, and in slow flight, with the attitude indicator as your reference and a scan that keeps moving.",
+    "readMore": []
+  }
+}

@@ -1,0 +1,509 @@
+{
+ "id": "stage-01",
+ "title": "Exam: basic instrument flying",
+ "version": 1,
+ "passPercent": 80,
+ "intro": "Twenty questions on the weather and the rules, trusting the instruments, the scan, turns, climbs and descents, and slow flight. No time limit, and you can take it as often as you like.",
+ "questions": [
+  {
+   "id": "ifr-clear-day",
+   "topic": "Weather and rules",
+   "text": "The sky is clear and the visibility is unlimited. Can the flight be flown under IFR?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No, IFR is only for cloud"
+    },
+    {
+     "id": "b",
+     "text": "Yes: the rules are a choice, and only the weather can take VFR away",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Only above 18,000 ft"
+    },
+    {
+     "id": "d",
+     "text": "Only with the autopilot engaged"
+    }
+   ],
+   "why": "VMC and IMC describe the weather. VFR and IFR are rules. Good weather allows either, and IMC allows only IFR."
+  },
+  {
+   "id": "see-and-avoid",
+   "topic": "Weather and rules",
+   "text": "You are on an IFR flight plan in clear air, talking to a controller. A VFR aircraft is crossing ahead. Whose job is it to avoid it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The controller’s alone, since you are IFR"
+    },
+    {
+     "id": "b",
+     "text": "The VFR pilot’s alone"
+    },
+    {
+     "id": "c",
+     "text": "Yours as well: whenever the weather lets you see, you look out and avoid",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Nobody’s, since the altitudes differ"
+    }
+   ],
+   "why": "Air traffic control separates IFR flights from each other. Seeing and avoiding other aircraft remains the pilot’s duty whenever conditions permit (14 CFR 91.113)."
+  },
+  {
+   "id": "imc-meaning",
+   "topic": "Weather and rules",
+   "text": "The visibility at your airport drops below what visual flight needs. What has changed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The rules: the airport is now IFR by law for everyone in the air"
+    },
+    {
+     "id": "b",
+     "text": "The conditions: they are now IMC, so a flight there has to be flown under IFR",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Nothing, as long as you stay in the pattern"
+    },
+    {
+     "id": "d",
+     "text": "Only the altimeter setting"
+    }
+   ],
+   "why": "IMC is the weather. It leaves IFR as the only way to fly there."
+  },
+  {
+   "id": "leans",
+   "topic": "Trusting the instruments",
+   "text": "A minute into a gentle turn in cloud, your body tells you the wings are level. Why?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The turn has stopped by itself"
+    },
+    {
+     "id": "b",
+     "text": "In a steady, coordinated turn the load still points down through the seat, and the inner ear has stopped reporting the turn",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The attitude indicator has drifted"
+    },
+    {
+     "id": "d",
+     "text": "The ball is off center"
+    }
+   ],
+   "why": "A steady turn feels exactly like level flight. Only the instruments show the bank."
+  },
+  {
+   "id": "first-look",
+   "topic": "Trusting the instruments",
+   "text": "In cloud the altimeter is unwinding slowly, and you feel level. What do you do first?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pull back to stop the descent"
+    },
+    {
+     "id": "b",
+     "text": "Add full power"
+    },
+    {
+     "id": "c",
+     "text": "Look at the attitude indicator, and level the wings if they are banked",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Lower the flaps"
+    }
+   ],
+   "why": "A slow loss of altitude is often the first sign of an unnoticed bank. Pulling back in a bank tightens the turn and steepens the descent."
+  },
+  {
+   "id": "spiral",
+   "topic": "Trusting the instruments",
+   "text": "Why does pulling back make a spiral worse?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It stalls the wing at once"
+    },
+    {
+     "id": "b",
+     "text": "In a bank the back pressure tightens the turn, and the nose drops further",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "It raises the airspeed"
+    },
+    {
+     "id": "d",
+     "text": "It moves the ball"
+    }
+   ],
+   "why": "With the wings banked, the lift you add points into the turn. Level the wings first, then raise the nose."
+  },
+  {
+   "id": "attitude-role",
+   "topic": "The scan",
+   "text": "What does the attitude indicator give you that no other instrument does?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The rate of climb"
+    },
+    {
+     "id": "b",
+     "text": "Pitch and bank, directly and without delay",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The heading to fly"
+    },
+    {
+     "id": "d",
+     "text": "The power setting"
+    }
+   ],
+   "why": "It is the horizon’s stand-in. The other instruments show the result of the attitude a few seconds later."
+  },
+  {
+   "id": "score",
+   "topic": "The scan",
+   "text": "You hold what you believe is the level attitude, and the altimeter creeps up 50 ft over half a minute. What does that tell you?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The altimeter is failing"
+    },
+    {
+     "id": "b",
+     "text": "The attitude you are holding is slightly too high for this power: lower it a little, and check again",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "You need less power and a higher nose"
+    },
+    {
+     "id": "d",
+     "text": "Nothing, 50 ft doesn’t matter"
+    }
+   ],
+   "why": "The altimeter keeps the score of the attitude. The correction is a small change made on the attitude indicator, then a wait."
+  },
+  {
+   "id": "selective",
+   "topic": "The scan",
+   "text": "In level cruise with the power set, why can the airspeed be left out of the scan?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is never needed in cloud"
+    },
+    {
+     "id": "b",
+     "text": "With the power set and the attitude held it has nowhere to go, and leaving it out gives more time to the attitude",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The autopilot holds it"
+    },
+    {
+     "id": "d",
+     "text": "It reads wrong in cloud"
+    }
+   ],
+   "why": "Selective scanning: glance only at what the maneuver can change."
+  },
+  {
+   "id": "fixation",
+   "topic": "The scan",
+   "text": "You spend ten seconds nudging the altitude back by 20 ft, and find the heading 30° off. What went wrong?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The heading indicator precessed"
+    },
+    {
+     "id": "b",
+     "text": "You stared at one instrument: the scan has to return to the attitude indicator between glances",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The wind changed"
+    },
+    {
+     "id": "d",
+     "text": "The trim ran away"
+    }
+   ],
+   "why": "Fixation. A bank crept in while the eyes were on the altimeter, and the attitude indicator would have shown it at once."
+  },
+  {
+   "id": "trim",
+   "topic": "The scan",
+   "text": "Why does a well trimmed aircraft make the scan easier?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It flies faster"
+    },
+    {
+     "id": "b",
+     "text": "It holds its attitude while your eyes are on another instrument",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "It needs no rudder"
+    },
+    {
+     "id": "d",
+     "text": "It stops the instruments lagging"
+    }
+   ],
+   "why": "An aircraft that must be held against a force wanders the moment attention leaves it."
+  },
+  {
+   "id": "turn-time",
+   "topic": "Turns",
+   "text": "A controller turns you from north to south. At standard rate, about how long will the turn take?",
+   "options": [
+    {
+     "id": "a",
+     "text": "30 seconds"
+    },
+    {
+     "id": "b",
+     "text": "One minute",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Two minutes"
+    },
+    {
+     "id": "d",
+     "text": "It depends on the aircraft"
+    }
+   ],
+   "why": "Standard rate is 3° per second whatever the aircraft: 180° in a minute. That is why procedures can be drawn for it."
+  },
+  {
+   "id": "turn-faster",
+   "topic": "Turns",
+   "text": "You hold 15° of bank, and the airspeed is now 120 kts in place of 100. What happens to the rate of turn?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It falls below standard rate: a faster aircraft needs more bank for the same rate",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": "It rises above standard rate"
+    },
+    {
+     "id": "c",
+     "text": "Nothing: the bank alone sets the rate"
+    },
+    {
+     "id": "d",
+     "text": "It doubles"
+    }
+   ],
+   "why": "The rate of turn depends on bank and true airspeed. The bank for standard rate is about 15 percent of the true airspeed."
+  },
+  {
+   "id": "turn-altitude",
+   "topic": "Turns",
+   "text": "As you roll into a level turn the altimeter starts to sag. Why, and what holds it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The engine loses power in a bank: add full power"
+    },
+    {
+     "id": "b",
+     "text": "Part of the lift now turns the aircraft: a little back pressure makes up for it",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The altimeter lags in a turn: ignore it"
+    },
+    {
+     "id": "d",
+     "text": "The ball is off center: more rudder"
+    }
+   ],
+   "why": "The banked wing has to carry the weight and turn the aircraft. The back pressure comes off again on the roll-out."
+  },
+  {
+   "id": "turn-scan",
+   "topic": "Turns",
+   "text": "In a level turn of 180°, which glances matter most at the start, and which near the end?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The airspeed first, the altimeter at the end"
+    },
+    {
+     "id": "b",
+     "text": "The heading throughout"
+    },
+    {
+     "id": "c",
+     "text": "The altimeter first, and the heading as the roll-out comes near",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "The vertical speed only"
+    }
+   ],
+   "why": "Altitude is what a turn can lose. The heading changes at a known rate and only needs watching when the roll-out is close."
+  },
+  {
+   "id": "climb-fast",
+   "topic": "Climbs and descents",
+   "text": "In a climb at full power the airspeed settles 5 kts above the one you want. What do you change?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reduce the power"
+    },
+    {
+     "id": "b",
+     "text": "Raise the pitch attitude a little, wait, and look again",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Lower the nose"
+    },
+    {
+     "id": "d",
+     "text": "Add nose-down trim"
+    }
+   ],
+   "why": "At a fixed power the pitch attitude sets the airspeed. The airspeed answers slowly, so the change is small and is given time."
+  },
+  {
+   "id": "level-lead",
+   "topic": "Climbs and descents",
+   "text": "You are climbing at 600 ft per minute to an assigned altitude. When do you begin to level off?",
+   "options": [
+    {
+     "id": "a",
+     "text": "As the altimeter reaches the altitude"
+    },
+    {
+     "id": "b",
+     "text": "About 60 ft before it",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "300 ft before it"
+    },
+    {
+     "id": "d",
+     "text": "When the vertical speed starts to fall"
+    }
+   ],
+   "why": "The aircraft goes on climbing while the nose comes down. Leading by about a tenth of the rate stops it on the altitude."
+  },
+  {
+   "id": "descent-fast",
+   "topic": "Climbs and descents",
+   "text": "In a descent with the power on, you see 800 ft per minute where you wanted 500, and the airspeed is 10 kts higher than before. What is the correction?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reduce the power further"
+    },
+    {
+     "id": "b",
+     "text": "Raise the nose a little on the attitude indicator",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Lower the flaps"
+    },
+    {
+     "id": "d",
+     "text": "Roll into a turn"
+    }
+   ],
+   "why": "More rate and more airspeed together mean the nose is too low. With the airspeed right and the rate wrong, the power would be the thing to change."
+  },
+  {
+   "id": "slow-flaps",
+   "topic": "Slow flight",
+   "text": "In slow flight you extend the flaps and keep the same airspeed and altitude. How do the pitch and the power end up?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Higher nose, less power"
+    },
+    {
+     "id": "b",
+     "text": "Lower nose, more power",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Higher nose, more power"
+    },
+    {
+     "id": "d",
+     "text": "Unchanged"
+    }
+   ],
+   "why": "Flaps give the same lift at a lower nose attitude, and add drag that the extra power has to overcome."
+  },
+  {
+   "id": "slow-recovery",
+   "topic": "Slow flight",
+   "text": "Recovering from slow flight with full flaps, you apply full power. Why are the flaps raised in stages and not all at once?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To protect the flap motor"
+    },
+    {
+     "id": "b",
+     "text": "Raising them all at once takes away lift at low airspeed, and the aircraft sinks",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "To keep the airspeed below the flap limit"
+    },
+    {
+     "id": "d",
+     "text": "To keep the ball centered"
+    }
+   ],
+   "why": "The first stage removes mostly drag. The rest come up as the airspeed builds, so the wing can carry the weight without them."
+  }
+ ]
+}

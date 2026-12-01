@@ -17,6 +17,9 @@ public sealed class OurCourseLinesTests
     /// <summary>C172 PPL: Visual navigation.</summary>
     public const string NavigationId = "positive-rate-ppl-navigation";
 
+    /// <summary>C172 IFR: Instrument flying.</summary>
+    public const string InstrumentId = "positive-rate-ifr";
+
     /// <summary>C172 PPL: Advanced, unfinished and kept in <c>drafts/</c>.</summary>
     public const string AdvancedId = "positive-rate-ppl-advanced";
 
@@ -30,6 +33,7 @@ public sealed class OurCourseLinesTests
     [Theory]
     [InlineData(Id, 400)]
     [InlineData(NavigationId, 80)]
+    [InlineData(InstrumentId, 30)]
     [InlineData(ExtremeId, 25)]
     [InlineData(AdvancedId, 140)]
     public void The_lines_a_course_brings_are_its_own_prompts_within_what_the_catalog_speaks(string id, int atLeast)

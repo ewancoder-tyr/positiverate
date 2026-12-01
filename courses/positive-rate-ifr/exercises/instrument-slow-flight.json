@@ -1,0 +1,747 @@
+{
+  "exerciseId": "instrument-slow-flight",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "slow-down",
+      "title": "Into slow flight, flaps up",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your heading. Reduce the power smoothly, with a little left rudder."
+        },
+        {
+          "after": "reduce",
+          "say": "Hold the altitude as the airspeed falls: raise the nose, a little at a time. Eyes on the attitude indicator, with a glance at the altimeter."
+        },
+        {
+          "after": "slow",
+          "say": "Approaching {slow-flight:words} knots, bring the power back in, about two thousand RPM, with right rudder. Trim."
+        },
+        {
+          "after": "power",
+          "say": "Hold {slow-flight:words} knots, your altitude, and your heading for thirty seconds. Scan all three, and come back to the attitude indicator each time."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "reduce",
+            "text": "Note your heading. Reduce the power smoothly, with a little left rudder.",
+            "conditions": [
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 1900
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "slow",
+            "text": "Hold the altitude as the airspeed falls: raise the nose, a little at a time. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 70
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "power",
+            "text": "Approaching {slow-flight:words} knots, bring the power back in, about two thousand RPM, with right rudder. Trim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "steady",
+                "value": 3
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "steady",
+            "text": "Hold {slow-flight:words} knots, your altitude, and your heading for thirty seconds. Scan all three, and come back to the attitude indicator each time.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 150,
+          "unit": " ft"
+        },
+        {
+          "id": "slow-speed",
+          "type": "band",
+          "label": "Airspeed {slow-flight} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$slow-flight",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "Heading held",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "steady"
+        },
+        {
+          "id": "ball-centered",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "slow-attitude",
+          "type": "atStep",
+          "label": "Pitch attitude in slow flight, flaps up",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "steady",
+          "min": 4,
+          "max": 10,
+          "unit": "°",
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 150
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "pitchDeg",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "flaps-down",
+      "title": "Flaps down, one stage at a time",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Flaps ten. A little more power, and the nose a little lower."
+        },
+        {
+          "after": "f10",
+          "say": "Stabilize: {slow-flight:words} knots and your altitude. Trim, and scan."
+        },
+        {
+          "after": "s10",
+          "say": "Flaps twenty. More power, and the nose lower again."
+        },
+        {
+          "after": "f20",
+          "say": "Stabilize: {slow-flight:words} knots and your altitude. Trim, and scan."
+        },
+        {
+          "after": "s20",
+          "say": "Flaps thirty. More power, and the nose lower again."
+        },
+        {
+          "after": "f30",
+          "say": "Stabilize: {slow-flight:words} knots and your altitude. Trim, and scan."
+        },
+        {
+          "after": "s30",
+          "say": "Hold {slow-flight:words} knots, your altitude, and your heading for twenty seconds, flaps thirty. Scan all three, and come back to the attitude indicator each time."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "f10",
+            "text": "Flaps ten. A little more power, and the nose a little lower.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.3
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "s10",
+            "text": "Stabilize: {slow-flight:words} knots and your altitude. Trim, and scan.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "f20",
+            "text": "Flaps twenty. More power, and the nose lower again.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.6
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "s20",
+            "text": "Stabilize: {slow-flight:words} knots and your altitude. Trim, and scan.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "f30",
+            "text": "Flaps thirty. More power, and the nose lower again.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "s30",
+            "text": "Stabilize: {slow-flight:words} knots and your altitude. Trim, and scan.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 8,
+            "measure": true
+          },
+          {
+            "id": "steady",
+            "text": "Hold {slow-flight:words} knots, your altitude, and your heading for twenty seconds, flaps thirty. Scan all three, and come back to the attitude indicator each time.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              },
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 150,
+          "unit": " ft"
+        },
+        {
+          "id": "slow-speed",
+          "type": "band",
+          "label": "Airspeed {slow-flight} kts",
+          "field": "airspeedKt",
+          "category": "speed",
+          "target": "$slow-flight",
+          "limit": 7,
+          "unit": " kts",
+          "scope": "hold"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "Heading held",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "steady"
+        },
+        {
+          "id": "ball-centered",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "flaps-attitude",
+          "type": "atStep",
+          "label": "Pitch attitude in slow flight, flaps 30°",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "steady",
+          "min": -1,
+          "max": 6,
+          "unit": "°",
+          "info": true
+        }
+      ],
+      "throughout": [
+        {
+          "field": "altitudeFtMsl",
+          "op": "within",
+          "value": 150
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "pitchDeg",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "speed-up",
+      "title": "Back to cruise, flaps up in stages",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your heading. Full power, smoothly, with right rudder. Push: the nose will rise."
+        },
+        {
+          "after": "power",
+          "say": "Flaps twenty, at once."
+        },
+        {
+          "after": "up20",
+          "say": "Airspeed increasing: flaps ten."
+        },
+        {
+          "after": "up10",
+          "say": "Above eighty knots: flaps up. Hold the altitude as they come in, and trim."
+        },
+        {
+          "after": "up0",
+          "say": "At cruise airspeed, reduce to cruise power, about twenty three hundred RPM, ease off the rudder, and retrim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "power",
+            "text": "Note your heading. Full power, smoothly, with right rudder. Push: the nose will rise.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "up20",
+            "text": "Flaps twenty, at once.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.7
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "up10",
+            "text": "Airspeed increasing: flaps ten.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.4
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$slow-flight"
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              }
+            ]
+          },
+          {
+            "id": "up0",
+            "text": "Above eighty knots: flaps up. Hold the altitude as they come in, and trim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 80
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              }
+            ]
+          },
+          {
+            "id": "cruise",
+            "text": "At cruise airspeed, reduce to cruise power, about twenty three hundred RPM, ease off the rudder, and retrim.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 90
+              },
+              {
+                "field": "engineRpm",
+                "op": "<=",
+                "value": 2450
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 4,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held through the recovery",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 150,
+          "unit": " ft"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "Heading held through the recovery",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 15,
+          "unit": "°",
+          "angle": true
+        },
+        {
+          "id": "flap-limit",
+          "type": "range",
+          "label": "Airspeed with more than 10° of flaps (VFE {vfe} kts)",
+          "field": "airspeedKt",
+          "min": 0,
+          "max": "$vfe",
+          "unit": " kts",
+          "fromStep": "power",
+          "step": "up10"
+        }
+      ],
+      "charts": [
+        "airspeedKt",
+        "altitudeFtMsl",
+        "engineRpm",
+        "pitchDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "clean",
+      "title": "Into slow flight, flaps up",
+      "entry": "level",
+      "tasks": [
+        "slow-down"
+      ],
+      "brief": {
+        "do": "Note the heading. Reduce the power and hold the altitude: the nose comes up, a little at a time, as the airspeed falls. Near 65 KIAS bring the power back to about 2000 RPM, with right rudder, and trim. Hold 65 KIAS, the altitude, and the heading for 30 seconds.",
+        "feel": "Nothing is fixed for long, so every instrument needs its glance. The nose ends up about 7° above the horizon line, and the altimeter is the first to say when it is not enough.",
+        "why": "Slow flight changes pitch, power, and trim together, so it shows at once whether the scan is alive. An approach in cloud is flown at this end of the airspeed range."
+      }
+    },
+    {
+      "id": "flaps",
+      "title": "Flaps down, one stage at a time",
+      "entry": "slow-clean",
+      "tasks": [
+        "flaps-down"
+      ],
+      "brief": {
+        "do": "From slow flight with the flaps up, set flaps 10°, 20°, and 30°. With each stage add power and lower the nose a little, then let 65 KIAS and the altitude settle before the next. Hold 20 seconds with flaps 30°.",
+        "feel": "Each stage lifts the aircraft and slows it. The nose comes down a few degrees in all, to about where it sits in cruise, while the power goes up.",
+        "why": "Flaps add lift and drag at once. The same airspeed and altitude then need a lower nose and more power, and on the instruments each of those is a number to find again."
+      }
+    },
+    {
+      "id": "recovery",
+      "title": "Back to cruise",
+      "entry": "slow-flaps30",
+      "tasks": [
+        "speed-up"
+      ],
+      "brief": {
+        "do": "Note the heading. Full power, smoothly, with right rudder, and push to hold the altitude. Flaps 20° at once, 10° as the airspeed builds, and up above 80 KIAS. At cruise airspeed set about 2300 RPM and retrim.",
+        "feel": "A strong push, and a lot of trimming: the aircraft was trimmed for 65 KIAS and wants to climb with every knot. The altimeter decides how hard to push.",
+        "why": "This is the missed approach in miniature: full power, flaps away in stages, and the aircraft kept from ballooning, all with nothing to look at but the panel."
+      }
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}

@@ -17,8 +17,11 @@ export const EXTREME = 'positive-rate-ppl-extreme';
 /** C172 PPL: Visual navigation: the exercises flown on the ground, step by step, each step with its targets. */
 export const NAVIGATION = 'positive-rate-ppl-navigation';
 
+/** C172 IFR: Instrument flying: the exercises flown by the panel alone. */
+export const INSTRUMENT = 'positive-rate-ifr';
+
 /** Our own courses. What must hold of every lesson or exercise of ours is tested on each. */
-export const OUR_COURSES = [FIRST_SOLO, NAVIGATION, EXTREME, ADVANCED];
+export const OUR_COURSES = [FIRST_SOLO, NAVIGATION, INSTRUMENT, EXTREME, ADVANCED];
 
 const folder = (course: string) => join(process.cwd(), '..', course === ADVANCED ? 'drafts' : 'courses', course);
 

@@ -60,7 +60,10 @@ public static class TestSyllabus
     /// <summary>C172 PPL: Visual navigation: ground operations, from the cold cockpit to the shutdown.</summary>
     public static readonly TestCourse Navigation = new("positive-rate-ppl-navigation");
 
-    public static readonly IReadOnlyList<TestCourse> OurCourses = [Main, Navigation, Extreme, Advanced];
+    /// <summary>C172 IFR: Instrument flying: level flight, turns, climbs, descents, and slow flight by the panel alone.</summary>
+    public static readonly TestCourse Instrument = new("positive-rate-ifr");
+
+    public static readonly IReadOnlyList<TestCourse> OurCourses = [Main, Navigation, Instrument, Extreme, Advanced];
 
     public static CourseVariables Variables => Main.Variables;
 

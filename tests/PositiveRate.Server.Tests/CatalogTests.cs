@@ -329,7 +329,7 @@ public sealed class CatalogTests : IDisposable
         Assert.True(result.GetProperty("installed").GetBoolean());
         Assert.Equal(Sky, result.GetProperty("course").GetProperty("id").GetString());
         Assert.Equal(1, await InstalledVersionAsync(school, Sky));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId, Sky], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId, Sky], Names(Main));
         Assert.True((await school.LiveAsync()).GetProperty("studentVersion").GetInt32() > before);
         Assert.Equal(["https://catalog.example/catalog/index.json", "https://catalog.example/catalog/sky-1.zip"], _catalog.Asked);
         AssertNothingLeft(school);
@@ -398,7 +398,7 @@ public sealed class CatalogTests : IDisposable
         Assert.Equal("unavailable", catalog.GetProperty("state").GetString());
         Assert.Contains("did not accept the connection", catalog.GetProperty("problem").GetString(), StringComparison.Ordinal);
         Assert.Empty(catalog.GetProperty("courses").EnumerateArray());
-        Assert.Equal(3, (await school.Http.GetFromJsonAsync<JsonElement>("/api/courses")).GetProperty("courses").GetArrayLength());
+        Assert.Equal(4, (await school.Http.GetFromJsonAsync<JsonElement>("/api/courses")).GetProperty("courses").GetArrayLength());
         var download = await DownloadAsync(school, Sky);
         Assert.Equal(HttpStatusCode.BadGateway, download.StatusCode);
         Assert.Contains("did not accept the connection", await ErrorAsync(download), StringComparison.Ordinal);
@@ -542,7 +542,7 @@ public sealed class CatalogTests : IDisposable
         Assert.Equal(HttpStatusCode.BadGateway, response.StatusCode);
         Assert.Contains("Nothing was installed", await ErrorAsync(response), StringComparison.Ordinal);
         Assert.Null(await InstalledVersionAsync(school, Sky));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
         AssertNothingLeft(school);
     }
 
@@ -561,7 +561,7 @@ public sealed class CatalogTests : IDisposable
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Contains("checksum", await ErrorAsync(response), StringComparison.Ordinal);
         Assert.Null(await InstalledVersionAsync(school, Sky));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
         AssertNothingLeft(school);
     }
 
@@ -580,7 +580,7 @@ public sealed class CatalogTests : IDisposable
         Assert.Contains("which it was offered as", await ErrorAsync(response), StringComparison.Ordinal);
         Assert.Equal(TestSchool.Course.Manifest.Version, await InstalledVersionAsync(school, TestSchool.CourseId));
         Assert.Equal(Has, await InstalledVersionAsync(school, There));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
     }
 
     [Fact]

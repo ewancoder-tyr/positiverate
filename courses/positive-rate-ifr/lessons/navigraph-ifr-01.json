@@ -1,0 +1,54 @@
+{
+  "id": "navigraph-ifr-01",
+  "kind": "study",
+  "title": "Read and watch: Basic Instrument Flying",
+  "tagline": "Navigraph Academy, Instrument Flying, lesson 1. Text and video.",
+  "briefing": "What changes when the horizon is gone, which instrument takes its place, and how the eyes move over the others. The lessons here then fly it: level flight, standard-rate turns, climbs and descents to an altitude, and slow flight, with the view outside hidden.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "instrument-flight",
+    "scan"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Instrument Flying, lesson 1: Basic Instrument Flying",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying/l/zcJ4j0/basic-instrument-flying"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying/l/zcJ4j0/basic-instrument-flying/preflight",
+        "note": "Needs a Navigraph account. Their flight runs in Microsoft Flight Simulator with a G1000: read what it asks for, then fly the lessons here instead, on any panel and from any airport you like."
+      }
+    ],
+    "lookFor": [
+      "The difference between the weather (VMC, IMC) and the rules (VFR, IFR).",
+      "Which instrument shows the attitude, and what the others tell you about it.",
+      "How the scan moves, and how much of the time belongs to the attitude indicator.",
+      "Which instruments each maneuver needs, and which it can leave out.",
+      "What a standard-rate turn is, and the bank that gives it at your airspeed.",
+      "The pitch attitude that goes with level flight, the climb, the descent, and slow flight.",
+      "Why the body's sense of level can't be trusted in cloud, and how a spiral builds from it."
+    ],
+    "then": [
+      "instrument-level",
+      "instrument-turns",
+      "instrument-climb",
+      "instrument-descent",
+      "instrument-slow-flight"
+    ]
+  },
+  "context": {
+    "text": "An IFR flight is flown by reference to the instruments from shortly after takeoff until the runway is in sight. Everything else in instrument flying, from holding an airway to flying an approach, rests on being able to hold an attitude, an altitude, and a heading without looking outside.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  }
+}

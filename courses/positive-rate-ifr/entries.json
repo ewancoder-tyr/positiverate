@@ -1,0 +1,378 @@
+{
+  "level": {
+    "id": "establish",
+    "title": "Establish straight-and-level flight",
+    "how": [
+      "Set cruise power, about 2300 RPM.",
+      "Put the nose on the level attitude, about 2.5° above the horizon line, with the wings level, and let the airspeed settle near 100 KIAS.",
+      "Trim until the yoke needs no pressure.",
+      "Check that the ball is centered."
+    ],
+    "notice": [],
+    "guide": [
+      {
+        "after": "start",
+        "say": "Establish straight and level flight."
+      }
+    ],
+    "pattern": {
+      "kind": "sequence",
+      "steps": [
+        {
+          "id": "level",
+          "text": "Establish straight and level flight.",
+          "conditions": [
+            {
+              "field": "airspeedKt",
+              "op": "near",
+              "value": 100,
+              "tol": 10
+            },
+            {
+              "field": "airspeedKt",
+              "op": "steady",
+              "value": 3
+            },
+            {
+              "field": "verticalSpeedFpm",
+              "op": "abs<=",
+              "value": 150
+            },
+            {
+              "field": "bankDeg",
+              "op": "abs<=",
+              "value": 3
+            },
+            {
+              "field": "pitchDeg",
+              "op": "steady",
+              "value": 1.5
+            }
+          ],
+          "holdSeconds": 10,
+          "measure": true,
+          "grace": {
+            "seconds": 5,
+            "within": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 15
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "checks": []
+  },
+  "slow-clean": {
+    "id": "establish",
+    "title": "Establish slow flight, flaps up",
+    "how": [
+      "Note the heading. Reduce the power smoothly, holding the altitude with a continuous pitch up as the airspeed falls.",
+      "As 65 KIAS comes, add power to hold it, about 2000 RPM, and trim.",
+      "Ball centered, wings level."
+    ],
+    "notice": [],
+    "guide": [
+      {
+        "after": "start",
+        "say": "Establish slow flight, flaps up: {slow-flight:words} knots, altitude held, and trimmed."
+      }
+    ],
+    "pattern": {
+      "kind": "sequence",
+      "steps": [
+        {
+          "id": "slow",
+          "text": "Establish slow flight, flaps up: {slow-flight:words} knots, altitude held, and trimmed.",
+          "conditions": [
+            {
+              "field": "airspeedKt",
+              "op": "near",
+              "value": "$slow-flight",
+              "tol": 5
+            },
+            {
+              "field": "airspeedKt",
+              "op": "steady",
+              "value": 3
+            },
+            {
+              "field": "verticalSpeedFpm",
+              "op": "abs<=",
+              "value": 200
+            },
+            {
+              "field": "bankDeg",
+              "op": "abs<=",
+              "value": 5
+            },
+            {
+              "field": "pitchDeg",
+              "op": "steady",
+              "value": 1.5
+            },
+            {
+              "field": "flapRatio",
+              "op": "<=",
+              "value": 0.05
+            }
+          ],
+          "holdSeconds": 10,
+          "measure": true,
+          "grace": {
+            "seconds": 5,
+            "within": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "checks": []
+  },
+  "slow-flaps30": {
+    "id": "establish",
+    "title": "Establish slow flight, flaps 30°",
+    "how": [
+      "Below 85 KIAS, set the flaps in stages to 30°, adding power with each.",
+      "Hold 65 KIAS and the altitude, with the nose a few degrees lower than with the flaps up, and trim.",
+      "Ball centered, wings level."
+    ],
+    "notice": [],
+    "guide": [
+      {
+        "after": "start",
+        "say": "Establish slow flight with flaps thirty: {slow-flight:words} knots, altitude held, and trimmed."
+      }
+    ],
+    "pattern": {
+      "kind": "sequence",
+      "steps": [
+        {
+          "id": "dirty",
+          "text": "Establish slow flight with flaps thirty: {slow-flight:words} knots, altitude held, and trimmed.",
+          "conditions": [
+            {
+              "field": "airspeedKt",
+              "op": "near",
+              "value": "$slow-flight",
+              "tol": 5
+            },
+            {
+              "field": "airspeedKt",
+              "op": "steady",
+              "value": 3
+            },
+            {
+              "field": "verticalSpeedFpm",
+              "op": "abs<=",
+              "value": 200
+            },
+            {
+              "field": "bankDeg",
+              "op": "abs<=",
+              "value": 5
+            },
+            {
+              "field": "pitchDeg",
+              "op": "steady",
+              "value": 1.5
+            },
+            {
+              "field": "flapRatio",
+              "op": ">=",
+              "value": 0.95
+            }
+          ],
+          "holdSeconds": 10,
+          "measure": true,
+          "grace": {
+            "seconds": 5,
+            "within": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$slow-flight",
+                "tol": 10
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 300
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "checks": []
+  },
+  "climb-vy": {
+    "id": "establish",
+    "title": "Establish a climb at 75 knots",
+    "how": [
+      "Full power, right rudder, and pitch for 75 KIAS.",
+      "Let the airspeed settle, and trim.",
+      "Ball centered, wings level."
+    ],
+    "notice": [],
+    "guide": [
+      {
+        "after": "start",
+        "say": "Establish a climb at {vy:words} knots, full power, and let it settle."
+      }
+    ],
+    "pattern": {
+      "kind": "sequence",
+      "steps": [
+        {
+          "id": "climbing",
+          "text": "Establish a climb at {vy:words} knots, full power, and let it settle.",
+          "conditions": [
+            {
+              "field": "airspeedKt",
+              "op": "near",
+              "value": "$vy",
+              "tol": 5
+            },
+            {
+              "field": "airspeedKt",
+              "op": "steady",
+              "value": 3
+            },
+            {
+              "field": "throttleRatio",
+              "op": ">=",
+              "value": 0.9
+            },
+            {
+              "field": "verticalSpeedFpm",
+              "op": ">=",
+              "value": 100
+            },
+            {
+              "field": "bankDeg",
+              "op": "abs<=",
+              "value": 5
+            }
+          ],
+          "holdSeconds": 10,
+          "measure": true,
+          "grace": {
+            "seconds": 5,
+            "within": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 10
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "checks": []
+  },
+  "cruise-descent": {
+    "id": "establish",
+    "title": "Establish a cruise descent",
+    "how": [
+      "Reduce the power to about 2000 RPM and lower the nose to the horizon line.",
+      "Adjust the power for about 500 feet per minute down, let it settle, and trim.",
+      "Wings level."
+    ],
+    "notice": [],
+    "guide": [
+      {
+        "after": "start",
+        "say": "Establish a cruise descent, about five hundred feet per minute down, and let it settle."
+      }
+    ],
+    "pattern": {
+      "kind": "sequence",
+      "steps": [
+        {
+          "id": "desc",
+          "text": "Establish a cruise descent, about five hundred feet per minute down, and let it settle.",
+          "conditions": [
+            {
+              "field": "verticalSpeedFpm",
+              "op": "near",
+              "value": -650,
+              "tol": 350
+            },
+            {
+              "field": "verticalSpeedFpm",
+              "op": "steady",
+              "value": 150
+            },
+            {
+              "field": "bankDeg",
+              "op": "abs<=",
+              "value": 5
+            }
+          ],
+          "holdSeconds": 10,
+          "measure": true,
+          "grace": {
+            "seconds": 5,
+            "within": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -650,
+                "tol": 500
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "checks": []
+  }
+}

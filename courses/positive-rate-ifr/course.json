@@ -1,0 +1,74 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "Basic instrument flying",
+      "summary": "The aircraft flown by the panel alone: the attitude indicator in place of the horizon, a scan that never rests on one instrument, and the turns, climbs, descents, and slow flight you already know, to an altitude and a heading.",
+      "sections": [
+        {
+          "id": "scan",
+          "title": "The scan, level flight, and turns",
+          "summary": "What replaces the horizon, where the eyes go and for how long, and the turn every instrument procedure is drawn for.",
+          "theory": [
+            "instrument-flight",
+            "scan",
+            "illusions"
+          ],
+          "lessons": [
+            "navigraph-ifr-01",
+            "instrument-level",
+            "instrument-turns"
+          ]
+        },
+        {
+          "id": "vertical",
+          "title": "Climbs, descents, and slow flight",
+          "summary": "A climb and a descent to a chosen altitude, each with its turns, then the airspeed taken down to the approach end of the range and back.",
+          "theory": [
+            "scan"
+          ],
+          "lessons": [
+            "instrument-climb",
+            "instrument-descent",
+            "instrument-slow-flight",
+            "milestone-01"
+          ]
+        }
+      ]
+    }
+  ],
+  "intro": "This course follows C172 PPL: First Solo and assumes you can fly everything in it by looking outside. Here the outside is taken away. You fly the same aircraft through the same maneuvers with only the instruments, which is where every IFR flight begins.",
+  "later": "Not in this course yet: navigation by instruments, the autopilot, and approaches.",
+  "links": [
+    {
+      "label": "FAA Instrument Flying Handbook",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+    },
+    {
+      "label": "FAA Instrument Procedures Handbook",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+    },
+    {
+      "label": "Aeronautical Information Manual (AIM)",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+    },
+    {
+      "label": "Navigraph Academy Instrument Flying",
+      "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying"
+    }
+  ],
+  "welcome": {
+    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, ready for an IFR flight plan",
+    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the stage. Lessons open one at a time, as each one before is done.",
+    "after": [
+      {
+        "title": "Fly it in the weather of the day",
+        "text": "The cloud these lessons set is calm and smooth. Fly them again in a real overcast, with its wind and its bumps."
+      },
+      {
+        "title": "By landmark, heading, and clock",
+        "text": "C172 PPL: Visual navigation leaves the pattern on routes you plan yourself, as far as a solo cross-country."
+      }
+    ]
+  }
+}

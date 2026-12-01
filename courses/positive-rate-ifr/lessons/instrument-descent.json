@@ -1,0 +1,65 @@
+{
+  "id": "instrument-descent",
+  "kind": "maneuver",
+  "title": "Descents",
+  "tagline": "Descend 500 ft at 500 ft per minute on a heading and level off, then turn in the descent.",
+  "briefing": "Today you descend to an altitude by the instruments, with the power left on: 500 ft per minute, a heading held, and a level-off 500 ft lower. Then you turn while descending, as an arrival does.",
+  "setup": [
+    "Straight-and-level cruise, trimmed.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud.",
+    "Calm, smooth air, and an altitude that keeps the whole lesson no lower than 2,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Descend, and level off",
+      "steps": [
+        "Note the altitude and the heading. The level-off is 500 ft lower.",
+        "Reduce the power to about 2000 RPM and lower the nose to the horizon line.",
+        "Adjust the power for 500 ft per minute down, and trim.",
+        "Glance at the airspeed, the vertical speed, and the heading in turn, and come back to the attitude indicator.",
+        "About 50 ft before the altitude, set cruise power and raise the nose to the level attitude.",
+        "Trim."
+      ]
+    },
+    {
+      "title": "Descending turns",
+      "steps": [
+        "In the descent at 500 ft per minute, roll to 15° of bank.",
+        "Hold the rate with a touch of back pressure. Hold the turn for 20 seconds.",
+        "Roll wings level, then turn the other way."
+      ]
+    }
+  ],
+  "standards": [
+    "A steady descent of about 500 ft per minute: the rate moves no more than 400 ft per minute in all (500 in the turns).",
+    "Airspeed between 85 and 110 kts.",
+    "Heading ±10° in the straight descent.",
+    "Level-off within 100 ft of 500 ft below the start.",
+    "Bank 15° ±5° in the turns.",
+    "Ball centered in the turns."
+  ],
+  "targets": [],
+  "theory": [
+    "scan"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Anywhere from about 1800 to 2000 RPM gives this descent, depending on the weight and the altitude. Set the rate you want and accept the RPM that gives it.",
+      "source": "Course setting"
+    }
+  ],
+  "context": {
+    "text": "In cloud a descent is always to an altitude you were given, at a rate you chose. Leaving the power on keeps the descent shallow and the engine warm, and makes the rate easy to adjust.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Reduce the power to about 2000 RPM and lower the nose to the horizon line. Set 500 ft per minute with the power, and trim. Hold the rate and the heading. About 50 ft before the new altitude set cruise power and raise the nose. In the descending turns, hold 15° of bank and the rate for 20 seconds each way.",
+    "feel": "A small change all round: a little less power, a nose two or three degrees lower. The nose swings slightly right as the power comes off.",
+    "why": "With the airspeed held by the pitch attitude, power decides the rate of descent. A known attitude and a known power setting give a known descent, which is what makes it repeatable without a horizon."
+  }
+}

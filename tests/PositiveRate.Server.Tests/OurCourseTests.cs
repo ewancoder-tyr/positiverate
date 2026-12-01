@@ -18,6 +18,7 @@ public class OurCourseTests
     [Theory]
     [InlineData(TestSchool.CourseId, "C172 PPL: First Solo", 7)]
     [InlineData(TestSchool.NavigationCourseId, "C172 PPL: Visual navigation", 3)]
+    [InlineData(TestSchool.InstrumentCourseId, "C172 IFR: Instrument flying", 1)]
     [InlineData(TestSchool.ExtremeCourseId, "C172 PPL: Extreme conditions", 1)]
     [InlineData(TestSchool.AdvancedCourseId, "C172 PPL: Advanced", 8)]
     public void The_shipped_syllabus_fits_together(string id, string title, int stages)
@@ -39,7 +40,7 @@ public class OurCourseTests
     {
         var listed = new CourseLibrary(TestSchool.CoursesDir).Listed.Select(c => c.Id).ToList();
 
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.ExtremeCourseId], listed);
+        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId], listed);
     }
 
     /// <summary>Nothing of what left one course for another is still in the first: no two of our courses share a lesson or an exercise.</summary>
@@ -56,6 +57,7 @@ public class OurCourseTests
         Assert.Empty(Course(TestSchool.AdvancedCourseId).Curriculum.Practice);
         Assert.Empty(Course(TestSchool.ExtremeCourseId).Curriculum.Practice);
         Assert.Empty(Course(TestSchool.NavigationCourseId).Curriculum.Practice);
+        Assert.Empty(Course(TestSchool.InstrumentCourseId).Curriculum.Practice);
 
         static IEnumerable<string> Lessons(CoursePackage course) =>
             course.Curriculum.Lessons.Concat(course.Curriculum.Practice).Where(l => l.Kind != LessonKind.Milestone).Select(l => l.Id);
@@ -68,6 +70,7 @@ public class OurCourseTests
     [Theory]
     [InlineData(TestSchool.CourseId, "quick", "full")]
     [InlineData(TestSchool.NavigationCourseId, "quick", "full")]
+    [InlineData(TestSchool.InstrumentCourseId, "quick", "full")]
     [InlineData(TestSchool.ExtremeCourseId, "procedures")]
     [InlineData(TestSchool.AdvancedCourseId, "quick", "full")]
     public void Our_courses_carry_the_checklists_apps_checklists_unchanged(string id, params string[] checklists)
@@ -105,12 +108,13 @@ public class OurCourseTests
 
     /// <summary>
     /// Fourteen Navigraph lessons, with 7 and 8 (takeoff, landings) read together as they share one video, and 13 and 14 (the cross-country
-    /// and the solo cross-country) as they lead to one flight: 1 to 10, up to the first solo, in First Solo and 11 to 14 in Visual navigation. Advanced has none left. Extreme conditions reads the FAA's handbook and no Navigraph lesson.
+    /// and the solo cross-country) as they lead to one flight: 1 to 10, up to the first solo, in First Solo and 11 to 14 in Visual navigation. Instrument flying reads the first lesson of Navigraph's Instrument Flying course. Advanced has none left. Extreme conditions reads the FAA's handbook and no Navigraph lesson.
     /// No lesson is built on a reading of another course.
     /// </summary>
     [Theory]
     [InlineData(TestSchool.CourseId, 9)]
     [InlineData(TestSchool.NavigationCourseId, 3)]
+    [InlineData(TestSchool.InstrumentCourseId, 1)]
     [InlineData(TestSchool.ExtremeCourseId, 0)]
     [InlineData(TestSchool.AdvancedCourseId, 0)]
     public void Every_Navigraph_lesson_is_read_before_the_lessons_built_on_it(string id, int readings)

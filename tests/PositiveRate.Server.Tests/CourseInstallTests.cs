@@ -163,9 +163,9 @@ public sealed class CourseInstallTests : IDisposable
 
         Assert.Equal(Added, installed.GetProperty("course").GetProperty("id").GetString());
         var courses = await CoursesAsync(school);
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.ExtremeCourseId, Added], courses.Keys);
+        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId, Added], courses.Keys);
         // With one courses folder, an added course lies beside the school's own, and is a course like them.
-        Assert.Equal([Added, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([Added, TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
         Assert.All(courses.Values, course => Assert.Equal("main", course.GetProperty("place").GetString()));
         Assert.Equal(1, Version(courses[Added]));
         // Every device hears that the courses changed.
@@ -180,13 +180,13 @@ public sealed class CourseInstallTests : IDisposable
 
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.DeleteAsync($"/api/courses/{Added}")).StatusCode);
 
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.ExtremeCourseId], (await CoursesAsync(school)).Keys);
+        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId], (await CoursesAsync(school)).Keys);
         // The student was taking it: they are back in the first course, as when none was chosen.
         Assert.Equal(TestSchool.CourseId, (await school.Http.GetFromJsonAsync<JsonElement>("/api/student")).GetProperty("course").GetString());
         Assert.Equal(HttpStatusCode.NotFound, (await school.Http.GetAsync($"/api/courses/{Added}/syllabus")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await school.Http.GetAsync($"/api/speech?text={Uri.EscapeDataString(OwnLine)}&course={Added}&voice=us")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await school.Http.DeleteAsync($"/api/courses/{Added}")).StatusCode);
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
 
         // Installed again, the progress made in it is still there: it is kept by the course's id.
         await InstalledAsync(school, Archive(folder));
@@ -209,14 +209,14 @@ public sealed class CourseInstallTests : IDisposable
         Assert.Equal(ThereTitle, answer.GetProperty("existing").GetProperty("title").GetString());
         Assert.Equal("main", answer.GetProperty("existing").GetProperty("place").GetString());
         Assert.Equal(Has, Version((await CoursesAsync(school))[There]));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
 
         // With it, the course the school came with is replaced like any other, and by a lower version too.
         await InstalledAsync(school, newer, replace: true);
         Assert.Equal(9, Version((await CoursesAsync(school))[There]));
         await InstalledAsync(school, Archive(Course(There, version: 3)), replace: true);
         Assert.Equal(3, Version((await CoursesAsync(school))[There]));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
 
         // A folder the school could not read is asked about as well: it may be somebody's work with a slip in it.
         File.WriteAllText(Path.Combine(Main, There, "manifest.json"), "{ not json");
@@ -243,8 +243,8 @@ public sealed class CourseInstallTests : IDisposable
 
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.DeleteAsync($"/api/courses/{TestSchool.CourseId}")).StatusCode);
 
-        Assert.Equal([TestSchool.NavigationCourseId, TestSchool.ExtremeCourseId], (await CoursesAsync(school)).Keys);
-        Assert.Equal([TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId], (await CoursesAsync(school)).Keys);
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
         // With the first of our courses gone, a student who chose none is in the next one listed.
         Assert.Equal(TestSchool.NavigationCourseId, (await school.Http.GetFromJsonAsync<JsonElement>("/api/student")).GetProperty("course").GetString());
         Assert.Equal(HttpStatusCode.NotFound, (await school.Http.GetAsync($"/api/courses/{TestSchool.CourseId}/archive")).StatusCode);
@@ -366,7 +366,7 @@ public sealed class CourseInstallTests : IDisposable
             var response = await InstallAsync(school, archive, sha256);
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.Contains(reason, await ErrorAsync(response), StringComparison.Ordinal);
-            Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+            Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
             Assert.DoesNotContain(Added, (await CoursesAsync(school)).Keys);
         }
 
@@ -400,7 +400,7 @@ public sealed class CourseInstallTests : IDisposable
         // With the checksum it really has, in either case of the letters, it is taken.
         var sha = Convert.ToHexString(SHA256.HashData(good));
         Assert.Equal(HttpStatusCode.OK, (await InstallAsync(school, good, sha.ToLowerInvariant())).StatusCode);
-        Assert.Equal([Added, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([Added, TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
     }
 
     [Fact]
@@ -422,7 +422,7 @@ public sealed class CourseInstallTests : IDisposable
 
         // Removed: the same.
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.DeleteAsync($"/api/courses/{There}")).StatusCode);
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId], (await CoursesAsync(school)).Keys);
+        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId], (await CoursesAsync(school)).Keys);
         var kept = KeptAside(Main);
         Assert.Equal(2, kept.Length);
         Assert.EndsWith($"-{There}-v{Has + 1}", kept[1], StringComparison.Ordinal);
@@ -514,7 +514,7 @@ public sealed class CourseInstallTests : IDisposable
             Assert.Equal(HttpStatusCode.NotFound, (await school.Http.DeleteAsync($"/api/courses/{name}")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await school.Http.DeleteAsync($"/api/courses/{There}?place=elsewhere")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await school.Http.DeleteAsync($"/api/courses/{There}?place=extra")).StatusCode);
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
     }
 
     [Fact]
@@ -528,7 +528,7 @@ public sealed class CourseInstallTests : IDisposable
 
         Assert.Equal(HttpStatusCode.Forbidden, (await school.Http.SendAsync(request)).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await school.Http.SendAsync(removal)).StatusCode);
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.ExtremeCourseId], (await CoursesAsync(school)).Keys);
+        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId], (await CoursesAsync(school)).Keys);
     }
 
     [Fact]
@@ -546,7 +546,7 @@ public sealed class CourseInstallTests : IDisposable
         Assert.Equal(HttpStatusCode.Conflict, (await school.Http.DeleteAsync($"/api/courses/{Added}")).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await school.Http.DeleteAsync($"/api/courses/{TestSchool.CourseId}")).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await school.Http.PostAsync("/api/courses/rescan", null)).StatusCode);
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.ExtremeCourseId, Added], (await CoursesAsync(school)).Keys);
+        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId, TestSchool.InstrumentCourseId, TestSchool.ExtremeCourseId, Added], (await CoursesAsync(school)).Keys);
         // Exporting changes nothing, so it is allowed.
         Assert.Equal(HttpStatusCode.OK, (await school.Http.GetAsync($"/api/courses/{Added}/archive")).StatusCode);
 
@@ -643,7 +643,7 @@ public sealed class CourseInstallTests : IDisposable
         await InstalledAsync(school, Archive(Course()));
 
         Assert.Equal([Added], Names(Extra));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Names(Main));
         var courses = await CoursesAsync(school);
         Assert.Equal("extra", courses[Added].GetProperty("place").GetString());
         Assert.Equal("main", courses[There].GetProperty("place").GetString());
@@ -661,7 +661,7 @@ public sealed class CourseInstallTests : IDisposable
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.DeleteAsync($"/api/courses/{Added}")).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.DeleteAsync($"/api/courses/{There}")).StatusCode);
         Assert.Empty(Names(Extra));
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.NavigationCourseId], Names(Main));
     }
 
     [Fact]
@@ -709,7 +709,7 @@ public sealed class CourseInstallTests : IDisposable
         Assert.Equal(5, Version(kept));
         Assert.Equal("extra", kept.GetProperty("place").GetString());
         Assert.False(kept.TryGetProperty("duplicate", out _));
-        Assert.Equal([TestSchool.CourseId, TestSchool.NavigationCourseId], Names(Main));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.NavigationCourseId], Names(Main));
     }
 
     [Fact]
@@ -789,14 +789,14 @@ public sealed class CourseInstallTests : IDisposable
     public async Task With_a_read_only_main_folder_and_no_other_the_school_teaches_and_changes_no_course()
     {
         await using var school = await ReadOnlySchoolAsync(extra: false);
-        Assert.Equal(3, (await CoursesAsync(school)).Count);
+        Assert.Equal(4, (await CoursesAsync(school)).Count);
         Assert.False((await ListAsync(school)).GetProperty("folders")[0].GetProperty("takesNew").GetBoolean());
 
         var install = await InstallAsync(school, Archive(Course()));
         Assert.Equal(HttpStatusCode.Conflict, install.StatusCode);
         Assert.Contains("read-only", await ErrorAsync(install), StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.Conflict, (await school.Http.DeleteAsync($"/api/courses/{There}")).StatusCode);
-        Assert.Equal(3, (await CoursesAsync(school)).Count);
+        Assert.Equal(4, (await CoursesAsync(school)).Count);
     }
 
     [Fact]
