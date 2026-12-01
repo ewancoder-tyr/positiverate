@@ -1,0 +1,213 @@
+$touch: 48px;
+$small: 0.875rem;
+$rule: 1px solid var(--line);
+
+:host {
+  display: block;
+}
+
+input:not([type='checkbox']),
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  background: var(--bg);
+  border: $rule;
+  border-radius: 6px;
+  font: inherit;
+  // Below 16px iOS zooms the page into a field that takes the focus.
+  font-size: 1rem;
+  color: var(--text);
+  resize: none;
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+  }
+}
+
+textarea {
+  // Grows with what is written, where the browser can; elsewhere it scrolls.
+  field-sizing: content;
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: $rule;
+  border-radius: 6px;
+  font: inherit;
+  font-size: $small;
+  color: var(--muted);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:disabled {
+    opacity: 0.35;
+  }
+
+  &.danger {
+    color: var(--red);
+  }
+}
+
+label {
+  display: block;
+  font-size: $small;
+  color: var(--muted);
+}
+
+.sheet {
+  display: grid;
+  // A field never widens its column past the screen.
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.group {
+  margin-bottom: 22px;
+}
+
+.group-title {
+  flex: 1;
+  font-size: 1.125rem !important;
+  font-weight: 700;
+}
+
+.list {
+  margin-top: 8px;
+  background: var(--panel);
+  border: $rule;
+  border-radius: 10px;
+
+  &.open {
+    border-color: var(--amber);
+  }
+
+  .head {
+    padding-right: 6px;
+  }
+
+  .sheet {
+    margin: 0;
+    padding: 0 10px 12px;
+  }
+}
+
+.name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: $touch;
+  border: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.count {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: 1fr 38% auto;
+    gap: 6px;
+    padding: 6px 6px 6px 10px;
+    border-top: $rule;
+  }
+}
+
+.action {
+  font-family: var(--mono) !important;
+  font-weight: 700 !important;
+}
+
+.more {
+  border: 0;
+  font-weight: 700;
+  color: var(--sky);
+
+  &[aria-expanded='true'] {
+    color: var(--amber);
+  }
+}
+
+.about {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 8px;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: 1fr 38%;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-size: $small;
+  font-weight: 700;
+}
+
+.tick {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+
+  input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--amber);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+
+  .list > & {
+    padding: 8px 10px;
+    border-top: $rule;
+  }
+
+  .danger {
+    margin-right: auto;
+  }
+}
+
+.add {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border-style: dashed;
+}

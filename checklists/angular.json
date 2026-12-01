@@ -32,7 +32,10 @@
               }
             ],
             "styles": ["src/styles.scss"],
-            "inlineStyleLanguage": "scss"
+            "inlineStyleLanguage": "scss",
+            "define": {
+              "AUTHORING": "false"
+            }
           },
           "configurations": {
             "production": {
@@ -55,6 +58,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "author": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "define": {
+                "AUTHORING": "true"
+              }
             }
           },
           "defaultConfiguration": "production"
@@ -70,6 +81,11 @@
             },
             "development": {
               "buildTarget": "checklists:build:development"
+            },
+            "author": {
+              "buildTarget": "checklists:build:author",
+              "proxyConfig": "dev/author-proxy.json",
+              "host": "0.0.0.0"
             }
           },
           "defaultConfiguration": "development"

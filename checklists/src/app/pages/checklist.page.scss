@@ -22,7 +22,7 @@ main {
   color: var(--muted);
 }
 
-.details {
+.bar {
   min-height: 40px;
   padding: 0 12px;
   background: none;
@@ -36,6 +36,10 @@ main {
   &[aria-pressed='true'] {
     border-color: var(--sky);
     color: var(--sky);
+  }
+
+  &:disabled {
+    opacity: 0.35;
   }
 }
 

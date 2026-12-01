@@ -14,12 +14,12 @@ npm run build
 npm run shots -- <folder>
 ```
 
-`dev/shots.mjs` serves the build itself, opens it in headless Chromium at a phone's size (390 by 844) and a tablet's (820 by 1180), taps through it as a thumb would, and writes one picture per state into the folder: the Quick checklist untouched, with lines marked, and after a list was finished; the Full checklist opened at one list with the steam variant, with one line's how and why, and with Details on; the first page with a count.
+`dev/shots.mjs` serves the build itself, opens it in headless Chromium at a phone's size (390 by 844) and a tablet's (820 by 1180), taps through it as a thumb would, and writes one picture per state into the folder: the Quick checklist untouched, with lines marked, and after a list was finished; the Full checklist opened at one list with the steam variant, with one line's how and why, with Details on, and in the editor with a list and one of its lines open; the first page with a count.
 
 - Once: `npm install` in `dev/`. Chromium is `/usr/bin/chromium` unless `CHROMIUM` names another.
 - Write the pictures to a scratch folder, never into the repository.
 - The last line per device must read `scrolls sideways: nowhere | console errors: none`. Anything else is a defect.
-- **Read the pictures.** On each, check: nothing is cut off or overlaps; every line's item and action are both readable in full; the open list's top is under the bar, not behind it; the tally does not cover the line being marked.
+- **Read the pictures.** On each, check: nothing is cut off or overlaps; every line's item and action are both readable in full; the open list's top is under the bar, not behind it; the tally does not cover the line being marked; in the editor, every field shows its whole text.
 - A new state worth looking at (a new control, a new kind of line) gets a step in `dev/shots.mjs`. A renamed class there breaks the tool: update it with the change.
 
 ## The installed app, by hand

@@ -55,8 +55,17 @@ for (const [device, width, height] of DEVICES) {
   await tap('.more');
   await settle();
   await shot('full-one-line-told');
-  await tap('.details');
+  await tap('.bar');
   await shot('full-details');
+
+  await tap('.bar', 1);
+  await page.waitForSelector('app-checklist-editor .name');
+  await tap('app-checklist-editor .name');
+  await page.waitForSelector('app-checklist-editor .more');
+  await tap('app-checklist-editor .more');
+  await settle();
+  await (await page.$('app-checklist-editor .list.open')).scrollIntoView();
+  await shot('full-editing');
 
   await page.goto(base, { waitUntil: 'networkidle0' });
   await page.waitForSelector('.aircraft');

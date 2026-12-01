@@ -1,0 +1,61 @@
+$small: 0.875rem;
+
+:host {
+  display: block;
+  margin-bottom: 18px;
+}
+
+p,
+ul {
+  margin: 0 4px 10px;
+  font-size: $small;
+  color: var(--muted);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+button,
+::ng-deep app-save-as-default button {
+  min-height: 44px;
+  padding: 0 14px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: $small;
+  color: var(--muted);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:disabled {
+    opacity: 0.35;
+  }
+
+  &.armed {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  &.default {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+}
+
+.said,
+::ng-deep app-save-as-default .said {
+  flex-basis: 100%;
+  margin: 0 4px 10px;
+  font-size: $small;
+  color: var(--sky);
+}
+
+.faults {
+  padding-left: 20px;
+  color: var(--amber);
+}
