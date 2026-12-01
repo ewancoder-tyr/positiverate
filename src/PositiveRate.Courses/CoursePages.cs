@@ -3,26 +3,65 @@ namespace PositiveRate.Courses;
 // What a course shows beside its lessons: its checklists and its reference page. All of it is the author's content:
 // text is shown and never run, and a picture is a file of the course shown as a picture only.
 
-/// <param name="SteamItem">A different name on the steam-gauge panel.</param>
-/// <param name="Steam">A different action on the steam-gauge panel.</param>
-/// <param name="How">How or why, shown under the line.</param>
+/// <summary>One fit of the aircraft whose checklist lines differ: a panel, an engine, floats.</summary>
+public sealed record ChecklistVariant(string Id, string Label);
+
+/// <summary>What a line reads on one variant, where that differs.</summary>
+public sealed record ChecklistItemVariant(string? Item = null, string? Action = null);
+
+/// <param name="Detail">How or why, shown under the line.</param>
 /// <param name="Note">A labelled difference from the POH or another source.</param>
-public sealed record ChecklistItem(string Item, string Action, string? SteamItem = null, string? Steam = null, string? How = null, string? Note = null);
+/// <param name="Variants">By variant id: what the line reads there, or null where that variant has no such line.</param>
+public sealed record ChecklistItem(string Item, string Action, string? Detail = null, string? Note = null, IReadOnlyDictionary<string, ChecklistItemVariant?>? Variants = null);
 
+/// <summary>What is run in one go.</summary>
+/// <param name="Id">Keeps the student's marks on the list when its title changes.</param>
+/// <param name="When">The condition for running the list.</param>
 /// <param name="Why">Why it exists. Shown on screen and left off the printed copy.</param>
-public sealed record Checklist(string Title, IReadOnlyList<ChecklistItem> Items, string? When = null, string? Why = null);
+public sealed record ChecklistList(string Id, string Title, IReadOnlyList<ChecklistItem> Items, string? When = null, string? Why = null);
 
-public sealed record ChecklistSection(string Title, IReadOnlyList<Checklist> Lists);
+/// <summary>A phase of the flight.</summary>
+public sealed record ChecklistGroup(string Id, string Title, IReadOnlyList<ChecklistList> Lists);
 
-/// <summary>A whole set of checklists for one way of using them: a short one for flight, a full one for learning.</summary>
-/// <param name="Id">Keeps the student's marks on this set apart from those on other sets.</param>
-/// <param name="Label">What the choice between sets calls it, such as "Quick".</param>
+/// <summary>
+/// One checklist of the aircraft: a short one for flight, a full one for learning. The shape is the checklists app's own
+/// (<c>checklists/docs/format.md</c>), so a checklist exported there is put into a course as it is.
+/// </summary>
+/// <param name="Id">Keeps the student's marks on this checklist apart from those on the others.</param>
 /// <param name="Source">Where the lists come from, shown under them.</param>
-/// <param name="Detailed">Every line shows its how and why.</param>
 /// <param name="Rules">Rules for using the lists, shown above them.</param>
-public sealed record ChecklistSet(string Id, string Label, string Summary, IReadOnlyList<ChecklistSection> Sections, string? Source = null, bool Detailed = false, IReadOnlyList<string>? Rules = null);
+public sealed record Checklist(string Id, string Title, string Summary, IReadOnlyList<ChecklistGroup> Groups, string? Source = null, IReadOnlyList<string>? Rules = null);
 
-public sealed record CourseChecklists(string Title, string Lede, IReadOnlyList<ChecklistSet> Sets);
+/// <param name="Variants">The fits the student chooses between. The first is shown until they choose.</param>
+public sealed record CourseChecklists(string Title, string Lede, IReadOnlyList<Checklist> Checklists, IReadOnlyList<ChecklistVariant>? Variants = null)
+{
+    /// <summary>What a course's checklists must not be: an id that cannot key a mark or is there twice, a variant the course does not name.</summary>
+    public IEnumerable<string> Problems()
+    {
+        var variants = (Variants ?? []).Select(v => v.Id).ToList();
+        foreach (var id in variants.Where(id => !IsId(id))) yield return $"The variant '{id}' needs an id of {IdRule}.";
+        foreach (var id in Twice(variants)) yield return $"The variant '{id}' is there twice.";
+        foreach (var id in Checklists.Select(c => c.Id).Where(id => !IsId(id))) yield return $"The checklist '{id}' needs an id of {IdRule}.";
+        foreach (var id in Twice(Checklists.Select(c => c.Id))) yield return $"The checklist '{id}' is there twice.";
+
+        foreach (var checklist in Checklists)
+        {
+            var lists = checklist.Groups.SelectMany(g => g.Lists).ToList();
+            foreach (var id in checklist.Groups.Select(g => g.Id).Concat(lists.Select(l => l.Id)).Where(id => !IsId(id))) yield return $"In the checklist '{checklist.Id}', '{id}' needs an id of {IdRule}.";
+            foreach (var id in Twice(checklist.Groups.Select(g => g.Id))) yield return $"In the checklist '{checklist.Id}', the group '{id}' is there twice.";
+            foreach (var id in Twice(lists.Select(l => l.Id))) yield return $"In the checklist '{checklist.Id}', the list '{id}' is there twice.";
+            foreach (var list in lists)
+                foreach (var variant in list.Items.SelectMany(i => i.Variants?.Keys ?? []).Distinct().Where(v => !variants.Contains(v)))
+                    yield return $"The list '{list.Id}' of the checklist '{checklist.Id}' has a line for the variant '{variant}', which the course's checklists don't name.";
+        }
+    }
+
+    private const string IdRule = "lower-case letters, digits, and single dashes";
+
+    private static bool IsId(string id) => id.Split('-').All(part => part.Length > 0 && part.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9'));
+
+    private static IEnumerable<string> Twice(IEnumerable<string> ids) => ids.GroupBy(id => id).Where(g => g.Count() > 1).Select(g => g.Key);
+}
 
 /// <summary>A labelled point on a picture. Coordinates are in the picture's own units.</summary>
 public sealed record ImagePoint(double X, double Y, double LabelX, double LabelY, string Title, IReadOnlyList<string>? Lines = null);

@@ -213,21 +213,12 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-
-  + .line {
-    margin-top: 4px;
-  }
 }
 
 .action {
   text-align: right;
   font-family: var(--mono);
   font-size: $text-note;
-
-  &.nf {
-    font-family: var(--sans);
-    color: var(--muted);
-  }
 }
 
 .how {
@@ -240,15 +231,6 @@ button {
     padding-left: 8px;
     border-left: 2px solid var(--amber);
   }
-}
-
-// Which instruments a line is for: G1000 or steam.
-.tag {
-  display: inline-block;
-  min-width: 3.4em;
-  font-size: 0.72em;
-  letter-spacing: 0.04em;
-  color: var(--sky);
 }
 
 // What is checked so far, kept in view while anything is.
@@ -359,21 +341,12 @@ button {
 
   .line {
     gap: 2mm;
-
-    + .line {
-      margin-top: 0.55mm;
-    }
   }
 
   .action {
     font-size: 0.95em;
     font-weight: 700;
     color: $ink;
-
-    &.nf {
-      font-weight: 400;
-      color: $ink;
-    }
   }
 
   .how,
@@ -387,10 +360,5 @@ button {
   .how.note {
     padding-left: 1mm;
     border-left: 0.4mm solid $ink;
-  }
-
-  .tag {
-    font-weight: 700;
-    color: $ink;
   }
 }

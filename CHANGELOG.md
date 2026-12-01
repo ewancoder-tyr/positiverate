@@ -4,6 +4,8 @@ Every release of Positive Rate, newest first.
 
 ## Unreleased
 
+- Checklists: choose G1000 or Steam gauges, and every line reads for your panel, on the page and on the printed sheet. A line the steam panel lacks is no longer listed there. Lines marked before this update are unmarked.
+- A course carries its checklists in the format of the checklists app, so a checklist written there goes into a course as it is. A course whose checklists were written for an earlier version is refused until it is updated: update Visual navigation and Extreme conditions from the catalog.
 - Every switch, cold and dark: the master switch now goes on before the lights and the avionics, which have no power without it. The dimmers are turned fully down first, and the radio dimmer up once the avionics master is on, so the radio displays can be read.
 - C172 PPL: Visual navigation can be flown in a G1000 Cessna 172. The lessons whose switches differ (Every switch, cold and dark; Engine start; the run-up; the shutdown; A complete flight, ramp to ramp) offer Steam gauges or G1000 on the lesson page. The G1000 way tests and arms the standby battery, reads the bus voltages, sets the standby altimeter, checks the HSI against the compass, and switches the standby battery off at the end. Your choice is remembered for every lesson, and a pass in either way passes the lesson.
 - C172 PPL: Visual navigation: the after-landing flow now switches the landing light off with the strobes, and the shutdown grades it off while you taxi in. The After landing checklist lists it too.

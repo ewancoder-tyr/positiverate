@@ -90,13 +90,17 @@ public sealed class TypeScriptContracts
             var set = constructed.Contains(property.Name) || property.SetMethod is not null;
             if (!set) continue; // Computed from the others, so it is never written.
 
-            var nullable = Nullable.GetUnderlyingType(property.PropertyType) is not null || _nullability.Create(property).ReadState == NullabilityState.Nullable;
+            var nullability = _nullability.Create(property);
+            var nullable = Nullable.GetUnderlyingType(property.PropertyType) is not null || nullability.ReadState == NullabilityState.Nullable;
             // Left out of the JSON: a null, a constructor argument with a default, or a property the exercise file may omit.
             // A property the server always writes, though a file may leave it out, is never missing for the web app.
             var always = property.GetCustomAttribute<JsonIgnoreAttribute>()?.Condition == JsonIgnoreCondition.Never;
             var optional = !always && (nullable || defaulted.Contains(property.Name)
                 || (!constructed.Contains(property.Name) && property.GetCustomAttribute<RequiredMemberAttribute>() is null));
-            lines.Add($"  {JsonNamingPolicy.CamelCase.ConvertName(property.Name)}{(optional ? "?" : "")}: {Name(property.PropertyType)};");
+            var name = Name(property.PropertyType);
+            // A null among a map's values is written, unlike a null property, so the page must expect it.
+            if (DictionaryValue(property.PropertyType) is not null && nullability.GenericTypeArguments is [_, { ReadState: NullabilityState.Nullable }]) name = $"{name[..^1]} | null>";
+            lines.Add($"  {JsonNamingPolicy.CamelCase.ConvertName(property.Name)}{(optional ? "?" : "")}: {name};");
         }
 
         return $"export interface {type.Name} {{\n{string.Join('\n', lines)}\n}}";

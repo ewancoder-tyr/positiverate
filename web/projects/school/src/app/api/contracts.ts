@@ -244,7 +244,7 @@ export interface ChartRefLine {
 
 export interface ChartSample {
   t: number;
-  values: Record<string, number>;
+  values: Record<string, number | null>;
 }
 
 export interface CheckResult {
@@ -263,34 +263,44 @@ export type CheckSpec = AtStepCheck | BandCheck | BandAbsCheck | ChangeCheck | C
 export type CheckStatus = 'pass' | 'fail' | 'not-checked' | 'manual' | 'noted';
 
 export interface Checklist {
+  id: string;
+  title: string;
+  summary: string;
+  groups: ChecklistGroup[];
+  source?: string;
+  rules?: string[];
+}
+
+export interface ChecklistGroup {
+  id: string;
+  title: string;
+  lists: ChecklistList[];
+}
+
+export interface ChecklistItem {
+  item: string;
+  action: string;
+  detail?: string;
+  note?: string;
+  variants?: Record<string, ChecklistItemVariant | null>;
+}
+
+export interface ChecklistItemVariant {
+  item?: string;
+  action?: string;
+}
+
+export interface ChecklistList {
+  id: string;
   title: string;
   items: ChecklistItem[];
   when?: string;
   why?: string;
 }
 
-export interface ChecklistItem {
-  item: string;
-  action: string;
-  steamItem?: string;
-  steam?: string;
-  how?: string;
-  note?: string;
-}
-
-export interface ChecklistSection {
-  title: string;
-  lists: Checklist[];
-}
-
-export interface ChecklistSet {
+export interface ChecklistVariant {
   id: string;
   label: string;
-  summary: string;
-  sections: ChecklistSection[];
-  source?: string;
-  detailed?: boolean;
-  rules?: string[];
 }
 
 export interface ClearDataRequest {
@@ -355,7 +365,8 @@ export interface Course {
 export interface CourseChecklists {
   title: string;
   lede: string;
-  sets: ChecklistSet[];
+  checklists: Checklist[];
+  variants?: ChecklistVariant[];
 }
 
 export interface CourseCopy {

@@ -1,18 +1,21 @@
 {
   "title": "Checklists",
   "lede": "The Cessna 172S procedures this course flies.",
-  "sets": [
+  "checklists": [
     {
-      "id": "c172-extreme",
-      "label": "Procedures",
+      "id": "procedures",
+      "title": "Procedures",
       "summary": "Short field, engine failure after takeoff, and crosswind.",
-      "source": "Cessna 172S POH, Revision 5 (19 July 2004), Sections 3 and 4, with the airspeeds this course flies. For simulator use only. Check each against the POH of your aircraft.",
-      "sections": [
+      "source": "Cessna 172S POH, Revision 5 (19 July 2004), Sections 3 and 4, with the airspeeds flown in Positive Rate’s Extreme conditions course. For simulator use only. Check each against the POH of your aircraft.",
+      "groups": [
         {
+          "id": "short-field",
           "title": "Short field",
           "lists": [
             {
+              "id": "short-field-takeoff",
               "title": "Short-field takeoff",
+              "why": "Full power before the roll and the obstacle speed in the climb give the shortest distance to clear 50 ft.",
               "items": [
                 {
                   "item": "Wing flaps",
@@ -49,11 +52,12 @@
                   "action": "RETRACT SLOWLY",
                   "note": "After reaching 60 KIAS."
                 }
-              ],
-              "why": "Full power before the roll and the obstacle speed in the climb give the shortest distance to clear 50 ft."
+              ]
             },
             {
+              "id": "short-field-landing",
               "title": "Short-field landing",
+              "why": "The lowest safe approach airspeed leaves the least energy to lose on the runway. Flaps up puts the weight on the wheels.",
               "items": [
                 {
                   "item": "Airspeed",
@@ -86,16 +90,18 @@
                   "item": "Wing flaps",
                   "action": "RETRACT"
                 }
-              ],
-              "why": "The lowest safe approach airspeed leaves the least energy to lose on the runway. Flaps up puts the weight on the wheels."
+              ]
             }
           ]
         },
         {
+          "id": "emergency",
           "title": "Emergency",
           "lists": [
             {
+              "id": "engine-failure-during-the-takeoff-roll",
               "title": "Engine failure during the takeoff roll",
+              "why": "Stop on the runway that is left, then make the aircraft safe.",
               "items": [
                 {
                   "item": "Throttle",
@@ -121,12 +127,13 @@
                   "item": "Master switch",
                   "action": "OFF"
                 }
-              ],
-              "why": "Stop on the runway that is left, then make the aircraft safe."
+              ]
             },
             {
+              "id": "engine-failure-immediately-after-takeoff",
               "title": "Engine failure immediately after takeoff",
               "when": "From memory.",
+              "why": "The airspeed comes first. The rest shuts off fuel and electricity before the touchdown and makes sure the door will open after it.",
               "items": [
                 {
                   "item": "Airspeed",
@@ -161,16 +168,18 @@
                   "item": "Land",
                   "action": "STRAIGHT AHEAD"
                 }
-              ],
-              "why": "The airspeed comes first. The rest shuts off fuel and electricity before the touchdown and makes sure the door will open after it."
+              ]
             }
           ]
         },
         {
+          "id": "crosswind",
           "title": "Crosswind",
           "lists": [
             {
+              "id": "crosswind-landing",
               "title": "Crosswind landing",
+              "why": "The POH names the wing-low method as the one that gives the best control. Less flap means less drift to correct and better control in the flare.",
               "items": [
                 {
                   "item": "Wing flaps",
@@ -193,8 +202,7 @@
                   "item": "Landing roll",
                   "action": "AILERON INTO THE WIND"
                 }
-              ],
-              "why": "The POH names the wing-low method as the one that gives the best control. Less flap means less drift to correct and better control in the flare."
+              ]
             }
           ]
         }

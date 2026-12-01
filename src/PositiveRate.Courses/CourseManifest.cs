@@ -55,8 +55,10 @@ public static class CourseFormat
     /// Format 14: <c>relaxed</c> on a check (wider limits a miss still passes within, as a note).
     /// Format 15: <c>startPlace</c> on an exercise (a spot the student may choose to begin at, cold and dark, in a new flight of the sim).
     /// Format 16: <c>alternativeOf</c> and <c>variant</c> on an exercise (another way to fly a lesson, chosen by the student; a pass of any passes it).
+    /// Format 17: <c>checklists.json</c> holds checklists in the checklists app's format: groups of lists with ids, a line's <c>detail</c>, and the
+    /// aircraft's <c>variants</c> in place of a second wording for steam gauges. The earlier <c>sets</c> are no longer read.
     /// </summary>
-    public const int Current = 16;
+    public const int Current = 17;
 
     // The first format that has each of these. A package that uses one is offered only to schools that read it (see Needed).
     public const int VoiceSamples = 10;

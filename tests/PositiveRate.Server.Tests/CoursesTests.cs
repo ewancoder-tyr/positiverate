@@ -248,7 +248,12 @@ public sealed class CoursesTests : IDisposable
 
         // Our own course: its pages come with it, with the variables put in. Another course has its own, and one without pages serves none.
         var syllabus = await school.Http.GetFromJsonAsync<JsonElement>($"{own}/syllabus");
-        Assert.Equal(2, syllabus.GetProperty("checklists").GetProperty("sets").GetArrayLength());
+        Assert.Equal(2, syllabus.GetProperty("checklists").GetProperty("checklists").GetArrayLength());
+        var steam = syllabus.GetProperty("checklists").GetProperty("checklists")[0].GetProperty("groups").EnumerateArray().SelectMany(g => g.GetProperty("lists").EnumerateArray())
+            .SelectMany(l => l.GetProperty("items").EnumerateArray()).Where(i => i.TryGetProperty("variants", out _)).Select(i => i.GetProperty("variants").GetProperty("steam").ValueKind).ToList();
+        // A line the steam panel lacks reaches the page as null, not left out: left out, the line would read as on the G1000.
+        Assert.Contains(JsonValueKind.Null, steam);
+        Assert.Contains(JsonValueKind.Object, steam);
         var figures = syllabus.GetProperty("reference").GetProperty("blocks").EnumerateArray().Single(b => b.GetProperty("type").GetString() == "figures").GetProperty("figures");
         Assert.Equal("75 kts", figures.EnumerateArray().Single(f => f.GetProperty("id").GetString() == "vy").GetProperty("value").GetString());
         Assert.True(syllabus.GetProperty("theory").GetArrayLength() > 20);

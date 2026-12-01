@@ -80,10 +80,50 @@ A lesson can be flown in more than one way, such as on a steam-gauge panel and o
 
 `exams/<id>.json` holds `id`, `title`, `version`, `passPercent`, an optional `intro`, and `questions`: each with an `id`, a `text`, an optional `topic` and `why`, and `options` with `"correct": true` on the right ones. More than one correct option makes it a question where every one that applies is chosen. Name the exam in the stage's milestone lesson with `"exam": "<id>"`; the milestone is then done by passing the exam. Raise `version` when a change alters what a set of answers scores.
 
+## Checklists
+
+`checklists.json` holds the page's `title` and `lede`, the aircraft's `variants`, and `checklists`:
+
+```json
+{
+  "title": "Checklists",
+  "lede": "Cessna 172, from pre-start to securing the airplane.",
+  "variants": [{ "id": "g1000", "label": "G1000" }, { "id": "steam", "label": "Steam gauges" }],
+  "checklists": [
+    {
+      "id": "quick",
+      "title": "Quick",
+      "summary": "Short reference for use in flight.",
+      "groups": [
+        {
+          "id": "on-ground",
+          "title": "On ground",
+          "lists": [
+            {
+              "id": "cockpit-setup",
+              "title": "Cockpit setup",
+              "items": [
+                { "item": "Brakes", "action": "SET" },
+                { "item": "Standby battery", "action": "ARM", "variants": { "steam": null } },
+                { "item": "Avionics switches (BUS 1 & 2)", "action": "OFF", "variants": { "steam": { "item": "Avionics master" } } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Each entry of `checklists` is a checklist in the format of the checklists app ([checklists/docs/format.md](../checklists/docs/format.md) describes every property). A checklist written or reworded in that app is taken as it is: Export there, then put the file's content into `checklists`. The Checklists page offers the checklists by `title` and the `variants` by `label`; a line reads as its `variants` entry for the chosen one says, and is left out where that entry is `null`. A variant named on a line must be in `variants`. Ids are lower-case letters, digits, and single dashes; they key the student's marks, so keep one when its title changes.
+
+The Cessna 172 checklists of our own courses are written in the checklists app's library and copied in by `node dev/courses/sync-checklists.mjs`.
+
 ## Sharing
 
 The Courses page exports any course as `<id>-<version>.zip` and adds one from such a file. A zip of the folder made by any tool on any system is taken, and so is a folder copied into `courses/` by hand.
 
 ## The format number
 
-`format` in the manifest says which school can read the course. A school refuses a course written in a later format than it knows. When the school learns to read something new (a file, a property, a kind of check), `CourseFormat.Current` is raised, and a course that uses it states that format. `startPlace` needs format 15, `alternativeOf` and `variant` format 16.
+`format` in the manifest says which school can read the course. A school refuses a course written in a later format than it knows. When the school learns to read something new (a file, a property, a kind of check), `CourseFormat.Current` is raised, and a course that uses it states that format. `startPlace` needs format 15, `alternativeOf` and `variant` format 16, `checklists.json` format 17.
