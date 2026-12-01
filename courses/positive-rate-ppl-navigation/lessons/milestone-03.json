@@ -1,11 +1,12 @@
 {
   "id": "milestone-03",
   "kind": "milestone",
-  "title": "You can fly to another airport",
-  "tagline": "Stage 3 complete: Cross-country.",
-  "briefing": "You can now plan a flight that ends somewhere else and fly it: around the high ground, each leg at an altitude that clears it, the mixture set for the height, and an arrival briefed before the airport is in sight.",
+  "title": "You have flown a cross-country alone",
+  "tagline": "Stage 3 complete: Solo cross-country. The course is done.",
+  "briefing": "A flight to another airport, planned and flown with nobody to ask: around the high ground, each leg at an altitude that clears it, the mixture set for the height, and an arrival briefed before the airport is in sight. From a cold aircraft on one ramp to a cold aircraft on another, by a chart, a clock, and the view outside: this is what visual navigation is.",
   "milestone": {
     "canDo": [
+      "Plan a whole cross-country yourself: route, checkpoints, altitudes, times, the descent, and the arrival.",
       "Draw a route around ground too high to cross with a margin.",
       "Give every leg an altitude from the terrain under it.",
       "Work out where a descent begins.",
@@ -13,12 +14,15 @@
       "Lean the mixture by the tachometer, lean again after a climb, and enrich for the descent.",
       "Say what mountains ask of the weather, and what the wind does downwind of a ridge.",
       "Use the landing light where traffic is, and switch it off between.",
-      "Fly a planned route by hand to another airport 30 NM or more away, and land there."
+      "Fly 30 NM or more to an airport you have not seen, by hand, with no moving map and no prompts.",
+      "Plan a time for the flight that counts the ground as well as the air, and keep it.",
+      "Arrive with the fuel reserve intact.",
+      "Find the parking you planned at an unfamiliar airport."
     ]
   },
   "exam": "stage-03",
   "context": {
-    "text": "You can now plan a flight that ends somewhere else and fly it: around the high ground, each leg at an altitude that clears it, the mixture set for the height, and an arrival briefed before the airport is in sight.",
+    "text": "A flight to another airport, planned and flown with nobody to ask: around the high ground, each leg at an altitude that clears it, the mixture set for the height, and an arrival briefed before the airport is in sight. From a cold aircraft on one ramp to a cold aircraft on another, by a chart, a clock, and the view outside: this is what visual navigation is.",
     "readMore": []
   },
   "setup": [],

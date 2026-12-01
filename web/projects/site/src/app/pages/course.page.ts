@@ -37,8 +37,7 @@ export class CoursePage {
   protected readonly navigation: FlownLesson[] = [
     { title: 'Ground operations', covers: 'The fuel, electrical, and ignition systems, the engine start, the taxi by the airport diagram, the run-up, and the shutdown. Then all of it in one flight, from a cold aircraft back to a cold aircraft.' },
     { title: 'Local navigation', covers: 'A route planned on the chart, with checkpoints that can’t be mistaken. Then the route flown by hand, by landmark, heading, and clock, with no moving map.' },
-    { title: 'Cross-country', covers: 'A flight that ends at another airport: a route around high ground, an altitude for every leg, the mixture leaned for the height, and the arrival briefed before the airport is in sight.' },
-    { title: 'Solo cross-country', covers: 'A flight to another airport, planned and flown alone, with a time to keep and fuel to have left. Then the exam on the whole course.' },
+    { title: 'Solo cross-country', covers: 'A flight to another airport, planned and flown alone: a route around high ground, an altitude for every leg, the mixture leaned for the height, the arrival briefed before the airport is in sight, and fuel to have left. Then the exam on the whole course.' },
   ];
 
   /** From `courses/positive-rate-ppl-extreme`. */
