@@ -65,7 +65,7 @@ In a checkout the main course folder is the repository's own `courses/`, so addi
 - `dev/regression/`: comparing what two builds answer on the same data, for refactors that must change nothing.
 - `dev/reports/`: opening a pilot's problem report as a temporary school, with what a report holds and how sent ones are fetched from the website (see its README).
 - `dev/voice/`: recording lines and making the Piper pack (see [voices.md](voices.md)).
-- `dev/courses/sync-checklists.mjs`: copies the Cessna 172 checklists of First Solo into the other courses that carry them. Edit them in First Solo, then run it.
+- `dev/courses/sync-checklists.mjs`: writes the Cessna 172 checklists of the checklists app (`checklists/library/c172s`) into the courses that carry them. Edit them in the app (`npm run author` in `checklists/`), then run it.
 - `dev/model/`: converting the replay's aircraft model to glTF.
 
 ## Troubleshooting

@@ -32,7 +32,7 @@ Each course is a whole package with its own copy of every file. An id means some
 - `exercises/<id>.json`: how a flown lesson is graded. Some are hand-formatted: edit as text, never load and dump.
 - `variables.json`: figures used in many places. `"$vy"` where a number stands; `{vy}`, `{vy:words}`, `{vy:Words}` in text. No arithmetic: a derived figure is its own variable, named by what it means. When unsure whether a 75 is Vy or something else, leave the number and ask.
 - A course says it is unfinished with `"unfinished": true` in the manifest, never in its title or summary.
-- The Cessna 172 checklists are edited in First Solo's `checklists.json` only; `node dev/courses/sync-checklists.mjs` copies them into Visual navigation, and a test fails when the two differ.
+- The Cessna 172 checklists are edited in the checklists app only (`checklists/library/c172s`, with `npm run author` there); `node dev/courses/sync-checklists.mjs` writes them into every course's `checklists.json`, and a test fails when a course differs from the library. Never edit a course's `checklists.json` by hand, except its `title` and `lede`.
 - `tests/fixtures/courses/test` is a fixture, not a course: don't polish it or change its lines without the tests that name them.
 
 ## Exercises

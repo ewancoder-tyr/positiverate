@@ -47,7 +47,7 @@ All in this folder.
 
 ## Adding to the library
 
-Rewording a checklist that exists: `npm run author`, Edit, Save as default, then `npm test`. Something new:
+Rewording a checklist that exists: `npm run author`, Edit, Save as default, then `npm test`. While this folder is in the Positive Rate repository, the flight school's courses carry copies of the Cessna 172 checklists: after any change to `library/c172s/`, run `node ../dev/courses/sync-checklists.mjs`. Something new:
 
 1. A checklist: a file in `library/<aircraft>/`, its id added to that aircraft's `aircraft.json` (the order there is the order offered), and an import in `src/app/library.ts`.
 2. An aircraft: a folder with `aircraft.json`, then the same.
