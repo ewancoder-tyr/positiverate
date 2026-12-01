@@ -41,7 +41,10 @@ function charts(attempt: AttemptDetail, focus: FocusField[], result: TaskResult)
     field: f.field,
     label: f.label,
     unit: f.unit,
-    points: inRange.filter((s) => s.values[f.field] !== null && s.values[f.field] !== undefined).map((s) => ({ t: s.t - origin, v: s.values[f.field] })),
+    points: inRange.flatMap((s) => {
+      const v = s.values[f.field];
+      return v === null || v === undefined ? [] : [{ t: s.t - origin, v }];
+    }),
     refs: unique(result.refs.filter((r) => r.field === f.field)),
     marks: unique(result.marks.filter((m) => m.field === f.field).map((m) => ({ t: m.t - origin, label: m.label }))),
   }));

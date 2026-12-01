@@ -244,7 +244,7 @@ export interface ChartRefLine {
 
 export interface ChartSample {
   t: number;
-  values: Record<string, number>;
+  values: Record<string, number | null>;
 }
 
 export interface CheckResult {
