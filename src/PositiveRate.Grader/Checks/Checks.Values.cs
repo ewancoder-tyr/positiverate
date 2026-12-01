@@ -16,7 +16,7 @@ public sealed record RangeCheck : FieldCheck
     {
         var values = Readings(context);
         var expected = Max is { } top ? $"{Shown(Min)} to {Shown(top)}{Units}" : $"At least {Shown(Min)}{Units}";
-        if (values.Count == 0) return NotReported(expected);
+        if (values.Count == 0) return LeftOut(context) ? DoesNotApply(expected) : NotReported(expected);
 
         return PassOrFail(expected, $"{Reading(values.Min(), Min)} to {Reading(values.Max(), Max ?? Min)}{Units}", values.Min() >= Min && (Max is null || values.Max() <= Max));
     }
