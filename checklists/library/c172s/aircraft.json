@@ -1,0 +1,9 @@
+{
+  "id": "c172s",
+  "name": "Cessna 172S Skyhawk",
+  "variants": [
+    { "id": "g1000", "label": "G1000" },
+    { "id": "steam", "label": "Steam gauges" }
+  ],
+  "checklists": ["quick", "full", "procedures"]
+}
