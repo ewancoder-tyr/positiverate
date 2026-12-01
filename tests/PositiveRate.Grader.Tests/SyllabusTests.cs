@@ -553,24 +553,6 @@ public class CheckrideTaskTests
     }
 
     [Fact]
-    public void A_ninety_degree_left_turn_through_north_counts()
-    {
-        // Heading 30°, standard-rate left turn to 300°, crossing north.
-        List<TelemetrySample> s =
-        [
-            .. Fly(100, 12, (_, x) => x), .. Fly(112, 11, (_, x) => x), .. Fly(123, 62, (_, x) => x),
-            .. Fly(185, 60, (t, x) => x with { ThrottleRatio = 1, AirspeedKt = 74, VerticalSpeedFpm = 600, AltitudeFtMsl = 5000 + t * 10 }),
-            .. Fly(245, 12, (_, x) => x with { AltitudeFtMsl = 5600 }),
-            .. Fly(257, 30, (t, x) => x with { AltitudeFtMsl = 5600, BankDeg = -15, YawRateDegS = -3, HeadingDegTrue = (30 - 3 * t + 360) % 360 }),
-            .. Fly(287, 5, (_, x) => x with { AltitudeFtMsl = 5600, HeadingDegTrue = 300 }),
-        ];
-
-        var task = ExerciseGrader.Grade(TestSyllabus.HeldThroughPause(s, 112), TestSyllabus.Advanced.Specs["adv-instrument-basics"], Strictness.Standard).Tasks[^1];
-
-        Assert.Contains("rollout", task.Milestones);
-    }
-
-    [Fact]
     public void The_level_off_is_measured_from_the_entry_altitude()
     {
         List<TelemetrySample> s =

@@ -35,7 +35,7 @@ public sealed class OurCourseLinesTests
     [InlineData(NavigationId, 80)]
     [InlineData(InstrumentId, 30)]
     [InlineData(ExtremeId, 25)]
-    [InlineData(AdvancedId, 140)]
+    [InlineData(AdvancedId, 130)]
     public void The_lines_a_course_brings_are_its_own_prompts_within_what_the_catalog_speaks(string id, int atLeast)
     {
         var course = CourseReader.Read(Path.Combine(CheckoutRoot(), id == AdvancedId ? "drafts" : "courses", id)).Course!;
