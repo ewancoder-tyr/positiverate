@@ -1,0 +1,57 @@
+{
+  "id": "navigraph-ifr-03",
+  "kind": "study",
+  "title": "Read and watch: ILS Approaches",
+  "tagline": "Navigraph Academy, Instrument Flying, lesson 3. Text and video.",
+  "briefing": "How an aircraft in cloud is brought down to a runway it can’t see: the localizer and the glide slope, the approach chart and its minimums, and the missed approach when the runway isn’t there. The lesson here then flies the ILS twice: once to minimums and a missed approach, once to a landing.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "ils",
+    "approach-chart"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Instrument Flying, lesson 3: ILS Approaches",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying/l/TldpyE/ils-approaches"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying/l/TldpyE/ils-approaches/preflight",
+        "note": "Needs a Navigraph account. Their flight runs in Microsoft Flight Simulator with a G1000: read what it asks for, then fly the lesson here instead, on any panel and to any runway with an ILS."
+      },
+      {
+        "label": "X-Plane 12 manual",
+        "url": "https://www.x-plane.com/manuals/desktop/",
+        "note": "How the G1000 and the GNS 530 of X-Plane’s own Cessna 172 load an approach and switch the needle between GPS and the localizer."
+      }
+    ],
+    "lookFor": [
+      "What the localizer and the glide slope each tell you, and where their antennas stand.",
+      "Why the approach is protected only while both needles stay within half scale.",
+      "Which approach category a Cessna 172 is in, and why.",
+      "Where an approach chart gives the frequency, the inbound course, the minimums, and the missed approach.",
+      "What the decision altitude asks of you, and what happens when the runway isn’t in sight there.",
+      "When to call “localizer alive” and “glideslope alive”.",
+      "Why the needle must be switched from the GPS to the localizer before the intercept.",
+      "How the descent rate on the glide slope follows the ground speed.",
+      "When an approach must become a go-around."
+    ],
+    "then": [
+      "instrument-ils"
+    ]
+  },
+  "context": {
+    "text": "The ILS is the approach the others are measured against: a beam left and right, a beam up and down, and a decision altitude where you either see the runway or climb away. Everything before it in this course, the scan, the trim, and the small corrections, is what flying it takes.",
+    "readMore": [
+      {
+        "label": "Aeronautical Information Manual (AIM), Chapter 1: Navigation aids",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  }
+}

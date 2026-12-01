@@ -1,0 +1,509 @@
+{
+ "id": "stage-03",
+ "title": "Exam: the ILS approach",
+ "version": 1,
+ "passPercent": 80,
+ "intro": "Twenty questions on the localizer, the glide slope, the approach chart, the decision at minimums, and the missed approach. No time limit, and you can take it as often as you like.",
+ "questions": [
+  {
+   "id": "loc-needle",
+   "topic": "The localizer",
+   "text": "Inbound on the localizer, the needle sits to the right of center. Where is the runway’s extended centerline?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To your left"
+    },
+    {
+     "id": "b",
+     "text": "To your right",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Directly below you"
+    },
+    {
+     "id": "d",
+     "text": "It depends on the wind"
+    }
+   ],
+   "why": "Flying toward the runway, the needle shows where the course is: right of center means the centerline is to your right, and you turn a little toward it."
+  },
+  {
+   "id": "loc-sensitive",
+   "topic": "The localizer",
+   "text": "Eight miles out, a 5° heading change fixed a one-dot error on the localizer in a minute. Two miles out the same error appears. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The same 5° change"
+    },
+    {
+     "id": "b",
+     "text": "A larger change, since there is less time"
+    },
+    {
+     "id": "c",
+     "text": "A smaller change, a degree or two",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Nothing until it reaches full scale"
+    }
+   ],
+   "why": "The localizer narrows toward the runway, so the same heading change moves the needle much faster there. Corrections shrink as the runway nears."
+  },
+  {
+   "id": "loc-gps",
+   "topic": "The localizer",
+   "text": "You are on a heading to intercept the localizer, the needle centered and still. The localizer should have been reached a minute ago. What is the likeliest cause?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The localizer is out of service"
+    },
+    {
+     "id": "b",
+     "text": "The needle is showing the GPS course, not the localizer",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The wind has blown you parallel to it"
+    },
+    {
+     "id": "d",
+     "text": "The glide slope has failed"
+    }
+   ],
+   "why": "With the needle on the GPS course it says nothing about the localizer, and the aircraft flies straight through it. The needle is set to the localizer before the intercept."
+  },
+  {
+   "id": "loc-ident",
+   "topic": "The localizer",
+   "text": "The localizer’s frequency is set and the needle moves. What is still missing before you use it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nothing: a moving needle proves the signal"
+    },
+    {
+     "id": "b",
+     "text": "Its Morse identifier, heard and checked against the chart",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "A check of the glide slope"
+    },
+    {
+     "id": "d",
+     "text": "ATC’s clearance for the frequency"
+    }
+   ],
+   "why": "A moving needle shows a signal, not whose. Only the identifier proves it is the localizer on the chart, on the right frequency."
+  },
+  {
+   "id": "established",
+   "topic": "The localizer",
+   "text": "What does “established on the ILS” mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Descending at 500 ft/min toward the runway"
+    },
+    {
+     "id": "b",
+     "text": "The runway in sight"
+    },
+    {
+     "id": "c",
+     "text": "Within half scale on both the localizer and the glide slope",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Tracking the GPS course to the first fix"
+    }
+   ],
+   "why": "Established means both needles within half scale: the aircraft is on the approach and inside the airspace it protects."
+  },
+  {
+   "id": "gs-from-below",
+   "topic": "The glide slope",
+   "text": "Established on the localizer, level at the intercept altitude, the glide slope needle sits at the top. What does it tell you?",
+   "options": [
+    {
+     "id": "a",
+     "text": "You are above the glide slope: descend at once"
+    },
+    {
+     "id": "b",
+     "text": "You are below the glide slope, as you should be before the intercept",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The glide slope has failed"
+    },
+    {
+     "id": "d",
+     "text": "You have passed the intercept point"
+    }
+   ],
+   "why": "The glide slope is joined from below: a needle at the top means the path is above you. It comes down as you near it, and you follow it from the center."
+  },
+  {
+   "id": "gs-alive",
+   "topic": "The glide slope",
+   "text": "What does a pilot mean by “glideslope alive”?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The decision altitude is near"
+    },
+    {
+     "id": "b",
+     "text": "The glide slope needle has started moving down from the top and is becoming usable",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The autopilot has captured the glide slope"
+    },
+    {
+     "id": "d",
+     "text": "The aircraft is above 1,000 ft above the ground"
+    }
+   ],
+   "why": "The call marks the needle starting to move: the intercept is close, and it is time for the flaps and the descent."
+  },
+  {
+   "id": "gs-rate",
+   "topic": "The glide slope",
+   "text": "With a strong headwind on final, your ground speed is 70 kts instead of 90. What happens to the descent rate the glide slope needs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It stays the same"
+    },
+    {
+     "id": "b",
+     "text": "It is lower",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "It is higher"
+    },
+    {
+     "id": "d",
+     "text": "It depends on the airspeed only"
+    }
+   ],
+   "why": "The path is fixed over the ground. At a lower ground speed the aircraft covers less of it each minute, so it descends less each minute: about five times the ground speed."
+  },
+  {
+   "id": "gs-chase",
+   "topic": "The glide slope",
+   "text": "On the glide slope you keep going high, then low, then high, and the airspeed swings with it. What helps most?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Larger pitch changes to catch the needle sooner"
+    },
+    {
+     "id": "b",
+     "text": "Small pitch changes, the trim set, and the power for the airspeed",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The flaps up and down to adjust the descent"
+    },
+    {
+     "id": "d",
+     "text": "Ignoring the glide slope until the runway is in sight"
+    }
+   ],
+   "why": "Chasing the needle with the pitch trades it for the airspeed. A trimmed aircraft and small, early corrections keep both steady."
+  },
+  {
+   "id": "half-scale",
+   "topic": "The glide slope",
+   "text": "The glide slope needle drifts past half scale below the path, three miles out, still in cloud. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increase the power and climb back to it"
+    },
+    {
+     "id": "b",
+     "text": "Go around: fly the missed approach",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Level off until it centers"
+    },
+    {
+     "id": "d",
+     "text": "Continue: there is still time"
+    }
+   ],
+   "why": "Beyond half scale the protection from obstacles is no longer assured. On the final approach that makes it a go-around, not a correction."
+  },
+  {
+   "id": "full-scale",
+   "topic": "The glide slope",
+   "text": "What does a needle at full scale tell you?",
+   "options": [
+    {
+     "id": "a",
+     "text": "You are exactly at the edge of the approach"
+    },
+    {
+     "id": "b",
+     "text": "You are at or beyond the edge of what the indicator shows: you could be anywhere outside it",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The signal is lost"
+    },
+    {
+     "id": "d",
+     "text": "The approach is complete"
+    }
+   ],
+   "why": "Full scale is the last dot, and the needle stops there however far beyond you are. It says only that you are too far off to know how far."
+  },
+  {
+   "id": "category",
+   "topic": "The chart",
+   "text": "Why does a Cessna 172 use the category A minimums on an approach chart?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Because it has a single engine"
+    },
+    {
+     "id": "b",
+     "text": "Because its speed over the threshold, 1.3 times its stall speed when configured to land, is below 91 kts",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Because it weighs less than 12,500 lb"
+    },
+    {
+     "id": "d",
+     "text": "Because it flies by day only"
+    }
+   ],
+   "why": "Approach categories go by speed: the speed over the threshold, 1.3 times the stall speed in the landing configuration. The 172’s is far below 91 kts."
+  },
+  {
+   "id": "brief-when",
+   "topic": "The chart",
+   "text": "When is the approach chart briefed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "As soon as the localizer is alive"
+    },
+    {
+     "id": "b",
+     "text": "At the decision altitude"
+    },
+    {
+     "id": "c",
+     "text": "Before the approach begins, with the frequency, course, intercept altitude, minimums, and missed approach",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Only if the weather is below the minimums"
+    }
+   ],
+   "why": "Once the needles are moving there is no time for the chart. Everything the approach asks for is known before it begins."
+  },
+  {
+   "id": "msa",
+   "topic": "The chart",
+   "text": "The chart shows a minimum sector altitude of 3,100 ft. What is it for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The altitude to fly the approach at"
+    },
+    {
+     "id": "b",
+     "text": "An altitude clear of everything within 25 NM, for an emergency",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The altitude for the missed approach"
+    },
+    {
+     "id": "d",
+     "text": "The highest altitude ATC may assign"
+    }
+   ],
+   "why": "The sector altitude keeps 1,000 ft above everything within 25 NM of its fix. It is a safe place to climb to when lost, not a figure to navigate by."
+  },
+  {
+   "id": "da",
+   "topic": "The decision",
+   "text": "What does the decision altitude mean on an ILS?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The altitude where the glide slope stops being received"
+    },
+    {
+     "id": "b",
+     "text": "The altitude where a landing must occur"
+    },
+    {
+     "id": "c",
+     "text": "The altitude where you decide to continue to land or go around",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "The lowest altitude of a missed approach"
+    }
+   ],
+   "why": "At the DA you decide: the required visual references are in sight and you continue, or the missed approach begins at once."
+  },
+  {
+   "id": "da-level",
+   "topic": "The decision",
+   "text": "At the decision altitude, the cloud is breaking up below you but the runway is not yet in sight. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Level off and look for a few seconds"
+    },
+    {
+     "id": "b",
+     "text": "Descend a little to see better"
+    },
+    {
+     "id": "c",
+     "text": "Go around",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Continue to 100 ft above the runway"
+    }
+   ],
+   "why": "There is nothing to wait for at the DA. Without the runway environment in sight the missed approach begins there, without leveling off."
+  },
+  {
+   "id": "approach-lights",
+   "topic": "The decision",
+   "text": "At the decision altitude you see the approach lights, but not the runway. How far may you continue?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To the runway"
+    },
+    {
+     "id": "b",
+     "text": "To 100 ft above the touchdown zone, and lower only with the runway environment itself in sight",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Not at all: go around"
+    },
+    {
+     "id": "d",
+     "text": "To the decision altitude again"
+    }
+   ],
+   "why": "The approach lights allow a descent to 100 ft above the touchdown zone. Below that the threshold, the runway, or its lights must be seen, or red bars of the approach lights."
+  },
+  {
+   "id": "unstable",
+   "topic": "The missed approach",
+   "text": "Inside the final approach the airspeed has risen 15 kts and the glide slope needle is at half scale. What is the safe choice?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reduce power and chase the glide slope back"
+    },
+    {
+     "id": "b",
+     "text": "Go around and fly the approach again",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Lower the flaps fully to slow down"
+    },
+    {
+     "id": "d",
+     "text": "Continue and fix it once the runway is in sight"
+    }
+   ],
+   "why": "An unstable approach in cloud does not become stable by itself near the ground. A go-around costs a few minutes; another approach starts settled."
+  },
+  {
+   "id": "missed-route",
+   "topic": "The missed approach",
+   "text": "You go around at minimums. ATC has said nothing more. Where do you fly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Runway heading until told otherwise"
+    },
+    {
+     "id": "b",
+     "text": "Straight back to the first fix of the approach"
+    },
+    {
+     "id": "c",
+     "text": "The missed approach published on the chart",
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": "Wherever the terrain looks lowest"
+    }
+   ],
+   "why": "The published missed approach is built clear of obstacles from the DA on. Unless ATC gives another, it is what you fly, always."
+  },
+  {
+   "id": "missed-feel",
+   "topic": "The missed approach",
+   "text": "In a go-around in cloud you feel the nose rising steeply as the power comes in. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Push the nose down until the feeling stops"
+    },
+    {
+     "id": "b",
+     "text": "Check the attitude indicator and hold the climb attitude it shows",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Reduce the power to stop the pitch-up"
+    },
+    {
+     "id": "d",
+     "text": "Level the wings by feel"
+    }
+   ],
+   "why": "Strong acceleration presses you back in the seat, which the body reads as the nose rising. The attitude indicator says where the nose really is."
+  }
+ ]
+}

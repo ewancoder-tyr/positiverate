@@ -1,0 +1,114 @@
+{
+  "id": "instrument-ils",
+  "kind": "maneuver",
+  "title": "The ILS approach",
+  "tagline": "Both needles within half scale to minimums: a missed approach, then the ILS again to a landing.",
+  "briefing": "Today you fly the ILS twice in cloud. The first time the runway isn’t there at minimums, and you fly the missed approach. The second time it is, and you land. This is how most flights in real cloud end.",
+  "setup": [
+    "An airport with an ILS, its approach chart, and a runway long enough to land on.",
+    "The chart briefed: the localizer’s frequency and identifier, the inbound course, the glideslope intercept altitude, the minimums, and the missed approach.",
+    "In the air, 10 NM or more from the runway, outside the glideslope intercept, at the approach’s intercept altitude: on the approach’s transition, or on a heading of your own that meets the localizer at 30° or less.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud, with its base 1,000 ft above the ground at the lowest.",
+    "Straight-and-level cruise, trimmed, about 100 KIAS. The descent and before-landing checklists done, except the flaps."
+  ],
+  "sections": [
+    {
+      "title": "The intercept",
+      "steps": [
+        "Tune the localizer, identify its Morse code, and set the inbound course.",
+        "The needle on the localizer, not on the GPS.",
+        "Call “localizer alive” as the needle leaves the side, and turn inbound as it comes to the center.",
+        "Established: descent power, about 2000 RPM, and hold the intercept altitude."
+      ]
+    },
+    {
+      "title": "Down the glideslope",
+      "steps": [
+        "Call “glideslope alive” as the needle leaves the top. Flaps 10°.",
+        "As it centers, lower the nose and follow it: about five times the ground speed in feet per minute.",
+        "Trim for the descent, and correct with a few degrees of heading and pitch, smaller as the runway nears.",
+        "Both needles within half scale all the way to minimums. Beyond it, go around."
+      ]
+    },
+    {
+      "title": "Minimums",
+      "steps": [
+        "First approach: go around at minimums. Full power, the climb attitude, climb at {vy} KIAS, flaps up at 300 ft, the published missed approach.",
+        "Come back to the localizer for a second approach.",
+        "Second approach: at minimums, with the runway in sight, continue. Power back, flaps full below {vfe} KIAS, and the PAPI to the threshold at {threshold} KIAS.",
+        "Land on the centerline."
+      ]
+    }
+  ],
+  "standards": [
+    "Localizer within half scale, from established to minimums.",
+    "Glideslope within half scale, from the intercept to minimums.",
+    "At or below {vfe-10} KIAS with flaps 10°.",
+    "In the go-around, no lower than 100 ft above the runway, and at or above {vx} KIAS in the climb.",
+    "Over the threshold at 20 to 65 ft, 56 to {glide} KIAS, within 3 m of the centerline.",
+    "Touchdown within 3 m of the centerline."
+  ],
+  "targets": [
+    "vfe-10",
+    "vfe",
+    "threshold",
+    "vy"
+  ],
+  "theory": [
+    "ils",
+    "approach-chart"
+  ],
+  "instructorNotes": [
+    {
+      "text": "Half scale is the needle halfway from the center to the last dot. On the G1000 that is one dot; on a steam indicator count its dots. Beyond full scale the aircraft may be outside the airspace the approach protects.",
+      "source": "AIM 1-1-9"
+    },
+    {
+      "text": "The FAA’s practical test for the instrument rating allows no more than three-quarter-scale deflection of either needle on the final approach. This lesson asks for half scale, the stable approach most training flies to.",
+      "source": "FAA Instrument Rating ACS"
+    },
+    {
+      "text": "Below the decision altitude only with the aircraft in a position to land normally, the flight visibility the approach requires, and the runway environment distinctly in sight.",
+      "source": "14 CFR 91.175(c)"
+    },
+    {
+      "text": "The school calls minimums at 200 ft above the airport’s elevation, the lowest decision height of a Category I ILS. Your chart’s decision altitude is the one that counts: fly to it.",
+      "source": "Course note"
+    },
+    {
+      "text": "Flaps 10° up to 110 KIAS; more than 10° up to 85 KIAS. The course uses the same figures.",
+      "source": "C172S POH"
+    },
+    {
+      "text": "The cloud this lesson sets has its base 1,000 ft above the ground at the lowest, so the runway comes into sight above minimums. Fly the needles to minimums all the same, and go around there on the first approach as if it had not.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "The needle left on the GPS: the aircraft flies through the localizer without a word from the indicator.",
+    "A localizer used without identifying it.",
+    "Descending on the glideslope before established on the localizer.",
+    "Chasing the needles with large corrections near the runway, where they are most sensitive.",
+    "Pitching for the glideslope without the trim, and losing the airspeed.",
+    "Leveling off at minimums to look for the runway instead of deciding.",
+    "A go-around flown on a heading of your own instead of the published missed approach."
+  ],
+  "context": {
+    "text": "An ILS draws two lines in the sky that meet at the runway, and the needles show how far off each one you are. Flown within half scale, the approach keeps you inside the airspace checked for obstacles all the way to a few hundred feet above the ground. The decision altitude is where you look up: the runway is there, or you go around.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Procedures Handbook, Chapter 4: Approaches",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "14 CFR 91.175: Takeoff and landing under IFR",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.175"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Intercept the localizer and turn inbound as it centers, then follow the glideslope down from its intercept with both needles within half scale. At minimums, go around on the first approach and land on the second.",
+    "feel": "Calm at first, then busier: the needles grow more sensitive with every mile, and the corrections shrink to a degree or two. The go-around comes close to the ground, all at once, and the landing comes out of the cloud already lined up.",
+    "why": "The ILS brings an aircraft down to a few hundred feet above a runway it can’t see, and keeps it clear of obstacles only within its beams. Staying within half scale and deciding at minimums are what make the approach safe; the landing is the easy part."
+  }
+}

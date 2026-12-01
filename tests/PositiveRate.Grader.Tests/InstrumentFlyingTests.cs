@@ -385,4 +385,95 @@ public class InstrumentFlyingTests
         Assert.False(grade.Passed);
         Assert.Equal(CheckStatus.Fail, Check(grade, "gps-course").Status);
     }
+
+    /// <summary>
+    /// An ILS flown inbound from level flight: the localizer comes alive and centers, the glide slope comes down from the top,
+    /// and the aircraft follows it to 200 ft above the runway. Then a missed approach, or the rest of the way to a landing.
+    /// </summary>
+    private sealed class Ils
+    {
+        public List<TelemetrySample> Samples { get; } = [];
+        private double _t = 100;
+        private double _height = 2000;
+        private double _along = -12989;
+
+        public Ils Fly(double seconds, double ias, double vs = 0, double cdi = 0, double gs = 2.5, double flaps = 0, double throttle = 0.6, double groundSpeed = -1, bool ground = false)
+        {
+            var speed = groundSpeed < 0 ? ias : groundSpeed;
+            for (var i = 0; i < (int)(seconds * 10); i++)
+            {
+                _t += 0.1;
+                _height = ground ? 0 : _height + vs / 600;
+                _along += speed * 0.514444 / 10;
+                Samples.Add(new TelemetrySample
+                {
+                    SimTimeS = _t, PitchDeg = 2, BankDeg = 0, VerticalSpeedFpm = vs, AirspeedKt = ias, GroundSpeedKt = speed, AltitudeFtMsl = 500 + _height,
+                    HeightAboveRunwayFt = _height, HeightFtAgl = _height, RunwayAlongM = _along, CenterlineOffsetM = 1, GlidepathDeg = 3, HeadingDegTrue = 320,
+                    Nav1ToFrom = 1, Nav1CdiDots = cdi, Nav1GlideslopeDots = gs, FlapRatio = flaps, ThrottleRatio = throttle, EngineRpm = 2000, SlipDeg = 0,
+                    OnGround = ground, StallWarning = false, LoadFactorG = 1, Paused = false, SimRate = 1,
+                });
+            }
+            return this;
+        }
+
+        /// <summary>Level, the localizer alive and centered, the glide slope alive and intercepted, and down it to minimums with the needles where asked.</summary>
+        public static Ils ToMinimums(double cdi = 0.3, double gs = 0.3) => new Ils()
+            .Fly(17, 100)
+            .Fly(2, 100, cdi: 1.8)
+            .Fly(6, 100, cdi: 0.2)
+            .Fly(2, 90, cdi: 0.2, gs: 1.5)
+            .Fly(4, 90, -450, cdi: 0.2, gs: 0.2, flaps: 0.33)
+            .Fly(238, 90, -450, cdi: cdi, gs: gs, flaps: 0.33);
+    }
+
+    private static GradeResult GradeIls(string part, Ils flight) =>
+        ExerciseGrader.Grade(flight.Samples, TestSyllabus.Instrument.Specs["instrument-ils"].ForPart(part), Strictness.Standard);
+
+    private static Ils MissedApproach(double cdi) => Ils.ToMinimums(cdi: cdi)
+        .Fly(3, 80, 100, flaps: 0.33, throttle: 1)
+        .Fly(3, 75, 500, flaps: 0.33, throttle: 1)
+        .Fly(10, 75, 600, throttle: 1)
+        .Fly(25, 75, 600, throttle: 1)
+        .Fly(50, 75, 600, throttle: 1);
+
+    [Fact]
+    public void An_ils_within_half_scale_and_a_missed_approach_at_minimums_passes()
+    {
+        var grade = GradeIls("missed", MissedApproach(0.3));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void An_ils_beyond_half_scale_on_the_localizer_fails_on_the_localizer()
+    {
+        var grade = GradeIls("missed", MissedApproach(1.5));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "localizer").Status);
+    }
+
+    private static Ils Landing(double gs) => Ils.ToMinimums(gs: gs)
+        .Fly(2, 90, -450, cdi: 0.1, gs: 0.1, flaps: 1)
+        .Fly(11, 61, -750, cdi: 0, gs: 0, flaps: 1, throttle: 0.2)
+        .Fly(1, 58, flaps: 1, throttle: 0, ground: true)
+        .Fly(5, 30, flaps: 1, throttle: 0, ground: true)
+        .Fly(3, 10, flaps: 1, throttle: 0, ground: true);
+
+    [Fact]
+    public void An_ils_within_half_scale_to_a_landing_passes()
+    {
+        var grade = GradeIls("land", Landing(0.3));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void An_ils_beyond_half_scale_on_the_glideslope_fails_on_the_glideslope()
+    {
+        var grade = GradeIls("land", Landing(1.5));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "glideslope").Status);
+    }
 }

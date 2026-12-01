@@ -1,0 +1,841 @@
+{
+  "exerciseId": "instrument-ils",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "nav1CdiDots",
+      "label": "Localizer deviation",
+      "unit": "dots"
+    },
+    {
+      "field": "nav1GlideslopeDots",
+      "label": "Glideslope deviation",
+      "unit": "dots"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "missed",
+      "title": "The ILS to minimums, and the missed approach",
+      "entry": "level",
+      "tasks": [
+        "missed"
+      ],
+      "brief": {
+        "do": "Intercept the localizer and turn inbound as it centers. Wait for the glideslope at the intercept altitude, flaps 10° as it comes alive, and follow it down with both needles within half scale. At minimums go around: full power, the climb attitude, climb at {vy} kts, flaps up at 300 ft, and fly the published missed approach.",
+        "feel": "The needles grow more sensitive as the runway nears: corrections of a few degrees early, of one or two degrees near minimums. The go-around begins in cloud, close to the ground, with the power pushing the nose up.",
+        "why": "On a real approach the runway is often not there at the decision altitude. A missed approach flown at once, by the instruments, on the published route, is what makes descending to minimums safe in the first place."
+      }
+    },
+    {
+      "id": "land",
+      "title": "The ILS to a landing",
+      "entry": "level",
+      "tasks": [
+        "land"
+      ],
+      "brief": {
+        "do": "Fly the ILS again, both needles within half scale to minimums. With the runway in sight continue: power back, flaps full below 85 kts, the PAPI to the threshold at {threshold} kts, and land on the centerline.",
+        "feel": "The change from the panel to the view outside comes late and fast. The runway is already straight ahead where the localizer put it.",
+        "why": "The ILS ends in an ordinary landing. Flown well, it hands you the runway on the centerline and on the glide path, with nothing left to fix but the flare."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "missed",
+      "title": "The ILS to minimums, and the missed approach",
+      "how": [
+        "Brief the approach chart and identify the localizer before the intercept.",
+        "Intercept the glideslope from below, at the published altitude.",
+        "Small corrections, smaller as the runway nears.",
+        "At minimums, go around at once."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the localizer, and set its inbound course. Fly your intercept heading, level at the intercept altitude.",
+          "phase": "Localizer"
+        },
+        {
+          "after": "alive",
+          "say": "Localizer alive. Turn to the inbound course as the needle comes to the center."
+        },
+        {
+          "after": "established",
+          "say": "Established on the localizer. Descent power, about two thousand RPM, and hold the altitude. Before landing checklist. Eyes on the attitude indicator, with a glance at both needles.",
+          "phase": "Glideslope"
+        },
+        {
+          "after": "gs-alive",
+          "say": "Glideslope alive. Flaps ten. As the needle centers, follow it down."
+        },
+        {
+          "after": "intercept",
+          "say": "On the glideslope. Both needles within half scale, all the way to minimums. Eyes on the attitude indicator, with a glance at both needles."
+        },
+        {
+          "after": "minimums",
+          "say": "Minimums. Go around: full power, and the nose up to the climb attitude.",
+          "phase": "Missed approach"
+        },
+        {
+          "after": "full",
+          "say": "Positive rate. Climb at {vy:words} knots."
+        },
+        {
+          "after": "climb",
+          "say": "Three hundred feet: flaps up. Retrim."
+        },
+        {
+          "after": "clean",
+          "say": "Five hundred feet. Climb flow."
+        },
+        {
+          "after": "flow",
+          "say": "Fly the published missed approach. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1GlideslopeDots",
+        "heightAboveRunwayFt",
+        "airspeedKt"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "alive",
+            "text": "Tune and identify the localizer, and set its inbound course. Fly your intercept heading, level at the intercept altitude.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 2
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -3700
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "established",
+            "text": "Localizer alive. Turn to the inbound course as the needle comes to the center.",
+            "conditions": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "gs-alive",
+            "text": "Established on the localizer. Descent power, about two thousand RPM, and hold the altitude. Before landing checklist. Eyes on the attitude indicator, with a glance at both needles.",
+            "conditions": [
+              {
+                "field": "nav1GlideslopeDots",
+                "op": "abs<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "id": "intercept",
+            "text": "Glideslope alive. Flaps ten. As the needle centers, follow it down.",
+            "conditions": [
+              {
+                "field": "nav1GlideslopeDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "minimums",
+            "text": "On the glideslope. Both needles within half scale, all the way to minimums. Eyes on the attitude indicator, with a glance at both needles.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 200
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "nav1GlideslopeDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "full",
+            "text": "Minimums. Go around: full power, and the nose up to the climb attitude.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Positive rate. Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "id": "clean",
+            "text": "Three hundred feet: flaps up. Retrim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 280
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          },
+          {
+            "id": "flow",
+            "text": "Five hundred feet. Climb flow.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ],
+            "holdSeconds": 2,
+            "announce": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 470
+              }
+            ],
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          },
+          {
+            "id": "away",
+            "text": "Fly the published missed approach. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "localizer",
+          "type": "maxAbs",
+          "label": "Localizer within half scale, from established to minimums",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "established",
+          "step": "minimums"
+        },
+        {
+          "id": "glideslope",
+          "type": "maxAbs",
+          "label": "Glideslope within half scale, from the intercept to minimums",
+          "field": "nav1GlideslopeDots",
+          "category": "altitude",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "intercept",
+          "step": "minimums"
+        },
+        {
+          "id": "flap-speed",
+          "type": "range",
+          "label": "At or below {vfe-10} kts with flaps 10°, on the glideslope",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "fromStep": "intercept",
+          "step": "minimums"
+        },
+        {
+          "id": "lowest",
+          "type": "range",
+          "label": "No lower than 100 ft above the runway in the go-around",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 100,
+          "unit": " ft",
+          "fromStep": "minimums",
+          "step": "climb"
+        },
+        {
+          "id": "climb-speed",
+          "type": "range",
+          "label": "At or above {vx} kts in the missed approach",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": "$vx",
+          "unit": " kts",
+          "fromStep": "climb",
+          "step": "away"
+        },
+        {
+          "id": "chart",
+          "type": "manual",
+          "label": "Approach briefing",
+          "text": "Briefed the chart before the intercept: the frequency and identifier, the inbound course, the glideslope intercept altitude, the minimums, and the missed approach"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "Localizer identified",
+          "text": "Identified the localizer by its Morse code, and the needle set to it, not to the GPS, before the intercept"
+        },
+        {
+          "id": "published",
+          "type": "manual",
+          "label": "Missed approach",
+          "text": "Flew the missed approach as published: its heading or route, and its altitude"
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "title": "The ILS to a landing",
+      "how": [
+        "Brief the approach chart and identify the localizer before the intercept.",
+        "Intercept the glideslope from below, at the published altitude.",
+        "Small corrections, smaller as the runway nears.",
+        "Continue below minimums only with the runway in sight."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the localizer, and set its inbound course. Fly your intercept heading, level at the intercept altitude.",
+          "phase": "Localizer"
+        },
+        {
+          "after": "alive",
+          "say": "Localizer alive. Turn to the inbound course as the needle comes to the center."
+        },
+        {
+          "after": "established",
+          "say": "Established on the localizer. Descent power, about two thousand RPM, and hold the altitude. Before landing checklist. Eyes on the attitude indicator, with a glance at both needles.",
+          "phase": "Glideslope"
+        },
+        {
+          "after": "gs-alive",
+          "say": "Glideslope alive. Flaps ten. As the needle centers, follow it down."
+        },
+        {
+          "after": "intercept",
+          "say": "On the glideslope. Both needles within half scale, all the way to minimums. Eyes on the attitude indicator, with a glance at both needles."
+        },
+        {
+          "after": "minimums",
+          "say": "Minimums. Runway in sight: continue. Power back, flaps full below eighty five knots, and fly the PAPI.",
+          "phase": "Landing"
+        },
+        {
+          "after": "short",
+          "say": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle."
+        },
+        {
+          "after": "thr",
+          "say": "Main wheels first. Hold the nose off."
+        },
+        {
+          "after": "down",
+          "say": "Nosewheel down. Brake to taxi speed, on the centerline."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1GlideslopeDots",
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "centerlineOffsetM"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "alive",
+            "text": "Tune and identify the localizer, and set its inbound course. Fly your intercept heading, level at the intercept altitude.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 2
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -3700
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "established",
+            "text": "Localizer alive. Turn to the inbound course as the needle comes to the center.",
+            "conditions": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "gs-alive",
+            "text": "Established on the localizer. Descent power, about two thousand RPM, and hold the altitude. Before landing checklist. Eyes on the attitude indicator, with a glance at both needles.",
+            "conditions": [
+              {
+                "field": "nav1GlideslopeDots",
+                "op": "abs<=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "id": "intercept",
+            "text": "Glideslope alive. Flaps ten. As the needle centers, follow it down.",
+            "conditions": [
+              {
+                "field": "nav1GlideslopeDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "minimums",
+            "text": "On the glideslope. Both needles within half scale, all the way to minimums. Eyes on the attitude indicator, with a glance at both needles.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 200
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "nav1GlideslopeDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "short",
+            "text": "Minimums. Runway in sight: continue. Power back, flaps full below eighty five knots, and fly the PAPI.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -450
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ],
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 42.5,
+                "tol": 22.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 62,
+                "tol": 6
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Main wheels first. Hold the nose off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "Nosewheel down. Brake to taxi speed, on the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "localizer",
+          "type": "maxAbs",
+          "label": "Localizer within half scale, from established to minimums",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "established",
+          "step": "minimums"
+        },
+        {
+          "id": "glideslope",
+          "type": "maxAbs",
+          "label": "Glideslope within half scale, from the intercept to minimums",
+          "field": "nav1GlideslopeDots",
+          "category": "altitude",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "intercept",
+          "step": "minimums"
+        },
+        {
+          "id": "flap-speed",
+          "type": "range",
+          "label": "At or below {vfe-10} kts with flaps 10°, on the glideslope",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "fromStep": "intercept",
+          "step": "minimums"
+        },
+        {
+          "id": "thr-height",
+          "type": "atStep",
+          "label": "Threshold crossing height",
+          "field": "heightAboveRunwayFt",
+          "min": 20,
+          "max": 65,
+          "unit": " ft",
+          "step": "thr"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "min": 56,
+          "max": "$glide",
+          "unit": " kts",
+          "step": "thr"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "Centerline at threshold",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "thr",
+          "abs": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "chart",
+          "type": "manual",
+          "label": "Approach briefing",
+          "text": "Briefed the chart before the intercept: the frequency and identifier, the inbound course, the glideslope intercept altitude, the minimums, and the missed approach"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "Localizer identified",
+          "text": "Identified the localizer by its Morse code, and the needle set to it, not to the GPS, before the intercept"
+        }
+      ]
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}
