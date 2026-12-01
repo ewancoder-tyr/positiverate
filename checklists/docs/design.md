@@ -30,12 +30,13 @@
 
 ## What is stored on the device
 
-| Key                         | Holds                                                      |
-| --------------------------- | ---------------------------------------------------------- |
-| `checklists.marks.v1`       | The marked lines (`docs/format.md`, "Marks")               |
-| `checklists.preferences.v1` | The chosen variant of each aircraft, and Details on or off |
+| Key                         | Holds                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `checklists.marks.v1`       | The marked lines (`docs/format.md`, "Marks")                                                                             |
+| `checklists.preferences.v1` | The chosen variant of each aircraft, and Details on or off                                                               |
+| `checklists.edits.v1`       | The pilot's copies of checklists, by `<aircraft>/<checklist>`, each with a fingerprint of the original it was begun from |
 
-Both are `localStorage`: small, synchronous, and there before the first screen is drawn. Nothing leaves the device.
+All are `localStorage`, in a browser tab and installed alike: synchronous, and there before the first screen is drawn, so an edited checklist never flashes its original. A copy is some tens of kilobytes, far under the limit. Nothing leaves the device. `Edits` is the only code that stores copies, so syncing them through an account later changes that class alone.
 
 ## Known platform issue to watch
 

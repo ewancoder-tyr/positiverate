@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input, untracked } from '@angular/
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ChecklistBoard } from '../../checklist';
+import { Edits } from '../editing/edits';
 import { findAircraft } from '../library';
 import { Preferences } from '../preferences';
 import { keepScreenAwake } from '../screen-awake';
@@ -90,7 +91,13 @@ export class ChecklistPage {
 
   protected readonly preferences = inject(Preferences);
   protected readonly plane = computed(() => findAircraft(this.aircraft()));
-  protected readonly shown = computed(() => this.plane()?.checklists.find((one) => one.id === this.checklist()));
+  private readonly edits = inject(Edits);
+  /** The checklist as the app came with it, and as it is shown: with the edits made on this device. */
+  private readonly builtIn = computed(() => this.plane()?.checklists.find((one) => one.id === this.checklist()));
+  protected readonly shown = computed(() => {
+    const builtIn = this.builtIn();
+    return builtIn && this.edits.of(this.aircraft(), builtIn);
+  });
   protected readonly chosen = computed(() => {
     const plane = this.plane();
     return plane && this.preferences.variant(plane);

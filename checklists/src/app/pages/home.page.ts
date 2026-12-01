@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChecklistMarks, progress, view } from '../../checklist';
+import { Edits } from '../editing/edits';
 import { InstallOffer } from '../install-offer';
 import { LIBRARY } from '../library';
 import { Preferences } from '../preferences';
@@ -50,21 +51,25 @@ export class HomePage {
   protected readonly install = inject(InstallOffer);
   private readonly marks = inject(ChecklistMarks);
   private readonly preferences = inject(Preferences);
+  private readonly edits = inject(Edits);
 
   protected readonly fleet = computed(() =>
     LIBRARY.map((aircraft) => ({
       id: aircraft.id,
       name: aircraft.name,
-      checklists: aircraft.checklists.map((checklist) => ({
-        id: checklist.id,
-        title: checklist.title,
-        summary: checklist.summary,
-        ...progress(
-          view(checklist, `${aircraft.id}/${checklist.id}`, this.preferences.variant(aircraft), (key) =>
-            this.marks.has(key),
+      checklists: aircraft.checklists.map((builtIn) => {
+        const checklist = this.edits.of(aircraft.id, builtIn);
+        return {
+          id: checklist.id,
+          title: checklist.title,
+          summary: checklist.summary,
+          ...progress(
+            view(checklist, `${aircraft.id}/${checklist.id}`, this.preferences.variant(aircraft), (key) =>
+              this.marks.has(key),
+            ),
           ),
-        ),
-      })),
+        };
+      }),
     })),
   );
 }
