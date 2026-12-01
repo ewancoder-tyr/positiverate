@@ -1,0 +1,28 @@
+{
+  "id": "milestone-02",
+  "kind": "milestone",
+  "title": "You can fly an IFR route",
+  "tagline": "Stage 2 complete: En route by instruments.",
+  "briefing": "You can fly a route in cloud from one airport to another: a published departure, the route on the GPS and the autopilot, every leg at a safe altitude, and the descent to break out below the cloud.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Find the minimum altitude for a leg on an airway, off the airways, and on a departure procedure.",
+      "Say what the GPS compares its position with, and why its database must be current.",
+      "Read a METAR, and say whether the cloud on the route can carry ice.",
+      "Brief a departure procedure: its route, its altitudes, and its climb gradient.",
+      "Engage the autopilot in the modes you choose, and read them back on the annunciator.",
+      "Descend and climb to a selected altitude on the autopilot, with the airspeed watched and the power set at the level-off.",
+      "Take the aircraft back by hand at any moment.",
+      "Fly a route of 30 NM or more in cloud on the GPS and the autopilot, and land below the cloud."
+    ]
+  },
+  "exam": "stage-02",
+  "context": {
+    "text": "You can fly a route in cloud from one airport to another: a published departure, the route on the GPS and the autopilot, every leg at a safe altitude, and the descent to break out below the cloud.",
+    "readMore": []
+  }
+}

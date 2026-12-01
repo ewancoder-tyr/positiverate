@@ -1,0 +1,89 @@
+{
+  "id": "instrument-autopilot",
+  "kind": "maneuver",
+  "title": "The autopilot",
+  "tagline": "Heading mode, a descent and a climb of 1,000 ft to the selected altitude, and the aircraft taken back by hand.",
+  "briefing": "Today the autopilot flies, and you manage it: you choose its modes, read them back on the annunciator, and set the power it can’t. You turn on the heading bug, descend and climb to a selected altitude, and take the aircraft back by hand. This is how most of an IFR flight in cloud is flown.",
+  "setup": [
+    "Straight-and-level cruise, trimmed, at about 100 KIAS.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud.",
+    "Calm, smooth air, and an altitude that keeps the whole lesson no lower than 2,000 ft AGL.",
+    "The autopilot off, and its controls found on your panel."
+  ],
+  "sections": [
+    {
+      "title": "Heading mode",
+      "steps": [
+        "Set the heading bug to your heading.",
+        "Engage the autopilot, in heading mode and altitude hold.",
+        "Read the annunciator: the modes you chose, and nothing else.",
+        "Turn the bug 90° right. Keep the ball centered with your feet through the turn."
+      ]
+    },
+    {
+      "title": "Down and up 1,000 ft",
+      "steps": [
+        "Set the altitude selector 1,000 ft lower and select 500 ft/min down, then reduce to about 2000 RPM.",
+        "Check that the selected altitude is armed.",
+        "As it captures, cruise power: about 2300 RPM.",
+        "The climb: full power, the altitude selector 1,000 ft higher, and 500 ft/min up. Keep the airspeed above 75 KIAS, and lower the rate if it falls.",
+        "At the level-off, cruise power again."
+      ]
+    },
+    {
+      "title": "By hand",
+      "steps": [
+        "Disconnect the autopilot.",
+        "Hold the attitude, and trim away any pressure on the yoke.",
+        "Hold the altitude and the heading for one minute."
+      ]
+    }
+  ],
+  "standards": [
+    "Autopilot engaged in the first three parts, off in the last.",
+    "Altitude ±100 ft in the turn, and for 30 seconds after each level-off.",
+    "Ball centered in the turn.",
+    "Level-off within 100 ft of 1,000 ft below and above the start.",
+    "Airspeed 85 to 115 kts in the descent, at or above 75 kts in the climb.",
+    "Cruise power after each level-off.",
+    "Altitude ±100 ft and heading ±10° by hand."
+  ],
+  "targets": [
+    "vy"
+  ],
+  "theory": [
+    "autopilot"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The prompts climb and descend in vertical speed mode, which both autopilots of X-Plane’s Cessna 172 have. Flight level change on the G1000 is graded the same way: by the altitude, the airspeed, and the power.",
+      "source": "Course note"
+    },
+    {
+      "text": "Neither autopilot moves the throttle. The power at every level-off is the pilot’s, and the C172S’s fixed-pitch propeller overspeeds past its red line, 2700 RPM, with full power in level flight.",
+      "source": "C172S POH"
+    },
+    {
+      "text": "The school reads whether the autopilot is engaged, not its modes. The annunciator is yours to read, and you mark it in the debrief.",
+      "source": "Course note"
+    }
+  ],
+  "context": {
+    "text": "An autopilot takes the work of holding the attitude off you, and leaves the work of knowing what it is doing. It flies exactly what it was told, including a climb it can’t sustain or a level-off with the power still back, and it tells you what it was told on the annunciator, nowhere else.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      },
+      {
+        "label": "FAA Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Engage in heading mode with altitude hold, read the annunciator, and turn on the bug with the ball centered. Descend and climb 1,000 ft to the selected altitude, with the airspeed watched and cruise power at each level-off. Disconnect, trim, and hold it by hand.",
+    "feel": "Quiet hands and a busy scan. The aircraft does exactly what the modes say, and the airspeed is the first thing to show a mode or a power setting you forgot.",
+    "why": "The autopilot holds a heading and an altitude better than tired hands, which is why it is used for most of an IFR flight. It moves the elevator, the trim, and the ailerons, never the rudder or the throttle, and what it is doing shows only on the annunciator."
+  }
+}

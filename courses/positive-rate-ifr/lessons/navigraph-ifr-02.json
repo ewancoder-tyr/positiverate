@@ -1,0 +1,60 @@
+{
+  "id": "navigraph-ifr-02",
+  "kind": "study",
+  "title": "Read and watch: Enroute Instrument Navigation",
+  "tagline": "Navigraph Academy, Instrument Flying, lesson 2. Text and video.",
+  "briefing": "How an IFR flight finds its way and keeps clear of the ground: published minimum altitudes, GPS and its database, airways, the departure procedure, and the autopilot that flies it all. The lessons here then fly the autopilot by its modes, and a whole flight in cloud from one airport to another.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "minimum-altitudes",
+    "rnav",
+    "departure",
+    "autopilot"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "Instrument Flying, lesson 2: Enroute Instrument Navigation",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying/l/5JFXfU/enroute-instrument-navigation"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying/l/5JFXfU/enroute-instrument-navigation/preflight",
+        "note": "Needs a Navigraph account. Their flight runs in Microsoft Flight Simulator with a G1000 and its autopilot: read what it asks for, then fly the lessons here instead, on any panel and between any two airports you like."
+      },
+      {
+        "label": "X-Plane 12 manual",
+        "url": "https://www.x-plane.com/manuals/desktop/",
+        "note": "How the G1000, the GNS 530, and the autopilots of X-Plane’s own Cessna 172 work in the sim."
+      }
+    ],
+    "lookFor": [
+      "The three kinds of published minimum altitude, and where each one applies.",
+      "What the GPS compares its position with, and why the database must be current.",
+      "How a Victor airway differs from a T-route, and what the figures along an airway mean.",
+      "What a departure procedure asks of the aircraft: a route, altitudes, and a climb gradient.",
+      "How each part of a METAR is read.",
+      "Why icing rules out a cloud a Cessna 172 could otherwise fly through.",
+      "What the autopilot moves, and what it leaves to you.",
+      "Which side of the mode annunciator shows what, and what white and green mean.",
+      "Why the power is yours at every level-off."
+    ],
+    "then": [
+      "instrument-autopilot",
+      "instrument-route"
+    ]
+  },
+  "context": {
+    "text": "Under IFR the ground stays out of sight from shortly after takeoff until the descent, so the route and its altitudes do the job the view outside does on a VFR flight. Everything in this stage is about following a route you can’t see, at an altitude someone has already checked for you.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Procedures Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      }
+    ]
+  }
+}

@@ -1,0 +1,846 @@
+{
+  "exerciseId": "instrument-autopilot",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "heading",
+      "title": "Heading mode, and a turn on the bug",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Set the heading bug to your heading. Engage the autopilot in heading mode, with altitude hold."
+        },
+        {
+          "after": "engage",
+          "say": "Check the mode annunciator: heading, and altitude."
+        },
+        {
+          "after": "check",
+          "say": "Turn the heading bug ninety degrees to the right. Keep the ball centered with your feet."
+        },
+        {
+          "after": "turn",
+          "say": "Hold the new heading for twenty seconds. Eyes on the attitude indicator, with a glance at the heading, and a glance at the altimeter."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "engage",
+            "text": "Set the heading bug to your heading. Engage the autopilot in heading mode, with altitude hold.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "check",
+            "text": "Check the mode annunciator: heading, and altitude.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "turn",
+            "text": "Turn the heading bug ninety degrees to the right. Keep the ball centered with your feet.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 90,
+                "tol": 10,
+                "other": "check"
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "new-heading",
+            "text": "Hold the new heading for twenty seconds. Eyes on the attitude indicator, with a glance at the heading, and a glance at the altimeter.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "autopilot-on",
+          "type": "range",
+          "label": "Autopilot engaged through the turn",
+          "field": "autopilotServosOn",
+          "min": 1,
+          "max": 1,
+          "fromStep": "engage",
+          "step": "new-heading"
+        },
+        {
+          "id": "altitude-turn",
+          "type": "deviation",
+          "label": "Altitude held in the turn",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "fromStep": "check",
+          "step": "turn"
+        },
+        {
+          "id": "ball-turn",
+          "type": "maxAbs",
+          "label": "Ball centered in the turn",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "fromStep": "check",
+          "step": "turn"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "New heading held",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "new-heading"
+        },
+        {
+          "id": "annunciator",
+          "type": "manual",
+          "label": "Mode annunciator",
+          "text": "Read the modes on the annunciator after engaging, and they were heading and altitude hold"
+        }
+      ],
+      "charts": [
+        "headingDegTrue",
+        "altitudeFtMsl",
+        "bankDeg",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "descent",
+      "title": "Descend 1,000 ft on the autopilot",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your altitude. You will level off one thousand feet lower."
+        },
+        {
+          "after": "note",
+          "say": "Set the altitude selector one thousand feet lower, and select five hundred feet per minute down."
+        },
+        {
+          "after": "select",
+          "say": "Reduce the power to about two thousand RPM. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the altimeter."
+        },
+        {
+          "after": "moving",
+          "say": "Watch the capture on the mode annunciator. Cruise power as it levels off."
+        },
+        {
+          "after": "captured",
+          "say": "Hold the altitude for thirty seconds. Eyes on the attitude indicator, with a glance at the airspeed."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "note",
+            "text": "Note your altitude. You will level off one thousand feet lower.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "select",
+            "text": "Set the altitude selector one thousand feet lower, and select five hundred feet per minute down.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "moving",
+            "text": "Reduce the power to about two thousand RPM. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the altimeter.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 85
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 115
+              }
+            ],
+            "until": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -800,
+                "tol": 50,
+                "other": "note"
+              }
+            ]
+          },
+          {
+            "id": "captured",
+            "text": "Watch the capture on the mode annunciator. Cruise power as it levels off.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -1000,
+                "tol": 150,
+                "other": "note"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "cruise",
+            "text": "Hold the altitude for thirty seconds. Eyes on the attitude indicator, with a glance at the airspeed.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true,
+            "aims": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 225
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "autopilot-on",
+          "type": "range",
+          "label": "Autopilot engaged through the descent",
+          "field": "autopilotServosOn",
+          "min": 1,
+          "max": 1,
+          "fromStep": "note",
+          "step": "cruise"
+        },
+        {
+          "id": "descent-speed",
+          "type": "range",
+          "label": "Airspeed 85 to 115 kts in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 85,
+          "max": 115,
+          "unit": " kts",
+          "step": "moving"
+        },
+        {
+          "id": "leveled",
+          "type": "atStep",
+          "label": "Leveled off 1,000 ft lower, ±100 ft",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "step": "captured",
+          "fromStep": "note",
+          "min": -1100,
+          "max": -900,
+          "unit": " ft"
+        },
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held after the level-off",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "cruise"
+        },
+        {
+          "id": "cruise-power",
+          "type": "atStep",
+          "label": "Cruise power after the level-off, about 2300 RPM",
+          "field": "engineRpm",
+          "category": "power",
+          "step": "cruise",
+          "min": 2150,
+          "max": 2450,
+          "unit": " RPM"
+        },
+        {
+          "id": "annunciator",
+          "type": "manual",
+          "label": "Mode annunciator",
+          "text": "Saw the selected altitude armed before the level-off, and altitude hold after it"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "climb",
+      "title": "Climb 1,000 ft on the autopilot",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your altitude. You will level off one thousand feet higher."
+        },
+        {
+          "after": "note",
+          "say": "Full power. Set the altitude selector one thousand feet higher, and select five hundred feet per minute up."
+        },
+        {
+          "after": "select",
+          "say": "Keep the airspeed above {vy:words} knots. Eyes on the attitude indicator, with a glance at the airspeed."
+        },
+        {
+          "after": "moving",
+          "say": "Watch the capture on the mode annunciator. Cruise power as it levels off."
+        },
+        {
+          "after": "captured",
+          "say": "Hold the altitude for thirty seconds. Eyes on the attitude indicator, with a glance at the airspeed."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "note",
+            "text": "Note your altitude. You will level off one thousand feet higher.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "select",
+            "text": "Full power. Set the altitude selector one thousand feet higher, and select five hundred feet per minute up.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 300
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "moving",
+            "text": "Keep the airspeed above {vy:words} knots. Eyes on the attitude indicator, with a glance at the airspeed.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vy"
+              }
+            ],
+            "until": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 800,
+                "tol": 50,
+                "other": "note"
+              }
+            ]
+          },
+          {
+            "id": "captured",
+            "text": "Watch the capture on the mode annunciator. Cruise power as it levels off.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": 1000,
+                "tol": 150,
+                "other": "note"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "cruise",
+            "text": "Hold the altitude for thirty seconds. Eyes on the attitude indicator, with a glance at the airspeed.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 30,
+            "measure": true,
+            "aims": [
+              {
+                "field": "engineRpm",
+                "op": "near",
+                "value": 2300,
+                "tol": 225
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "autopilot-on",
+          "type": "range",
+          "label": "Autopilot engaged through the climb",
+          "field": "autopilotServosOn",
+          "min": 1,
+          "max": 1,
+          "fromStep": "note",
+          "step": "cruise"
+        },
+        {
+          "id": "climb-speed",
+          "type": "range",
+          "label": "Airspeed at or above Vy in the climb",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": "$vy",
+          "unit": " kts",
+          "step": "moving"
+        },
+        {
+          "id": "leveled",
+          "type": "atStep",
+          "label": "Leveled off 1,000 ft higher, ±100 ft",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "step": "captured",
+          "fromStep": "note",
+          "min": 900,
+          "max": 1100,
+          "unit": " ft"
+        },
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held after the level-off",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "cruise"
+        },
+        {
+          "id": "cruise-power",
+          "type": "atStep",
+          "label": "Cruise power after the level-off, about 2300 RPM",
+          "field": "engineRpm",
+          "category": "power",
+          "step": "cruise",
+          "min": 2150,
+          "max": 2450,
+          "unit": " RPM"
+        },
+        {
+          "id": "annunciator",
+          "type": "manual",
+          "label": "Mode annunciator",
+          "text": "Saw the selected altitude armed before the level-off, and altitude hold after it"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "engineRpm"
+      ]
+    },
+    {
+      "id": "by-hand",
+      "title": "Autopilot off, and flown by hand",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Disconnect the autopilot."
+        },
+        {
+          "after": "off",
+          "say": "Hold the attitude, and trim away any pressure on the yoke."
+        },
+        {
+          "after": "trim",
+          "say": "Hold your altitude and your heading for one minute. Eyes on the attitude indicator, with a glance at the altimeter, and a glance at the heading."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "off",
+            "text": "Disconnect the autopilot.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2
+          },
+          {
+            "id": "trim",
+            "text": "Hold the attitude, and trim away any pressure on the yoke.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "hand",
+            "text": "Hold your altitude and your heading for one minute. Eyes on the attitude indicator, with a glance at the altimeter, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "autopilotServosOn",
+                "op": "<=",
+                "value": 0
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 60,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "by-hand",
+          "type": "range",
+          "label": "Autopilot off",
+          "field": "autopilotServosOn",
+          "min": 0,
+          "max": 0,
+          "fromStep": "off",
+          "step": "hand"
+        },
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held by hand",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "hand"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "Heading held by hand",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "hand"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "headingDegTrue",
+        "pitchDeg",
+        "bankDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "heading",
+      "title": "Heading mode",
+      "entry": "level",
+      "tasks": [
+        "heading"
+      ],
+      "brief": {
+        "do": "Set the heading bug to your heading and engage the autopilot in heading mode with altitude hold. Read the modes on the annunciator. Then turn the bug 90° right, keep the ball centered with your feet through the turn, and watch the new heading hold for 20 seconds.",
+        "feel": "The yoke moves by itself, and the turn starts a moment after the bug moves. The rudder stays yours: the ball drifts unless your feet keep it in.",
+        "why": "Engaging the autopilot does not tell you what it is doing. The annunciator does, and a mode you did not choose is the start of most autopilot surprises."
+      }
+    },
+    {
+      "id": "descent",
+      "title": "Down 1,000 ft",
+      "entry": "level",
+      "tasks": [
+        "descent"
+      ],
+      "brief": {
+        "do": "Set the altitude selector 1,000 ft lower and select 500 ft/min down, then reduce to about 2000 RPM. Watch the selected altitude arm, then capture. As it levels off, cruise power, and hold for 30 seconds.",
+        "feel": "The descent goes quietly. Then the nose comes up at the level-off, and without power the airspeed starts to bleed away.",
+        "why": "The autopilot moves the elevator and the trim, never the throttle. At every level-off the power is yours to set, or the airspeed decays toward the stall while the autopilot holds the altitude."
+      }
+    },
+    {
+      "id": "climb",
+      "title": "Up 1,000 ft",
+      "entry": "level",
+      "tasks": [
+        "climb"
+      ],
+      "brief": {
+        "do": "Full power, set the altitude selector 1,000 ft higher, and select 500 ft/min up. Keep the airspeed above {vy} KIAS, lowering the rate if it falls. At the level-off, cruise power, and hold for 30 seconds.",
+        "feel": "The rate stays exactly where you set it, and the airspeed pays for it. At the level-off the aircraft speeds up fast with full power still in.",
+        "why": "In vertical speed mode the autopilot holds the rate with the pitch, whatever that does to the airspeed. Ask for more climb than the engine can give, and it will slow the aircraft to the stall to deliver it."
+      }
+    },
+    {
+      "id": "by-hand",
+      "title": "Back to the hands",
+      "entry": "level",
+      "tasks": [
+        "by-hand"
+      ],
+      "brief": {
+        "do": "Disconnect the autopilot, hold the attitude, and trim away any pressure. Then hold the altitude and the heading by hand for one minute.",
+        "feel": "A small jump in the yoke as the servos let go, if the trim was not where your hands expect it. Then the scan is yours again.",
+        "why": "Whatever the autopilot does, you can take it back at any moment and fly on by the instruments. That is the condition for using it at all."
+      }
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}
