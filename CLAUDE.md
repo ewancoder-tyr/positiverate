@@ -30,7 +30,7 @@ A flight school for X-Plane 12: a student reads a briefing, flies a lesson in th
 | `src/PositiveRate.*` | `Protocol`, `Connector`, `Grader`, `Recording`, `Replay`, `Exams`, `Courses`, `Publishing`, `Publish`, `Authoring`, `Server`, `Host`, `Site` |
 | `tests/` | One test project per source project; `fixtures/` holds recorded flights and their pinned grades |
 | `web/projects/` | `school` (the app), `site` (public website), `ui` (shared styles), `replay`, `charts`, `authoring` |
-| `courses/<id>/` | A course as data: `positive-rate-ppl` (First Solo), `positive-rate-ppl-navigation` (Navigation), `positive-rate-ppl-extreme` (Extreme conditions) |
+| `courses/<id>/` | A course as data: `positive-rate-ppl` (First Solo), `positive-rate-ppl-navigation` (Navigation), `positive-rate-ifr` (Instrument flying), `positive-rate-ppl-extreme` (Extreme conditions) |
 | `drafts/` | Unfinished course material; the school does not read it |
 | `checklists/` | The checklists app, https://checklists.typingrealm.org: a workspace of its own that imports nothing from the rest and may move to its own repository. Its `CLAUDE.md` is the guide there |
 | `packaging/`, `site/`, `compose.yml` | Release build; the website's images and its deployment |

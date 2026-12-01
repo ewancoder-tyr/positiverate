@@ -6,7 +6,7 @@ paths:
 
 # Writing lessons and exercises
 
-`courses/positive-rate-ppl/` is C172 PPL: First Solo (seven stages), `courses/positive-rate-ppl-navigation/` is C172 PPL: Visual navigation (ground operations, local navigation, and the solo cross-country), and `courses/positive-rate-ppl-extreme/` is C172 PPL: Extreme conditions (short field, engine failure after takeoff, crosswind landings). `drafts/positive-rate-ppl-advanced/` is unfinished material for later courses: the school does not read it, and it is not groomed.
+`courses/positive-rate-ppl/` is C172 PPL: First Solo (seven stages), `courses/positive-rate-ppl-navigation/` is C172 PPL: Visual navigation (ground operations, local navigation, and the solo cross-country), `courses/positive-rate-ifr/` is C172 IFR: Instrument flying (flown by the panel alone; one stage so far, basic instrument flying), and `courses/positive-rate-ppl-extreme/` is C172 PPL: Extreme conditions (short field, engine failure after takeoff, crosswind landings). `drafts/positive-rate-ppl-advanced/` is unfinished material for later courses: the school does not read it, and it is not groomed.
 
 Each course is a whole package with its own copy of every file. An id means something only within its course. No lesson is in two courses. A mistake refuses the whole course: after a change, restart the school, check that every course is listed, and run `dotnet test PositiveRate.slnx`. The format itself is described in `docs/courses.md`.
 
@@ -59,5 +59,6 @@ Each course is a whole package with its own copy of every file. An id means some
 - Short, one thing per line: the action, never a menu of options.
 - Anything needed to fly a part is in its prompts, since the short theory is read after the flight.
 - A held step that has the student coordinating several things ends with "Eyes outside, with only a glance at the instruments." Not in instrument exercises, ground reference, landings, or stalls.
+- In Instrument flying a held step names its scan: "Eyes on the attitude indicator, with a glance at the altimeter." No step there asks for a look outside, a landmark, or a clearing turn.
 - A prompt that uses a variable must still read exactly as before when a recorded line exists for it.
 - After adding or rewording a prompt, speak it with Piper (`speech.md`).
