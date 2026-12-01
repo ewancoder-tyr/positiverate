@@ -1,6 +1,6 @@
 # Checklists
 
-Aircraft checklists to run on a phone or tablet: https://checklists.typingrealm.org. An offline-first PWA, installed to the home screen and used in the cockpit. A pilot picks an aircraft and a checklist, marks lines, and reads the how and why of any line on request. Angular 22 (zoneless, signals, standalone), SCSS, `@angular/service-worker`. No backend: the checklists are compiled in, and marks and choices stay in the device's storage.
+Aircraft checklists to run on a phone or tablet: https://checklists.typingrealm.org. An offline-first PWA, installed to the home screen and used in the cockpit. A pilot picks an aircraft and a checklist, marks lines, reads the how and why of any line on request, and can reword any checklist for their own device. Angular 22 (zoneless, signals, standalone), SCSS, `@angular/service-worker`. No backend: the checklists are compiled in, and marks, choices, and the pilot's edits stay in the device's storage.
 
 This folder is a workspace of its own inside the Positive Rate repository and imports nothing from outside itself, so it can move to its own repository (`docs/deployment.md`, "Moving to its own repository"). Until then the repository's rules on commits and deployment apply (`../CLAUDE.md`): work in the working tree, commit only when asked with the `split` skill, never push `main`.
 
@@ -24,6 +24,7 @@ All in this folder.
 | `library/<aircraft>/`             | The checklists, as data: `aircraft.json` and one file per checklist (`docs/format.md`)                                                                    |
 | `src/checklist/`                  | The part another site can take: the format's types, the view of a checklist for one variant, the marks, and `ChecklistBoard`. Used through its `index.ts` |
 | `src/app/`                        | The app around it: the library, the two pages, preferences, install offer, screen wake lock, the update notice                                            |
+| `src/app/editing/`                | The editor: the pilot's copies of checklists (`edits.ts`), the editor and its tools                                                                       |
 | `public/`                         | The manifest, favicon, and icons (drawn by `dev/icons.mjs`, committed)                                                                                    |
 | `deploy/nginx.conf`, `Dockerfile` | The image that serves the app                                                                                                                             |
 | `dev/`                            | Tools with their own `package.json`: `serve.mjs`, `shots.mjs`, `icons.mjs`. Not part of the app                                                           |

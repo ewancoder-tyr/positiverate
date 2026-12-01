@@ -11,6 +11,21 @@
 - **Variants** (G1000, steam gauges) change what lines read and which exist. Marks stay on their lines across a switch.
 - **The screen stays on** while a checklist is open (`screen-awake.ts`), where the browser allows it.
 
+## Editing a checklist
+
+- **Edit** in the bar lays the checklist open for writing, in the shape it is run in: its title, summary, rules, and source, then groups of lists of lines. **Done** goes back to running it.
+- **One list is open at a time**, as when running. A line is two fields, item and action. Its `⋯` opens the rest: detail, note, what it reads on each variant or whether that variant has it at all, and moving, adding below, deleting.
+- **Things move by arrows, not by dragging**: a drag on a phone fights the scroll. A list moved past the edge of its group goes into the neighbouring group.
+- **Every change is kept at once** (`edits.ts`), when its field is left. **Undo** in the bar takes back the changes made since the checklist was opened, one at a time, so deleting asks nothing.
+- **An edit is the pilot's copy of the whole checklist**, shown in place of the one the app came with, on this device only. The page says "Edited on this device" under it. **Reset to original** drops it, at a second tap.
+- **An update never replaces a copy.** When the app's own checklist changed after the copy was begun, the editor says so, and Reset to original shows the new one.
+- **A copy that reads as the app's checklist is no copy**: it is dropped at the next start. So an edit that became the default does not come back as an edit when the default changes again.
+- **Export** writes the checklist as a file in the library's format (`docs/format.md`); **Import** replaces the open checklist with such a file. That is how an edit gets to another device.
+- **Ids.** A group or list of the library keeps its id whatever its title becomes: addresses and marks hang on it. One made in the editor is named after its title, until it is in the library.
+- **Marks** are by a line's place in its list, so adding or moving a line shifts the marks after it. Marks last one flight.
+
+A new checklist or aircraft, an aircraft's name, and its variants are not edited in the app: they are files and a line of code (`CLAUDE.md`, "Adding to the library").
+
 ## A phone first
 
 - One column, at most 720 px wide, on every screen. A tablet shows the same page with more air.
