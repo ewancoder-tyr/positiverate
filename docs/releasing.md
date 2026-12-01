@@ -2,7 +2,7 @@
 
 ## Deploying
 
-**Every push to `main` is deployed** by `.github/workflows/deploy.yml`: it runs the tests of the .NET solution and of the web workspace and builds both web apps, builds the website's two images and pushes them to the GitHub container registry, then tells the server over ssh which commit to run. The server checks the repository out at that commit and runs `compose.yml` with the images of that commit. A pull request is only checked. Nothing is deployed from a working tree.
+**Every push to `main` is deployed** by `.github/workflows/deploy.yml`: it runs the tests of the .NET solution and of the web workspace and builds both web apps, builds the website's two images and pushes them to the GitHub container registry, then tells the server over ssh which commit to run. The checklists app (`checklists/`, its own workspace) is checked, built into a third image, and deployed by the same run (`checklists/docs/deployment.md`). The server checks the repository out at that commit and runs `compose.yml` with the images of that commit. A pull request is only checked. Nothing is deployed from a working tree.
 
 The ssh details are secrets of the GitHub repository. Everything else is in `compose.yml`.
 

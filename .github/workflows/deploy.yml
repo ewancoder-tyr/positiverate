@@ -1,6 +1,7 @@
 name: Deploy
 
-# Every push to main is checked, built and deployed. A pull request is only checked.
+# Every push to main is checked, built and deployed: the school's website and the checklists app (checklists/).
+# A pull request is only checked.
 #
 # A deployment is a release when the push names a new version in packaging/VERSION: the downloads are then built
 # here and published as the GitHub release v<version>, and the deployed site offers them (docs/releasing.md).
@@ -69,11 +70,35 @@ jobs:
       - name: Build the website
         run: npm run build:site
 
+  # The checklists app (checklists/): a workspace of its own, deployed with the rest.
+  check-checklists:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: checklists
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: checklists/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, check formatting, test and build
+        run: npm run check
+
   # Publishes the version packaging/VERSION names, unless it is published already: most pushes end here at once.
   release:
     runs-on: ubuntu-latest
     if: github.event_name == 'push'
-    needs: [check-server, check-web]
+    needs: [check-server, check-web, check-checklists]
 
     permissions:
       contents: write
@@ -171,6 +196,10 @@ jobs:
             file: site/downloads/Dockerfile
             build-contexts: release=release
             build-args: RELEASE_ADDRESS=${{ github.server_url }}/${{ github.repository }}/releases/download/v${{ needs.release.outputs.version }}
+          # https://checklists.typingrealm.org (checklists/Dockerfile).
+          - image: checklists-web
+            context: checklists
+            file: checklists/Dockerfile
 
     steps:
       - name: Checkout repository
