@@ -1,0 +1,64 @@
+@import '@fontsource/b612/400.css';
+@import '@fontsource/b612/700.css';
+@import '@fontsource/b612-mono/400.css';
+@import '@fontsource/b612-mono/700.css';
+
+// The colors and fonts of Positive Rate, the flight school these checklists grew out of. The checklist module
+// (src/checklist) reads them by name, as it would on any site that hosts it.
+:root {
+  color-scheme: dark;
+
+  --page-width: 720px;
+  // The app's bar, which a list scrolled to must stay clear of.
+  --bar-height: calc(52px + env(safe-area-inset-top));
+
+  --bg: #0c1115;
+  --panel: #141b21;
+  --panel-2: #1a232a;
+  --line: #2a3640;
+
+  --text: #e8eef1;
+  --muted: #9aabb6;
+
+  // Amber is the thing to look at or press, green is done, red is dangerous, sky is information.
+  --amber: #f4b942;
+  --green: #4fc98f;
+  --sky: #74c6ea;
+  --red: #ff6464;
+
+  --mono: 'B612 Mono', ui-monospace, monospace;
+  --sans: 'B612', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  // The phone's own text size setting scales everything: all sizes are in rem.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  // Pulling past the top must not reload an installed app in the middle of a checklist.
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: -2px;
+}

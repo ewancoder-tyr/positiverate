@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.angular/
+*.local
+/.claude/settings.local.json

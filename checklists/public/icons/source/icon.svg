@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-256 -256 512 512">
+  <!-- The square is filled to its edges and the ring stays inside the middle 80%: a phone may crop the icon to any shape. -->
+  <rect x="-256" y="-256" width="512" height="512" fill="#0c1115"/>
+  <circle r="150" fill="#141b21" stroke="#f4b942" stroke-width="40"/>
+  <path fill="none" stroke="#f4b942" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" d="M-66,6 L-20,52 L66,-48"/>
+</svg>
