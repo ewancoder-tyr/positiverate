@@ -19,7 +19,8 @@ ul {
   margin-bottom: 10px;
 }
 
-button {
+button,
+::ng-deep app-save-as-default button {
   min-height: 44px;
   padding: 0 14px;
   background: none;
@@ -39,9 +40,18 @@ button {
     border-color: var(--red);
     color: var(--red);
   }
+
+  &.default {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
 }
 
-.said {
+.said,
+::ng-deep app-save-as-default .said {
+  flex-basis: 100%;
+  margin: 0 4px 10px;
+  font-size: $small;
   color: var(--sky);
 }
 

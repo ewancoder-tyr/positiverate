@@ -8,6 +8,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "author": "node dev/author.mjs",
     "build": "ng build",
     "test": "ng test --watch=false",
     "lint": "eslint .",

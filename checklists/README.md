@@ -15,6 +15,7 @@ Node 24 or newer.
 ```
 npm install
 npm start        # http://localhost:4310
+npm run author   # the same, open to the network, and the editor can save into library/
 npm run check    # lint, format check, tests, build
 ```
 

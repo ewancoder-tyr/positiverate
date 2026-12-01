@@ -24,6 +24,12 @@
 - **Ids.** A group or list of the library keeps its id whatever its title becomes: addresses and marks hang on it. One made in the editor is named after its title, until it is in the library.
 - **Marks** are by a line's place in its list, so adding or moving a line shifts the marks after it. Marks last one flight.
 
+### Writing the library
+
+`npm run author` runs the app as `npm start` does, on every network interface, with **Save as default** in the editor. It sends the checklist to `dev/author.mjs`, which writes `library/<aircraft>/<checklist>.json`, formatted as the rest. The app reloads with it as its own checklist, and the copy on the device is gone. It writes only a checklist that `aircraft.json` lists, and refuses one with a problem the editor names (an empty list, a line without an action, an id used twice).
+
+The button and the server exist only there: the build constant `AUTHORING` is false everywhere else, and the deployed app has no code for either. Anyone who can reach the machine's port 4310 while it runs can rewrite the library, so it is for a network you trust.
+
 A new checklist or aircraft, an aircraft's name, and its variants are not edited in the app: they are files and a line of code (`CLAUDE.md`, "Adding to the library").
 
 ## A phone first

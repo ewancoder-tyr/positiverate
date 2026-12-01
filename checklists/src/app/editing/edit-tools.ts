@@ -1,13 +1,18 @@
-import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import { Component, Type, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { Checklist, Variant } from '../../checklist';
 import { problems } from './problems';
 import { read, tidy } from './tidy';
+
+/** Set by the build: true only in the one `npm run author` makes. */
+declare const AUTHORING: boolean;
 
 const CONFIRM_MS = 3000;
 
 /** What is done with an edited checklist as a whole: back to the original, out to a file, in from one. */
 @Component({
   selector: 'app-edit-tools',
+  imports: [NgComponentOutlet],
   styleUrl: './edit-tools.scss',
   template: `
     <p class="state">
@@ -27,6 +32,14 @@ const CONFIRM_MS = 3000;
         <button type="button" [class.armed]="armed()" (click)="resetAll()">
           {{ armed() ? 'Tap again to reset' : 'Reset to original' }}
         </button>
+      }
+      @if (saveAsDefault(); as button) {
+        <ng-container
+          *ngComponentOutlet="
+            button;
+            inputs: { aircraft: aircraft(), checklist: checklist(), ready: edited() && !faults().length }
+          "
+        />
       }
     </div>
     @if (said()) {
@@ -51,12 +64,21 @@ export class EditTools {
   readonly imported = output<Checklist>();
   readonly restored = output<void>();
 
+  /**
+   * The button that writes the library, where the build has it. It is loaded apart, behind a constant the
+   * build knows, so no other build carries a line of it.
+   */
+  protected readonly saveAsDefault = signal<Type<unknown> | null>(null);
   protected readonly faults = computed(() => problems(this.checklist(), this.variants()));
   /** The answer to the last thing asked for. It is about one wording, and goes with the next change. */
   protected readonly said = linkedSignal<Checklist, string>({ source: this.checklist, computation: () => '' });
   /** Reset to original drops every edit of the checklist, so it takes a second tap. */
   protected readonly armed = signal(false);
   private disarm?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    if (AUTHORING) void import('./save-as-default').then((file) => this.saveAsDefault.set(file.SaveAsDefault));
+  }
 
   protected export(): void {
     const link = document.createElement('a');
