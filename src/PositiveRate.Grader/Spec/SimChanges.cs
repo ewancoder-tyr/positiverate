@@ -4,7 +4,7 @@ namespace PositiveRate.Grader;
 
 /// <summary>
 /// The weather an exercise is written for, set apart from placing the aircraft.
-/// Always a clear sky. Left out of the file it is also calm and smooth.
+/// A clear sky unless it asks for cloud. Left out of the file it is clear, calm, and smooth.
 /// </summary>
 /// <param name="WindFromDeg">Where the wind blows from, degrees true.</param>
 /// <param name="Turbulence">0 is smooth air and 1 the roughest the sim has. The scale is steep: 0.05 is already moderate turbulence in a light aircraft, and the connector allows no more than 0.2.</param>
@@ -12,7 +12,11 @@ namespace PositiveRate.Grader;
 /// Where the wind blows from, measured clockwise from the direction of the runway in use: 90 is straight across from the right, 270 from the left, 0 on the nose.
 /// Given, it takes the place of <paramref name="WindFromDeg"/>, so a crosswind lesson is flown at any airport.
 /// </param>
-public sealed record WeatherSpec(double WindKt = 0, double WindFromDeg = 0, double Turbulence = 0, double? WindFromRunwayDeg = null);
+/// <param name="Cloud">
+/// The aircraft is put inside one solid layer of cloud, so that nothing is seen outside and the exercise is flown by the instruments.
+/// The wind and the rough air are still the ones given: cloud alone is calm and smooth.
+/// </param>
+public sealed record WeatherSpec(double WindKt = 0, double WindFromDeg = 0, double Turbulence = 0, double? WindFromRunwayDeg = null, bool Cloud = false);
 
 /// <summary>
 /// A place an exercise can be begun at, when the student asks for exactly that: a spot on the ground at one airport, where the sim

@@ -13,13 +13,13 @@ function acrossRunway(fromRunwayDeg: number): string {
   return `from ${Math.round(from > 180 ? 360 - from : from)}° ${from > 180 ? 'left' : 'right'} of the runway`;
 }
 
-/** "clear sky, calm wind, smooth air" */
+/** "clear sky, calm wind, smooth air", or "solid cloud around the aircraft, calm wind, smooth air" */
 export function weatherSummary(weather: Weather): string {
   const kts = weather.windKt ?? 0;
   const from = String(Math.round(weather.windFromDeg ?? 0) % 360 || 360).padStart(3, '0');
   const direction = weather.windFromRunwayDeg === undefined ? `from ${from}° true` : acrossRunway(weather.windFromRunwayDeg);
   const wind = kts < 0.5 ? 'calm wind' : `wind ${direction} at ${kts.toFixed(0)} kts`;
-  return `clear sky, ${wind}, ${(weather.turbulence ?? 0) > 0 ? 'turbulence' : 'smooth air'}`;
+  return `${weather.cloud ? 'solid cloud around the aircraft' : 'clear sky'}, ${wind}, ${(weather.turbulence ?? 0) > 0 ? 'turbulence' : 'smooth air'}`;
 }
 
 /**
@@ -36,6 +36,9 @@ export class WeatherService {
     if (!weather) return false;
     const confirmed = window.confirm(
       `Set the weather in X-Plane?\n\nIt becomes: ${weatherSummary(weather)}, at every altitude.\n\n` +
+        (weather.cloud
+          ? 'The cloud begins 2,000 ft below the aircraft, and no lower than 1,000 ft above the ground, and ends 5,000 ft above the aircraft. Nothing is seen outside while you are in it. '
+          : '') +
         'This replaces the weather you have now and takes X-Plane off real-world weather. Your aircraft is not touched, but a change of wind is felt at once, and during a recording it is graded like any other gust. ' +
         'Controllers on a network such as VATSIM work with the real weather, so yours would no longer match theirs.\n\n' +
         'To go back, choose your weather again in X-Plane’s weather settings.',

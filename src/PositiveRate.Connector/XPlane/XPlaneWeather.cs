@@ -3,7 +3,8 @@ using PositiveRate.Protocol;
 namespace PositiveRate.Connector;
 
 /// <summary>
-/// Sets the weather around the aircraft: X-Plane's Clear preset, then the same wind and rough air at every altitude.
+/// Sets the weather around the aircraft: X-Plane's Clear preset, then the same wind and rough air at every altitude,
+/// and, when asked, one solid layer of cloud with the aircraft inside it.
 /// The only code that changes the weather. It changes nothing else, and keeps every request within its own limits whatever the server asks.
 /// Pressure and temperature are kept as they were, so the altimeter setting doesn't jump.
 /// </summary>
@@ -49,6 +50,25 @@ internal sealed class XPlaneWeather(XPlaneApi api, RunwayTracker? runways = null
     private const string Visibility = "sim/weather/region/visibility_reported_sm";
     private const string SeaLevelPressure = "sim/weather/region/sealevel_pressure_pas";
     private const string SeaLevelTemperature = "sim/weather/region/sealevel_temperature_c";
+    private const string CloudType = "sim/weather/region/cloud_type";
+    private const string CloudCoverage = "sim/weather/region/cloud_coverage_percent";
+    private const string CloudBase = "sim/weather/region/cloud_base_msl_m";
+    private const string CloudTops = "sim/weather/region/cloud_tops_msl_m";
+    private const string AircraftAltitudeM = "sim/flightmodel/position/elevation";
+    private const string AircraftHeightM = "sim/flightmodel/position/y_agl";
+
+    /// <summary>X-Plane keeps three layers of cloud. Only the first is used: the others are left empty.</summary>
+    private const int CloudLayers = 3;
+    private const double Stratus = 1;
+    private const double Overcast = 1;
+    private const double FeetToMetres = 0.3048;
+
+    // The layer is laid around where the aircraft is, deep enough for a lesson's climbs and descents to stay inside it.
+    private const double BelowAircraftM = 2000 * FeetToMetres;
+    private const double AboveAircraftM = 5000 * FeetToMetres;
+
+    /// <summary>The cloud never reaches lower than this above the ground under the aircraft, so a takeoff and a landing are flown by sight.</summary>
+    private const double LowestBaseAboveGroundM = 1000 * FeetToMetres;
 
     /// <returns>A short description of the weather that was set.</returns>
     public async Task<string> SetAsync(SetWeatherMessage request, CancellationToken ct)
@@ -66,6 +86,7 @@ internal sealed class XPlaneWeather(XPlaneApi api, RunwayTracker? runways = null
         var wasReal = (int)await api.ReadAsync(Source, ct) == SourceRealWeather;
         var pressure = await api.ReadAsync(SeaLevelPressure, ct);
         var temperature = await api.ReadAsync(SeaLevelTemperature, ct);
+        (double Base, double Tops)? layer = request.Cloud ? await LayerAroundAircraftAsync(ct) : null;
 
         await api.WriteAsync(ChangeMode, ChangeModeStatic, ct);
         await api.WriteAsync(Preset, PresetClear, ct);
@@ -83,12 +104,19 @@ internal sealed class XPlaneWeather(XPlaneApi api, RunwayTracker? runways = null
             await api.WriteAsync(Variability, 0, ct);
             await api.WriteAsync(Rain, 0, ct);
             await api.WriteAsync(Visibility, ClearVisibilitySm, ct);
+            if (layer is (var cloudBase, var cloudTops))
+            {
+                await api.WriteAsync(CloudType, FirstLayer(Stratus), ct);
+                await api.WriteAsync(CloudBase, FirstLayer(cloudBase), ct);
+                await api.WriteAsync(CloudTops, FirstLayer(cloudTops), ct);
+                await api.WriteAsync(CloudCoverage, FirstLayer(Overcast), ct);
+            }
             await api.WriteAsync(SeaLevelPressure, pressure, ct);
             await api.WriteAsync(SeaLevelTemperature, temperature, ct);
             await api.WriteAsync(UpdateNow, 1, ct);
 
             await Task.Delay(Settle, ct);
-            if (await HeldAsync(windKt, turbulence, ct)) return Describe(windKt, windFrom, turbulence, wasReal, runway, request.WindFromRunwayDeg);
+            if (await HeldAsync(windKt, turbulence, layer is not null, ct)) return Describe(windKt, windFrom, turbulence, wasReal, runway, request.WindFromRunwayDeg, layer);
         }
 
         if ((int)await api.ReadAsync(Source, ct) == SourceRealWeather)
@@ -98,20 +126,35 @@ internal sealed class XPlaneWeather(XPlaneApi api, RunwayTracker? runways = null
     }
 
     /// <summary>Whether X-Plane now has the wind and rough air that were written, at the lowest layer, and is off real-world weather.</summary>
-    private async Task<bool> HeldAsync(double windKt, double turbulence, CancellationToken ct) =>
+    private async Task<bool> HeldAsync(double windKt, double turbulence, bool cloud, CancellationToken ct) =>
         (int)await api.ReadAsync(Source, ct) != SourceRealWeather
         && Math.Abs(await api.ReadAsync(WindSpeed, 0, ct) - windKt * KnotsToMps) < HeldWithin
-        && Math.Abs(await api.ReadAsync(Turbulence, 0, ct) - turbulence * XPlaneTurbulenceScale) < HeldWithin;
+        && Math.Abs(await api.ReadAsync(Turbulence, 0, ct) - turbulence * XPlaneTurbulenceScale) < HeldWithin
+        && (!cloud || Math.Abs(await api.ReadAsync(CloudCoverage, 0, ct) - Overcast) < HeldWithin);
+
+    /// <summary>Where the layer begins and ends, in metres above sea level, for the aircraft to be inside it now, or to climb into it from the ground.</summary>
+    private async Task<(double Base, double Tops)> LayerAroundAircraftAsync(CancellationToken ct)
+    {
+        var altitude = await api.ReadAsync(AircraftAltitudeM, ct);
+        var ground = altitude - await api.ReadAsync(AircraftHeightM, ct);
+        var cloudBase = Math.Max(altitude - BelowAircraftM, ground + LowestBaseAboveGroundM);
+        return (cloudBase, Math.Max(altitude, cloudBase) + AboveAircraftM);
+    }
+
+    private static double[] FirstLayer(double value) => [value, .. Enumerable.Repeat(0.0, CloudLayers - 1)];
 
     private static double[] EveryLayer(double value) => Enumerable.Repeat(value, Layers).ToArray();
 
-    private static string Describe(double windKt, double windFrom, double turbulence, bool wasReal, RunwayEnd? runway, double? fromRunwayDeg)
+    private static string Describe(double windKt, double windFrom, double turbulence, bool wasReal, RunwayEnd? runway, double? fromRunwayDeg, (double Base, double Tops)? layer)
     {
         var across = runway is null ? "" : $" ({Side(fromRunwayDeg ?? 0)} on runway {runway.Name})";
         var wind = windKt < 0.5 ? "calm wind" : $"wind from {windFrom:000}° true at {windKt:0} kts{across}";
         var air = turbulence <= 0 ? "smooth air" : "turbulence";
-        return $"Weather set: clear sky, {wind}, {air}.{(wasReal ? " X-Plane is no longer on real-world weather." : "")}";
+        var sky = layer is (var cloudBase, var cloudTops) ? $"solid cloud from {Hundreds(cloudBase):0} to {Hundreds(cloudTops):0} ft" : "clear sky";
+        return $"Weather set: {sky}, {wind}, {air}.{(wasReal ? " X-Plane is no longer on real-world weather." : "")}";
     }
+
+    private static double Hundreds(double metres) => Math.Round(metres / FeetToMetres / 100) * 100;
 
     private static string Side(double fromRunwayDeg) => (((fromRunwayDeg % 360) + 360) % 360) switch
     {

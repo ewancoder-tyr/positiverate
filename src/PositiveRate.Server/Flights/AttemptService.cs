@@ -67,7 +67,7 @@ public sealed class AttemptService(IAttemptStore store, AttemptSamples samples, 
     public Task SetWeatherAsync(string userId, string courseId, string exerciseId, string? partId = null)
     {
         var weather = library.Require(courseId).Find(exerciseId)?.WeatherFor(partId) ?? throw new NotFoundException();
-        return live.RequireForUser(userId).AskWeatherAsync(new SetWeatherMessage(weather.WindKt, weather.WindFromDeg, weather.Turbulence, weather.WindFromRunwayDeg));
+        return live.RequireForUser(userId).AskWeatherAsync(new SetWeatherMessage(weather.WindKt, weather.WindFromDeg, weather.Turbulence, weather.WindFromRunwayDeg, weather.Cloud));
     }
 
     /// <summary>

@@ -48,7 +48,7 @@ Each course is a whole package with its own copy of every file. An id means some
 - A bank that can be either way uses `bandAbs`. A heading tolerance uses `turned` 0, since `within` doesn't wrap through north.
 - A check scoped by `step` alone reads only a `measure` step. For a stretch over an unmeasured step use `fromStep` and `step` together.
 - `"confirm": true` waits for the student's press. Use it on the ground only.
-- **Weather**: an exercise is written for a clear, calm, smooth sky. Name `"weather"` only where it needs something else, and `"weather": null` for the weather of the day. A crosswind is written relative to the runway (`windFromRunwayDeg`), never as a true direction.
+- **Weather**: an exercise is written for a clear, calm, smooth sky; one flown by the instruments asks for `"cloud": true`, which is as calm and smooth. Name `"weather"` only where it needs something else, and `"weather": null` for the weather of the day. A crosswind is written relative to the runway (`windFromRunwayDeg`), never as a true direction.
 - **A place of its own** (`startPlace`) only for a lesson that follows a flight flown somewhere in particular, and only as the button beside it: the lesson's texts and checks never name or need the place.
 - **Failures** only where asked for. The student must agree before such a lesson records.
 - `"unaided"` and `"relaxed"` are for a check ride only. `relaxed` never on load factor, touchdown safety, or the slow side of a speed.

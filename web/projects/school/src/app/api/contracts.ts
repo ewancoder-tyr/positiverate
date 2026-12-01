@@ -1851,6 +1851,7 @@ export interface WeatherSpec {
   windFromDeg?: number;
   turbulence?: number;
   windFromRunwayDeg?: number;
+  cloud?: boolean;
 }
 
 /** The field is within the value of where it was when the step began. */

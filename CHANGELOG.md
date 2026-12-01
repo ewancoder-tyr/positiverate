@@ -4,6 +4,7 @@ Every release of Positive Rate, newest first.
 
 ## Unreleased
 
+- Set the weather can put the aircraft inside a smooth, calm layer of solid cloud, for lessons flown by the instruments. The layer begins 2,000 ft below the aircraft, never lower than 1,000 ft above the ground, and ends 5,000 ft above it.
 - Checklists: choose G1000 or Steam gauges, and every line reads for your panel, on the page and on the printed sheet. A line the steam panel lacks is no longer listed there. Lines marked before this update are unmarked.
 - A course carries its checklists in the format of the checklists app, so a checklist written there goes into a course as it is. A course whose checklists were written for an earlier version is refused until it is updated: update Visual navigation and Extreme conditions from the catalog.
 - Every switch, cold and dark: the master switch now goes on before the lights and the avionics, which have no power without it. The dimmers are turned fully down first, and the radio dimmer up once the avionics master is on, so the radio displays can be read.
