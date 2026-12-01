@@ -83,8 +83,8 @@
     },
     {
       "number": 3,
-      "title": "Cross-country",
-      "summary": "A flight that ends at another airport: a route drawn around high ground, an altitude for every leg, the mixture set for the height, and an arrival briefed before the airport is in sight.",
+      "title": "Solo cross-country",
+      "summary": "A flight that ends at another airport, planned and flown alone: a route drawn around high ground, an altitude for every leg, the mixture set for the height, and an arrival briefed before the airport is in sight. Then the exam on the whole course.",
       "sections": [
         {
           "id": "cross-country-planning",
@@ -101,8 +101,8 @@
         },
         {
           "id": "to-another-airport",
-          "title": "To another airport",
-          "summary": "The mixture leaned in cruise, leaned again after a climb, and enriched for the descent. Then the planned flight, from one ramp to another.",
+          "title": "To another airport, on your own",
+          "summary": "The mixture leaned in cruise, leaned again after a climb, and enriched for the descent. Then the planned flight, from one ramp to another, by hand and with nobody to ask.",
           "theory": [
             "cross-country"
           ],
@@ -110,27 +110,6 @@
             "leaning",
             "cross-country",
             "milestone-03"
-          ]
-        }
-      ]
-    },
-    {
-      "number": 4,
-      "title": "Solo cross-country",
-      "summary": "A flight to another airport, planned and flown alone, with a time to keep. Then the exam on the whole course.",
-      "sections": [
-        {
-          "id": "solo",
-          "title": "On your own plan",
-          "summary": "What a solo cross-country asks for, and the flight itself: nobody calls the steps.",
-          "theory": [
-            "cross-country",
-            "navigation"
-          ],
-          "lessons": [
-            "navigraph-14",
-            "solo-cross-country",
-            "milestone-04"
           ]
         }
       ]

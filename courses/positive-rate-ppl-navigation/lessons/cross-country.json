@@ -1,11 +1,14 @@
 {
   "id": "cross-country",
   "kind": "maneuver",
-  "title": "Cross-country to another airport",
-  "tagline": "Fly your planned route to an airport you have not landed at, 30 NM or more away.",
-  "briefing": "Today is the first flight that ends somewhere else. You fly the route you planned, each leg at its altitude, with the mixture set for it, and arrive at an unfamiliar airport with the descent and the arrival already briefed. You fly by hand from takeoff to touchdown: the autopilot is not used at any point, and no moving map leads you there.",
+  "title": "Solo cross-country",
+  "tagline": "Your own route to an airport 30 NM or more away, planned and flown without help.",
+  "briefing": "The flight this course leads to: a cross-country to an airport you have not landed at, 30 NM or more away, planned and flown on your own. You fly the route you planned, each leg at its altitude, with the mixture set for it, and arrive at an unfamiliar airport with the descent and the arrival already briefed. You fly by hand from takeoff to touchdown: the autopilot is not used at any point, and no moving map leads you there.",
   "setup": [
-    "Your plan from the planning lesson: route, checkpoints, an altitude and a time for every leg, the top of the descent, and the arrival.",
+    "A destination 30 NM or more in a straight line from the departure airport.",
+    "Your plan from the planning lesson, complete: route, checkpoints, an altitude and a time for every leg, the top of the descent, the arrival, and where you will park.",
+    "A time for the whole flight, from the cold aircraft to the parking spot, with 15 minutes added for the ground.",
+    "Fuel for the flight and at least 30 minutes more.",
     "Good weather for the whole route: visibility to see the next checkpoint, and light winds.",
     "Parked on the ramp at the departure airport, cold and dark.",
     "Every moving map closed or disconnected from the sim, and no route loaded in the GPS.",
@@ -17,7 +20,7 @@
       "title": "Departure",
       "steps": [
         "Start up, taxi, and complete the run-up by the checklists.",
-        "Take off, and leave the pattern the way you planned.",
+        "Take off, note the time, and leave the pattern the way you planned.",
         "Clear of the pattern: landing and taxi lights off.",
         "Climb to the first planned altitude, level off, and trim."
       ]
@@ -27,10 +30,11 @@
       "steps": [
         "Cruise checklist: cruise power, and the mixture leaned if you are above 3,000 ft.",
         "Set the heading bug to the course of each leg, and time the leg.",
-        "Read each checkpoint from the chart first, and confirm it by a second feature.",
+        "Read each checkpoint from the chart first, and confirm it by a second feature. Write the time, and revise the estimate for the next.",
         "Begin each planned climb before the ground rises. After it, lean again.",
         "Fly around high ground, not along the line. Keep all the distance you can from peaks and ridges.",
-        "In a valley, confirm that it is your valley before you enter it."
+        "In a valley, confirm that it is your valley before you enter it.",
+        "Every 15 minutes or so, check the fuel, the engine instruments, and the heading indicator against the compass."
       ]
     },
     {
@@ -42,18 +46,21 @@
         "Within 10 miles of the airport: landing light on.",
         "Level at the pattern altitude published for this airport, before you enter the pattern.",
         "Before-landing checklist on downwind: mixture rich.",
-        "Land, clear the runway, complete the after-landing flow, and taxi to parking by the diagram.",
-        "Shut down by the checklist."
+        "Land, clear the runway, complete the after-landing flow, and taxi to the parking you planned, by the diagram.",
+        "Shut down by the checklist, and write the time and the fuel remaining."
       ]
     }
   ],
   "standards": [
     "Flown by hand: autopilot off from takeoff to touchdown.",
-    "A landing 30 NM or more from the departure airport.",
+    "A landing 30 NM or more in a straight line from the departure airport.",
     "Altitude ±200 ft in cruise.",
     "Never below 500 ft above the ground en route.",
     "Landing light on for the landing.",
-    "Each checkpoint within 5 minutes of its estimate."
+    "Mixture full rich at touchdown, at a field below 6,000 ft.",
+    "Fuel on landing: at least the 30-minute reserve.",
+    "Each checkpoint within 5 minutes of its estimate.",
+    "Cold aircraft to parking spot within the time you planned."
   ],
   "targets": [
     "level",
@@ -77,7 +84,19 @@
       "source": "AIM, Operation Lights On"
     },
     {
-      "text": "The school measures the straight-line distance from your takeoff, and counts a landing from 25 NM, which leaves room for the pattern. It does not know your checkpoints, your altitudes, or the destination’s pattern: you mark those yourself in the debrief.",
+      "text": "A student pilot needs an instructor’s endorsement for each solo cross-country, given after the instructor has reviewed the planning.",
+      "source": "14 CFR 61.93"
+    },
+    {
+      "text": "Day VFR fuel: enough to fly to the first point of intended landing and, at normal cruising speed, for at least 30 minutes after that.",
+      "source": "14 CFR 91.151"
+    },
+    {
+      "text": "The 30-minute reserve is taken as 14 kg (about 5 gallons) of fuel, a C172S figure at normal cruise. Check the POH of the aircraft you fly.",
+      "source": "Course figure"
+    },
+    {
+      "text": "The school measures the straight-line distance from your takeoff, and counts a landing from 25 NM, which leaves room for the pattern. It also measures the autopilot, the cruise altitude, the height above the ground, the landing light, the mixture at touchdown, and the fuel. It does not know your plan, your checkpoints, your times, or the destination’s pattern: you mark those yourself in the debrief.",
       "source": "Course note"
     }
   ],
@@ -86,10 +105,14 @@
     "Starting the descent late, and arriving over the airport 2,000 ft high.",
     "Flying the home airport’s pattern altitude at the destination.",
     "Looking for the airport instead of flying the heading to it. An airport is hard to see until it is close.",
-    "Turning into a valley because it looks about right."
+    "Turning into a valley because it looks about right.",
+    "Choosing a route for its scenery and finding it has no usable checkpoints.",
+    "Pressing on when the estimates stop working, instead of climbing, circling a known feature, and reading the chart again.",
+    "Planning the flight time and forgetting the start, the taxi, and the run-up.",
+    "Arriving at a large airport without having read where to turn off and where to park."
   ],
   "context": {
-    "text": "Every flight until now has ended where it began, with a familiar runway waiting. Going somewhere else is what the certificate is for, and it changes the flight: the ground between the two airports has to be cleared, and the other airport has to be found and understood before you can see it. None of this is difficult once it has been planned. Take the flight at an easy pace, and write down the times. Fly the lesson again to any other airport you plan a route to.",
+    "text": "Every flight until now has ended where it began, with a familiar runway waiting. Going somewhere else is what the certificate is for, and it changes the flight: the ground between the two airports has to be cleared, and the other airport has to be found and understood before you can see it. In real training this is the flight a student remembers longest: alone in the aircraft, an hour from home, with nobody to ask. Nothing here is new. If the flight stops matching the plan, the plan still says where you were last sure of your position, and the way back to it. Take the flight at an easy pace, and write down the times. Fly the lesson again to any other airport you plan a route to.",
     "readMore": [
       {
         "label": "PHAK, Chapter 16: Navigation",
@@ -102,12 +125,20 @@
       {
         "label": "FAA Chart Supplement",
         "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/"
+      },
+      {
+        "label": "FAA Private Pilot ACS (FAA-S-ACS-6C)",
+        "url": "https://www.faa.gov/training_testing/testing/acs"
+      },
+      {
+        "label": "14 CFR 61.93: Solo cross-country flight requirements",
+        "url": "https://www.ecfr.gov/current/title-14/section-61.93"
       }
     ]
   },
   "inBrief": {
-    "do": "Take off, switch the landing light off clear of the pattern, and climb to your first altitude. Fly each leg at its planned altitude, leaning after each climb. Descend at the planned point, light on, and join the destination’s pattern at its own altitude.",
-    "feel": "Long quiet stretches, then a busy last ten minutes. The destination stays hidden until it is close, and then appears all at once.",
-    "why": "The plan turns one long flight into short legs, each with a height that clears its ground and a checkpoint at its end. A descent begun at a planned point arrives level at the pattern with nothing left to hurry."
+    "do": "Fly your own plan, by hand, to an airport 30 NM or more away. Climb to each leg’s altitude and lean after each climb, confirm each checkpoint against its estimate, descend at the planned point, light on, and join the destination’s pattern at its own altitude. Land with your reserve intact and within your planned time.",
+    "feel": "Long quiet stretches, a moment of doubt somewhere in the middle, then a busy last ten minutes. The destination stays hidden until it is close, and then appears all at once.",
+    "why": "The plan turns one long flight into short legs, each with a height that clears its ground and a checkpoint at its end. A descent begun at a planned point arrives level at the pattern with nothing left to hurry. Thirty miles is far enough that an error left alone grows into miles, and that the fuel and the time have to be right."
   }
 }

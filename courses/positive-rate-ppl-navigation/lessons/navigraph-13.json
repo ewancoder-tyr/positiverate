@@ -1,24 +1,33 @@
 {
   "id": "navigraph-13",
   "kind": "study",
-  "title": "Read and watch: Cross Country Navigation",
-  "tagline": "Navigraph Academy, lesson 13 of 14. Text and video.",
-  "briefing": "A longer flight that ends at another airport: a route drawn around high ground, an altitude for every leg, the mixture leaned in cruise, and an arrival that is not the standard pattern. Their route runs along the edge of the Alps. The lessons here keep the methods and leave the place to you.",
+  "title": "Read and watch: Cross Country Navigation, and Solo Cross Country Navigation",
+  "tagline": "Navigraph Academy, lessons 13 and 14 of 14. Text and video, then text.",
+  "briefing": "A longer flight that ends at another airport: a route drawn around high ground, an altitude for every leg, the mixture leaned in cruise, and an arrival that is not the standard pattern. Their route runs along the edge of the Alps. Then the last flight of their course: a cross-country to a large airport, planned and flown alone, through a few points that are given, within a time limit. The lessons here keep the methods and leave the place to you, and end with the same flight on a route of your own.",
   "theory": [
     "cross-country"
   ],
   "study": {
     "source": "Navigraph Academy",
-    "title": "Lesson 13: Cross Country Navigation",
+    "title": "Lessons 13 and 14: Cross Country Navigation, and Solo Cross Country Navigation",
     "links": [
       {
-        "label": "Lesson and video",
+        "label": "Lesson 13: lesson and video",
         "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/jImlZH/cross-country-navigation"
       },
       {
-        "label": "Pre-flight briefing",
+        "label": "Lesson 13: pre-flight briefing",
         "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/jImlZH/cross-country-navigation/preflight",
         "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows, in a G1000 aircraft: read what it asks for, then fly the lessons here instead, on their route or on one of your own."
+      },
+      {
+        "label": "Lesson 14: lesson",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/SvaIoi/solo-cross-country-navigation"
+      },
+      {
+        "label": "Lesson 14: pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/KMOxJV/virtual-ppl/l/SvaIoi/solo-cross-country-navigation/preflight",
+        "note": "Needs a free Navigraph account. Their flight runs in Microsoft Flight Simulator on Windows: read what it asks for, then fly the lesson here instead, on their route or on one of your own."
       }
     ],
     "lookFor": [
@@ -33,7 +42,11 @@
       "How the mixture is leaned by the tachometer, why it is set a little richer than the peak, and when it is leaned again.",
       "What the descent checklist does with the mixture and the altimeter.",
       "How an arrival along published visual points works, and why the pattern there is flown higher than the standard one.",
-      "What is read from the airport diagram before arriving at an airport you have never seen."
+      "What is read from the airport diagram before arriving at an airport you have never seen.",
+      "What is given: the departure, the points the route must pass, the runway, and where to park.",
+      "What is left to you: every other point, the altitude of each leg, and the check of the terrain.",
+      "What the time limit counts, from the cold aircraft to the parking spot.",
+      "What each given point looks like from the air, and what would confirm it."
     ],
     "then": [
       "cross-country-plan",
@@ -42,7 +55,7 @@
     ]
   },
   "context": {
-    "text": "A cross-country is the first flight where the plan matters as much as the flying: the altitudes, the descent, and the arrival are all decided on the ground.",
+    "text": "A cross-country is the first flight where the plan matters as much as the flying: the altitudes, the descent, and the arrival are all decided on the ground. Flown alone, it brings the whole course together, with nobody to ask.",
     "readMore": [
       {
         "label": "PHAK, Chapter 16: Navigation",

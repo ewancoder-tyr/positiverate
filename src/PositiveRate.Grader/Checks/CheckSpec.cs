@@ -85,6 +85,8 @@ public abstract record CheckSpec
 
     protected CheckResult NotReported(string expected) => Result(expected, "Not reported by this aircraft", CheckStatus.NotChecked, null);
 
+    protected CheckResult DoesNotApply(string expected) => Result(expected, "Does not apply here", CheckStatus.NotChecked, null);
+
     /// <summary>
     /// A measurement that should stay under a limit, scored by how close it came. The ideal scores 100, for where nobody can reach zero:
     /// the least space a turn takes, the shortest time a stop takes.
@@ -154,11 +156,21 @@ public abstract record ScopedCheck : CheckSpec
     /// <summary>The stretch has its own start, which change is then measured from.</summary>
     protected bool OwnStart => Scope == CheckScope.Hold || Step is not null || FromStep is not null;
 
-    protected IReadOnlyList<TelemetrySample> Samples(CheckContext context) => Kept(context,
+    protected IReadOnlyList<TelemetrySample> Samples(CheckContext context) => Kept(context, Stretch(context));
+
+    /// <summary>
+    /// The stretch was flown to its end, and none of it is what Where asks for: a check made only below some field elevation, at a higher field.
+    /// The check does not apply there, which is not the aircraft failing to report it.
+    /// </summary>
+    protected bool LeftOut(CheckContext context) =>
+        Where is { Count: > 0 } && (Step is null || context.StepEnds?.ContainsKey(Step) == true)
+        && Stretch(context).Count > 0 && Samples(context).Count == 0;
+
+    private IReadOnlyList<TelemetrySample> Stretch(CheckContext context) =>
         FromStep is not null ? Between(context)
         : Step is not null && context.StepSamples is { } parts ? parts.GetValueOrDefault(Step) ?? []
         : Scope == CheckScope.Hold ? context.Established
-        : context.Whole);
+        : context.Whole;
 
     /// <summary>The moments of the stretch that Where lets through, measured from the stretch's start; with First, only the first of them.</summary>
     private IReadOnlyList<TelemetrySample> Kept(CheckContext context, IReadOnlyList<TelemetrySample> stretch)
