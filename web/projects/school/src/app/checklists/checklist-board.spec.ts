@@ -1,25 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ChecklistSet } from './checklist';
+import { Checklist } from './checklist';
 import { ChecklistBoard } from './checklist-board';
 
-const SET: ChecklistSet = {
+const CHECKLIST: Checklist = {
   id: 'test',
-  sections: [
+  groups: [
     {
+      id: 'on-ground',
       title: 'On ground',
       lists: [
-        { title: 'Setup', items: [{ item: 'Brakes', action: 'SET' }, { item: 'Avionics', action: 'OFF', steamItem: 'Avionics master' }] },
-        { title: 'Start', items: [{ item: 'Mixture', action: 'RICH' }] },
+        {
+          id: 'setup',
+          title: 'Setup',
+          items: [
+            { item: 'Brakes', action: 'SET' },
+            { item: 'Standby battery', action: 'ARM', variants: { steam: null } },
+            { item: 'Avionics', action: 'OFF', variants: { steam: { item: 'Avionics master' } } },
+          ],
+        },
+        { id: 'start', title: 'Start', items: [{ item: 'Mixture', action: 'RICH' }] },
+        { id: 'glass', title: 'Glass', items: [{ item: 'PFD', action: 'CHECK', variants: { steam: null } }] },
       ],
     },
+    { id: 'displays', title: 'Displays', lists: [{ id: 'mfd', title: 'MFD', items: [{ item: 'MFD', action: 'CHECK', variants: { steam: null } }] }] },
   ],
 };
 
-@Component({ imports: [ChecklistBoard], template: `<app-checklist-board [set]="set" />` })
+@Component({ imports: [ChecklistBoard], template: `<app-checklist-board [checklist]="checklist" [variant]="variant()" />` })
 class Host {
-  set = SET;
+  checklist = CHECKLIST;
+  variant = signal('steam');
 }
 
 async function show() {
@@ -31,7 +43,11 @@ async function show() {
     await fixture.whenStable();
   };
   const checked = () => [...el.querySelectorAll('.item')].map((b) => b.getAttribute('aria-checked'));
-  return { el, press, checked };
+  const variant = async (id: string) => {
+    fixture.componentInstance.variant.set(id);
+    await fixture.whenStable();
+  };
+  return { el, press, checked, variant };
 }
 
 describe('ChecklistBoard', () => {
@@ -53,10 +69,25 @@ describe('ChecklistBoard', () => {
     expect(board.el.querySelector('.tally')).toBeNull();
   });
 
-  it('marks both panels of a line that differs as one', async () => {
+  it('shows a line as the variant reads it, and leaves out what the variant lacks', async () => {
     const board = await show();
-    await board.press('Avionics master');
+    const read = () => [...board.el.querySelectorAll('.item .line > span:first-child')].map((line) => line.textContent);
+    expect(read()).toEqual(['Brakes', 'Avionics master', 'Mixture']);
+    expect([...board.el.querySelectorAll('h2, h3')].map((title) => title.textContent?.trim())).toEqual(['On ground', 'Setup', 'Start']);
+    await board.variant('g1000');
+    expect(read()).toEqual(['Brakes', 'Standby battery', 'Avionics', 'Mixture', 'PFD', 'MFD']);
+  });
+
+  it('keeps a mark on its line when the variant changes, and counts only lines that are shown', async () => {
+    const board = await show();
+    await board.variant('g1000');
+    await board.press('Standby battery');
+    await board.press('Avionics');
+    expect(board.el.querySelector('.tally')?.textContent).toContain('2 of 6 checked');
+    await board.variant('steam');
     expect(board.checked()).toEqual(['false', 'true', 'false']);
+    expect(board.el.querySelector('.progress')?.textContent).toBe('1/2');
+    expect(board.el.querySelector('.tally')?.textContent).toContain('1 of 3 checked');
   });
 
   it('resets one list, and clears everything', async () => {

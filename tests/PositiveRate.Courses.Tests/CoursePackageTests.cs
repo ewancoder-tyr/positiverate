@@ -137,6 +137,29 @@ public sealed class CoursePackageTests : IDisposable
         foreach (var course in Directory.GetDirectories(Checkout.CoursesDir)) Assert.Null(CourseLinks.First(course));
     }
 
+    private const string Checklists = """
+        {"title": "Checklists", "lede": "", "variants": [{"id": "g1000", "label": "G1000"}, {"id": "steam", "label": "Steam gauges"}], "checklists": [
+          {"id": "quick", "title": "Quick", "summary": "", "groups": [{"id": "on-ground", "title": "On ground", "lists": [
+            {"id": "start", "title": "Start", "items": [
+              {"item": "Standby battery", "action": "ARM", "variants": {"steam": null}},
+              {"item": "Avionics switches", "action": "OFF", "detail": "Both buses.", "variants": {"steam": {"item": "Avionics master"}}}]},
+            {"id": "taxi", "title": "Taxi", "items": [{"item": "Brakes", "action": "TEST"}]}]}]}]}
+        """;
+
+    [Fact]
+    public void Checklists_are_read_in_the_checklists_apps_format()
+    {
+        var read = Read(Tiny(folder => File.WriteAllText(Path.Combine(folder, "checklists.json"), Checklists)));
+
+        Assert.Null(read.Refused);
+        var checklists = read.Course!.Checklists!;
+        Assert.Equal(["g1000", "steam"], checklists.Variants!.Select(v => v.Id));
+        var start = checklists.Checklists.Single().Groups.Single().Lists[0];
+        Assert.Null(start.Items[0].Variants!["steam"]);
+        Assert.Equal(new ChecklistItemVariant(Item: "Avionics master"), start.Items[1].Variants!["steam"]);
+        Assert.Equal("Both buses.", start.Items[1].Detail);
+    }
+
     public static TheoryData<string, string, string> Strange => new()
     {
         { "lessons/again.json", """{"id": "read", "kind": "ground", "title": "Again", "tagline": "", "briefing": "", "sections": [{"steps": ["Again."]}]}""", "read" },
@@ -155,13 +178,17 @@ public sealed class CoursePackageTests : IDisposable
         { "exercises/mock-level-10.json", """{"exerciseId": "mock-level-10", "syllabusVersion": 1, "aircraft": "C172", "tasks": []}""", "mock-level-10" },
         { "exercises/mock-level-10.json", "null", "mock-level-10.json" },
         { "lessons/read.json", "null", "read.json" },
-        { "checklists.json", """{"title": "C", "lede": "", "sets": [null]}""", "checklists.json" },
+        { "checklists.json", """{"title": "C", "lede": "", "checklists": [null]}""", "checklists.json" },
+        { "checklists.json", """{"title": "C", "lede": "", "sets": []}""", "checklists.json" },
+        { "checklists.json", "checklist:\"id\": \"quick\"=>\"id\": \"Quick one\"", "The checklist 'Quick one' needs an id of lower-case letters" },
+        { "checklists.json", "checklist:\"id\": \"taxi\"=>\"id\": \"start\"", "the list 'start' is there twice" },
+        { "checklists.json", "checklist:\"steam\": null=>\"floats\": null", "a line for the variant 'floats', which the course's checklists don't name" },
         { "reference.json", """{"title": "R", "blocks": [null]}""", "reference.json" },
         { "theory.json", "[null]", "theory.json" },
         { "lessons/read.json", """{"id": "Read/../Me", "kind": "ground", "title": "Read", "tagline": "", "briefing": "", "sections": [{"steps": ["Read."]}]}""", "lower-case" },
         { "course.json", """{"stages": [{"number": 1, "title": "Only", "summary": "", "sections": [{"id": "s", "title": "S", "summary": "", "lessons": ["read", "mock-level-10"]}]}], "links": [{"label": "Run", "url": "javascript:alert(1)"}]}""", "web address" },
         { "course.json", """{"stages": [{"number": 1, "title": "Only", "summary": "", "sections": [{"id": "s", "title": "S", "summary": "", "lessons": ["read", "mock-level-10"]}]}], "links": [{"label": "Run", "Url": "steam://run/1"}]}""", "web address" },
-        { "manifest.json", """{"id": "tiny", "format": 17, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "somethingNew": true}""", "reads up to format 16" },
+        { "manifest.json", """{"id": "tiny", "format": 18, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "somethingNew": true}""", "reads up to format 17" },
         { "manifest.json", """{"id": "tiny", "format": 1, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "unfinished": "yes"}""", "manifest.json" },
         { "manifest.json", """{"id": "tiny", "format": 1, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "unfinished": 1}""", "manifest.json" },
         { "manifest.json", """{"id": "tiny", "format": 1, "version": 1, "title": "Tiny", "summary": "", "author": "A", "aircraft": "C172", "unfinished": null}""", "manifest.json" },
@@ -204,6 +231,7 @@ public sealed class CoursePackageTests : IDisposable
             if (content == "exam-twice") File.Copy(exam, Path.Combine(folder, "exams", "one.json"));
             if (content is "exam" or "exam-twice") File.Copy(exam, Path.Combine(folder, file));
             else if (content.StartsWith("copy:", StringComparison.Ordinal)) File.Copy(Path.Combine(folder, content[5..]), Path.Combine(folder, file));
+            else if (content.StartsWith("checklist:", StringComparison.Ordinal)) File.WriteAllText(Path.Combine(folder, file), Swapped(Checklists, content[10..]));
             else if (content.StartsWith("swap:", StringComparison.Ordinal)) File.WriteAllText(Path.Combine(folder, file), Swapped(File.ReadAllText(Path.Combine(folder, file)), content[5..]));
             else File.WriteAllText(Path.Combine(folder, file), content);
         }));

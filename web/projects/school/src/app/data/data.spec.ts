@@ -6,7 +6,7 @@ import { OUR_COURSES, checklistsFile, courseFile, lessonFiles, theoryFile } from
 describe.each(OUR_COURSES)('lessons and the web app, in %s', (course) => {
   const THEORY = theoryFile(course);
   const theory = new Set<string>(THEORY.map((t) => t.id));
-  const [quick, full] = checklistsFile(course).sets;
+  const [quick, full] = checklistsFile(course).checklists;
 
   it('only names theory topics the course has', () => {
     for (const lesson of lessonFiles(course)) {
@@ -25,12 +25,12 @@ describe.each(OUR_COURSES)('lessons and the web app, in %s', (course) => {
   });
 
   it('explains every checklist', () => {
-    for (const list of quick.sections.flatMap((s) => s.lists)) expect(list.why, list.title).toBeTruthy();
+    for (const list of quick.groups.flatMap((g) => g.lists)) expect(list.why, list.title).toBeTruthy();
   });
 
-  // A course can do with one set of checklists: C172 PPL: Extreme conditions has only the procedures it flies.
+  // A course can do with one checklist: C172 PPL: Extreme conditions has only the procedures it flies.
   it.skipIf(!full)('fills in the full checklist', () => {
-    const lists = full.sections.flatMap((s) => s.lists);
+    const lists = full.groups.flatMap((g) => g.lists);
     expect(new Set(lists.map((l) => l.title)).size).toBe(lists.length);
     for (const l of lists) {
       expect(l.items.length, l.title).toBeGreaterThan(0);

@@ -71,5 +71,16 @@
   "FailureSpec.systems": "What fails. Of several, one is picked at random, for the student to diagnose.",
   "FailureSpec.step": "The id of the step during which it fails.",
   "FailureSpec.afterSeconds": "How long after the step is called the failure comes, in seconds. The step has to last longer.",
-  "FailureSpec.upToSeconds": "Given, the failure comes at a moment picked at random between the two times."
+  "FailureSpec.upToSeconds": "Given, the failure comes at a moment picked at random between the two times.",
+  "CourseChecklists.variants": "The fits of the aircraft whose checklist lines differ, such as a G1000 and steam gauges. The student chooses one; the first is shown until then.",
+  "CourseChecklists.checklists": "The checklists the student chooses between, each as the checklists app exports it.",
+  "Checklist.id": "Lower-case letters, digits, and dashes. It keys the student's marks: keep it when the title changes.",
+  "Checklist.source": "Where the checklist comes from and what it is good for, shown under it.",
+  "Checklist.rules": "How to run the checklist, shown above it.",
+  "ChecklistList.id": "Lower-case letters, digits, and dashes, once in the checklist. It keys the student's marks: keep it when the title changes.",
+  "ChecklistList.when": "The condition for running the list. Always shown.",
+  "ChecklistList.why": "What the list is for. Left off the printed sheet.",
+  "ChecklistItem.detail": "How or why, shown under the line.",
+  "ChecklistItem.note": "A labelled difference from the POH or another source.",
+  "ChecklistItem.variants": "By variant id: the item and action where the line reads differently on that variant, or null where that variant has no such line."
 }

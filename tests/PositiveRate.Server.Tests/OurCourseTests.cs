@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Xunit;
 
 namespace PositiveRate.Server.Tests;
@@ -61,15 +62,22 @@ public class OurCourseTests
     }
 
     /// <summary>
-    /// The Cessna 172 checklists are First Solo's, and Navigation carries the same file: a course is a whole package, so the copy is kept
-    /// alike here and not by a reference. After a change to First Solo's: <c>node dev/courses/sync-checklists.mjs</c>.
+    /// The Cessna 172 checklists are written in the checklists app, and each course carries its own copy: a course is a whole package, so the
+    /// copy is kept true to the app's library here and not by a reference. After a change there: <c>node dev/courses/sync-checklists.mjs</c>.
     /// </summary>
-    [Fact]
-    public void Navigation_carries_First_Solos_checklists_unchanged()
+    [Theory]
+    [InlineData(TestSchool.CourseId, "quick", "full")]
+    [InlineData(TestSchool.NavigationCourseId, "quick", "full")]
+    [InlineData(TestSchool.ExtremeCourseId, "procedures")]
+    [InlineData(TestSchool.AdvancedCourseId, "quick", "full")]
+    public void Our_courses_carry_the_checklists_apps_checklists_unchanged(string id, params string[] checklists)
     {
-        static byte[] Checklists(CoursePackage course) => File.ReadAllBytes(Path.Combine(course.Folder, "checklists.json"));
+        var library = Path.Combine(TestSchool.CoursesDir, "..", "checklists", "library", "c172s");
+        var carried = JsonNode.Parse(File.ReadAllText(Path.Combine(Course(id).Folder, "checklists.json")))!["checklists"]!.AsArray();
 
-        Assert.True(Checklists(Main).AsSpan().SequenceEqual(Checklists(TestSchool.Navigation)), "The two files differ. Run: node dev/courses/sync-checklists.mjs");
+        Assert.Equal(checklists, carried.Select(c => c!["id"]!.GetValue<string>()));
+        Assert.All(carried, c => Assert.True(JsonNode.DeepEquals(c, JsonNode.Parse(File.ReadAllText(Path.Combine(library, $"{c!["id"]}.json")))),
+            $"The checklist '{c!["id"]}' of {id} differs from the library's. Run: node dev/courses/sync-checklists.mjs"));
     }
 
     [Fact]

@@ -168,7 +168,7 @@ public sealed class CoursePackage
         var blocks = Reference?.Blocks ?? [];
         foreach (var problem in blocks.SelectMany(b => b.Problems())) yield return $"{ReferenceFile}: {problem}";
         foreach (var block in blocks.Where(b => b.Src is not null && CourseFiles.IsPicture(b.Src) && Picture(b.Src) is null)) yield return $"{ReferenceFile}: the picture '{block.Src}' isn't in the course's {CourseFiles.Folder} folder.";
-        foreach (var set in (Checklists?.Sets ?? []).GroupBy(s => s.Id).Where(g => g.Count() > 1)) yield return $"{ChecklistsFile}: the set '{set.Key}' is there twice.";
+        foreach (var problem in Checklists?.Problems() ?? []) yield return $"{ChecklistsFile}: {problem}";
 
         foreach (var id in Theory.GroupBy(t => t.Id).Where(g => g.Count() > 1).Select(g => g.Key)) yield return $"{TheoryFile}: the topic '{id}' is there twice.";
         foreach (var topic in Theory.Where(t => t.Figure is not null && Picture(t.Figure.Src) is null)) yield return $"{TheoryFile}: the picture '{topic.Figure!.Src}' of the topic '{topic.Id}' isn't in the course's {CourseFiles.Folder} folder.";
