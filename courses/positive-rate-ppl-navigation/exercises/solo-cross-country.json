@@ -233,7 +233,7 @@
               {
                 "field": "centerlineOffsetM",
                 "op": "abs>=",
-                "value": 45
+                "value": 30
               },
               {
                 "field": "landingLightOn",

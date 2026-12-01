@@ -11,6 +11,7 @@ Every release of Positive Rate, newest first.
 - The run-up checks every item of the Before takeoff checklist: the flight instruments, the fuel quantity, and the warning lights are new. Engine start checks the engine gauges before the start.
 - On a G1000, the standby battery must be armed before the engine starts and off once you have shut down, in A complete flight, ramp to ramp, and in the three route flights. On a steam-gauge aircraft these lines do nothing.
 - Checklists: the Line up list has the landing light, and the full set lists the G1000's standby battery, its bus voltages, and both avionics switches wherever the quick set does.
+- C172 PPL: Visual navigation counts you clear of the runway once you are parked 30 m from its centerline, down from 45 m, so a parking spot on a ramp close to the runway completes the lesson.
 - Taxi to the runway and Airport signs and markings suggest practice of your own: taxiing the largest, busiest airports in your sim until every sign and marking reads at a glance.
 - For course authors: an exercise can be another way to fly a lesson (`alternativeOf`), and each way names its `variant`. The course format is 16.
 
