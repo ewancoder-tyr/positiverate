@@ -53,6 +53,7 @@
     "Altitude ±200 ft in cruise.",
     "Never below 500 ft above the ground en route.",
     "Landing light on for the landing.",
+    "Mixture full rich at touchdown, at a field below 6,000 ft.",
     "Each checkpoint within 5 minutes of its estimate."
   ],
   "targets": [

@@ -194,6 +194,11 @@
                 "field": "centerlineOffsetM",
                 "op": "abs<=",
                 "value": 10
+              },
+              {
+                "field": "mixtureRatio",
+                "op": ">=",
+                "value": 0.9
               }
             ]
           },
@@ -318,6 +323,30 @@
           "abs": true
         },
         {
+          "id": "mixture-rich",
+          "type": "range",
+          "label": "Mixture full rich at touchdown, below 6,000 ft",
+          "field": "mixtureRatio",
+          "min": 0.9,
+          "max": 1,
+          "percent": true,
+          "fromStep": "far",
+          "step": "down",
+          "where": [
+            {
+              "field": "onGround",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "field": "altitudeFtMsl",
+              "op": "<=",
+              "value": 6000
+            }
+          ],
+          "first": true
+        },
+        {
           "id": "map",
           "type": "manual",
           "label": "No moving map",
@@ -333,7 +362,7 @@
           "id": "mixture",
           "type": "manual",
           "label": "Mixture",
-          "text": "Leaned in cruise and again after each climb, enriched for the descent, and rich for the landing"
+          "text": "Leaned in cruise and again after each climb, and enriched for the descent"
         },
         {
           "id": "times",
