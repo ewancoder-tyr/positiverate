@@ -1,0 +1,28 @@
+{
+  "id": "milestone-03",
+  "kind": "milestone",
+  "title": "You can fly an ILS",
+  "tagline": "Stage 3 complete: The ILS approach.",
+  "briefing": "You can fly an ILS in cloud: brief the chart, intercept the localizer and the glideslope, keep both within half scale to minimums, and either land or fly the missed approach.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Say what the localizer and the glide slope each show, and where their antennas stand.",
+      "Say why the approach is protected only within half-scale deflection, and when that makes a go-around mandatory.",
+      "Find the frequency, the inbound course, the glideslope intercept altitude, the minimums, and the missed approach on an ILS chart.",
+      "Say what the decision altitude asks of you, and what you must see to continue below it.",
+      "Tune and identify a localizer, and set the needle to it before the intercept.",
+      "Intercept the localizer and the glideslope, and track both within half scale to minimums.",
+      "Fly a missed approach from minimums, by the instruments.",
+      "Land from an ILS on the centerline."
+    ]
+  },
+  "exam": "stage-03",
+  "context": {
+    "text": "You can fly an ILS in cloud: brief the chart, intercept the localizer and the glideslope, keep both within half scale to minimums, and either land or fly the missed approach.",
+    "readMore": []
+  }
+}

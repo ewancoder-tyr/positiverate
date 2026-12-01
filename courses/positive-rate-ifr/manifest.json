@@ -3,7 +3,7 @@
   "format": 18,
   "version": 2,
   "title": "C172 IFR: Instrument flying",
-  "summary": "Flying the Cessna 172 with nothing to look at but the panel: the scan, standard-rate turns, climbs and descents to an altitude, and slow flight, each flown and graded by the instruments alone. Then the autopilot, and a whole IFR route in cloud from one airport to another.",
+  "summary": "Flying the Cessna 172 with nothing to look at but the panel: the scan, standard-rate turns, climbs and descents to an altitude, and slow flight, each flown and graded by the instruments alone. Then the autopilot, a whole IFR route in cloud from one airport to another, and the ILS approach to minimums, a missed approach, and a landing.",
   "author": "Positive Rate",
   "aircraft": "C172",
   "licence": "MIT",

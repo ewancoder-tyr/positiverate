@@ -18,7 +18,7 @@ public class OurCourseTests
     [Theory]
     [InlineData(TestSchool.CourseId, "C172 PPL: First Solo", 7)]
     [InlineData(TestSchool.NavigationCourseId, "C172 PPL: Visual navigation", 3)]
-    [InlineData(TestSchool.InstrumentCourseId, "C172 IFR: Instrument flying", 2)]
+    [InlineData(TestSchool.InstrumentCourseId, "C172 IFR: Instrument flying", 3)]
     [InlineData(TestSchool.ExtremeCourseId, "C172 PPL: Extreme conditions", 1)]
     [InlineData(TestSchool.AdvancedCourseId, "C172 PPL: Advanced", 8)]
     public void The_shipped_syllabus_fits_together(string id, string title, int stages)
@@ -108,13 +108,13 @@ public class OurCourseTests
 
     /// <summary>
     /// Fourteen Navigraph lessons, with 7 and 8 (takeoff, landings) read together as they share one video, and 13 and 14 (the cross-country
-    /// and the solo cross-country) as they lead to one flight: 1 to 10, up to the first solo, in First Solo and 11 to 14 in Visual navigation. Instrument flying reads the first two lessons of Navigraph's Instrument Flying course. Advanced has none left. Extreme conditions reads the FAA's handbook and no Navigraph lesson.
+    /// and the solo cross-country) as they lead to one flight: 1 to 10, up to the first solo, in First Solo and 11 to 14 in Visual navigation. Instrument flying reads the three lessons of Navigraph's Instrument Flying course. Advanced has none left. Extreme conditions reads the FAA's handbook and no Navigraph lesson.
     /// No lesson is built on a reading of another course.
     /// </summary>
     [Theory]
     [InlineData(TestSchool.CourseId, 9)]
     [InlineData(TestSchool.NavigationCourseId, 3)]
-    [InlineData(TestSchool.InstrumentCourseId, 2)]
+    [InlineData(TestSchool.InstrumentCourseId, 3)]
     [InlineData(TestSchool.ExtremeCourseId, 0)]
     [InlineData(TestSchool.AdvancedCourseId, 0)]
     public void Every_Navigraph_lesson_is_read_before_the_lessons_built_on_it(string id, int readings)

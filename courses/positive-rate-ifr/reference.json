@@ -219,6 +219,12 @@
           "note": "Maximum speed with more than 10° of flaps. Top of the white arc."
         },
         {
+          "id": "threshold",
+          "label": "Over the threshold",
+          "value": "{threshold} kts",
+          "note": "The course’s speed over the threshold, flaps 30°."
+        },
+        {
           "id": "vfe-10",
           "label": "Vfe, to 10°",
           "value": "{vfe-10} kts",

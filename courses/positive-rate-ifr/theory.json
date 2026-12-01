@@ -442,6 +442,169 @@
     ]
   },
   {
+    "id": "ils",
+    "title": "The ILS",
+    "tagline": "Two beams that meet at the runway, what the needles show of them, and why half scale is the limit.",
+    "points": [
+      {
+        "text": "An ILS, instrument landing system, guides an aircraft to a runway on two radio beams: the localizer for left and right, and the glide slope for up and down. Each is read on its own needle."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The localizer",
+        "points": [
+          {
+            "text": "Its antenna stands beyond the far end of the runway. It sends two overlapping signals, one a little left of the extended centerline and one a little right, and the receiver compares their strength. Balanced, the aircraft is on the centerline, and the needle is in the middle."
+          },
+          {
+            "text": "It is narrow: full scale is about 2.5° either side of the course, against 10° on a VOR, and it narrows further toward the runway. The same correction moves the needle more with every mile."
+          },
+          {
+            "text": "It is identified by its Morse code before it is used. A needle can rest in the middle with no signal at all: the flag says the signal is unusable, and only the identifier says it is the right one."
+          }
+        ]
+      },
+      {
+        "title": "The glide slope",
+        "points": [
+          {
+            "text": "Its antenna stands beside the runway, near the touchdown zone. Two signals, one above the path and one below, give a path of usually 3°, steeper where the terrain asks for it."
+          },
+          {
+            "text": "Full scale is only about 0.7° above and below the path."
+          },
+          {
+            "text": "It is intercepted from below, level at the published altitude: the needle starts at the top and comes down to the center. Above the path there are false glide slopes at steeper angles."
+          },
+          {
+            "text": "On a 3° path the descent rate is about five times the ground speed: 450 ft/min at 90 kts, more with a tailwind, less with a headwind."
+          }
+        ]
+      },
+      {
+        "title": "Half scale",
+        "points": [
+          {
+            "text": "Full scale is the needle against its last dot: the aircraft is at or beyond the edge of what the indicator shows. Half scale is halfway from the center to that dot. On the G1000 that is one dot."
+          },
+          {
+            "text": "The approach is protected from obstacles around its beams. Within half scale on both needles you are well inside that airspace; at full scale you may be outside it. Either needle beyond half scale on the final approach is a go-around."
+          },
+          {
+            "text": "Established on the ILS means within half scale on both needles. ATC calls an aircraft established on the localizer from half scale."
+          }
+        ]
+      },
+      {
+        "title": "Flying the needles",
+        "points": [
+          {
+            "text": "Fly a heading that keeps the localizer still, then change it by a few degrees, fewer near the runway. Chasing the needle with large turns ends in a weave that grows."
+          },
+          {
+            "text": "Hold the glide slope with small pitch changes and the trim, and the airspeed with the power. A large pitch change for the glide slope costs the airspeed."
+          },
+          {
+            "text": "Before the intercept, the needle must show the localizer, not the GPS. On the GPS course it says nothing about the localizer, and the aircraft flies through it."
+          }
+        ]
+      },
+      {
+        "title": "Approach categories",
+        "points": [
+          {
+            "text": "Minimums are sometimes given by aircraft category, from the speed over the threshold: 1.3 times the stall speed in the landing configuration. A is below 91 kts, B 91 to 120, C 121 to 140, D 141 to 165."
+          },
+          {
+            "text": "The Cessna 172 is in category A."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-9: Instrument Landing System",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "FAA Instrument Flying Handbook, Chapter 9: Navigation Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      },
+      {
+        "label": "14 CFR 97.3: Approach categories",
+        "url": "https://www.ecfr.gov/current/title-14/section-97.3"
+      }
+    ]
+  },
+  {
+    "id": "approach-chart",
+    "title": "The approach chart and the decision",
+    "tagline": "Where the approach begins, what the minimums mean, and the missed approach.",
+    "points": [
+      {
+        "text": "An approach chart is briefed before the approach begins, never during it: the frequency and identifier, the inbound course, the glideslope intercept altitude, the minimums, and the missed approach."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Into the approach",
+        "points": [
+          {
+            "text": "An arrival (a STAR) brings the flight from the route toward the airport. The approach begins at an initial approach fix (IAF), or at an intermediate fix (IF), and some airports take the flight there only by ATC’s vectors."
+          },
+          {
+            "text": "The localizer is usually joined in the intermediate part. The final approach on an ILS begins where the glide slope is intercepted at the published altitude, shown on the chart’s profile."
+          },
+          {
+            "text": "The minimum sector altitude on the chart keeps you 1,000 ft above everything within 25 NM of its fix: for an emergency, not for navigation."
+          },
+          {
+            "text": "A note such as “RNAV or radar required” means the way into the approach needs one or the other."
+          }
+        ]
+      },
+      {
+        "title": "The minimums",
+        "points": [
+          {
+            "text": "On an ILS the minimum is a decision altitude (DA), read on the altimeter. The same point above the touchdown zone is the decision height (DH): 200 ft at the lowest on a Category I ILS."
+          },
+          {
+            "text": "The chart gives several: with all the approach lights, with some out, and without the glide slope. Without it the approach is a localizer approach, with a higher minimum descent altitude (MDA), flown level and never below it."
+          },
+          {
+            "text": "At the DA the decision is made without leveling off. Below it only with the aircraft in a position to land normally, the required flight visibility, and the runway environment distinctly in sight: the approach lights, the threshold, the touchdown zone, the PAPI, or the runway itself and their markings or lights (14 CFR 91.175). The approach lights alone allow a descent to 100 ft above the touchdown zone, no lower."
+          }
+        ]
+      },
+      {
+        "title": "The missed approach",
+        "points": [
+          {
+            "text": "With no runway in sight at the DA, with an unstable approach, or with a needle beyond half scale, the approach becomes a missed approach at once."
+          },
+          {
+            "text": "It is flown as published on the chart, a climb and a route to an altitude, unless ATC gives another. In a Cessna 172 from flaps 10°: full power, the climb attitude, a positive rate, the flaps up once the airspeed is safe, then the published heading and altitude."
+          },
+          {
+            "text": "It begins in cloud, close to the ground. The surge of power feels like the nose rising: the attitude indicator settles it."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Procedures Handbook, Chapter 4: Approaches",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "14 CFR 91.175: Takeoff and landing under IFR",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.175"
+      }
+    ]
+  },
+  {
     "id": "illusions",
     "additional": true,
     "title": "Why the body misleads in cloud",
