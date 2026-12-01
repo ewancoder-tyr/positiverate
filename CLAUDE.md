@@ -20,7 +20,7 @@ A flight school for X-Plane 12: a student reads a briefing, flies a lesson in th
 
 - **Work is implemented in the working tree and committed afterwards**, when I ask, with the `split` skill: feature branches of small commits that each pass the tests. Never commit while implementing.
 - **Commits are GPG-signed**, and I enter the passphrase. Never bypass signing. No co-author or tool lines in a message.
-- **Never merge or push to `main`: every push there is checked, built, and deployed** (`.github/workflows/deploy.yml`). Nothing is deployed from a working tree.
+- **Never merge or push to `main`: every push there is checked, built, and deployed** (`.github/workflows/deploy.yml`), the school's website and the checklists app alike. Nothing is deployed from a working tree.
 - **A deployment is not a release.** A release is a push that names a new version in `packaging/VERSION`: the downloads are then built and published too. Prepare one only when I ask, with the `release` skill.
 
 ## Map
@@ -32,6 +32,7 @@ A flight school for X-Plane 12: a student reads a briefing, flies a lesson in th
 | `web/projects/` | `school` (the app), `site` (public website), `ui` (shared styles), `replay`, `charts`, `authoring` |
 | `courses/<id>/` | A course as data: `positive-rate-ppl` (First Solo), `positive-rate-ppl-navigation` (Navigation), `positive-rate-ppl-extreme` (Extreme conditions) |
 | `drafts/` | Unfinished course material; the school does not read it |
+| `checklists/` | The checklists app, https://checklists.typingrealm.org: a workspace of its own that imports nothing from the rest and may move to its own repository. Its `CLAUDE.md` is the guide there |
 | `packaging/`, `site/`, `compose.yml` | Release build; the website's images and its deployment |
 | `dev/` | Headless-browser tools, the sim test pilot, voice and regression tools |
 | `docs/` | Architecture, development, courses, voices, releasing |

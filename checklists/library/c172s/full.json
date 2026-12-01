@@ -1,0 +1,1408 @@
+{
+  "id": "full",
+  "title": "Full",
+  "summary": "Every item with how and why, for learning.",
+  "source": "The Quick checklist with how and why for each item, and the preflight a simulator can model. Figures are from the Cessna 172S POH unless a note says otherwise: confirm them against the POH of your aircraft. For simulator use only.",
+  "rules": [
+    "Call out every item, even when alone.",
+    "Touch each switch or knob as you call it.",
+    "If interrupted, restart the whole section."
+  ],
+  "groups": [
+    {
+      "id": "before-the-airport",
+      "title": "Before the airport",
+      "lists": [
+        {
+          "id": "flight-planning",
+          "title": "Flight planning",
+          "when": "Complete before the flight. The go/no-go decision starts here.",
+          "items": [
+            {
+              "item": "METAR",
+              "action": "CHECKED",
+              "detail": "Current observations for departure, destination, and alternates. Weather is a leading cause of fatal general aviation accidents."
+            },
+            {
+              "item": "TAF",
+              "action": "CHECKED",
+              "detail": "Forecast for the next several hours."
+            },
+            {
+              "item": "AIRMET / SIGMET",
+              "action": "CHECKED"
+            },
+            {
+              "item": "Winds aloft (FB)",
+              "action": "CHECKED"
+            },
+            {
+              "item": "TFRs",
+              "action": "CHECKED",
+              "detail": "Temporary flight restrictions along the entire route. A violation can bring a military intercept."
+            },
+            {
+              "item": "NOTAMs",
+              "action": "CHECKED",
+              "detail": "Departure, destination, alternates, and en route."
+            },
+            {
+              "item": "Airport charts",
+              "action": "REVIEWED",
+              "detail": "Locations, runways in use, and frequencies for departure, arrival, and alternate."
+            },
+            {
+              "item": "Performance",
+              "action": "CALCULATED",
+              "detail": "Takeoff and landing distance for density altitude, obstacles, and runway length. Add a 50% safety factor."
+            },
+            {
+              "item": "Route with alternates",
+              "action": "CONFIRMED"
+            },
+            {
+              "item": "Altitudes",
+              "action": "SET",
+              "detail": "Within VFR cloud clearance and visibility minimums."
+            },
+            {
+              "item": "Fuel with legal reserves",
+              "action": "CALCULATED",
+              "detail": "Burn per leg, not just the total. VFR reserve: 30 minutes by day, 45 minutes at night.",
+              "note": "Reserve source: 14 CFR 91.151."
+            },
+            {
+              "item": "Frequencies",
+              "action": "MARKED"
+            },
+            {
+              "item": "Emergency fields",
+              "action": "MARKED",
+              "detail": "About every 20 NM. Know which way to turn at each point."
+            },
+            {
+              "item": "Flight plan",
+              "action": "CREATED",
+              "detail": "Prepared for filing and for upload to the GPS."
+            }
+          ]
+        },
+        {
+          "id": "weight-fuel-and-flight-plan",
+          "title": "Weight, fuel, and flight plan",
+          "items": [
+            {
+              "item": "Weight and balance",
+              "action": "CALCULATED",
+              "detail": "Passengers, cargo, and fuel within the CG envelope for all phases of flight, as fuel burn shifts the CG. Forward CG raises stall speed and makes the flare harder. Aft CG reduces stability and can make a spin unrecoverable."
+            },
+            {
+              "item": "Fuel for the trip",
+              "action": "CONFIRMED"
+            },
+            {
+              "item": "Weather briefing",
+              "action": "OBTAINED"
+            },
+            {
+              "item": "NOTAMs and TFRs",
+              "action": "INSPECTED"
+            },
+            {
+              "item": "Flight plan",
+              "action": "FILED",
+              "detail": "Open and close VFR plans as necessary, so that search and rescue knows to look for you.",
+              "note": "A VFR flight plan is recommended, not generally required. Source: AIM 5-1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preflight-inspection",
+      "title": "Preflight inspection",
+      "lists": [
+        {
+          "id": "before-the-walkaround",
+          "title": "Before the walkaround",
+          "when": "In the cabin. Always treat the propeller as live.",
+          "items": [
+            {
+              "item": "Control lock",
+              "action": "REMOVED",
+              "detail": "So that control surface movement can be checked."
+            },
+            {
+              "item": "Magnetos",
+              "action": "OFF",
+              "detail": "Turning a propeller with the magnetos on can start the engine. Even when off, a broken P-lead can leave a magneto live. Keep out of the arc. If it must be moved, call CLEAR PROP, keep a flat hand on the blade, and push away rather than pull."
+            },
+            {
+              "item": "Mixture",
+              "action": "IDLE CUT OFF"
+            },
+            {
+              "item": "Master switch and alternator",
+              "action": "OFF"
+            },
+            {
+              "item": "Circuit breakers",
+              "action": "ALL IN",
+              "detail": "A popped breaker indicates a fault. Do not reset it without understanding why."
+            },
+            {
+              "item": "Parking brake",
+              "action": "SET"
+            },
+            {
+              "item": "Chocks",
+              "action": "IN PLACE",
+              "detail": "Backup if the parking brake is deficient."
+            },
+            {
+              "item": "Covers and tie-downs",
+              "action": "REMOVED, STOWED",
+              "detail": "Pitot cover, inlet plugs, gust locks, and ropes. Must come before the pitot heat check."
+            },
+            {
+              "item": "Flight controls",
+              "action": "FULL TRAVEL"
+            },
+            {
+              "item": "Trim",
+              "action": "TAKEOFF"
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "OFF",
+              "detail": "Protects avionics from the starter voltage surge.",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "Master switch (battery)",
+              "action": "ON",
+              "detail": "Temporarily, to check systems."
+            },
+            {
+              "item": "Fuel quantity indicators",
+              "action": "CHECK",
+              "detail": "Should resemble what you expect, but gauges can lie. Verify in the tanks."
+            },
+            {
+              "item": "Annunciators",
+              "action": "TEST",
+              "detail": "Oil pressure, vacuum, and volts alerts are expected without the engine running. Press the test switch to confirm all illuminate.",
+              "variants": {
+                "steam": {
+                  "item": "Warning lights"
+                }
+              }
+            },
+            {
+              "item": "Flaps",
+              "action": "FULL DOWN",
+              "detail": "Allows inspection of the surface and hinges. Electric, so extend before the master goes off."
+            },
+            {
+              "item": "Fuel pump",
+              "action": "ON 2–3 SEC, OFF",
+              "detail": "Listen for operation and confirm fuel pressure or flow rises."
+            },
+            {
+              "item": "Gyro",
+              "action": "LISTEN",
+              "detail": "The turn coordinator’s electric gyro spins up with a hum. Vacuum gyros will not spin until the engine runs."
+            },
+            {
+              "item": "Avionics fan",
+              "action": "LISTEN",
+              "detail": "Avionics on briefly. A much quieter hum than the gyro."
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "OFF",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "Pitot heat",
+              "action": "CHECK",
+              "detail": "On for no more than about 30 seconds, watch the ammeter drop, then off. Touch the tube carefully: it should be warm and can burn."
+            },
+            {
+              "item": "Stall warning",
+              "action": "CHECK",
+              "detail": "See left wing.",
+              "note": "A lifting vane applies to aircraft with an electric stall switch. The C172S uses a pneumatic reed: see the left wing item."
+            },
+            {
+              "item": "Lights",
+              "action": "TEST",
+              "detail": "Nav, beacon, taxi, landing, and strobe. Confirm each one, then off."
+            },
+            {
+              "item": "Fuel selector",
+              "action": "BOTH"
+            },
+            {
+              "item": "Master switch",
+              "action": "OFF"
+            }
+          ]
+        },
+        {
+          "id": "left-door-and-pitot",
+          "title": "Left door and pitot",
+          "items": [
+            {
+              "item": "Left door",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt. Hinges secure, latches positively, no cracks in the window."
+            },
+            {
+              "item": "Left seat",
+              "action": "SECURE",
+              "detail": "Must not slide on its track when locked. Seat-track failures cause accidents."
+            },
+            {
+              "item": "Pitot cover",
+              "action": "REMOVED"
+            },
+            {
+              "item": "Pitot tube",
+              "action": "CLEAR",
+              "detail": "Front opening and the small drain hole. Visual check only: never blow into it, as that can damage the instruments."
+            },
+            {
+              "item": "Stall warning opening",
+              "action": "CLEAR",
+              "detail": "Left wing leading edge.",
+              "note": "The C172S POH checks this with a clean handkerchief over the opening and gentle suction, listening for the horn. Do not blow into it."
+            },
+            {
+              "item": "Fuel tank vent",
+              "action": "CLEAR",
+              "note": "The C172S POH lists a single vent under the left wing. Confirm for your aircraft."
+            }
+          ]
+        },
+        {
+          "id": "nose-and-engine",
+          "title": "Nose and engine",
+          "items": [
+            {
+              "item": "Oil access door",
+              "action": "OPEN",
+              "note": "The pilot opens the access door. The cowling itself stays on, apart from any cowl plugs or cover."
+            },
+            {
+              "item": "Oil level",
+              "action": "CHECK",
+              "detail": "Dipstick 6–8 quarts.",
+              "note": "C172S POH: do not operate below 5 quarts. Fill to 7 for extended flight."
+            },
+            {
+              "item": "Oil color",
+              "action": "CHECK",
+              "detail": "Amber to dark brown. Milky means water contamination. Metal flakes mean engine damage."
+            },
+            {
+              "item": "Oil cap",
+              "action": "SECURE"
+            },
+            {
+              "item": "Engine compartment",
+              "action": "CHECK",
+              "detail": "No nests, leaks, debris, cracked hoses, or loose wiring."
+            },
+            {
+              "item": "Fuel strainer",
+              "action": "DRAIN, CHECK",
+              "detail": "Pull the drain and catch a sample. See Fuel sampling."
+            },
+            {
+              "item": "Oil access door",
+              "action": "SECURE",
+              "detail": "Fasteners tight, no gaps."
+            },
+            {
+              "item": "Propeller and spinner",
+              "action": "CHECK",
+              "detail": "Stand about 45° outside the arc with a flashlight. Check each leading and trailing edge, face, and tip, then feel the leading edge with a flat hand. Spinner secure, no cracks, screws tight.",
+              "note": "Any nick is a stress riser that can grow into a crack. Blade limits belong to the manufacturer."
+            },
+            {
+              "item": "Air filter",
+              "action": "NOT CLOGGED",
+              "detail": "Grille below the spinner."
+            },
+            {
+              "item": "Cooling inlets",
+              "action": "CLEAR",
+              "detail": "Behind the propeller. Check for bird nests."
+            },
+            {
+              "item": "Nose tire",
+              "action": "CHECK",
+              "detail": "Condition and inflation."
+            },
+            {
+              "item": "Nose strut",
+              "action": "CHECK",
+              "detail": "About 3 inches of chrome visible, no leaks. Too little means servicing is needed.",
+              "note": "The figure varies between aircraft. Use the value in your POH."
+            },
+            {
+              "item": "Shimmy damper",
+              "action": "NO LEAKS",
+              "detail": "Small cylinder on the nose strut, preventing nosewheel oscillation."
+            },
+            {
+              "item": "Nosewheel",
+              "action": "MOVES FREELY"
+            }
+          ]
+        },
+        {
+          "id": "right-side",
+          "title": "Right side",
+          "items": [
+            {
+              "item": "Right door",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt. Hinges secure, latches positively, no cracks in the window."
+            },
+            {
+              "item": "Right seat",
+              "action": "SECURE",
+              "detail": "Must not slide on its track when locked. Seat-track failures cause accidents."
+            },
+            {
+              "item": "Aileron",
+              "action": "FREE, SECURE",
+              "detail": "Move through full travel by hand and inspect the hinges for cracks. Any stiffness is a red flag."
+            },
+            {
+              "item": "Flap",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt. Hinges secure, fully extended, and symmetrical with the other side."
+            },
+            {
+              "item": "Navigation and strobe lights",
+              "action": "CHECK",
+              "detail": "Lens not cracked. Wiggle to confirm security."
+            },
+            {
+              "item": "Leading edge",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt. Run a hand along it to feel roughness."
+            },
+            {
+              "item": "Tie-down",
+              "action": "REMOVED, STOWED"
+            },
+            {
+              "item": "Fuel quantity in tank",
+              "action": "VERIFY VISUALLY",
+              "detail": "The level in the tank is the true quantity, not the gauge. Use a calibrated dipstick if available."
+            },
+            {
+              "item": "Fuel cap",
+              "action": "SECURE",
+              "detail": "Tight, vent clear, no leaks around the seal."
+            },
+            {
+              "item": "Fuel sumps",
+              "action": "DRAIN, CHECK",
+              "detail": "Sample every quick-drain under this wing, from the outboard tank to the root. See Fuel sampling."
+            },
+            {
+              "item": "Right main tire",
+              "action": "CHECK",
+              "detail": "Condition, inflation, cuts, cord showing, flat spots."
+            },
+            {
+              "item": "Right main strut",
+              "action": "CHECK",
+              "detail": "Condition and no hydraulic leaks. Push down on the wing to confirm it absorbs and rebounds."
+            },
+            {
+              "item": "Right brake assembly",
+              "action": "CHECK",
+              "detail": "Disc wear and cracks, caliper fluid leaks, bolts and hardware secure."
+            }
+          ]
+        },
+        {
+          "id": "tail",
+          "title": "Tail",
+          "items": [
+            {
+              "item": "Tail tie-down",
+              "action": "REMOVED, STOWED"
+            },
+            {
+              "item": "Empennage",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt."
+            },
+            {
+              "item": "Rudder",
+              "action": "FREE, SECURE",
+              "detail": "Gust lock removed, hinges secure."
+            },
+            {
+              "item": "Rudder trim tab",
+              "action": "SECURE"
+            },
+            {
+              "item": "Elevator and stabilizer",
+              "action": "FREE, SECURE",
+              "detail": "Gust lock removed."
+            },
+            {
+              "item": "Elevator trim tab",
+              "action": "SECURE"
+            },
+            {
+              "item": "Beacon",
+              "action": "CONDITION"
+            },
+            {
+              "item": "ELT antenna",
+              "action": "SECURE"
+            },
+            {
+              "item": "Static ports",
+              "action": "CLEAR",
+              "detail": "Not painted over, no insects.",
+              "note": "Location varies. The C172S POH has one on the left fuselage; some older 172s have one on each side. Neither is at the tail, so find yours during the walkaround."
+            },
+            {
+              "item": "Aft fuselage and antennas",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt."
+            }
+          ]
+        },
+        {
+          "id": "left-side",
+          "title": "Left side",
+          "items": [
+            {
+              "item": "Aileron",
+              "action": "FREE, SECURE",
+              "detail": "Move through full travel by hand and inspect the hinges for cracks. Any stiffness is a red flag."
+            },
+            {
+              "item": "Flap",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt. Hinges secure, fully extended, and symmetrical with the other side."
+            },
+            {
+              "item": "Navigation and strobe lights",
+              "action": "CHECK",
+              "detail": "Lens not cracked. Wiggle to confirm security."
+            },
+            {
+              "item": "Leading edge",
+              "action": "CHECK",
+              "detail": "No dents, cracks, deformation, loose fasteners, missing parts, leaks, or dirt. Run a hand along it to feel roughness."
+            },
+            {
+              "item": "Tie-down",
+              "action": "REMOVED, STOWED"
+            },
+            {
+              "item": "Fuel quantity in tank",
+              "action": "VERIFY VISUALLY",
+              "detail": "The level in the tank is the true quantity, not the gauge. Use a calibrated dipstick if available."
+            },
+            {
+              "item": "Fuel cap",
+              "action": "SECURE",
+              "detail": "Tight, vent clear, no leaks around the seal."
+            },
+            {
+              "item": "Fuel sumps",
+              "action": "DRAIN, CHECK",
+              "detail": "Sample every quick-drain under this wing, from the outboard tank to the root. See Fuel sampling."
+            },
+            {
+              "item": "Left main tire",
+              "action": "CHECK",
+              "detail": "Condition, inflation, cuts, cord showing, flat spots."
+            },
+            {
+              "item": "Left main strut",
+              "action": "CHECK",
+              "detail": "Condition and no hydraulic leaks. Push down on the wing to confirm it absorbs and rebounds."
+            },
+            {
+              "item": "Left brake assembly",
+              "action": "CHECK",
+              "detail": "Disc wear and cracks, caliper fluid leaks, bolts and hardware secure."
+            }
+          ]
+        },
+        {
+          "id": "fuel-sampling",
+          "title": "Fuel sampling",
+          "when": "At every drain point.",
+          "items": [
+            {
+              "item": "All drain points",
+              "action": "SAMPLED",
+              "detail": "Under each wing, at the fuel strainer, and any belly drains.",
+              "note": "The C172S POH lists 13 quick-drains: 5 under each wing, plus reservoir, selector, and strainer. Follow your POH."
+            },
+            {
+              "item": "Sample color",
+              "action": "BLUE",
+              "detail": "100LL is blue. Jet fuel is straw-colored and must not be used. Hold up to the sky to see clearly."
+            },
+            {
+              "item": "Water",
+              "action": "NONE",
+              "detail": "Sinks to the bottom as a clear bubble."
+            },
+            {
+              "item": "Dirt or debris",
+              "action": "NONE"
+            },
+            {
+              "item": "If contaminated",
+              "action": "KEEP DRAINING",
+              "detail": "Continue until a sample is clean. Dispose of samples in the proper container."
+            }
+          ]
+        },
+        {
+          "id": "final-checks",
+          "title": "Final checks",
+          "items": [
+            {
+              "item": "Baggage",
+              "action": "SECURED",
+              "detail": "Within POH limit, about 120 lb."
+            },
+            {
+              "item": "Baggage door",
+              "action": "LATCHED"
+            },
+            {
+              "item": "Covers and tie-downs",
+              "action": "ALL STOWED"
+            },
+            {
+              "item": "Flaps",
+              "action": "UP",
+              "detail": "Needs master on briefly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine-start",
+      "title": "Engine start",
+      "lists": [
+        {
+          "id": "pre-start",
+          "title": "Pre-start",
+          "items": [
+            {
+              "item": "Chocks",
+              "action": "REMOVED",
+              "detail": "Now, while the engine is off.",
+              "note": "Never approach the wheels with the propeller turning."
+            },
+            {
+              "item": "Seats, belts, harnesses",
+              "action": "ADJUST, LOCK"
+            },
+            {
+              "item": "Loose items and doors",
+              "action": "SECURED",
+              "detail": "Tablets, headsets, charts."
+            },
+            {
+              "item": "Throttle friction",
+              "action": "ADJUST",
+              "detail": "Prevents the throttle from creeping."
+            },
+            {
+              "item": "Parking brake",
+              "action": "TEST, SET",
+              "detail": "Press both toe brakes firmly and confirm a solid feel, then set."
+            },
+            {
+              "item": "Circuit breakers",
+              "action": "CHECK IN"
+            },
+            {
+              "item": "Electrical equipment and autopilot",
+              "action": "OFF",
+              "detail": "Look at each switch."
+            },
+            {
+              "item": "Lights",
+              "action": "OFF"
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "OFF",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "Pitot heat",
+              "action": "OFF"
+            },
+            {
+              "item": "Fuel pump",
+              "action": "OFF"
+            },
+            {
+              "item": "Flaps",
+              "action": "UP"
+            },
+            {
+              "item": "Fuel shutoff valve",
+              "action": "IN"
+            },
+            {
+              "item": "Alternate static",
+              "action": "IN (OFF)"
+            },
+            {
+              "item": "Fuel selector",
+              "action": "BOTH"
+            },
+            {
+              "item": "Carburetor heat",
+              "action": "COLD",
+              "detail": "Carbureted aircraft only.",
+              "note": "The fuel-injected C172S has no carburetor heat."
+            },
+            {
+              "item": "Standby battery",
+              "action": "TEST 10 SEC, THEN ARM",
+              "detail": "Hold at TEST: the test light stays lit for 10 seconds. Then ARM: the PFD comes alive on it.",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Bus voltages",
+              "action": "E MIN 24 V, M MAX 1.5 V",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Master and alternator",
+              "action": "ON"
+            },
+            {
+              "item": "Beacon and nav lights",
+              "action": "ON"
+            }
+          ]
+        },
+        {
+          "id": "normal-start",
+          "title": "Normal start",
+          "when": "Prime first if the engine is cold.",
+          "items": [
+            {
+              "item": "Throttle",
+              "action": "OPEN ¼ INCH",
+              "detail": "Too much before oil pressure rises can damage the engine and lunge the aircraft forward. ½ inch if cold."
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH (SEE NOTE)",
+              "detail": "Above 3,000 ft density altitude, lean slightly.",
+              "note": "The C172S POH and the Quick checklist prime, return to idle cut-off, and advance the mixture as the engine fires. Follow the POH for your aircraft."
+            },
+            {
+              "item": "Prime, if cold",
+              "action": "PUMP ON, FLOW 3–5 SEC, OFF",
+              "detail": "Rich mixture during the prime, then idle cut-off."
+            },
+            {
+              "item": "Propeller area",
+              "action": "CLEAR",
+              "detail": "Do not get out to recheck. Unlatching and relatching adds risk."
+            },
+            {
+              "item": "Announce",
+              "action": "“CLEAR PROP!”",
+              "detail": "Window open a little, then wait a moment for a reply."
+            },
+            {
+              "item": "Ignition",
+              "action": "START, THEN BOTH",
+              "detail": "Crank for no more than 10 seconds at a time to protect the starter."
+            },
+            {
+              "item": "Throttle",
+              "action": "1000 RPM"
+            },
+            {
+              "item": "Oil pressure",
+              "action": "GREEN IN 30 SEC",
+              "detail": "Count aloud. A cold engine may take a little longer. Not green within 60 seconds, needle dropping, or bad sounds: shut down and investigate."
+            }
+          ]
+        },
+        {
+          "id": "flooded-start",
+          "title": "Flooded start",
+          "items": [
+            {
+              "item": "Mixture",
+              "action": "IDLE CUT OFF"
+            },
+            {
+              "item": "Throttle",
+              "action": "FULL OPEN"
+            },
+            {
+              "item": "Propeller area",
+              "action": "CLEAR"
+            },
+            {
+              "item": "Announce",
+              "action": "“CLEAR PROP!”"
+            },
+            {
+              "item": "Ignition",
+              "action": "START"
+            },
+            {
+              "item": "Mixture",
+              "action": "ADVANCE",
+              "detail": "Smoothly when the engine fires."
+            },
+            {
+              "item": "Throttle",
+              "action": "1000 RPM",
+              "detail": "Retard promptly."
+            },
+            {
+              "item": "Oil pressure",
+              "action": "CHECK"
+            }
+          ]
+        },
+        {
+          "id": "after-start",
+          "title": "After start",
+          "items": [
+            {
+              "item": "Ammeter",
+              "action": "CHARGING",
+              "variants": {
+                "steam": {
+                  "item": "Ammeter or loadmeter"
+                }
+              }
+            },
+            {
+              "item": "Fuel quantity",
+              "action": "CHECK"
+            },
+            {
+              "item": "Altimeter",
+              "action": "SET FIELD ELEVATION",
+              "detail": "To compare with the barometric setting later."
+            },
+            {
+              "item": "Magnetic compass",
+              "action": "CHECK",
+              "detail": "Full of fluid, no bubbles, reads correctly for a known heading."
+            },
+            {
+              "item": "HSI",
+              "action": "CHECK",
+              "variants": {
+                "steam": {
+                  "item": "Heading indicator",
+                  "action": "SET TO COMPASS"
+                }
+              }
+            },
+            {
+              "item": "PFD attitude",
+              "action": "NO RED X",
+              "variants": {
+                "steam": {
+                  "item": "Attitude indicator",
+                  "action": "ERECT, NO FLAGS"
+                }
+              }
+            },
+            {
+              "item": "Oil pressure and temperature",
+              "action": "RISING, GREEN"
+            },
+            {
+              "item": "Vacuum",
+              "action": "GREEN",
+              "detail": "4.5–5.5 in. Hg.",
+              "note": "POH green range."
+            },
+            {
+              "item": "Turn rate and slip indicator",
+              "action": "CHECK",
+              "detail": "Wings level, ball centered.",
+              "variants": {
+                "steam": {
+                  "item": "Turn coordinator"
+                }
+              }
+            },
+            {
+              "item": "VSI",
+              "action": "ZERO"
+            },
+            {
+              "item": "Airspeed",
+              "action": "ZERO",
+              "detail": "Unless there is a strong wind."
+            },
+            {
+              "item": "Engine instruments",
+              "action": "GREEN"
+            },
+            {
+              "item": "Annunciators",
+              "action": "CHECK",
+              "variants": {
+                "steam": {
+                  "item": "Warning lights"
+                }
+              }
+            },
+            {
+              "item": "Flight controls",
+              "action": "FREE, CORRECT"
+            },
+            {
+              "item": "Trim wheel",
+              "action": "CHECK, SET TAKEOFF"
+            },
+            {
+              "item": "Autopilot",
+              "action": "TEST",
+              "detail": "Heading and vertical speed modes, disconnect button, and disconnect by trim."
+            },
+            {
+              "item": "Flaps",
+              "action": "SET",
+              "detail": "0–10°. Normal 0°, short field 10°."
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "ON",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "ATIS",
+              "action": "OBTAINED"
+            },
+            {
+              "item": "Altimeter",
+              "action": "SET",
+              "detail": "Compare with field elevation: 75 ft is the accepted tolerance."
+            },
+            {
+              "item": "COM frequencies",
+              "action": "SET",
+              "detail": "Then ground or tower."
+            },
+            {
+              "item": "NAV frequencies",
+              "action": "SET"
+            },
+            {
+              "item": "Flight plan",
+              "action": "LOADED, CHECKED",
+              "detail": "Confirm every waypoint."
+            },
+            {
+              "item": "Transponder",
+              "action": "SQUAWK, ALT",
+              "detail": "1200 for VFR unless assigned."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taxi-and-departure",
+      "title": "Taxi and departure",
+      "lists": [
+        {
+          "id": "taxi",
+          "title": "Taxi",
+          "when": "Walking pace, about 1000 RPM. Fast taxi damages the nose gear and endangers people.",
+          "items": [
+            {
+              "item": "ATC or UNICOM",
+              "action": "CONTACTED",
+              "detail": "Obtain clearance or announce intentions. Set the assigned squawk."
+            },
+            {
+              "item": "Nav and taxi lights",
+              "action": "ON"
+            },
+            {
+              "item": "All gauges",
+              "action": "SCAN",
+              "detail": "Oil pressure and temperature, ammeter, tachometer, fuel, six flight instruments, annunciators."
+            },
+            {
+              "item": "Parking brake",
+              "action": "RELEASE"
+            },
+            {
+              "item": "Brakes",
+              "action": "CHECK",
+              "detail": "Roll, then stop. Test left and right individually."
+            },
+            {
+              "item": "Turn indicator",
+              "action": "CHECK IN TURNS",
+              "detail": "Wing deflects into the turn and the ball moves opposite."
+            },
+            {
+              "item": "Heading and compass",
+              "action": "FOLLOW TURN"
+            },
+            {
+              "item": "Attitude",
+              "action": "STABLE"
+            },
+            {
+              "item": "Taxi procedure",
+              "action": "FOLLOW",
+              "detail": "Yellow lines, signs, and clearances."
+            }
+          ]
+        },
+        {
+          "id": "run-up",
+          "title": "Run-up",
+          "when": "Engine warm, at a clear run-up area with no loose debris behind.",
+          "items": [
+            {
+              "item": "Parking brake",
+              "action": "SET",
+              "detail": "Consider chocks as a backup."
+            },
+            {
+              "item": "Doors",
+              "action": "CLOSED, LOCKED"
+            },
+            {
+              "item": "Throttle",
+              "action": "1800 RPM",
+              "note": "C172S POH: 1800 RPM. Some schools use 1700, common for carbureted 172s. Use your POH."
+            },
+            {
+              "item": "Magnetos",
+              "action": "CHECK",
+              "detail": "Left, Both, Right, Both. Drop no more than 150 RPM, with no more than 50 RPM difference between them. No drop at all is a hazard: a magneto may be permanently live."
+            },
+            {
+              "item": "Carburetor heat",
+              "action": "CHECK",
+              "detail": "Carbureted aircraft only. RPM drop expected."
+            },
+            {
+              "item": "Engine gauges",
+              "action": "GREEN"
+            },
+            {
+              "item": "Ammeter",
+              "action": "CHARGING"
+            },
+            {
+              "item": "Vacuum",
+              "action": "GREEN",
+              "detail": "4.5–5.5 in. Hg."
+            },
+            {
+              "item": "Throttle",
+              "action": "IDLE, THEN 1000",
+              "detail": "Confirm that the engine does not quit."
+            },
+            {
+              "item": "Throttle friction",
+              "action": "ADJUST"
+            }
+          ]
+        },
+        {
+          "id": "before-takeoff",
+          "title": "Before takeoff",
+          "items": [
+            {
+              "item": "Landing light",
+              "action": "ON"
+            },
+            {
+              "item": "Strobes",
+              "action": "ON"
+            },
+            {
+              "item": "Taxi light",
+              "action": "OFF"
+            },
+            {
+              "item": "Pitot heat",
+              "action": "AS REQUIRED"
+            },
+            {
+              "item": "Flaps",
+              "action": "SET"
+            },
+            {
+              "item": "Trim",
+              "action": "TAKEOFF"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH",
+              "detail": "Or leaned for altitude."
+            },
+            {
+              "item": "Fuel selector",
+              "action": "BOTH"
+            },
+            {
+              "item": "Transponder",
+              "action": "ALT"
+            },
+            {
+              "item": "Doors and items",
+              "action": "SECURE"
+            },
+            {
+              "item": "Flight controls",
+              "action": "FREE, CORRECT"
+            },
+            {
+              "item": "Instruments",
+              "action": "ALL SET"
+            },
+            {
+              "item": "Departure briefing",
+              "action": "COMPLETE",
+              "detail": "Runway, initial heading, and first turn altitude."
+            },
+            {
+              "item": "Engine failure plan",
+              "action": "BRIEFED",
+              "detail": "Below 1,000 ft AGL, land ahead. Above, a return may be possible.",
+              "note": "A planning figure, not a POH value. A return depends on wind, altitude, and practice."
+            }
+          ]
+        },
+        {
+          "id": "takeoff",
+          "title": "Takeoff",
+          "items": [
+            {
+              "item": "Runway and final",
+              "action": "CLEAR"
+            },
+            {
+              "item": "Brakes",
+              "action": "RELEASE",
+              "detail": "Feet off the brakes for the takeoff roll.",
+              "note": "Holding the brakes until full power is a short-field technique. Either way, release before the roll."
+            },
+            {
+              "item": "Throttle",
+              "action": "FULL"
+            },
+            {
+              "item": "Engine instruments",
+              "action": "CHECK"
+            },
+            {
+              "item": "Airspeed",
+              "action": "CALL “AIRSPEED ALIVE”"
+            },
+            {
+              "item": "Rotate",
+              "action": "55 KIAS"
+            },
+            {
+              "item": "Positive rate",
+              "action": "VY 75 / VX 65",
+              "note": "Course figures. C172S POH: VY 74, VX 62 KIAS."
+            },
+            {
+              "item": "Flaps",
+              "action": "RETRACT",
+              "detail": "At a safe altitude: 300 ft AGL in this school."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-route",
+      "title": "En route",
+      "lists": [
+        {
+          "id": "climb",
+          "title": "Climb",
+          "items": [
+            {
+              "item": "Airspeed",
+              "action": "VY OR CRUISE CLIMB"
+            },
+            {
+              "item": "Throttle",
+              "action": "FULL"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH",
+              "detail": "Lean above 3,000 ft MSL."
+            },
+            {
+              "item": "Engine instruments",
+              "action": "MONITOR"
+            },
+            {
+              "item": "Traffic and instruments",
+              "action": "SCAN EVERY 500 FT"
+            }
+          ]
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "items": [
+            {
+              "item": "Cruise power",
+              "action": "SET"
+            },
+            {
+              "item": "Mixture",
+              "action": "LEAN",
+              "detail": "A little on the rich side of peak EGT."
+            },
+            {
+              "item": "Trim",
+              "action": "LEVEL FLIGHT"
+            },
+            {
+              "item": "HSI",
+              "action": "CHECK",
+              "variants": {
+                "steam": {
+                  "item": "Heading indicator",
+                  "action": "SYNC EVERY 15 MIN"
+                }
+              }
+            },
+            {
+              "item": "Gauges and fuel",
+              "action": "CHECK"
+            },
+            {
+              "item": "Cruise check",
+              "action": "COMPLETE",
+              "detail": "Compass, instruments, fuel, frequencies, flight plan, and situational awareness."
+            }
+          ]
+        },
+        {
+          "id": "descent",
+          "title": "Descent",
+          "items": [
+            {
+              "item": "Mixture",
+              "action": "AS REQUIRED",
+              "detail": "Enrich as altitude decreases."
+            },
+            {
+              "item": "Altimeter",
+              "action": "SET",
+              "detail": "Destination setting."
+            },
+            {
+              "item": "Approach",
+              "action": "BRIEFED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrival-and-shutdown",
+      "title": "Arrival and shutdown",
+      "lists": [
+        {
+          "id": "before-landing",
+          "title": "Before landing",
+          "items": [
+            {
+              "item": "Fuel selector",
+              "action": "BOTH"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH"
+            },
+            {
+              "item": "Landing and taxi lights",
+              "action": "ON"
+            },
+            {
+              "item": "Autopilot",
+              "action": "OFF"
+            }
+          ]
+        },
+        {
+          "id": "after-landing",
+          "title": "After landing",
+          "when": "Once clear of the runway.",
+          "items": [
+            {
+              "item": "Flaps",
+              "action": "UP"
+            },
+            {
+              "item": "Strobes",
+              "action": "OFF"
+            },
+            {
+              "item": "Landing light",
+              "action": "OFF",
+              "detail": "Not in the POH's list: it dazzles pilots on the ground and taxiing, so it goes off with the strobes. The taxi light takes over."
+            },
+            {
+              "item": "Carburetor heat",
+              "action": "COLD",
+              "detail": "Carbureted aircraft only."
+            },
+            {
+              "item": "Transponder",
+              "action": "AS REQUIRED",
+              "detail": "Follow local procedures and ATC."
+            }
+          ]
+        },
+        {
+          "id": "shutdown",
+          "title": "Shutdown",
+          "items": [
+            {
+              "item": "Parking brake",
+              "action": "SET"
+            },
+            {
+              "item": "Throttle",
+              "action": "IDLE"
+            },
+            {
+              "item": "Radios and electrical equipment",
+              "action": "OFF"
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "OFF",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "Mixture",
+              "action": "IDLE CUT OFF",
+              "detail": "Stops the engine."
+            },
+            {
+              "item": "Ignition",
+              "action": "OFF",
+              "detail": "Verify both magnetos off."
+            },
+            {
+              "item": "Master switch",
+              "action": "OFF"
+            },
+            {
+              "item": "Standby battery",
+              "action": "OFF",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Control lock",
+              "action": "INSTALL"
+            }
+          ]
+        },
+        {
+          "id": "securing-the-aircraft",
+          "title": "Securing the aircraft",
+          "items": [
+            {
+              "item": "Chocks",
+              "action": "INSTALL"
+            },
+            {
+              "item": "Tie-downs",
+              "action": "INSTALL",
+              "detail": "Three points: both wings and the tail."
+            },
+            {
+              "item": "Fuel selector",
+              "action": "LEFT OR RIGHT",
+              "detail": "Prevents crossfeed between tanks while parked."
+            },
+            {
+              "item": "Pitot cover",
+              "action": "INSTALL"
+            },
+            {
+              "item": "Cowl plugs and covers",
+              "action": "INSTALL",
+              "detail": "If available."
+            },
+            {
+              "item": "Fuel caps",
+              "action": "CHECK SECURE"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

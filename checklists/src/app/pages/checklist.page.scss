@@ -1,0 +1,95 @@
+@use 'page';
+
+$rule: 1px solid var(--line);
+
+.top {
+  @include page.top-bar;
+}
+
+main {
+  @include page.column;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -8px;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.details {
+  min-height: 40px;
+  padding: 0 12px;
+  background: none;
+  border: $rule;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--muted);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--sky);
+    color: var(--sky);
+  }
+}
+
+// One choice out of a few, side by side.
+.seg {
+  display: flex;
+  margin-bottom: 10px;
+  border: $rule;
+  border-radius: 10px;
+  overflow: hidden;
+
+  a,
+  button {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--muted);
+    cursor: pointer;
+
+    + a,
+    + button {
+      border-left: $rule;
+    }
+
+    &.on {
+      background: var(--panel-2);
+      font-weight: 700;
+      color: var(--text);
+    }
+  }
+}
+
+.rules {
+  margin: 14px 0;
+  padding-left: 22px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+app-checklist-board {
+  margin-top: 16px;
+}
+
+.source,
+.missing {
+  margin: 20px 4px 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}

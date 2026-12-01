@@ -1,5 +1,7 @@
 # The production deployment of the public website, https://positiverate.typingrealm.org: the prerendered site,
 # /api/, the course catalog under /catalog/, and the program's downloads under /downloads/.
+# And of the checklists app, https://checklists.typingrealm.org (checklists/), which shares nothing with the
+# site but this deployment.
 #
 # The images are built and pushed by .github/workflows/deploy.yml, which then has the server check this
 # repository out and run this file with TAG set to the image tag of the commit.
@@ -38,6 +40,14 @@ services:
       # one folder the site writes to: owned by the container's user, uid 1654. On the production server Docker
       # remaps user ids, so on the host that is 101654. It holds at most Site__ReportsMaxBytes (2 GB unless set).
       - /data/tyr/prod/positiverate/data/reports:/reports
+
+  # The checklists app: static files behind nginx (checklists/Dockerfile). The proxy reaches it as
+  # http://checklists:80. It keeps nothing on the server: marks and choices stay on each device.
+  checklists:
+    image: ghcr.io/ewancoder-tyr/checklists-web:${TAG:?}
+    build: checklists
+    container_name: checklists
+    restart: unless-stopped
 
   # Runs once at every deployment and ends: mirrors the release the Download page offers from GitHub into the
   # downloads folder (site/downloads). It is not on the proxy's network.

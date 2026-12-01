@@ -1,0 +1,42 @@
+# How the app behaves, and why
+
+## Running a checklist
+
+- **One list is open at a time.** A whole checklist is too long for a phone; the list being run is what the screen is for. The others are one row each, with their count.
+- **Marking a list's last line folds it and opens the next list with something left**, scrolled to the top of the screen. The search goes onward first and then from the top, so a skipped list is come back to. Nothing else moves by itself.
+- **A page opens at the first list with something left**, or at the list its address names.
+- **The whole line takes the tap**, and marks or unmarks it. A line with a how or why has an `i` at its right end that opens it for that line alone. **Details** in the bar opens every line's, and each list's reason: the same checklist read through for learning.
+- **Check all** and **Reset** act on the open list. **Reset all** clears the checklist and takes a second tap within three seconds, because it undoes a whole flight's marks.
+- **A group folds** at a tap on its title. Its count is of finished lists.
+- **Variants** (G1000, steam gauges) change what lines read and which exist. Marks stay on their lines across a switch.
+- **The screen stays on** while a checklist is open (`screen-awake.ts`), where the browser allows it.
+
+## A phone first
+
+- One column, at most 720 px wide, on every screen. A tablet shows the same page with more air.
+- Touch targets are at least 48 px. Sizes are in `rem`, so the phone's text size setting scales the app.
+- `viewport-fit=cover` with `env(safe-area-inset-*)` on the bars: nothing sits under a notch or the home indicator.
+- `overscroll-behavior-y: contain`: pulling past the top does not reload an installed app.
+- Dark only, in the flight school's colors. The checklist module reads the color and font tokens by name, as it would on another site.
+- Switching between an aircraft's checklists replaces the history entry instead of adding one, so Back always leads home.
+
+## Installed and offline
+
+- The manifest (`public/manifest.webmanifest`) makes the app installable: `display: standalone`, icons that are both `maskable` and `any` (drawn full-bleed with the mark inside the middle 80%), and an `apple-touch-icon` for iOS, which ignores the manifest's icons.
+- **The service worker** (`ngsw-config.json`) precaches the whole app at the first visit: the scripts, styles, fonts, icons. It is registered once the app is idle, so the first screen is never slowed by it, and not at all under `npm start`.
+- **Updates.** A device keeps running the version it started with, so its files always match. A new version is downloaded in the background, looked for at start and whenever the app comes back into view; when it is ready the app shows "A new version is ready" with **Reload**, and otherwise switches at the next start. It never reloads by itself.
+- **The server sends `no-cache` for everything without a hash in its name** (`deploy/nginx.conf`): `index.html`, `ngsw.json`, and the worker decide which version a device runs.
+- **Installing.** Chrome, Edge, and Samsung Internet let the page offer it: the first page shows "Install on this device". Safari on iPhone and iPad has no dialog, so there the page says where Add to Home Screen is. Neither shows in an installed app (`install-offer.ts`).
+
+## What is stored on the device
+
+| Key                         | Holds                                                      |
+| --------------------------- | ---------------------------------------------------------- |
+| `checklists.marks.v1`       | The marked lines (`docs/format.md`, "Marks")               |
+| `checklists.preferences.v1` | The chosen variant of each aircraft, and Details on or off |
+
+Both are `localStorage`: small, synchronous, and there before the first screen is drawn. Nothing leaves the device.
+
+## Known platform issue to watch
+
+Under Samsung's power saving an installed PWA can stop drawing after `history.pushState` until the next touch (found in OverLab on a Galaxy S25, and worked around there by never pushing history on phones). This app pushes only when a checklist is opened from the first page. If the freeze shows here, take OverLab's `ReplaceOnlyLocationStrategy`.

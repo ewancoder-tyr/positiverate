@@ -1,0 +1,9 @@
+{
+  "name": "checklists-dev-tools",
+  "private": true,
+  "type": "module",
+  "description": "Headless Chromium tools for looking at the app. Not part of the app.",
+  "dependencies": {
+    "puppeteer-core": "^25.17.0"
+  }
+}

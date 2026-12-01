@@ -1,0 +1,521 @@
+{
+  "id": "quick",
+  "title": "Quick",
+  "summary": "Short reference for use in flight.",
+  "source": "The normal procedures of the Cessna 172S POH (Section 4), shortened for use in flight. The layout was inspired by Navigraph Academy’s Cessna 172 checklist. For simulator use only: in a real aircraft use its own POH.",
+  "groups": [
+    {
+      "id": "on-ground",
+      "title": "On ground",
+      "lists": [
+        {
+          "id": "cockpit-setup",
+          "title": "Cockpit setup",
+          "why": "Puts every switch and valve in a known position before any power is applied. Circuit breakers protect the electrical circuits. Selecting BOTH feeds the engine from both wing tanks.",
+          "items": [
+            {
+              "item": "Brakes",
+              "action": "SET"
+            },
+            {
+              "item": "Circuit breakers",
+              "action": "ALL IN"
+            },
+            {
+              "item": "Electrical equipment",
+              "action": "OFF"
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "OFF",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "Fuel selector valve",
+              "action": "BOTH"
+            },
+            {
+              "item": "Fuel shut off valve",
+              "action": "FULL IN"
+            }
+          ]
+        },
+        {
+          "id": "before-engine-start",
+          "title": "Before engine start",
+          "why": "Prepares the engine and warns anyone nearby. Idle cut-off keeps fuel from the engine until you want it. The beacon is the flashing light that tells people an engine is about to start.",
+          "items": [
+            {
+              "item": "Throttle",
+              "action": "OPEN ¼ INCH"
+            },
+            {
+              "item": "Mixture",
+              "action": "IDLE CUT OFF"
+            },
+            {
+              "item": "Standby battery",
+              "action": "HOLD AT TEST",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Test light",
+              "action": "VERIFY LIT 10s",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Standby battery",
+              "action": "ARM",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Engine indications",
+              "action": "NO RED X",
+              "variants": {
+                "steam": {
+                  "item": "Engine gauges",
+                  "action": "NO FLAGS, PLAUSIBLE"
+                }
+              }
+            },
+            {
+              "item": "Bus E voltage",
+              "action": "MIN 24 V",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Bus M voltage",
+              "action": "MAX 1.5 V",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Standby battery amps",
+              "action": "DISCHARGE",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Standby battery annunciation",
+              "action": "SHOWN",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Beacon light",
+              "action": "ON"
+            },
+            {
+              "item": "Propeller area",
+              "action": "CLEAR"
+            },
+            {
+              "item": "Master switch (BAT + ALT)",
+              "action": "ON"
+            }
+          ]
+        },
+        {
+          "id": "engine-is-cold",
+          "title": "Engine is cold",
+          "when": "Only when the engine is cold",
+          "why": "A cold engine needs a little extra fuel to fire. Skip this when the engine is warm, because too much fuel can flood it.",
+          "items": [
+            {
+              "item": "Fuel pump",
+              "action": "ON"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH"
+            },
+            {
+              "item": "Fuel flow",
+              "action": "STABLE 3-5 s"
+            },
+            {
+              "item": "Mixture",
+              "action": "IDLE CUT OFF"
+            },
+            {
+              "item": "Fuel pump",
+              "action": "OFF"
+            }
+          ]
+        },
+        {
+          "id": "starting-engine",
+          "title": "Starting engine",
+          "why": "The magnetos create the spark for the engine independently of the battery. Oil pressure must rise within 30 to 60 seconds. If it does not, shut down.",
+          "items": [
+            {
+              "item": "Magnetos switch",
+              "action": "START"
+            },
+            {
+              "item": "(at ignition) Magnetos switch",
+              "action": "BOTH"
+            },
+            {
+              "item": "(at ignition) Mixture",
+              "action": "RICH"
+            },
+            {
+              "item": "Oil pressure (within 30-60 s)",
+              "action": "GREEN"
+            },
+            {
+              "item": "M BATT & S BATT amps",
+              "action": "CHARGING",
+              "variants": {
+                "steam": {
+                  "item": "Ammeter",
+                  "action": "CHARGING"
+                }
+              }
+            },
+            {
+              "item": "Low volts annunciator",
+              "action": "NOT SHOWN",
+              "variants": {
+                "steam": {
+                  "item": "Low voltage light",
+                  "action": "OUT"
+                }
+              }
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "ON",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "taxi",
+          "title": "Taxi",
+          "why": "Moving on the ground, steering with the rudder pedals. Test the brakes as soon as you start moving, and keep to a walking or slow jogging pace near obstacles.",
+          "items": [
+            {
+              "item": "Taxi route",
+              "action": "BRIEFED"
+            },
+            {
+              "item": "Taxi light",
+              "action": "ON"
+            },
+            {
+              "item": "Navigation lights",
+              "action": "AS REQUIRED"
+            },
+            {
+              "item": "Left/right side",
+              "action": "NO OBSTACLES"
+            },
+            {
+              "item": "Brakes",
+              "action": "CHECKED"
+            }
+          ]
+        },
+        {
+          "id": "before-take-off",
+          "title": "Before take-off",
+          "why": "The last chance to catch a problem while safely on the ground. The engine is run up to check the magnetos and the engine instruments.",
+          "items": [
+            {
+              "item": "Brakes",
+              "action": "SET"
+            },
+            {
+              "item": "Flight controls",
+              "action": "CHECKED"
+            },
+            {
+              "item": "Flight instruments",
+              "action": "NO RED X",
+              "variants": {
+                "steam": {
+                  "action": "CHECKED, NO FLAGS"
+                }
+              }
+            },
+            {
+              "item": "Altimeter",
+              "action": "BARO SET"
+            },
+            {
+              "item": "Standby altimeter",
+              "action": "BARO SET",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Standby instruments",
+              "action": "CHECKED",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Fuel quantity",
+              "action": "SUFFICIENT"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH"
+            },
+            {
+              "item": "Fuel selector",
+              "action": "BOTH"
+            },
+            {
+              "item": "Trim",
+              "action": "SET FOR T/O"
+            },
+            {
+              "item": "Throttle",
+              "action": "1800 RPM"
+            },
+            {
+              "item": "Magnetos",
+              "action": "CHECKED"
+            },
+            {
+              "item": "Engine instruments",
+              "action": "GREEN"
+            },
+            {
+              "item": "Annunciators",
+              "action": "NOT SHOWN",
+              "variants": {
+                "steam": {
+                  "item": "Warning lights",
+                  "action": "OUT"
+                }
+              }
+            },
+            {
+              "item": "Throttle",
+              "action": "IDLE -> 1000 RPM"
+            },
+            {
+              "item": "Flaps",
+              "action": "SET FOR T/O"
+            },
+            {
+              "item": "Departure procedure",
+              "action": "BRIEFED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-flight-and-landing",
+      "title": "In flight and landing",
+      "lists": [
+        {
+          "id": "line-up",
+          "title": "Line up",
+          "why": "Strobes and the landing light make you visible. Check that the runway and the approach path are clear before you enter the runway.",
+          "items": [
+            {
+              "item": "Strobe light",
+              "action": "ON"
+            },
+            {
+              "item": "Landing light",
+              "action": "ON"
+            },
+            {
+              "item": "Parking brake",
+              "action": "RELEASED"
+            },
+            {
+              "item": "Runway/final",
+              "action": "CLEAR"
+            }
+          ]
+        },
+        {
+          "id": "climb",
+          "title": "Climb",
+          "why": "Full power with a rich mixture gives maximum performance, and the extra fuel helps cool the engine.",
+          "items": [
+            {
+              "item": "Throttle",
+              "action": "FULL"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH"
+            },
+            {
+              "item": "Engine instruments",
+              "action": "GREEN"
+            }
+          ]
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "why": "Set cruise power. Mixture controls the ratio of fuel to air, and is leaned as the air gets thinner with altitude.",
+          "items": [
+            {
+              "item": "Cruise power",
+              "action": "SET"
+            },
+            {
+              "item": "Mixture",
+              "action": "AS REQUIRED"
+            }
+          ]
+        },
+        {
+          "id": "descent",
+          "title": "Descent",
+          "why": "Setting the altimeter to the local air pressure makes its height reading correct for that area. Brief the arrival before the workload rises.",
+          "items": [
+            {
+              "item": "Mixture",
+              "action": "AS REQUIRED"
+            },
+            {
+              "item": "Altimeter",
+              "action": "BARO SET"
+            },
+            {
+              "item": "Standby altimeter",
+              "action": "BARO SET",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Approach procedure",
+              "action": "BRIEFED"
+            }
+          ]
+        },
+        {
+          "id": "before-landing",
+          "title": "Before landing",
+          "why": "Configures the aircraft so that full power is available immediately if you need to go around.",
+          "items": [
+            {
+              "item": "Fuel selector",
+              "action": "BOTH"
+            },
+            {
+              "item": "Mixture",
+              "action": "RICH"
+            },
+            {
+              "item": "Landing light",
+              "action": "ON"
+            },
+            {
+              "item": "Taxi light",
+              "action": "ON"
+            },
+            {
+              "item": "Autopilot",
+              "action": "OFF"
+            }
+          ]
+        },
+        {
+          "id": "after-landing",
+          "title": "After landing",
+          "why": "Reconfigure once clear of the runway. Avoid moving controls while still rolling at speed.",
+          "items": [
+            {
+              "item": "Flaps",
+              "action": "UP"
+            },
+            {
+              "item": "Strobe light",
+              "action": "OFF"
+            },
+            {
+              "item": "Landing light",
+              "action": "OFF"
+            }
+          ]
+        },
+        {
+          "id": "securing-airplane",
+          "title": "Securing airplane",
+          "why": "The engine is stopped by cutting off the fuel with the mixture. Selecting a single tank stops fuel from crossfeeding between the tanks while parked.",
+          "items": [
+            {
+              "item": "Parking brake",
+              "action": "SET"
+            },
+            {
+              "item": "Throttle",
+              "action": "IDLE"
+            },
+            {
+              "item": "Electrical equipment",
+              "action": "OFF"
+            },
+            {
+              "item": "Avionics switches (BUS 1 & 2)",
+              "action": "OFF",
+              "variants": {
+                "steam": {
+                  "item": "Avionics master"
+                }
+              }
+            },
+            {
+              "item": "Mixture",
+              "action": "IDLE CUT OFF"
+            },
+            {
+              "item": "Magnetos",
+              "action": "OFF"
+            },
+            {
+              "item": "Master switch (BAT + ALT)",
+              "action": "OFF"
+            },
+            {
+              "item": "Standby battery switch",
+              "action": "OFF",
+              "variants": {
+                "steam": null
+              }
+            },
+            {
+              "item": "Fuel selector",
+              "action": "LEFT or RIGHT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

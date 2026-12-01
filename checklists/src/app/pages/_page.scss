@@ -1,0 +1,30 @@
+// What both pages share: the bar that stays at the top, and the column under it.
+@mixin top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--bar-height);
+  padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.125rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+@mixin column {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 14px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
