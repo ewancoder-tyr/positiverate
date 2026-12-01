@@ -19,6 +19,13 @@ public class InstrumentFlyingTests
         private double _t = 100;
         private double _altitude = 6000;
         private double _heading = 200;
+        private bool _autopilot;
+
+        public Flight Autopilot(bool on)
+        {
+            _autopilot = on;
+            return this;
+        }
 
         public Flight Fly(double seconds, double ias, double vs = 0, double bank = 0, double throttle = 0.7, double rpm = 2300, double flaps = 0, double pitch = 2)
         {
@@ -30,7 +37,7 @@ public class InstrumentFlyingTests
                 Samples.Add(new TelemetrySample
                 {
                     SimTimeS = _t, PitchDeg = pitch, BankDeg = bank, VerticalSpeedFpm = vs, AirspeedKt = ias, AltitudeFtMsl = _altitude, HeadingDegTrue = _heading,
-                    ThrottleRatio = throttle, EngineRpm = rpm, SlipDeg = 0, FlapRatio = flaps, StallWarning = false, LoadFactorG = 1, OnGround = false, Paused = false, SimRate = 1,
+                    ThrottleRatio = throttle, EngineRpm = rpm, SlipDeg = 0, AutopilotServosOn = _autopilot, FlapRatio = flaps, StallWarning = false, LoadFactorG = 1, OnGround = false, Paused = false, SimRate = 1,
                 });
             }
             return this;
@@ -240,5 +247,90 @@ public class InstrumentFlyingTests
 
         Assert.False(grade.Passed);
         Assert.Equal(CheckStatus.Fail, Check(grade, "flap-limit").Status);
+    }
+
+    /// <summary>The bug set, the autopilot engaged and read, the bug turned 90° right at standard rate, and the new heading held.</summary>
+    private static Flight BugTurn(double vsInTurn = 0) => new Flight().Level()
+        .Autopilot(true).Level(4).Level(6)
+        .Fly(30, 100, vsInTurn, bank: 15)
+        .Level(4).Level(21);
+
+    [Fact]
+    public void The_autopilot_turns_on_the_bug_and_holds_the_new_heading()
+    {
+        var grade = Grade("instrument-autopilot", "heading", BugTurn());
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_turn_on_the_bug_that_loses_height_fails_on_the_altitude()
+    {
+        var grade = Grade("instrument-autopilot", "heading", BugTurn(vsInTurn: -250));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "altitude-turn").Status);
+    }
+
+    /// <summary>On the autopilot: the altitude noted, 1,000 ft at 500 ft/min, the level-off, and thirty seconds held at the power given.</summary>
+    private static Flight AutopilotDescent(double rpmAfter = 2300) => new Flight().Autopilot(true).Level().Level(4)
+        .Fly(4, 100, -500, rpm: 2000, pitch: 0)
+        .Fly(116, 100, -500, rpm: 2000, pitch: 0)
+        .Fly(39, 100, rpm: rpmAfter);
+
+    [Fact]
+    public void A_descent_on_the_autopilot_captures_the_selected_altitude_and_gets_cruise_power()
+    {
+        var grade = Grade("instrument-autopilot", "descent", AutopilotDescent());
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_level_off_with_the_power_left_back_fails_on_the_cruise_power()
+    {
+        var grade = Grade("instrument-autopilot", "descent", AutopilotDescent(rpmAfter: 2000));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "cruise-power").Status);
+    }
+
+    private static Flight AutopilotClimb(double ias) => new Flight().Autopilot(true).Level().Level(4)
+        .Fly(4, ias, 500, throttle: 1, rpm: 2500, pitch: 7)
+        .Fly(116, ias, 500, throttle: 1, rpm: 2500, pitch: 7)
+        .Level(39);
+
+    [Fact]
+    public void A_climb_on_the_autopilot_above_vy_passes()
+    {
+        var grade = Grade("instrument-autopilot", "climb", AutopilotClimb(85));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_climb_on_the_autopilot_that_lets_the_airspeed_fall_below_vy_fails()
+    {
+        var grade = Grade("instrument-autopilot", "climb", AutopilotClimb(72));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "climb-speed").Status);
+    }
+
+    [Fact]
+    public void The_autopilot_disconnected_and_a_minute_flown_by_hand_passes()
+    {
+        var grade = Grade("instrument-autopilot", "by-hand", new Flight().Autopilot(true).Level().Autopilot(false).Level(3).Level(6).Level(62));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void The_autopilot_left_on_never_reaches_the_minute_by_hand()
+    {
+        var grade = Grade("instrument-autopilot", "by-hand", new Flight().Autopilot(true).Level().Level(72));
+
+        Assert.False(grade.Passed);
+        Assert.Contains("waits at off", Why(grade));
     }
 }

@@ -35,10 +35,32 @@
           ]
         }
       ]
+    },
+    {
+      "number": 2,
+      "title": "En route by instruments",
+      "summary": "A route flown in cloud: the minimum altitudes that keep it clear of the ground, the GPS that follows it, the autopilot and its annunciator, and a whole flight from one airport to another.",
+      "sections": [
+        {
+          "id": "autopilot",
+          "title": "Minimum altitudes, the GPS, and the autopilot",
+          "summary": "What keeps an IFR flight clear of the ground, how the GPS follows a route, and how to manage an autopilot by its modes.",
+          "theory": [
+            "minimum-altitudes",
+            "rnav",
+            "autopilot"
+          ],
+          "lessons": [
+            "navigraph-ifr-02",
+            "instrument-autopilot",
+            "milestone-02"
+          ]
+        }
+      ]
     }
   ],
   "intro": "This course follows C172 PPL: First Solo and assumes you can fly everything in it by looking outside. Here the outside is taken away. You fly the same aircraft through the same maneuvers with only the instruments, which is where every IFR flight begins.",
-  "later": "Not in this course yet: navigation by instruments, the autopilot, and approaches.",
+  "later": "Not in this course yet: approaches.",
   "links": [
     {
       "label": "FAA Instrument Flying Handbook",
@@ -58,8 +80,8 @@
     }
   ],
   "welcome": {
-    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, ready for an IFR flight plan",
-    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the stage. Lessons open one at a time, as each one before is done.",
+    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, on an IFR route from one airport to another",
+    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the first stage. Then you learn the minimum altitudes that keep a flight in cloud clear of the ground, manage the autopilot by its modes, and fly a whole route in cloud on the GPS, from a published departure to a landing below the cloud. Lessons open one at a time, as each one before is done.",
     "after": [
       {
         "title": "Fly it in the weather of the day",

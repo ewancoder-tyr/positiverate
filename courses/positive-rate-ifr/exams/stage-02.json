@@ -1,0 +1,509 @@
+{
+ "id": "stage-02",
+ "title": "Exam: en route by instruments",
+ "version": 1,
+ "passPercent": 80,
+ "intro": "Twenty questions on minimum altitudes, the GPS and its database, the weather and the departure, and the autopilot. No time limit, and you can take it as often as you like.",
+ "questions": [
+  {
+   "id": "why-minimums",
+   "topic": "Minimum altitudes",
+   "text": "You are in cloud on an IFR flight. What keeps you clear of a hill on your route?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The controller watching your radar return"
+    },
+    {
+     "id": "b",
+     "text": "Flying at or above an altitude published for that part of the route",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The GPS moving map"
+    },
+    {
+     "id": "d",
+     "text": "Seeing it in time through a gap in the cloud"
+    }
+   ],
+   "why": "In cloud nothing is seen in time. The published minimums were checked against the terrain and obstacles beforehand, and flying at or above them is the protection."
+  },
+  {
+   "id": "mea-below",
+   "topic": "Minimum altitudes",
+   "text": "The airway you are on shows 6000 for this segment. ATC is not talking to you, and you would like to fly at 5000 to stay below the freezing level. What does 6000 promise that 5000 does not?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nothing: it is a recommendation"
+    },
+    {
+     "id": "b",
+     "text": "Obstacle clearance and a usable navigation signal along the whole segment",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Better fuel economy"
+    },
+    {
+     "id": "d",
+     "text": "Separation from VFR traffic"
+    }
+   ],
+   "why": "The MEA guarantees both. Below it, the ground may be too close, the signal may fade, or both. If 6000 is above the freezing level in cloud, the route or the flight has to change, not the minimum."
+  },
+  {
+   "id": "direct-leg",
+   "topic": "Minimum altitudes",
+   "text": "Your route leaves the end of the departure on a direct leg to the first airway point. No airway joins the two. Where do you find a safe altitude for that leg?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Anywhere above 3,000 ft is safe"
+    },
+    {
+     "id": "b",
+     "text": "The grid altitude of every square the leg crosses, or the 1,000 ft rule of 14 CFR 91.177",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The MEA of the next airway"
+    },
+    {
+     "id": "d",
+     "text": "The departure’s last altitude"
+    }
+   ],
+   "why": "Off the airways the grid figures (OROCA, Grid MORA) clear the highest obstacle in each square. The airway’s MEA starts only where the airway does."
+  },
+  {
+   "id": "underlined",
+   "topic": "Minimum altitudes",
+   "text": "A fix on the departure chart shows 3000 with a line under it. What does it ask of you?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Exactly 3,000 ft"
+    },
+    {
+     "id": "b",
+     "text": "At or above 3,000 ft",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "At or below 3,000 ft"
+    },
+    {
+     "id": "d",
+     "text": "3,000 ft is recommended"
+    }
+   ],
+   "why": "Underlined is a minimum. A line above is a maximum, and lines above and below mean exactly that altitude."
+  },
+  {
+   "id": "grid-meaning",
+   "topic": "Minimum altitudes",
+   "text": "A grid square on the chart shows 7800. What does that altitude give you inside the square?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clearance above the highest obstacle in the square",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": "Radio contact with ATC"
+    },
+    {
+     "id": "c",
+     "text": "A usable VOR signal"
+    },
+    {
+     "id": "d",
+     "text": "All three"
+    }
+   ],
+   "why": "A grid altitude clears the obstacles, and promises nothing about the radio or the navigation signal."
+  },
+  {
+   "id": "database-old",
+   "topic": "GPS and the database",
+   "text": "Your GPS database expired last month. The route loads without a complaint. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fly it: the points haven’t moved"
+    },
+    {
+     "id": "b",
+     "text": "Check every point and procedure against a current chart before relying on it",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Fly it by VOR only and switch the GPS off"
+    },
+    {
+     "id": "d",
+     "text": "Nothing: the GPS would warn of any change"
+    }
+   ],
+   "why": "Points, procedures, and altitudes change every 28 days. An old database can hold a route that no longer exists, and the GPS can’t know."
+  },
+  {
+   "id": "gps-wrong-point",
+   "topic": "GPS and the database",
+   "text": "You typed one point of the route in wrong. What will the GPS and the autopilot do with it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Correct it from the airway"
+    },
+    {
+     "id": "b",
+     "text": "Fly to it just as precisely as to the right one",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Refuse the route"
+    },
+    {
+     "id": "d",
+     "text": "Warn you before the leg"
+    }
+   ],
+   "why": "The GPS flies what it was given. That is why the route is read back point by point against the chart before takeoff."
+  },
+  {
+   "id": "gps-altitude",
+   "topic": "GPS and the database",
+   "text": "The GPS shows an altitude 300 ft different from the altimeter. Which do you fly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The GPS: it uses satellites"
+    },
+    {
+     "id": "b",
+     "text": "The altimeter, set to the local setting: every published altitude is barometric",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The average of the two"
+    },
+    {
+     "id": "d",
+     "text": "Whichever is higher"
+    }
+   ],
+   "why": "Published altitudes and ATC’s are all on the altimeter. The GPS altitude is geometric and is only a cross-check."
+  },
+  {
+   "id": "needle-source",
+   "topic": "GPS and the database",
+   "text": "The autopilot is in NAV, and the needle is green. What is it following?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The GPS route"
+    },
+    {
+     "id": "b",
+     "text": "A VOR or localizer on the NAV radio",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The heading bug"
+    },
+    {
+     "id": "d",
+     "text": "Nothing until you press AP"
+    }
+   ],
+   "why": "On the G1000 magenta is the GPS and green the VOR or localizer. NAV follows whatever the needle shows, so the CDI key decides the source."
+  },
+  {
+   "id": "metar-read",
+   "topic": "Weather and the departure",
+   "text": "The METAR says OVC008 and 2SM. What does that tell you about a departure from this airport?",
+   "options": [
+    {
+     "id": "a",
+     "text": "VFR: the sky is clear above 8,000 ft"
+    },
+    {
+     "id": "b",
+     "text": "IFR weather: an overcast 800 ft above the airport and 2 statute miles",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Low IFR: an overcast at 80 ft"
+    },
+    {
+     "id": "d",
+     "text": "Marginal VFR"
+    }
+   ],
+   "why": "The cloud height is in hundreds of feet above the airport. A ceiling below 1,000 ft or visibility below 3 SM is IFR weather."
+  },
+  {
+   "id": "spread",
+   "topic": "Weather and the departure",
+   "text": "The temperature is 12 °C and the dew point 11 °C in the evening. What do you expect next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clearing skies"
+    },
+    {
+     "id": "b",
+     "text": "The cloud and visibility getting lower as it cools",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Thunderstorms"
+    },
+    {
+     "id": "d",
+     "text": "Stronger wind"
+    }
+   ],
+   "why": "A spread of a degree means the air is almost saturated. A little cooling makes cloud or fog, often down to the ground."
+  },
+  {
+   "id": "icing-cloud",
+   "topic": "Weather and the departure",
+   "text": "Your planned cruise is in cloud, and the temperature there is forecast to be −2 °C. Your aircraft is a Cessna 172. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fly it: a little ice is normal"
+    },
+    {
+     "id": "b",
+     "text": "Plan lower, below the freezing level, or don’t go",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Fly it with carburetor heat on"
+    },
+    {
+     "id": "d",
+     "text": "Fly it faster"
+    }
+   ],
+   "why": "Cloud at or below freezing is where airframe ice forms, and the C172 is not approved for it. The freezing level is a ceiling for the flight."
+  },
+  {
+   "id": "plus-four",
+   "topic": "Weather and the departure",
+   "text": "In cloud at 4 °C you are asked to climb 3,000 ft. What should you think of first?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The climb gradient"
+    },
+    {
+     "id": "b",
+     "text": "The temperature at the new altitude: about 6 °C colder, below freezing",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The mixture"
+    },
+    {
+     "id": "d",
+     "text": "The new MEA"
+    }
+   ],
+   "why": "Temperature falls about 2 °C per 1,000 ft. A climb of 3,000 ft from 4 °C ends near −2 °C, in cloud, where ice forms."
+  },
+  {
+   "id": "climb-gradient",
+   "topic": "Weather and the departure",
+   "text": "A departure asks for 400 ft per NM. Your ground speed in the climb will be about 90 kts. What rate of climb do you need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "400 ft per minute"
+    },
+    {
+     "id": "b",
+     "text": "About 600 ft per minute",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "About 360 ft per minute"
+    },
+    {
+     "id": "d",
+     "text": "About 900 ft per minute"
+    }
+   ],
+   "why": "Ninety knots is 1.5 NM a minute, so 400 ft per NM is 600 ft per minute. Check that the aircraft gives it on the day before accepting the departure."
+  },
+  {
+   "id": "different-sid",
+   "topic": "Weather and the departure",
+   "text": "You filed one departure, and the clearance gives you another. What do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fly the one you filed"
+    },
+    {
+     "id": "b",
+     "text": "Read it back, then brief the new chart before taxi: its route, altitudes, and gradient",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Refuse it"
+    },
+    {
+     "id": "d",
+     "text": "Fly runway heading until told otherwise"
+    }
+   ],
+   "why": "ATC assigns the departure. Knowing the airport’s departures beforehand makes the change a short briefing, not a surprise."
+  },
+  {
+   "id": "engaged-modes",
+   "topic": "The autopilot",
+   "text": "You press AP. The yoke moves, but you did not choose any mode. How do you find out what the autopilot is doing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Watch where the aircraft goes"
+    },
+    {
+     "id": "b",
+     "text": "Read the mode annunciator",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Look at the heading bug"
+    },
+    {
+     "id": "d",
+     "text": "It is always holding altitude and heading"
+    }
+   ],
+   "why": "The annunciator is the only place the modes are shown. Engaged alone, an autopilot may only hold the wings level and the pitch, and the altitude can wander."
+  },
+  {
+   "id": "vs-climb",
+   "topic": "The autopilot",
+   "text": "On the autopilot in VS at 700 ft per minute up, the airspeed is falling through 65 kts. What is happening, and what do you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The autopilot is failing: disconnect"
+    },
+    {
+     "id": "b",
+     "text": "It is holding the rate you asked for, at the cost of airspeed: lower the rate, and check full power",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Normal: it will recover by itself"
+    },
+    {
+     "id": "d",
+     "text": "Add flaps"
+    }
+   ],
+   "why": "VS holds the rate with the pitch. If the engine can’t give it, the airspeed pays, down to the stall. The rate is yours to reduce."
+  },
+  {
+   "id": "level-off-power",
+   "topic": "The autopilot",
+   "text": "You descended on the autopilot with the power back, and it leveled off on the selected altitude a minute ago. The airspeed is falling. Why?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ice"
+    },
+    {
+     "id": "b",
+     "text": "The power is still set for the descent: the autopilot holds the altitude by raising the nose, and only you can add the power",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "The autopilot is in VS"
+    },
+    {
+     "id": "d",
+     "text": "A downdraft"
+    }
+   ],
+   "why": "The autopilot never moves the throttle. At every level-off the power is set by hand."
+  },
+  {
+   "id": "white-mode",
+   "topic": "The autopilot",
+   "text": "The annunciator shows ALT in green and ALTS in white. What will happen?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is holding the altitude now, and the selected altitude is armed for when you leave it",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": "It is climbing"
+    },
+    {
+     "id": "c",
+     "text": "Both modes are active"
+    },
+    {
+     "id": "d",
+     "text": "The autopilot is off"
+    }
+   ],
+   "why": "Green is what the aircraft is doing. White is armed, waiting for its moment."
+  },
+  {
+   "id": "ball",
+   "topic": "The autopilot",
+   "text": "On the autopilot in a turn, the ball is out to the right. Whose is it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The autopilot’s: it will center it"
+    },
+    {
+     "id": "b",
+     "text": "Yours: the autopilot has no rudder, so you center it with your feet",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": "Nobody’s: on the autopilot it doesn’t matter"
+    },
+    {
+     "id": "d",
+     "text": "The trim’s"
+    }
+   ],
+   "why": "In a Cessna 172 the autopilot moves the elevator, trim, and ailerons. The rudder stays the pilot’s."
+  }
+ ]
+}

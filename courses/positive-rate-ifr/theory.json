@@ -169,6 +169,279 @@
     ]
   },
   {
+    "id": "minimum-altitudes",
+    "title": "Minimum altitudes",
+    "tagline": "How a flight that can’t see the ground stays clear of it.",
+    "points": [
+      {
+        "text": "In cloud the ground and the obstacles on it can’t be seen, so they are cleared by altitude alone: an altitude that has been checked for every part of the route before the flight."
+      },
+      {
+        "text": "An IFR flight is a constant exercise in respecting those published minimums. Each leg has one, and the cruise altitude is chosen at or above all of them."
+      }
+    ],
+    "sections": [
+      {
+        "title": "On an airway",
+        "points": [
+          {
+            "text": "The figure along an airway segment is its MEA, minimum en route altitude: it clears every obstacle along the segment and gives a usable navigation signal along all of it."
+          },
+          {
+            "text": "Some segments also show a MOCA, minimum obstruction clearance altitude, which is lower: it clears the obstacles, and promises the VOR’s signal only within 22 NM of the station."
+          }
+        ]
+      },
+      {
+        "title": "Off the airways",
+        "points": [
+          {
+            "text": "Between airways, and on a direct leg to join one, no route altitude applies. The chart then gives an altitude for each square of its grid: the OROCA on FAA charts, the Grid MORA on Jeppesen’s. It clears the highest obstacle in the square by 1,000 ft, or 2,000 ft in mountainous terrain, and says nothing about radio reception."
+          },
+          {
+            "text": "Where nothing at all is published, the rule itself sets the floor: 1,000 ft above the highest obstacle within 4 NM of the course, 2,000 ft in designated mountainous areas (14 CFR 91.177)."
+          }
+        ]
+      },
+      {
+        "title": "On a procedure",
+        "points": [
+          {
+            "text": "A departure or an approach chart gives altitudes at its fixes. Underlined, the figure is a minimum: at or above it. With a line above, a maximum. With lines above and below, exactly that altitude."
+          },
+          {
+            "text": "On an approach chart, the minimum sector altitude is a circle of altitudes within 25 NM of a fix. It is for an emergency, not for navigation."
+          }
+        ]
+      },
+      {
+        "title": "Choosing the altitude",
+        "points": [
+          {
+            "text": "Under IFR in uncontrolled airspace, and as the altitude asked for in a flight plan, a course from 0° to 179° magnetic is flown at odd thousands, 180° to 359° at even thousands (14 CFR 91.179)."
+          },
+          {
+            "text": "Higher is safer from the ground and colder. In a Cessna 172 the freezing level often sets the ceiling of the flight, not the engine."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Procedures Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "14 CFR 91.177: Minimum altitudes for IFR operations",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.177"
+      }
+    ]
+  },
+  {
+    "id": "rnav",
+    "title": "GPS, airways, and the database",
+    "tagline": "How the aircraft knows where it is, and what it compares that with.",
+    "points": [
+      {
+        "text": "RNAV, area navigation, lets the aircraft fly between any two points it knows, not only toward and away from a radio beacon. In a Cessna 172 it is the GPS: the G1000 or the GNS 530."
+      },
+      {
+        "text": "The GPS works out the aircraft’s position from several satellites, compares it with a database of airports, navaids, waypoints, and airways, and shows the result on the map and the course deviation indicator, for you or for the autopilot to follow."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The database",
+        "points": [
+          {
+            "text": "A route is only as good as the database it is built from. Procedures and points change every 28 days, the AIRAC cycle, and the database must be current or every point checked against a current chart."
+          },
+          {
+            "text": "The GPS also works out an altitude, from the satellites. The aircraft is still flown on the altimeter: the GPS altitude is a cross-check, not a replacement."
+          }
+        ]
+      },
+      {
+        "title": "Points and airways",
+        "points": [
+          {
+            "text": "The points of an RNAV route are fixes: positions in space with five-letter names, defined only in the database and on the chart."
+          },
+          {
+            "text": "Older navigation uses ground stations: the VOR, which gives a radial to or from itself, and the NDB, which gives a bearing. Many routes are still built on them."
+          },
+          {
+            "text": "On FAA low-altitude charts, Victor airways (V) run between VORs, and T-routes are for RNAV only. Along each, the chart gives the minimum altitude and the distance between points. Above 18,000 ft the jet routes (J) and Q-routes take over."
+          }
+        ]
+      },
+      {
+        "title": "The route in the GPS",
+        "points": [
+          {
+            "text": "A route is written as a string: the departure airport and runway, the departure procedure and its transition, the airways and points, the destination."
+          },
+          {
+            "text": "Load it into the GPS, then read it back point by point against the chart. A point typed wrong, or a transition left out, is flown just as precisely as the right one."
+          },
+          {
+            "text": "The course needle shows either the GPS (magenta on the G1000) or the VOR and localizer (green). The CDI key switches between them, and the one shown is the one the autopilot follows in NAV mode."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Procedures Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "Aeronautical Information Manual (AIM)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  {
+    "id": "departure",
+    "title": "The weather and the departure",
+    "tagline": "Reading the weather for an IFR flight, and the route out of the airport.",
+    "points": [
+      {
+        "text": "An IFR flight starts with the weather, at both ends and along the way: the cloud, how low its base is, and whether it is cold enough to carry ice."
+      },
+      {
+        "text": "It leaves the airport on a published route, the departure procedure, that clears the obstacles around the airport while the aircraft climbs."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The METAR",
+        "points": [
+          {
+            "text": "A METAR is the airport’s observed weather, in code. “KXYZ 011308Z 21003KT 3SM OVC004 21/20 A3007” reads: the airport, the 1st of the month at 13:08 UTC, wind from 210° at 3 knots, visibility 3 statute miles, overcast at 400 ft above the airport, temperature 21 °C and dew point 20 °C, altimeter 30.07 inHg."
+          },
+          {
+            "text": "The ceiling is the lowest broken or overcast layer. Below 1,000 ft or 3 SM the weather is IFR, below 500 ft or 1 SM low IFR."
+          },
+          {
+            "text": "A temperature and dew point a degree or two apart warn that cloud and fog can form or lower."
+          }
+        ]
+      },
+      {
+        "title": "Ice",
+        "points": [
+          {
+            "text": "Ice forms on the airframe in visible moisture, cloud or rain, at or below freezing, and it can begin a degree or two above zero on the thermometer."
+          },
+          {
+            "text": "The Cessna 172 has no protection against ice and is not approved to fly in it. A cloud at or below freezing is a cloud to stay out of."
+          },
+          {
+            "text": "The temperature falls about 2 °C for every 1,000 ft. Before a climb, and before entering cloud, know where the freezing level is."
+          }
+        ]
+      },
+      {
+        "title": "The departure procedure",
+        "points": [
+          {
+            "text": "A SID, standard instrument departure, is a published route out of the airport. ATC assigns it in the clearance: know the departures of your airport, because the one you get may not be the one you filed."
+          },
+          {
+            "text": "Its chart gives the route for each runway, the altitudes at its fixes, and often a climb gradient, in feet per nautical mile. Without one, the gradient assumed is 200 ft per NM."
+          },
+          {
+            "text": "A gradient becomes a rate with the ground speed: 200 ft per NM at 90 kts is 300 ft per minute. Check that the aircraft can give the rate on the day, at its weight and temperature, before you accept the departure."
+          },
+          {
+            "text": "A transition joins the end of the departure to the route. Fly only as much of it as your route needs."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Procedures Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "Aeronautical Information Manual (AIM)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  {
+    "id": "autopilot",
+    "title": "The autopilot and its annunciator",
+    "tagline": "What it moves, what it leaves to you, and how it says what it is doing.",
+    "points": [
+      {
+        "text": "The autopilot flies the aircraft in the modes you choose, and holds a heading and an altitude better than tired hands. That frees the scan for the route, the radio, and the weather."
+      },
+      {
+        "text": "It flies exactly what it was told. What it was told shows on the mode annunciator, and nowhere else, so the annunciator is read after every change."
+      }
+    ],
+    "sections": [
+      {
+        "title": "What it moves",
+        "points": [
+          {
+            "text": "In a Cessna 172 the autopilot moves the elevator, the trim, and the ailerons. It never moves the rudder, so the ball stays yours, and never the throttle, so the power stays yours."
+          },
+          {
+            "text": "The G1000’s autopilot has a flight director: command bars on the attitude indicator that show where to steer. The modes can be flown on the bars by hand, and AP engages the servos that fly them."
+          },
+          {
+            "text": "The steam panel’s KAP 140 has no flight director: its modes are flown by the servos or not at all."
+          },
+          {
+            "text": "Take the aircraft back at any time with the disconnect button on the yoke or the AP key. Then hold the attitude and trim away any pressure."
+          }
+        ]
+      },
+      {
+        "title": "The annunciator",
+        "points": [
+          {
+            "text": "Lateral modes are on the left: HDG follows the heading bug, NAV or GPS follows the course on the needle, and ROL, on the G1000, holds the bank or rolls the wings level."
+          },
+          {
+            "text": "Vertical modes are on the right: ALT holds the altitude, VS holds a rate of climb or descent, FLC holds an airspeed, PIT holds a pitch attitude, and ALTS waits to capture the selected altitude."
+          },
+          {
+            "text": "On the G1000 green is what the aircraft is doing now and white is armed: waiting for its moment, such as ALTS before the selected altitude or NAV before the course is reached. A mode that changes flashes for a few seconds."
+          }
+        ]
+      },
+      {
+        "title": "Climbs, descents, and the power",
+        "points": [
+          {
+            "text": "In VS the autopilot holds the rate with the pitch, and the airspeed follows from the power. Ask for more climb than the engine gives, and the airspeed falls toward the stall while the rate stays perfect."
+          },
+          {
+            "text": "In FLC it holds the airspeed with the pitch, and the power decides the rate: more power climbs faster, less descends faster."
+          },
+          {
+            "text": "Set the selected altitude before choosing the mode, so the level-off is armed. At the level-off the power is set by hand: after a descent the airspeed decays without it, and after a climb a fixed-pitch propeller overspeeds."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      },
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  {
     "id": "illusions",
     "additional": true,
     "title": "Why the body misleads in cloud",
