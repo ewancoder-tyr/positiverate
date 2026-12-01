@@ -1,0 +1,133 @@
+{
+  "exerciseId": "instrument-level",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "entry": "level",
+  "focus": [
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "hold",
+      "title": "Straight and level, by the scan",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Hold your altitude and your heading for one minute. Eyes on the attitude indicator, with a glance at the altimeter, and a glance at the heading."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "scan",
+            "text": "Hold your altitude and your heading for one minute. Eyes on the attitude indicator, with a glance at the altimeter, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 60,
+            "measure": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "scan"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "Heading held",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "scan"
+        },
+        {
+          "id": "level-attitude",
+          "type": "atStep",
+          "label": "Pitch attitude in level flight",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "scan",
+          "min": 0,
+          "max": 5,
+          "unit": "°",
+          "info": true
+        },
+        {
+          "id": "by-instruments",
+          "type": "manual",
+          "label": "Flown by the instruments",
+          "text": "The view outside stayed hidden for the whole minute"
+        }
+      ],
+      "charts": [
+        "altitudeFtMsl",
+        "headingDegTrue",
+        "pitchDeg",
+        "bankDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "weather": {
+    "cloud": true
+  }
+}

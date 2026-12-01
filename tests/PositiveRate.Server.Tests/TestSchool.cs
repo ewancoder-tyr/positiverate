@@ -44,6 +44,9 @@ public sealed class TestSchool : IAsyncDisposable
     /// <summary>The id of C172 PPL: Visual navigation, listed second: ground operations flown on the ground, switch by switch.</summary>
     public const string NavigationCourseId = "positive-rate-ppl-navigation";
 
+    /// <summary>The id of C172 IFR: Instrument flying, listed after Visual navigation: flown by the panel alone, with levels-off graded against where a climb began.</summary>
+    public const string InstrumentCourseId = "positive-rate-ifr";
+
     /// <summary>The folder of the checkout, found from where the tests run.</summary>
     public static string Checkout()
     {
@@ -65,8 +68,10 @@ public sealed class TestSchool : IAsyncDisposable
 
     public static CoursePackage Navigation { get; } = new(Path.Combine(CoursesDir, NavigationCourseId));
 
+    public static CoursePackage Instrument { get; } = new(Path.Combine(CoursesDir, InstrumentCourseId));
+
     /// <summary>Our own courses by id. A rule of our courses is tested on each.</summary>
-    public static IReadOnlyDictionary<string, CoursePackage> OurCourses { get; } = new Dictionary<string, CoursePackage> { [CourseId] = Course, [NavigationCourseId] = Navigation, [ExtremeCourseId] = Extreme, [AdvancedCourseId] = Advanced };
+    public static IReadOnlyDictionary<string, CoursePackage> OurCourses { get; } = new Dictionary<string, CoursePackage> { [CourseId] = Course, [NavigationCourseId] = Navigation, [InstrumentCourseId] = Instrument, [ExtremeCourseId] = Extreme, [AdvancedCourseId] = Advanced };
 
     /// <summary>A second browser of the same student's: it has its own cookies, so the server sees another device.</summary>
     public HttpClient AnotherDevice() => new() { BaseAddress = Http.BaseAddress };

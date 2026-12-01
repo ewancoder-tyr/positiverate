@@ -46,7 +46,7 @@ Every exercise can have its weather set by the student with a button: by default
 "weather": { "windKt": 12, "windFromDeg": 270, "turbulence": 0.05 }
 ```
 
-Turbulence runs 0 to 1 and is steep: 0.05 is already moderate. `"weather": null` means the weather of the day. Placing the aircraft never changes the weather.
+Turbulence runs 0 to 1 and is steep: 0.05 is already moderate. `"cloud": true` puts the aircraft inside one solid layer of cloud, for an exercise flown by the instruments: it begins 2,000 ft below the aircraft, never lower than 1,000 ft above the ground, and ends 5,000 ft above it. `"weather": null` means the weather of the day. Placing the aircraft never changes the weather.
 
 For a crosswind at any airport, write the wind relative to the runway: `"weather": { "windKt": 15, "windFromRunwayDeg": 270 }` is 15 knots straight across from the left. For grading, the telemetry has `runwayHeadingOffDeg`, `runwayDriftKt`, `crosswindKt`, and, measured toward the wind, `bankIntoWindDeg`, `rollIntoWindRatio`, and `downwindGearOnGround`. `positive-rate-ppl-extreme/exercises/crosswind-landing.json` is an example.
 
@@ -126,4 +126,4 @@ The Courses page exports any course as `<id>-<version>.zip` and adds one from su
 
 ## The format number
 
-`format` in the manifest says which school can read the course. A school refuses a course written in a later format than it knows. When the school learns to read something new (a file, a property, a kind of check), `CourseFormat.Current` is raised, and a course that uses it states that format. `startPlace` needs format 15, `alternativeOf` and `variant` format 16, `checklists.json` format 17.
+`format` in the manifest says which school can read the course. A school refuses a course written in a later format than it knows. When the school learns to read something new (a file, a property, a kind of check), `CourseFormat.Current` is raised, and a course that uses it states that format. `startPlace` needs format 15, `alternativeOf` and `variant` format 16, `checklists.json` format 17, `cloud` in a weather format 18.

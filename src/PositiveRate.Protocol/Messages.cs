@@ -66,7 +66,7 @@ public sealed record RejectedMessage(string Reason) : ServerMessage;
 public sealed record SetUpFlightMessage(double HeightAglFt, double AirspeedKt, double PitchDeg, double ElevatorTrim, double FlapRatio, string? Place = null, double? DistanceNm = null, double? AimPointM = null) : ServerMessage;
 
 /// <summary>
-/// Always a clear sky with nothing falling, plus the wind and rough air given. The aircraft is never touched.
+/// A clear sky with nothing falling, or one solid layer of cloud around the aircraft, plus the wind and rough air given. The aircraft is never touched.
 /// The connector applies its own limits and may refuse.
 /// </summary>
 /// <param name="WindFromDeg">Degrees true.</param>
@@ -75,7 +75,8 @@ public sealed record SetUpFlightMessage(double HeightAglFt, double AirspeedKt, d
 /// Clockwise from the direction of the runway in use (90 is straight across from the right). Given, it replaces
 /// <paramref name="WindFromDeg"/>: the connector knows the runway, and the server never does.
 /// </param>
-public sealed record SetWeatherMessage(double WindKt = 0, double WindFromDeg = 0, double Turbulence = 0, double? WindFromRunwayDeg = null) : ServerMessage;
+/// <param name="Cloud">A solid layer of cloud around where the aircraft is now, to take the view outside away. Where it begins and ends is the connector's to say.</param>
+public sealed record SetWeatherMessage(double WindKt = 0, double WindFromDeg = 0, double Turbulence = 0, double? WindFromRunwayDeg = null, bool Cloud = false) : ServerMessage;
 
 /// <summary>
 /// A new flight in the sim, with the student's own aircraft standing at this spot on the ground, engine stopped and everything off.

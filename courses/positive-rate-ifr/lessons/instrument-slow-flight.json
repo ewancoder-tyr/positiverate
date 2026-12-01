@@ -1,0 +1,79 @@
+{
+  "id": "instrument-slow-flight",
+  "kind": "maneuver",
+  "title": "Slow flight",
+  "tagline": "Slow to 65 KIAS, take the flaps down in stages, and return to cruise, holding the altitude and the heading throughout.",
+  "briefing": "Today you take the airspeed down to 65 KIAS and back by the instruments, with the altitude and the heading held. Pitch, power, and trim all change at once, so nothing tests the scan better. An approach in cloud is flown at this end of the airspeed range.",
+  "setup": [
+    "Straight-and-level cruise, trimmed.",
+    "Flaps up.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud.",
+    "Calm, smooth air, and an altitude that keeps the whole lesson no lower than 2,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Into slow flight",
+      "steps": [
+        "Note the heading.",
+        "Reduce the power smoothly, with a little left rudder.",
+        "Raise the nose, a little at a time, to hold the altitude as the airspeed falls.",
+        "Approaching 65 KIAS, bring the power back to about 2000 RPM, with right rudder, and trim.",
+        "Hold 65 KIAS, the altitude, and the heading, with a glance at each in turn."
+      ]
+    },
+    {
+      "title": "Flaps",
+      "steps": [
+        "Flaps 10°: add a little power and lower the nose a little. Let it settle, trim, and scan.",
+        "The same for flaps 20° and 30°."
+      ]
+    },
+    {
+      "title": "Back to cruise",
+      "steps": [
+        "Full power, smoothly, with right rudder, and forward pressure to hold the altitude.",
+        "Flaps 20° at once. Flaps 10° as the airspeed builds. Flaps up above 80 KIAS.",
+        "Trim nose down as the airspeed builds.",
+        "At cruise airspeed, reduce to about 2300 RPM and retrim."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 65 kts ±7 wherever it is held.",
+    "Altitude ±150 ft from the start of each part.",
+    "Heading ±10° while slow flight is held, ±15° through the recovery.",
+    "Airspeed no higher than 85 kts with more than 10° of flaps.",
+    "Ball centered."
+  ],
+  "targets": [
+    "slow-flight",
+    "vfe"
+  ],
+  "theory": [
+    "scan"
+  ],
+  "instructorNotes": [
+    {
+      "text": "About 2000 RPM holds 65 KIAS with the flaps up, and about 2450 RPM with flaps 30°. Both move with weight and altitude.",
+      "source": "Course figures"
+    },
+    {
+      "text": "The C172S POH's balked landing raises the flaps to 20° at once, then to 10° once clear of obstacles, and up after 65 KIAS. The course waits for 80 KIAS before the last stage.",
+      "source": "C172S POH; course setting"
+    }
+  ],
+  "context": {
+    "text": "In level flight and in a climb, one or two instruments could be left out of the scan. Slow flight leaves none out: the airspeed, the altitude, and the heading can all get away, and each needs its glance.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Reduce the power and raise the nose to hold the altitude as the airspeed falls. Near 65 KIAS add power to hold it, and trim. Set the flaps in stages, adding power and lowering the nose with each. Recover with full power and a firm push, raising the flaps in stages as the airspeed builds.",
+    "feel": "Busy. The nose sits about 7° up with the flaps up and comes back down to about 2.5° with flaps 30°, while the power goes the other way.",
+    "why": "A slower wing needs a higher angle of attack to carry the same weight, so the nose rises as the airspeed falls. Flaps give that lift at a lower nose and cost drag, which the extra power pays for."
+  }
+}

@@ -57,8 +57,9 @@ public static class CourseFormat
     /// Format 16: <c>alternativeOf</c> and <c>variant</c> on an exercise (another way to fly a lesson, chosen by the student; a pass of any passes it).
     /// Format 17: <c>checklists.json</c> holds checklists in the checklists app's format: groups of lists with ids, a line's <c>detail</c>, and the
     /// aircraft's <c>variants</c> in place of a second wording for steam gauges. The earlier <c>sets</c> are no longer read.
+    /// Format 18: <c>cloud</c> in an exercise's <c>weather</c> (the aircraft inside a solid layer of cloud, for flight by the instruments).
     /// </summary>
-    public const int Current = 17;
+    public const int Current = 18;
 
     // The first format that has each of these. A package that uses one is offered only to schools that read it (see Needed).
     public const int VoiceSamples = 10;

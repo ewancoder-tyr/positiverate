@@ -1,0 +1,57 @@
+{
+  "id": "instrument-level",
+  "kind": "maneuver",
+  "title": "Straight and level",
+  "tagline": "Hold an altitude and a heading for a minute with the view outside hidden.",
+  "briefing": "Today the horizon is taken away and the attitude indicator stands in for it. You hold your altitude and your heading for one minute, looking at nothing but the panel. This is most of any flight in cloud.",
+  "setup": [
+    "Straight-and-level cruise, trimmed: about 2300 RPM.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud.",
+    "Calm, smooth air, and an altitude that keeps the whole lesson no lower than 2,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Establish level cruise and trim until the yoke needs no pressure.",
+        "Hide the view outside.",
+        "Keep the wings level and the nose about 2.5° above the horizon line on the attitude indicator.",
+        "Glance at the altimeter and the vertical speed, and come back to the attitude indicator.",
+        "Glance at the heading, and come back to the attitude indicator.",
+        "Correct with a small change of attitude, then wait for the instrument to answer it."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude ±100 ft for one minute.",
+    "Heading ±10°."
+  ],
+  "targets": [],
+  "theory": [
+    "instrument-flight",
+    "scan"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The airspeed is left out of this scan on purpose. With cruise power set and the attitude held, it has nowhere to go, and every instrument left out gives more time to the ones that matter.",
+      "source": "Course setting"
+    },
+    {
+      "text": "The practical test for the instrument rating holds altitude ±100 ft, heading ±10°, and airspeed ±10 kts in straight-and-level flight.",
+      "source": "FAA Instrument Rating Airplane ACS"
+    }
+  ],
+  "context": {
+    "text": "Without a horizon the body soon reports a level that isn't there. The attitude indicator shows pitch and bank directly, so it gets nearly all of your attention. The altimeter and the heading only say whether the attitude you are holding is the right one.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "With the view outside hidden, hold the wings level and the nose about 2.5° up on the attitude indicator. Glance at the altimeter, back to the attitude, glance at the heading, back to the attitude. Correct with small changes of attitude.",
+    "feel": "The urge is to stare at whichever needle is wrong. A slow drift in altitude is cured by a degree of pitch, and it takes several seconds to show.",
+    "why": "One pitch attitude and one power setting give level flight at one airspeed. Holding the attitude holds everything else, so the scan returns to it after every glance."
+  }
+}

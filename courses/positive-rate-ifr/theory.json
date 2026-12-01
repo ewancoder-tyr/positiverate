@@ -1,0 +1,232 @@
+[
+  {
+    "id": "instrument-flight",
+    "title": "Flying by the instruments",
+    "tagline": "What takes the place of the horizon, and why the body can’t.",
+    "points": [
+      {
+        "text": "Flying by the instruments means setting the aircraft’s attitude on the attitude indicator, as you set it against the horizon before, and reading from the other instruments whether that attitude is giving what you wanted."
+      },
+      {
+        "text": "The body is no substitute. Without a horizon the inner ear and the seat report a level that is often wrong, so the instruments are believed and the feeling is not."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The weather and the rules",
+        "points": [
+          {
+            "text": "VMC, visual meteorological conditions: visibility and distance from cloud good enough to fly by looking outside. IMC, instrument meteorological conditions: anything less."
+          },
+          {
+            "text": "VFR, visual flight rules: you navigate, avoid terrain, and avoid other aircraft by sight, so VFR needs VMC. The minimums are in 14 CFR 91.155."
+          },
+          {
+            "text": "IFR, instrument flight rules: the flight follows published routes and procedures on a clearance, and air traffic control separates it from other IFR flights. It can be flown in IMC, and just as well on a clear day."
+          },
+          {
+            "text": "VMC and IMC describe the weather. VFR and IFR are the rules you choose to fly under, and IMC leaves only one choice."
+          },
+          {
+            "text": "Under IFR in clear air you still look out: seeing and avoiding other aircraft stays the pilot’s duty whenever the weather allows it (14 CFR 91.113)."
+          },
+          {
+            "text": "In the real aircraft, flying under IFR takes an instrument rating, an aircraft equipped for it, and, in controlled airspace, a flight plan and a clearance (14 CFR 61.3, 91.205, 91.173)."
+          }
+        ]
+      },
+      {
+        "title": "The flight instruments",
+        "points": [
+          {
+            "text": "The attitude indicator shows pitch and bank directly and at once. It is the only instrument that does, and it stands in for the horizon."
+          },
+          {
+            "text": "The airspeed indicator, the altimeter, and the heading indicator show the result: whether the attitude and the power you set are giving the airspeed, altitude, and heading you want. Think of them as keeping the score."
+          },
+          {
+            "text": "The vertical speed indicator shows the trend of the altitude before the altimeter has moved far. The turn coordinator shows the rate of turn, and its ball shows coordination."
+          },
+          {
+            "text": "On a steam-gauge panel the four main instruments form a T: airspeed, attitude, and altimeter across the top, heading below the attitude indicator. A G1000 keeps the same arrangement on one screen, with tapes for airspeed and altitude."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      },
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge Ch. 17: Aeromedical Factors",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  },
+  {
+    "id": "scan",
+    "title": "The scan, attitude and power, and the standard-rate turn",
+    "tagline": "Where the eyes go, which attitude gives which flight path, and how a turn is flown by the clock.",
+    "points": [
+      {
+        "text": "The eyes rest on the attitude indicator and leave it only for short, deliberate glances: out to one instrument, and back. Most of the time belongs to the attitude indicator; the FAA’s Instrument Flying Handbook puts it at 80 to 90 percent."
+      },
+      {
+        "text": "A pitch attitude and a power setting give one performance. Set both, trim, and the other instruments only have to confirm it."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The scan",
+        "points": [
+          {
+            "text": "Each glance has a question: is the altitude holding, is the heading holding, is the airspeed on. A glance that finds an error is answered by a small change of attitude, made on the attitude indicator."
+          },
+          {
+            "text": "Then wait. The airspeed and the altitude answer a pitch change over several seconds, and a second correction made too early becomes an overcorrection."
+          },
+          {
+            "text": "Three ways a scan fails: staring at one instrument while the others drift (fixation), leaving one out altogether (omission), and trusting one more than it deserves (emphasis)."
+          },
+          {
+            "text": "Trim is part of it. An aircraft that holds its attitude hands-off stays put while the eyes are elsewhere."
+          }
+        ]
+      },
+      {
+        "title": "What each maneuver needs",
+        "points": [
+          {
+            "text": "Selective scanning: glance only at what the maneuver can change. Fewer instruments means more time on the attitude indicator, and a steadier aircraft."
+          },
+          {
+            "text": "Level flight: the altimeter with the vertical speed, and the heading. With cruise power set, the airspeed can be left out."
+          },
+          {
+            "text": "Level turn: the altimeter with the vertical speed. The heading joins the scan as the roll-out comes near."
+          },
+          {
+            "text": "Climb and descent: the airspeed and the heading. The altimeter joins as the level-off comes near."
+          },
+          {
+            "text": "Slow flight: all of them, the airspeed first."
+          }
+        ]
+      },
+      {
+        "title": "Attitude and power",
+        "points": [
+          {
+            "text": "The course’s figures for the Cessna 172, each to be checked against your own aircraft: the debrief records the attitude you actually held."
+          },
+          {
+            "text": "Level cruise at 100 KIAS: about 2.5° nose up, about 2300 RPM."
+          },
+          {
+            "text": "Climb at 75 KIAS: about 11° nose up, full power."
+          },
+          {
+            "text": "Descent at about 90 KIAS and 500 ft per minute: the nose on the horizon line, about 1800 to 2000 RPM."
+          },
+          {
+            "text": "Slow flight at 65 KIAS, flaps up: about 7.5° nose up, about 2000 RPM. With flaps 30°: about 2.5° nose up, about 2450 RPM."
+          },
+          {
+            "text": "On a G1000 the pitch marks are 2.5° apart. On a steam-gauge attitude indicator they are usually 5° apart, so level cruise sits half a mark up."
+          },
+          {
+            "text": "To level off from a climb or a descent, begin about a tenth of the vertical speed early: 50 ft at 500 ft per minute (Instrument Flying Handbook)."
+          }
+        ]
+      },
+      {
+        "title": "The standard-rate turn",
+        "points": [
+          {
+            "text": "Standard rate is 3° per second: 90° in half a minute, 180° in one minute, a full circle in two. Instrument procedures and air traffic control both assume it."
+          },
+          {
+            "text": "The bank that gives it grows with the true airspeed. The Instrument Flying Handbook’s rule is 15 percent of the true airspeed: 15° at 100 kts, 18° at 120 kts. Another common rule adds 7 to a tenth of the airspeed, which gives 17° at 100 kts. The course flies 15°."
+          },
+          {
+            "text": "The turn coordinator shows the rate itself: the wing of its small aircraft on the mark is standard rate. A G1000 shows it as marks on either side of the heading, reached by a trend line."
+          },
+          {
+            "text": "Fly the bank on the attitude indicator and use the rate indication to confirm it. Chasing the rate needle directly leads to overcontrolling."
+          },
+          {
+            "text": "A bank takes part of the lift to turn the aircraft, so the nose has to come up slightly to hold the altitude, and come back down on the roll-out."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  {
+    "id": "illusions",
+    "additional": true,
+    "title": "Why the body misleads in cloud",
+    "tagline": "What the inner ear and the seat report without a horizon, and how a spiral builds from it.",
+    "points": [
+      {
+        "text": "On the ground, balance comes from the eyes, the inner ear, and the pressure on the body together, and the eyes settle any disagreement. In cloud the eyes have only the instruments."
+      }
+    ],
+    "sections": [
+      {
+        "title": "A turn that feels level",
+        "points": [
+          {
+            "text": "In a steady, coordinated turn the load points straight down through the seat, exactly as in level flight. After a few seconds the inner ear also stops reporting the turn. A banked aircraft then feels level."
+          },
+          {
+            "text": "Rolling back to level from such a turn feels like banking the other way. The urge to lean, or to roll back into the turn, is called the leans."
+          }
+        ]
+      },
+      {
+        "title": "The graveyard spiral",
+        "points": [
+          {
+            "text": "A turn entered unnoticed loses a little altitude. A pilot who believes the wings are level answers the altimeter by pulling back. In a bank that tightens the turn, the nose drops further, and the descent grows."
+          },
+          {
+            "text": "The way out is in this order: power back if the airspeed is building, wings level on the attitude indicator, then the pitch. Pulling first makes it worse."
+          }
+        ]
+      },
+      {
+        "title": "Acceleration felt as pitch",
+        "points": [
+          {
+            "text": "A strong acceleration presses the body back in the seat, which feels like the nose rising. On a takeoff or a go-around into cloud the urge is to push the nose down. The attitude indicator settles it."
+          }
+        ]
+      },
+      {
+        "title": "In the sim",
+        "points": [
+          {
+            "text": "A sim gives no false sensations, so the habit has to be built on purpose: look at the attitude indicator before answering any other instrument."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      },
+      {
+        "label": "Pilot’s Handbook of Aeronautical Knowledge Ch. 17: Aeromedical Factors",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ]
+  }
+]

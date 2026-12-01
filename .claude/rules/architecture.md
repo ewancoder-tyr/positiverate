@@ -70,7 +70,7 @@ Don't break these for short-term convenience.
 
 The school changes the sim in four ways: position (`XPlanePositioner`), weather (`XPlaneWeather`), failures (`XPlaneFailures`), a new flight at a lesson's own place (`XPlaneFlightStart`). Each has its own protocol message, its own permission in `ConnectorOptions`, and its own class holding the limits. A new kind of change gets all of these again, not a flag on an old one.
 
-- Placing the aircraft never touches the weather, and the weather never touches the aircraft.
+- Placing the aircraft never touches the weather, and the weather never touches the aircraft. A layer of cloud is laid around where the aircraft is: its position is read, never written.
 - The server knows no runway. A crosswind goes to the connector as `WindFromRunwayDeg`; the connector finds the runway (`RunwayTracker.InUse`).
 - Nothing changes without the student pressing for it. A recording with failures is refused without `AllowFailures`, and the session repairs only what it failed.
 - A new flight replaces the one the student has: it is asked for only by an exercise that names a `startPlace`, only with `Confirmed` in the request, and never as part of beginning a lesson.

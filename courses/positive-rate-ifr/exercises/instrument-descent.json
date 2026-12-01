@@ -1,0 +1,512 @@
+{
+  "exerciseId": "instrument-descent",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "verticalSpeedFpm",
+      "label": "Vertical speed",
+      "unit": "ft/min"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "pitchDeg",
+      "label": "Pitch attitude (nose up is higher)",
+      "unit": "°"
+    },
+    {
+      "field": "engineRpm",
+      "label": "Engine speed",
+      "unit": "RPM"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "descent",
+      "title": "Descend 500 ft at 500 ft/min, and level off",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your altitude and your heading. You will level off five hundred feet lower."
+        },
+        {
+          "after": "note",
+          "say": "Reduce the power to about two thousand RPM, and lower the nose to the horizon line."
+        },
+        {
+          "after": "power",
+          "say": "Set five hundred feet per minute down with the power, and trim."
+        },
+        {
+          "after": "settle",
+          "say": "Hold five hundred feet per minute and your heading. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading."
+        },
+        {
+          "after": "descending",
+          "say": "Fifty feet to go. Cruise power, and raise the nose to the level attitude. Trim."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "note",
+            "text": "Note your altitude and your heading. You will level off five hundred feet lower.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "power",
+            "text": "Reduce the power to about two thousand RPM, and lower the nose to the horizon line.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -200
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "settle",
+            "text": "Set five hundred feet per minute down with the power, and trim.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 200
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "steady",
+                "value": 150
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "descending",
+            "text": "Hold five hundred feet per minute and your heading. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 300
+              },
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 0,
+                "tol": 15,
+                "other": "note"
+              },
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": 80
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": 115
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -450,
+                "tol": 30,
+                "other": "note"
+              }
+            ]
+          },
+          {
+            "id": "level-off",
+            "text": "Fifty feet to go. Cruise power, and raise the nose to the level attitude. Trim.",
+            "conditions": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "changed",
+                "value": -500,
+                "tol": 150,
+                "other": "note"
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "abs<=",
+                "value": 200
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "rate-steady",
+          "type": "spread",
+          "label": "Steady rate of descent",
+          "field": "verticalSpeedFpm",
+          "category": "altitude",
+          "limit": 400,
+          "unit": " ft/min",
+          "step": "descending"
+        },
+        {
+          "id": "descent-speed",
+          "type": "range",
+          "label": "Airspeed 85 to 110 kts in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 85,
+          "max": 110,
+          "unit": " kts",
+          "step": "descending"
+        },
+        {
+          "id": "heading-held",
+          "type": "deviation",
+          "label": "Heading held in the descent",
+          "field": "headingDegTrue",
+          "category": "heading",
+          "limit": 10,
+          "unit": "°",
+          "angle": true,
+          "step": "descending"
+        },
+        {
+          "id": "leveled",
+          "type": "atStep",
+          "label": "Leveled off 500 ft lower, ±100 ft",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "step": "level-off",
+          "fromStep": "note",
+          "min": -600,
+          "max": -400,
+          "unit": " ft"
+        },
+        {
+          "id": "descent-attitude",
+          "type": "atStep",
+          "label": "Pitch attitude in the descent",
+          "field": "pitchDeg",
+          "category": "attitude",
+          "step": "descending",
+          "min": -3,
+          "max": 3,
+          "unit": "°",
+          "info": true
+        }
+      ],
+      "charts": [
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "altitudeFtMsl",
+        "pitchDeg"
+      ]
+    },
+    {
+      "id": "turn-left",
+      "title": "Descending turn to the left",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Roll left to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level, and keep descending."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "turn",
+            "text": "Roll left to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 7.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 375
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level, and keep descending.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank-held",
+          "type": "bandAbs",
+          "label": "Bank 15°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 15,
+          "limit": 5,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "rate-steady",
+          "type": "spread",
+          "label": "Steady rate of descent",
+          "field": "verticalSpeedFpm",
+          "category": "altitude",
+          "limit": 500,
+          "unit": " ft/min",
+          "scope": "hold"
+        },
+        {
+          "id": "ball-centered",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-right",
+      "title": "Descending turn to the right",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Wings level. Hold five hundred feet per minute down."
+        },
+        {
+          "after": "descending",
+          "say": "Roll right to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level, and keep descending."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "descending",
+            "text": "Wings level. Hold five hundred feet per minute down.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 250
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5
+          },
+          {
+            "id": "turn",
+            "text": "Roll right to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 7.5
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": "near",
+                "value": -500,
+                "tol": 375
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 20,
+            "measure": true
+          },
+          {
+            "id": "wings",
+            "text": "Roll wings level, and keep descending.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank-held",
+          "type": "bandAbs",
+          "label": "Bank 15°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 15,
+          "limit": 5,
+          "unit": "°",
+          "scope": "hold"
+        },
+        {
+          "id": "rate-steady",
+          "type": "spread",
+          "label": "Steady rate of descent",
+          "field": "verticalSpeedFpm",
+          "category": "altitude",
+          "limit": 500,
+          "unit": " ft/min",
+          "scope": "hold"
+        },
+        {
+          "id": "ball-centered",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "verticalSpeedFpm",
+        "airspeedKt",
+        "slipDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "straight",
+      "title": "Descend, and level off",
+      "entry": "level",
+      "tasks": [
+        "descent"
+      ],
+      "brief": {
+        "do": "Note the altitude and the heading. Reduce the power to about 2000 RPM and lower the nose to the horizon line. Set 500 ft/min down with the power, and trim. Hold the rate and the heading. About 50 ft before the new altitude set cruise power, raise the nose to the level attitude, and trim.",
+        "feel": "Very little happens: a small power change, a nose two or three degrees lower, and the altimeter unwinding steadily. The nose swings a little right as the power comes off.",
+        "why": "With the power left on, the descent is shallow and the engine stays warm, and a small change of power changes the rate without disturbing the airspeed much. An approach in cloud is flown this way, at a known rate to a known altitude."
+      }
+    },
+    {
+      "id": "turning",
+      "title": "Descending turns",
+      "entry": "cruise-descent",
+      "tasks": [
+        "turn-left",
+        "turn-right"
+      ],
+      "brief": {
+        "do": "In the descent at 500 ft/min, roll to 15° of bank, left for 20 seconds and then right, keeping the rate. Roll wings level between them.",
+        "feel": "The rate grows as the bank goes in. A touch of back pressure, or a little power, holds it at 500.",
+        "why": "A banked wing gives less lift upward, so the aircraft sinks faster unless something is added. An arrival turns while it descends, and both have to come out where the procedure says."
+      }
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}

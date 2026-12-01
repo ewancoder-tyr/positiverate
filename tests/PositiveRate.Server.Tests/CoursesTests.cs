@@ -31,8 +31,8 @@ public sealed class CoursesTests : IDisposable
 
         Assert.Empty(library.Refused);
         // Our three courses and nothing else: what a checkout's school teaches.
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], library.Courses.Select(c => c.Id).Order(StringComparer.Ordinal));
-        Assert.Equal([TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Directory.GetFileSystemEntries(TestSchool.CoursesDir).Select(Path.GetFileName).Where(name => name != RemovedCourses.Folder).Order(StringComparer.Ordinal));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], library.Courses.Select(c => c.Id).Order(StringComparer.Ordinal));
+        Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.ExtremeCourseId, TestSchool.NavigationCourseId], Directory.GetFileSystemEntries(TestSchool.CoursesDir).Select(Path.GetFileName).Where(name => name != RemovedCourses.Folder).Order(StringComparer.Ordinal));
         var course = library.Require(TestSchool.CourseId);
         Assert.Equal("C172", course.Manifest.Aircraft);
         Assert.NotNull(library.Require(TestSchool.CourseId).Find("straight-level"));

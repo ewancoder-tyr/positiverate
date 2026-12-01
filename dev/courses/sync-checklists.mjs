@@ -13,6 +13,7 @@ const AIRCRAFT = join(ROOT, 'checklists', 'library', 'c172s');
 const COURSES = {
   'courses/positive-rate-ppl': ['quick', 'full'],
   'courses/positive-rate-ppl-navigation': ['quick', 'full'],
+  'courses/positive-rate-ifr': ['quick', 'full'],
   'courses/positive-rate-ppl-extreme': ['procedures'],
   'drafts/positive-rate-ppl-advanced': ['quick', 'full'],
 };

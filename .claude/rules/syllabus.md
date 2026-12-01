@@ -6,7 +6,7 @@ paths:
 
 # Writing lessons and exercises
 
-`courses/positive-rate-ppl/` is C172 PPL: First Solo (seven stages), `courses/positive-rate-ppl-navigation/` is C172 PPL: Visual navigation (ground operations, local navigation, and the solo cross-country), and `courses/positive-rate-ppl-extreme/` is C172 PPL: Extreme conditions (short field, engine failure after takeoff, crosswind landings). `drafts/positive-rate-ppl-advanced/` is unfinished material for later courses: the school does not read it, and it is not groomed.
+`courses/positive-rate-ppl/` is C172 PPL: First Solo (seven stages), `courses/positive-rate-ppl-navigation/` is C172 PPL: Visual navigation (ground operations, local navigation, and the solo cross-country), `courses/positive-rate-ifr/` is C172 IFR: Instrument flying (flown by the panel alone; one stage so far, basic instrument flying), and `courses/positive-rate-ppl-extreme/` is C172 PPL: Extreme conditions (short field, engine failure after takeoff, crosswind landings). `drafts/positive-rate-ppl-advanced/` is unfinished material for later courses: the school does not read it, and it is not groomed.
 
 Each course is a whole package with its own copy of every file. An id means something only within its course. No lesson is in two courses. A mistake refuses the whole course: after a change, restart the school, check that every course is listed, and run `dotnet test PositiveRate.slnx`. The format itself is described in `docs/courses.md`.
 
@@ -48,7 +48,7 @@ Each course is a whole package with its own copy of every file. An id means some
 - A bank that can be either way uses `bandAbs`. A heading tolerance uses `turned` 0, since `within` doesn't wrap through north.
 - A check scoped by `step` alone reads only a `measure` step. For a stretch over an unmeasured step use `fromStep` and `step` together.
 - `"confirm": true` waits for the student's press. Use it on the ground only.
-- **Weather**: an exercise is written for a clear, calm, smooth sky. Name `"weather"` only where it needs something else, and `"weather": null` for the weather of the day. A crosswind is written relative to the runway (`windFromRunwayDeg`), never as a true direction.
+- **Weather**: an exercise is written for a clear, calm, smooth sky; one flown by the instruments asks for `"cloud": true`, which is as calm and smooth. Name `"weather"` only where it needs something else, and `"weather": null` for the weather of the day. A crosswind is written relative to the runway (`windFromRunwayDeg`), never as a true direction.
 - **A place of its own** (`startPlace`) only for a lesson that follows a flight flown somewhere in particular, and only as the button beside it: the lesson's texts and checks never name or need the place.
 - **Failures** only where asked for. The student must agree before such a lesson records.
 - `"unaided"` and `"relaxed"` are for a check ride only. `relaxed` never on load factor, touchdown safety, or the slow side of a speed.
@@ -59,5 +59,6 @@ Each course is a whole package with its own copy of every file. An id means some
 - Short, one thing per line: the action, never a menu of options.
 - Anything needed to fly a part is in its prompts, since the short theory is read after the flight.
 - A held step that has the student coordinating several things ends with "Eyes outside, with only a glance at the instruments." Not in instrument exercises, ground reference, landings, or stalls.
+- In Instrument flying a held step names its scan: "Eyes on the attitude indicator, with a glance at the altimeter." No step there asks for a look outside, a landmark, or a clearing turn.
 - A prompt that uses a variable must still read exactly as before when a recorded line exists for it.
 - After adding or rewording a prompt, speak it with Piper (`speech.md`).

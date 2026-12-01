@@ -1,0 +1,230 @@
+{
+  "title": "Cessna 172 by the instruments",
+  "lede": "The course’s own figures for flying the Cessna 172 by its instruments. Attitudes and power settings move with weight and altitude: check them against the aircraft being flown, and its POH.",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Attitude and power",
+      "note": "Course figures. Pitch is read on the attitude indicator, above the horizon line.",
+      "columns": [
+        "Flight",
+        "Airspeed",
+        "Pitch",
+        "Power"
+      ],
+      "rows": [
+        [
+          "Level cruise",
+          "100 kts",
+          "2.5°",
+          "About 2300 RPM"
+        ],
+        [
+          "Climb",
+          "{vy} kts",
+          "11°",
+          "Full"
+        ],
+        [
+          "Descent, 500 ft/min",
+          "About 90 kts",
+          "0°",
+          "About 1800 to 2000 RPM"
+        ],
+        [
+          "Slow flight, flaps up",
+          "{slow-flight} kts",
+          "7.5°",
+          "About 2000 RPM"
+        ],
+        [
+          "Slow flight, flaps 30°",
+          "{slow-flight} kts",
+          "2.5°",
+          "About 2450 RPM"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "What to scan",
+      "note": "The attitude indicator most of the time, with short glances at these.",
+      "columns": [
+        "Maneuver",
+        "Glance at",
+        "Add near the end"
+      ],
+      "rows": [
+        [
+          "Level flight",
+          "Altimeter and vertical speed, heading",
+          ""
+        ],
+        [
+          "Level turn",
+          "Altimeter and vertical speed",
+          "Heading, for the roll-out"
+        ],
+        [
+          "Climb",
+          "Airspeed, heading",
+          "Altimeter, for the level-off"
+        ],
+        [
+          "Descent",
+          "Airspeed, vertical speed, heading",
+          "Altimeter, for the level-off"
+        ],
+        [
+          "Slow flight",
+          "Airspeed, altimeter and vertical speed, heading",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Standard-rate turn",
+      "note": "3° per second. Bank is 15 percent of the true airspeed (FAA Instrument Flying Handbook).",
+      "columns": [
+        "True airspeed",
+        "Bank",
+        "90°",
+        "180°",
+        "360°"
+      ],
+      "rows": [
+        [
+          "65 kts",
+          "10°",
+          "30 s",
+          "1 min",
+          "2 min"
+        ],
+        [
+          "90 kts",
+          "14°",
+          "30 s",
+          "1 min",
+          "2 min"
+        ],
+        [
+          "100 kts",
+          "15°",
+          "30 s",
+          "1 min",
+          "2 min"
+        ],
+        [
+          "120 kts",
+          "18°",
+          "30 s",
+          "1 min",
+          "2 min"
+        ]
+      ]
+    },
+    {
+      "type": "speed-tape",
+      "title": "Airspeed indicator",
+      "tape": {
+        "min": 30,
+        "max": 175,
+        "arcs": [
+          {
+            "label": "Flaps range",
+            "from": "$vso",
+            "to": "$vfe",
+            "tone": "white"
+          },
+          {
+            "label": "Normal range",
+            "from": "$vs1",
+            "to": "$vno",
+            "tone": "green"
+          },
+          {
+            "label": "Smooth air only",
+            "from": "$vno",
+            "to": "$vne",
+            "tone": "yellow"
+          }
+        ],
+        "neverExceed": "$vne",
+        "marks": [
+          {
+            "label": "Vr",
+            "knots": "$vr"
+          },
+          {
+            "label": "Thr",
+            "knots": "$threshold"
+          },
+          {
+            "label": "Vx",
+            "knots": "$vx"
+          },
+          {
+            "label": "Glide",
+            "knots": "$glide"
+          },
+          {
+            "label": "Vy",
+            "knots": "$vy"
+          },
+          {
+            "label": "Va",
+            "knots": "$va"
+          },
+          {
+            "label": "Cruise",
+            "knots": "$cruise"
+          },
+          {
+            "label": "Vfe 10°",
+            "knots": "$vfe-10"
+          },
+          {
+            "label": "Vno",
+            "knots": "$vno"
+          },
+          {
+            "label": "Vne",
+            "knots": "$vne"
+          }
+        ]
+      }
+    },
+    {
+      "type": "figures",
+      "title": "Numbers",
+      "figures": [
+        {
+          "id": "vy",
+          "label": "Vy / climb",
+          "value": "{vy} kts",
+          "note": "Best rate of climb.",
+          "source": "Course figure. C172S POH: 74 KIAS at sea level"
+        },
+        {
+          "id": "slow-flight",
+          "label": "Slow flight",
+          "value": "{slow-flight} kts",
+          "note": "The course’s slow flight speed, flaps up or down."
+        },
+        {
+          "id": "vfe",
+          "label": "Vfe, beyond 10°",
+          "value": "{vfe} kts",
+          "note": "Maximum speed with more than 10° of flaps. Top of the white arc."
+        },
+        {
+          "id": "vfe-10",
+          "label": "Vfe, to 10°",
+          "value": "{vfe-10} kts",
+          "note": "Maximum speed with up to 10° of flaps."
+        }
+      ]
+    }
+  ]
+}

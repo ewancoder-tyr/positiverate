@@ -1,0 +1,360 @@
+{
+  "exerciseId": "instrument-turns",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "headingDegTrue",
+      "label": "Heading",
+      "unit": "°"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Indicated airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "slipDeg",
+      "label": "Slip ball (0 is centered)",
+      "unit": "°"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "turn-left",
+      "title": "Standard-rate turn to the left, 180°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your heading. This turn ends on the opposite one."
+        },
+        {
+          "after": "heading",
+          "say": "Roll left to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level on the opposite heading, and release the back pressure."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "heading",
+            "text": "Note your heading. This turn ends on the opposite one.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "turn",
+            "text": "Roll left to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 7.5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -165,
+                "tol": 15,
+                "other": "heading"
+              }
+            ]
+          },
+          {
+            "id": "rollout",
+            "text": "Roll wings level on the opposite heading, and release the back pressure.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": -180,
+                "tol": 10,
+                "other": "heading"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank-held",
+          "type": "bandAbs",
+          "label": "Bank 15°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 15,
+          "limit": 5,
+          "unit": "°",
+          "step": "turn"
+        },
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held in the turn",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "turn"
+        },
+        {
+          "id": "airspeed-held",
+          "type": "deviation",
+          "label": "Airspeed held in the turn",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "step": "turn"
+        },
+        {
+          "id": "ball-centered",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "headingDegTrue",
+        "slipDeg"
+      ]
+    },
+    {
+      "id": "turn-right",
+      "title": "Standard-rate turn to the right, 180°",
+      "how": [],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Note your heading. This turn ends on the opposite one."
+        },
+        {
+          "after": "heading",
+          "say": "Roll right to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter."
+        },
+        {
+          "after": "turn",
+          "say": "Roll wings level on the opposite heading, and release the back pressure."
+        }
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "heading",
+            "text": "Note your heading. This turn ends on the opposite one.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          },
+          {
+            "id": "turn",
+            "text": "Roll right to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 7.5
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 150
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 100,
+                "tol": 15
+              },
+              {
+                "field": "slipDeg",
+                "op": "abs<=",
+                "value": 4.5
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "until": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 165,
+                "tol": 15,
+                "other": "heading"
+              }
+            ]
+          },
+          {
+            "id": "rollout",
+            "text": "Roll wings level on the opposite heading, and release the back pressure.",
+            "conditions": [
+              {
+                "field": "headingDegTrue",
+                "op": "turned",
+                "value": 180,
+                "tol": 10,
+                "other": "heading"
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "bank-held",
+          "type": "bandAbs",
+          "label": "Bank 15°",
+          "field": "bankDeg",
+          "category": "attitude",
+          "target": 15,
+          "limit": 5,
+          "unit": "°",
+          "step": "turn"
+        },
+        {
+          "id": "altitude-held",
+          "type": "deviation",
+          "label": "Altitude held in the turn",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "step": "turn"
+        },
+        {
+          "id": "airspeed-held",
+          "type": "deviation",
+          "label": "Airspeed held in the turn",
+          "field": "airspeedKt",
+          "category": "speed",
+          "limit": 10,
+          "unit": " kts",
+          "step": "turn"
+        },
+        {
+          "id": "ball-centered",
+          "type": "maxAbs",
+          "label": "Ball centered",
+          "field": "slipDeg",
+          "category": "attitude",
+          "limit": 3,
+          "unit": "°",
+          "scope": "hold"
+        }
+      ],
+      "charts": [
+        "bankDeg",
+        "altitudeFtMsl",
+        "headingDegTrue",
+        "slipDeg"
+      ]
+    }
+  ],
+  "setUp": {
+    "heightAglFt": 4000,
+    "airspeedKt": 105,
+    "pitchDeg": 0,
+    "elevatorTrim": -0.15,
+    "flapRatio": 0
+  },
+  "parts": [
+    {
+      "id": "left",
+      "title": "180° to the left",
+      "entry": "level",
+      "tasks": [
+        "turn-left"
+      ],
+      "brief": {
+        "do": "Note the heading. Roll left to 15° of bank with a little back pressure, and hold the bank and the altitude through 180°. Roll out on the opposite heading.",
+        "feel": "The turn is slow and quiet: a full minute for the half circle. The nose wants to drop as the bank goes in, and the altimeter shows it before anything else does.",
+        "why": "At 100 kts, 15° of bank turns the aircraft at about 3° per second, the standard rate every instrument procedure is drawn for. A shallow bank also leaves the least to hold up with back pressure."
+      }
+    },
+    {
+      "id": "right",
+      "title": "180° to the right",
+      "entry": "level",
+      "tasks": [
+        "turn-right"
+      ],
+      "brief": {
+        "do": "Note the heading. Roll right to 15° of bank with a little back pressure, and hold the bank and the altitude through 180°. Roll out on the opposite heading.",
+        "feel": "The same turn the other way. Start the roll-out a few degrees before the heading, since the aircraft keeps turning while the wings come level.",
+        "why": "In a turn, altitude is what slips away, so the glances go to the altimeter and the heading waits until the turn is nearly done. Scanning only what the maneuver can change is selective scanning."
+      }
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}

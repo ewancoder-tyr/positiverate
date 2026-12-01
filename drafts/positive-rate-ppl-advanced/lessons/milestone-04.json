@@ -12,7 +12,6 @@
     "canDo": [
       "Set and read the altimeter, and work out pressure altitude.",
       "Use the heading indicator and the compass, and allow for the compass's errors.",
-      "Fly straight-and-level, turns, climbs, and descents by reference to the instruments alone.",
       "Recognize a blocked pitot or static system, and a vacuum failure, and fly on what is left.",
       "Deal with an alternator failure by shedding electrical load.",
       "Use carburetor heat when it is needed."

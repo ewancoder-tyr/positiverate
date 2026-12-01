@@ -1,0 +1,70 @@
+{
+  "id": "instrument-climb",
+  "kind": "maneuver",
+  "title": "Climbs",
+  "tagline": "Climb 500 ft at 75 KIAS on a heading and level off, then turn in the climb.",
+  "briefing": "Today you climb to an altitude by the instruments: full power, 75 KIAS, a heading held, and a level-off 500 ft higher. Then you turn while climbing, which is how most departures into cloud are flown.",
+  "setup": [
+    "Straight-and-level cruise, trimmed.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud.",
+    "Calm, smooth air, and an altitude that keeps the whole lesson no lower than 2,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "title": "Climb, and level off",
+      "steps": [
+        "Note the altitude and the heading. The level-off is 500 ft higher.",
+        "Full power with right rudder, and pitch up to about 10° on the attitude indicator.",
+        "Adjust the pitch for 75 KIAS, and trim.",
+        "Glance at the airspeed and the heading in turn, and come back to the attitude indicator.",
+        "About 50 ft before the altitude, lower the nose to the level attitude.",
+        "Let the airspeed build to cruise, then set cruise power and trim."
+      ]
+    },
+    {
+      "title": "Climbing turns",
+      "steps": [
+        "In the climb at 75 KIAS, roll to 15° of bank.",
+        "Lower the nose a touch to keep the airspeed. Hold the turn for 20 seconds.",
+        "Roll wings level, then turn the other way."
+      ]
+    }
+  ],
+  "standards": [
+    "Airspeed 75 kts ±5 in the climb and in the turns.",
+    "Heading ±10° in the straight climb.",
+    "Level-off within 100 ft of 500 ft above the start.",
+    "Bank 15° ±5° in the turns.",
+    "Ball centered in the turns."
+  ],
+  "targets": [
+    "vy"
+  ],
+  "theory": [
+    "scan"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The course climbs at 75 KIAS. The C172S POH gives VY as 74 KIAS at sea level.",
+      "source": "Course figure; C172S POH"
+    },
+    {
+      "text": "Lead the level-off by about a tenth of the rate of climb: 50 ft at 500 ft per minute.",
+      "source": "FAA Instrument Flying Handbook"
+    }
+  ],
+  "context": {
+    "text": "A clearance gives you an altitude to climb to, and you are expected to stop on it. In the climb the power is fixed, so the pitch attitude is the only thing that sets the airspeed, and the altimeter matters only near the end.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Full power with right rudder, pitch up to about 10°, then adjust for 75 KIAS and trim. Hold the airspeed and the heading. Lower the nose about 50 ft before the new altitude, let the airspeed build, then set cruise power. In the climbing turns, hold 15° of bank and 75 KIAS for 20 seconds each way.",
+    "feel": "The airspeed answers a pitch change slowly, so each correction is small and is given time. Full power swings the nose left, and only the heading shows it.",
+    "why": "At full power, pitch sets the airspeed and the airspeed sets the rate of climb. A climb at about 11° of pitch gives 75 KIAS in this aircraft, and that attitude is worth remembering."
+  }
+}

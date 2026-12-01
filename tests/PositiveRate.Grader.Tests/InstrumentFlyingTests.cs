@@ -1,0 +1,244 @@
+using PositiveRate.Protocol;
+using Xunit;
+
+namespace PositiveRate.Grader.Tests;
+
+/// <summary>
+/// The parts of C172 IFR: Instrument flying, flown by a made-up aircraft that does exactly what each step asks:
+/// each part must be passable as written, and fail on what it grades.
+/// </summary>
+public class InstrumentFlyingTests
+{
+    /// <summary>A flight put together from stretches, each a steady state held for some seconds. A bank turns it at the rate 15° gives at 100 kts.</summary>
+    private sealed class Flight
+    {
+        private const double StandardRateBankDeg = 15;
+        private const double StandardRateDegS = 3;
+
+        public List<TelemetrySample> Samples { get; } = [];
+        private double _t = 100;
+        private double _altitude = 6000;
+        private double _heading = 200;
+
+        public Flight Fly(double seconds, double ias, double vs = 0, double bank = 0, double throttle = 0.7, double rpm = 2300, double flaps = 0, double pitch = 2)
+        {
+            for (var i = 0; i < (int)(seconds * 10); i++)
+            {
+                _t += 0.1;
+                _altitude += vs / 600;
+                _heading = (_heading + bank / StandardRateBankDeg * StandardRateDegS / 10 + 360) % 360;
+                Samples.Add(new TelemetrySample
+                {
+                    SimTimeS = _t, PitchDeg = pitch, BankDeg = bank, VerticalSpeedFpm = vs, AirspeedKt = ias, AltitudeFtMsl = _altitude, HeadingDegTrue = _heading,
+                    ThrottleRatio = throttle, EngineRpm = rpm, SlipDeg = 0, FlapRatio = flaps, StallWarning = false, LoadFactorG = 1, OnGround = false, Paused = false, SimRate = 1,
+                });
+            }
+            return this;
+        }
+
+        /// <summary>Long enough for an opening state's ten seconds and the pause before the first call.</summary>
+        private const double Opening = 17;
+
+        public Flight Level(double seconds = Opening, double vs = 0) => Fly(seconds, 100, vs);
+        public Flight Climb(double seconds = Opening, double bank = 0, double ias = 75) => Fly(seconds, ias, 600, bank, throttle: 1, rpm: 2500, pitch: 11);
+        public Flight Descend(double seconds = Opening, double bank = 0, double vs = -500) => Fly(seconds, 95, vs, bank, rpm: 2000, pitch: 0);
+        public Flight Slow(double seconds = Opening, double flaps = 0, double vs = 0) => Fly(seconds, 65, vs, rpm: flaps > 0 ? 2450 : 2000, flaps: flaps, pitch: flaps > 0 ? 2.5 : 7.5);
+    }
+
+    private static GradeResult Grade(string exercise, string part, Flight flight) =>
+        ExerciseGrader.Grade(flight.Samples, TestSyllabus.Instrument.Specs[exercise].ForPart(part), Strictness.Standard);
+
+    private static GradeResult Grade(string exercise, Flight flight) =>
+        ExerciseGrader.Grade(flight.Samples, TestSyllabus.Instrument.Specs[exercise], Strictness.Standard);
+
+    private static string Why(GradeResult grade) => string.Join("; ",
+        grade.Tasks.Where(t => t.Current is not null).Select(t => $"{t.TaskId} waits at {t.Current!.StepId}")
+            .Concat(grade.Tasks.SelectMany(t => t.Checks).Where(c => c.Status == CheckStatus.Fail).Select(c => $"{c.Id}: {c.Actual}")));
+
+    private static CheckResult Check(GradeResult grade, string id) => grade.Tasks.SelectMany(t => t.Checks).First(c => c.Id == id);
+
+    [Fact]
+    public void A_minute_held_level_passes_and_records_the_pitch_attitude()
+    {
+        var grade = Grade("instrument-level", new Flight().Level().Level(62));
+
+        Assert.True(grade.Passed, Why(grade));
+        Assert.Equal(CheckStatus.NotChecked, Check(grade, "level-attitude").Status);
+        Assert.Contains("2", Check(grade, "level-attitude").Actual);
+    }
+
+    [Fact]
+    public void A_minute_that_sinks_more_than_a_hundred_feet_fails_on_the_altitude()
+    {
+        var grade = Grade("instrument-level", new Flight().Level().Level(62, vs: -125));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "altitude-held").Status);
+    }
+
+    /// <summary>The heading noted, 15° of bank through 175°, then the wings leveled on the opposite heading.</summary>
+    private static Flight HalfCircle(double bank, double vs = 0) => new Flight().Level().Level(4).Fly(58.5, 100, vs, bank).Level(5);
+
+    [Theory]
+    [InlineData("left", -15)]
+    [InlineData("right", 15)]
+    public void A_half_circle_at_fifteen_degrees_rolls_out_on_the_opposite_heading(string part, double bank)
+    {
+        var grade = Grade("instrument-turns", part, HalfCircle(bank));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_turn_the_wrong_way_never_reaches_the_roll_out()
+    {
+        var grade = Grade("instrument-turns", "left", HalfCircle(15));
+
+        Assert.False(grade.Passed);
+        Assert.Contains("waits at turn", Why(grade));
+    }
+
+    [Fact]
+    public void A_turn_that_loses_height_fails_on_the_altitude()
+    {
+        var grade = Grade("instrument-turns", "left", HalfCircle(-15, vs: -140));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "altitude-held").Status);
+    }
+
+    /// <summary>The altitude noted, full power, the airspeed settled, the climb held, and the level-off after so many seconds of climbing.</summary>
+    private static Flight ClimbAndLevelOff(double climbSeconds, double ias = 75) => new Flight().Level().Level(4)
+        .Fly(2, 90, 300, throttle: 1, rpm: 2500, pitch: 8)
+        .Climb(climbSeconds, ias: ias)
+        .Level(7);
+
+    [Fact]
+    public void A_climb_leveled_off_five_hundred_feet_higher_passes()
+    {
+        var grade = Grade("instrument-climb", "straight", ClimbAndLevelOff(48));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_climb_leveled_off_late_fails_on_the_altitude_reached()
+    {
+        var grade = Grade("instrument-climb", "straight", ClimbAndLevelOff(62));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "leveled").Status);
+    }
+
+    [Fact]
+    public void A_climb_flown_six_knots_fast_fails_on_the_airspeed()
+    {
+        var grade = Grade("instrument-climb", "straight", ClimbAndLevelOff(48, ias: 81));
+
+        Assert.False(grade.Passed);
+    }
+
+    [Fact]
+    public void Climbing_turns_each_way_pass()
+    {
+        var grade = Grade("instrument-climb", "turning", new Flight().Climb().Climb(21, -15).Climb(4).Climb(6).Climb(21, 15).Climb(4));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    /// <summary>The altitude noted, the power reduced, the rate settled, the descent held, and the level-off.</summary>
+    private static Flight DescendAndLevelOff(double secondRate = -500) => new Flight().Level().Level(4)
+        .Fly(2, 100, -300, rpm: 2000, pitch: 1)
+        .Descend(28)
+        .Descend(28, vs: secondRate)
+        .Level(7);
+
+    [Fact]
+    public void A_descent_leveled_off_five_hundred_feet_lower_passes()
+    {
+        var grade = Grade("instrument-descent", "straight", DescendAndLevelOff());
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_descent_whose_rate_wanders_fails_on_the_steady_rate()
+    {
+        var grade = Grade("instrument-descent", "straight", new Flight().Level().Level(4)
+            .Fly(2, 100, -300, rpm: 2000, pitch: 1)
+            .Descend(30, vs: -300)
+            .Descend(25, vs: -780)
+            .Level(7));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "rate-steady").Status);
+    }
+
+    [Fact]
+    public void Descending_turns_each_way_pass()
+    {
+        var grade = Grade("instrument-descent", "turning", new Flight().Descend().Descend(21, -15).Descend(4).Descend(6).Descend(21, 15).Descend(4));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    /// <summary>Power off, the nose raised as the airspeed falls, power back in near 65 kts, then the 30 seconds held.</summary>
+    private static Flight SlowDown(double sinkWhileSlowing) => new Flight().Level()
+        .Fly(2, 92, sinkWhileSlowing, rpm: 1500, pitch: 3)
+        .Fly(20, 69, sinkWhileSlowing, rpm: 1500, pitch: 6)
+        .Slow(6).Slow(31);
+
+    [Fact]
+    public void Slow_flight_is_entered_and_held_with_the_altitude_kept()
+    {
+        var grade = Grade("instrument-slow-flight", "clean", SlowDown(0));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void Slowing_down_fails_when_height_is_lost_on_the_way()
+    {
+        var grade = Grade("instrument-slow-flight", "clean", SlowDown(-600));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "altitude-held").Status);
+    }
+
+    [Fact]
+    public void The_flaps_go_down_in_stages_with_the_airspeed_and_altitude_kept()
+    {
+        var grade = Grade("instrument-slow-flight", "flaps", new Flight().Slow()
+            .Slow(2, 0.33).Slow(9, 0.33)
+            .Slow(2, 0.66).Slow(9, 0.66)
+            .Slow(2, 1).Slow(9, 1)
+            .Slow(21, 1));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    /// <summary>Full power, the flaps up in stages as the airspeed builds, then cruise.</summary>
+    private static Flight SpeedUp(double atFlapsTwenty) => new Flight().Slow(flaps: 1)
+        .Fly(2, 66, throttle: 1, rpm: 2500, flaps: 1)
+        .Fly(2, atFlapsTwenty, throttle: 1, rpm: 2500, flaps: 0.66)
+        .Fly(2, 76, throttle: 1, rpm: 2500, flaps: 0.33)
+        .Fly(2, 86, throttle: 1, rpm: 2500)
+        .Level(5);
+
+    [Fact]
+    public void The_recovery_raises_the_flaps_in_stages_and_returns_to_cruise()
+    {
+        var grade = Grade("instrument-slow-flight", "recovery", SpeedUp(70));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void The_recovery_fails_when_the_airspeed_passes_the_flap_limit_with_flaps_twenty()
+    {
+        var grade = Grade("instrument-slow-flight", "recovery", SpeedUp(90));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "flap-limit").Status);
+    }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "instrument-turns",
+  "kind": "maneuver",
+  "title": "Standard-rate turns",
+  "tagline": "Turn 180° each way at 15° of bank, holding the altitude, and roll out on a heading.",
+  "briefing": "Today you turn by the instruments, at the rate every instrument procedure is drawn for: 3° per second. You turn through 180° to the left and to the right, hold your altitude through each, and roll out on the opposite heading.",
+  "setup": [
+    "Straight-and-level cruise, trimmed, at about 100 KIAS.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud.",
+    "Calm, smooth air, and an altitude that keeps the whole lesson no lower than 2,000 ft AGL."
+  ],
+  "sections": [
+    {
+      "steps": [
+        "Note the heading, and work out the opposite one.",
+        "Roll to 15° of bank on the attitude indicator, with coordinated rudder and a little back pressure.",
+        "Keep the bank. Glance at the altimeter and the vertical speed, and come back to the attitude indicator.",
+        "As the heading nears the opposite one, add it to the scan.",
+        "Start the roll-out a few degrees early, level the wings, and release the back pressure."
+      ]
+    }
+  ],
+  "standards": [
+    "Bank 15° ±5°.",
+    "Altitude ±100 ft in the turn.",
+    "Airspeed within 10 kts of where the turn began.",
+    "Roll-out within 10° of the opposite heading.",
+    "Ball centered."
+  ],
+  "targets": [],
+  "theory": [
+    "scan"
+  ],
+  "instructorNotes": [
+    {
+      "text": "The bank for a standard-rate turn is about 15 percent of the true airspeed: 15° at 100 kts. A turn coordinator shows the rate itself, and a G1000 shows it as marks beside the heading.",
+      "source": "FAA Instrument Flying Handbook"
+    }
+  ],
+  "context": {
+    "text": "A standard-rate turn takes two minutes for a full circle whatever the aircraft, so a controller and a procedure designer both know how much room your turn needs. The bank is shallow, which also keeps the turn easy to hold with no horizon.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Note the heading. Roll to 15° of bank on the attitude indicator with a little back pressure, and hold the bank and the altitude through 180°. Roll out a few degrees before the opposite heading. Once left, once right.",
+    "feel": "A full minute in a quiet, shallow turn. The altimeter starts to sag as the bank goes in, and the body soon insists the wings are level.",
+    "why": "At 100 kts, 15° of bank turns the aircraft 3° every second. Part of the lift now pulls the aircraft around the turn, so the wing has to make a little more of it, which is the back pressure."
+  }
+}

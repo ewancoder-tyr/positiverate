@@ -38,6 +38,10 @@ public class WeatherAndFailuresTests
         // An exercise of another course that needs a wind asks for that wind: the weather belongs to the exercise, whichever course it is in.
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.PostAsync($"/api/courses/{TestSchool.AdvancedCourseId}/exercises/adv-s-turns/weather", null)).StatusCode);
         Assert.Equal((10, 360), Assert.IsType<SetWeatherMessage>(await TestSchool.ReceiveAsync(socket)) is var wind ? ((int)wind.WindKt, (int)wind.WindFromDeg) : default);
+
+        // An exercise flown by the instruments asks for cloud around the aircraft, in calm and smooth air.
+        Assert.Equal(HttpStatusCode.NoContent, (await school.Http.PostAsync($"/api/courses/{TestSchool.InstrumentCourseId}/exercises/instrument-turns/weather", null)).StatusCode);
+        Assert.Equal(new SetWeatherMessage(Cloud: true), Assert.IsType<SetWeatherMessage>(await TestSchool.ReceiveAsync(socket)));
     }
 
     /// <summary>
