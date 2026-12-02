@@ -72,6 +72,9 @@ public sealed class CourseInstallTests : IDisposable
     private static readonly int Has = TestSchool.Extreme.Manifest.Version;
     private static readonly string ThereTitle = TestSchool.Extreme.Manifest.Title;
 
+    /// <summary>A version above the one the school has, for a copy installed later.</summary>
+    private static readonly int Newer = Has + 1;
+
     /// <summary>The lesson of the added course that the tests fly: First Solo's straight-and-level flight, and the version of its exercise.</summary>
     private const string Flown = "straight-level";
     private const string FlownFile = "exercises/straight-level.json";
@@ -669,11 +672,11 @@ public sealed class CourseInstallTests : IDisposable
     {
         await using var school = await SchoolAsync(extra: true);
         // Our course moved to the other drive, and a newer release unpacked over the program: both folders hold it.
-        Directory.Move(Course(There, version: 5), Path.Combine(Directory.CreateDirectory(Extra).FullName, There));
+        Directory.Move(Course(There, version: Newer), Path.Combine(Directory.CreateDirectory(Extra).FullName, There));
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.PostAsync("/api/courses/rescan", null)).StatusCode);
 
         var listed = (await CoursesAsync(school))[There];
-        Assert.Equal(5, Version(listed));
+        Assert.Equal(Newer, Version(listed));
         Assert.Equal("extra", listed.GetProperty("place").GetString());
         Assert.Equal("main", listed.GetProperty("duplicate").GetProperty("place").GetString());
         Assert.Equal(Has, listed.GetProperty("duplicate").GetProperty("version").GetInt32());
@@ -690,7 +693,7 @@ public sealed class CourseInstallTests : IDisposable
         Assert.Equal([There], Names(Extra));
 
         // Each copy is exported under its own version.
-        Assert.Equal($"{There}-5.zip", (await school.Http.GetAsync($"/api/courses/{There}/archive")).Content.Headers.ContentDisposition?.FileName?.Trim('"'));
+        Assert.Equal($"{There}-{Newer}.zip", (await school.Http.GetAsync($"/api/courses/{There}/archive")).Content.Headers.ContentDisposition?.FileName?.Trim('"'));
         Assert.Equal($"{There}-{Has}.zip", (await school.Http.GetAsync($"/api/courses/{There}/archive?place=main")).Content.Headers.ContentDisposition?.FileName?.Trim('"'));
 
         // The copy being taught is removed: the other one is taught at once.
@@ -702,11 +705,11 @@ public sealed class CourseInstallTests : IDisposable
         Assert.Empty(Names(Extra));
 
         // The other way round: the copy that is not taught is removed, and the one taught stays.
-        Directory.Move(Course(There, version: 5), Path.Combine(Extra, There));
+        Directory.Move(Course(There, version: Newer), Path.Combine(Extra, There));
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.PostAsync("/api/courses/rescan", null)).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await school.Http.DeleteAsync($"/api/courses/{There}?place=main")).StatusCode);
         var kept = (await CoursesAsync(school))[There];
-        Assert.Equal(5, Version(kept));
+        Assert.Equal(Newer, Version(kept));
         Assert.Equal("extra", kept.GetProperty("place").GetString());
         Assert.False(kept.TryGetProperty("duplicate", out _));
         Assert.Equal([TestSchool.InstrumentCourseId, TestSchool.CourseId, TestSchool.NavigationCourseId], Names(Main));

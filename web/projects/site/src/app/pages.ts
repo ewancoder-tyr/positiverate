@@ -33,7 +33,7 @@ export const PAGES: SitePage[] = [
     label: 'The course',
     title: 'C172 PPL: First Solo',
     description:
-      'C172 PPL: First Solo: seven stages in a steam-gauge Cessna 172, from the first look at the controls to the first solo. Then C172 PPL: Visual navigation, as far as a solo cross-country, and C172 PPL: Extreme conditions: a short field, an engine failure after takeoff, and crosswind landings.',
+      'C172 PPL: First Solo: seven stages in a steam-gauge Cessna 172, from the first look at the controls to the first solo. Then C172 PPL: Visual navigation, as far as a solo cross-country, C172 IFR: Instrument flying (WIP), from the scan to the LPV approach, and C172 PPL: Extreme conditions: a short field, an engine failure after takeoff, and crosswind landings.',
   },
   {
     path: 'docs',

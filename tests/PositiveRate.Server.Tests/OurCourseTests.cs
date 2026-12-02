@@ -18,7 +18,7 @@ public class OurCourseTests
     [Theory]
     [InlineData(TestSchool.CourseId, "C172 PPL: First Solo", 7)]
     [InlineData(TestSchool.NavigationCourseId, "C172 PPL: Visual navigation", 3)]
-    [InlineData(TestSchool.InstrumentCourseId, "C172 IFR: Instrument flying", 6)]
+    [InlineData(TestSchool.InstrumentCourseId, "C172 IFR: Instrument flying (WIP)", 6)]
     [InlineData(TestSchool.ExtremeCourseId, "C172 PPL: Extreme conditions", 1)]
     [InlineData(TestSchool.AdvancedCourseId, "C172 PPL: Advanced", 8)]
     public void The_shipped_syllabus_fits_together(string id, string title, int stages)

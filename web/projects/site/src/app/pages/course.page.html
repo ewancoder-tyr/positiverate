@@ -88,6 +88,26 @@
   </ol>
 </section>
 
+<section class="section prose" id="instrument">
+  <h2>In cloud: C172 IFR: Instrument flying (WIP)</h2>
+  <p>
+    Six stages, each ended by a written exam, downloaded from the course catalog on the school’s Courses page. The school
+    lays a layer of cloud around the aircraft, and each lesson is flown and graded by the instruments alone. It is still a
+    work in progress, and its lessons will change.
+  </p>
+  <ol class="stages">
+    @for (stage of instrument; track stage.title; let i = $index) {
+      <li>
+        <span class="number">{{ i + 1 }}</span>
+        <div>
+          <span class="stage-title">{{ stage.title }}</span>
+          <p>{{ stage.covers }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>
+
 <section class="section prose" id="extreme">
   <h2>For hard conditions: C172 PPL: Extreme conditions</h2>
   <p>
