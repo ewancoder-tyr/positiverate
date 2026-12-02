@@ -40,6 +40,16 @@ export class CoursePage {
     { title: 'Solo cross-country', covers: 'A flight to another airport, planned and flown alone: a route around high ground, an altitude for every leg, the mixture leaned for the height, the arrival briefed before the airport is in sight, and fuel to have left. Then the exam on the whole course.' },
   ];
 
+  /** From `courses/positive-rate-ifr`. */
+  protected readonly instrument: FlownLesson[] = [
+    { title: 'Basic instrument flying', covers: 'Level flight, standard-rate turns, climbs, descents, and slow flight inside cloud, by the panel alone.' },
+    { title: 'En route by instruments', covers: 'The autopilot flown by its modes, then a whole IFR flight in cloud: a published departure, the route on the GPS, and a landing below the cloud.' },
+    { title: 'The ILS approach', covers: 'Down the localizer and the glide slope to minimums: once to a missed approach, once to a landing.' },
+    { title: 'The VOR approach', covers: 'A hold entered three ways, then a full procedure approach with a course reversal and a continuous descent you plan yourself.' },
+    { title: 'The RNAV approach', covers: 'An RNAV (GPS) approach checked against the chart and flown to LNAV minimums with a continuous descent.' },
+    { title: 'The LPV approach', covers: 'The RNAV approach on a glidepath from the satellites: on the autopilot to a missed approach, then by hand to a landing.' },
+  ];
+
   /** From `courses/positive-rate-ppl-extreme`. */
   protected readonly extreme: FlownLesson[] = [
     { title: 'Short-field takeoff and landing', covers: 'Lift off at 51 KIAS and clear 50 ft at 56. Then a 61 KIAS approach to a touchdown on the numbers, graded on the point, the centerline, and the landing roll.' },
