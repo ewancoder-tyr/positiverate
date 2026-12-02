@@ -694,7 +694,18 @@ public class SchoolApiTests
     }
 
     [Fact]
-    public async Task A_stage_is_finished_by_passing_its_exam_and_in_no_other_way()
+    public async Task A_stage_with_an_exam_can_be_marked_done_without_sitting_it()
+    {
+        await using var school = await TestSchool.StartAsync();
+
+        var marked = await school.Http.PutAsJsonAsync("/api/courses/positive-rate-ppl/lessons/milestone-01", new { done = true });
+        Assert.Equal(HttpStatusCode.OK, marked.StatusCode);
+        Assert.True((await school.Http.GetFromJsonAsync<JsonElement>("/api/student")).GetProperty("done").TryGetProperty("milestone-01", out _));
+        Assert.Empty((await school.Http.GetFromJsonAsync<JsonElement>("/api/courses/positive-rate-ppl/exams/stage-01")).GetProperty("sittings").EnumerateArray());
+    }
+
+    [Fact]
+    public async Task A_stage_is_finished_by_passing_its_exam()
     {
         await using var school = await TestSchool.StartAsync();
         var exam = TestSchool.Course.FindExam("stage-01")!;
@@ -708,8 +719,6 @@ public class SchoolApiTests
         var paper = await school.Http.GetStringAsync("/api/courses/positive-rate-ppl/exams/stage-01");
         Assert.DoesNotContain("\"correct\"", paper, StringComparison.Ordinal);
         Assert.DoesNotContain("\"why\"", paper, StringComparison.Ordinal);
-        var byHand = await school.Http.PutAsJsonAsync("/api/courses/positive-rate-ppl/lessons/milestone-01", new { done = true });
-        Assert.Contains("passing its exam", await ErrorAsync(byHand, HttpStatusCode.Conflict), StringComparison.Ordinal);
 
         var failed = await JsonAsync(await school.Http.PostAsJsonAsync("/api/courses/positive-rate-ppl/exams/stage-01/sittings", Answers(wrong: exam.Questions.Count)));
         Assert.False(failed.GetProperty("result").GetProperty("passed").GetBoolean());

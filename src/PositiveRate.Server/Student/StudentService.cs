@@ -68,15 +68,13 @@ public sealed class StudentService(IStudentStore store, CourseLibrary library, S
     {
         var curriculum = library.Require(courseId).Curriculum;
         if (!curriculum.Has(lessonId)) throw new NotFoundException();
-        if (request.Done && curriculum.Lessons.Any(l => l.Id == lessonId && l.Exam is not null))
-            throw new ConflictException("This lesson is done by passing its exam.");
 
         if (request.Done) store.MarkLessonDone(userId, courseId, lessonId, request.At ?? time.GetUtcNow());
         else store.UnmarkLessonDone(userId, courseId, lessonId);
         return Changed(userId);
     }
 
-    /// <summary>For a lesson the student earned, such as by passing its exam: unlike <see cref="SetDone"/>, nothing is checked.</summary>
+    /// <summary>For a lesson the student earned, such as by passing its exam, at the time it was earned.</summary>
     public StudentState Complete(string userId, string courseId, string lessonId, DateTimeOffset at)
     {
         store.MarkLessonDone(userId, courseId, lessonId, at);

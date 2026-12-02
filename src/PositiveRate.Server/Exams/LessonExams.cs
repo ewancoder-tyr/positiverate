@@ -2,7 +2,7 @@ using PositiveRate.Exams;
 
 namespace PositiveRate.Server;
 
-/// <summary>Where the school meets the exams: a lesson that names an exam is done when that exam is passed, and in no other way.</summary>
+/// <summary>Where the school meets the exams: a lesson that names an exam is done when that exam is passed, or when the student marks it done like any lesson.</summary>
 public sealed class LessonExams(ExamService exams, StudentService student, CourseLibrary library)
 {
     /// <summary>A pass marks the lesson the exam belongs to as done, at the time of the sitting.</summary>

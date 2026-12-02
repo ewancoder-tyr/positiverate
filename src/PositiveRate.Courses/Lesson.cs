@@ -17,7 +17,7 @@ public enum LessonKind
     Drill,
     /// <summary>Material to read or watch somewhere else before the lessons that follow it. Nothing is flown, and the student marks it done.</summary>
     Study,
-    /// <summary>The end of a stage: what the student can now do. Nothing is flown. The student marks it done to go on, or, where it has an exam, passes that.</summary>
+    /// <summary>The end of a stage: what the student can now do. Nothing is flown. The student marks it done to go on, or, where it has an exam, passes that or marks it done without it.</summary>
     Milestone,
 }
 

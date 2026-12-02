@@ -92,11 +92,10 @@ describe('MilestoneLesson', () => {
       return { page, press };
     }
 
-    it('is the exam until that is passed, with no way to mark the stage by hand', async () => {
+    it('is the exam until that is passed', async () => {
       const { page, press } = await open(before(1));
       expect(milestone(1).exam).toBe('stage-01');
       expect(page.element.querySelector('.can-do')).toBeNull();
-      expect(page.element.textContent).not.toContain('Mark stage 1 complete');
 
       await press('Start the exam');
       await press('Roll');
@@ -114,6 +113,15 @@ describe('MilestoneLesson', () => {
       expect(page.student().done[milestone(1).id]).toBeDefined();
       expect(page.texts('h1')).toEqual([milestone(1).title]);
       expect(page.texts('.can-do.reached li')).toEqual(milestone(1).milestone!.canDo);
+      expect(page.element.querySelector('.onward a.next-ex')?.getAttribute('href')).toBe(`/exercises/${inStage(2)[0].id}`);
+    });
+
+    it('can be marked done without sitting the exam, which is then offered as not taken', async () => {
+      const { page, press } = await open(before(1));
+      await press('Mark as done');
+      expect(page.student().done[milestone(1).id]).toBeDefined();
+      expect(page.texts('.can-do.reached li')).toEqual(milestone(1).milestone!.canDo);
+      expect(page.element.textContent).toContain('Exam not taken.');
       expect(page.element.querySelector('.onward a.next-ex')?.getAttribute('href')).toBe(`/exercises/${inStage(2)[0].id}`);
     });
 
