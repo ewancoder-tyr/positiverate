@@ -6,7 +6,7 @@ paths:
 
 # Writing lessons and exercises
 
-`courses/positive-rate-ppl/` is C172 PPL: First Solo (seven stages), `courses/positive-rate-ppl-navigation/` is C172 PPL: Visual navigation (ground operations, local navigation, and the solo cross-country), `courses/positive-rate-ifr/` is C172 IFR: Instrument flying (flown by the panel alone: basic instrument flying, en route on the GPS and the autopilot, then the ILS approach), and `courses/positive-rate-ppl-extreme/` is C172 PPL: Extreme conditions (short field, engine failure after takeoff, crosswind landings). `drafts/positive-rate-ppl-advanced/` is unfinished material for later courses: the school does not read it, and it is not groomed.
+`courses/positive-rate-ppl/` is C172 PPL: First Solo (seven stages), `courses/positive-rate-ppl-navigation/` is C172 PPL: Visual navigation (ground operations, local navigation, and the solo cross-country), `courses/positive-rate-ifr/` is C172 IFR: Instrument flying (flown by the panel alone: basic instrument flying, en route on the GPS and the autopilot, the ILS approach, then holds and the VOR approach), and `courses/positive-rate-ppl-extreme/` is C172 PPL: Extreme conditions (short field, engine failure after takeoff, crosswind landings). `drafts/positive-rate-ppl-advanced/` is unfinished material for later courses: the school does not read it, and it is not groomed.
 
 Each course is a whole package with its own copy of every file. An id means something only within its course. No lesson is in two courses. A mistake refuses the whole course: after a change, restart the school, check that every course is listed, and run `dotnet test PositiveRate.slnx`. The format itself is described in `docs/courses.md`.
 
