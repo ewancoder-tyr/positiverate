@@ -93,6 +93,7 @@ const MISSED_SHOWN = 4;
         }
       </ul>
     }
+    @if (weather.waiting()) { <p class="small muted">Waiting for X-Plane to change the weather. Cloud can take up to a minute to appear.</p> }
     @if (control.readOnly()) { <p class="small muted">Read-only: the controls are with {{ control.holder() }}.</p> }
     @if (requests.error(); as e) { <p class="problem small">{{ e }}</p> }
   `,
@@ -102,7 +103,7 @@ export class LessonFlying {
   readonly attempt = input.required<LiveAttempt>();
 
   private readonly recordings = inject(RecordingService);
-  private readonly weather = inject(WeatherService);
+  protected readonly weather = inject(WeatherService);
   protected readonly control = inject(ControlService);
   protected readonly pip = inject(FlyPipService);
   protected readonly tabs = inject(OverlayTab);

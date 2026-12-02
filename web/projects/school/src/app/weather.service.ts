@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { ApiService, ExerciseSpec } from './api.service';
 import { simOf } from './components/parts';
 
@@ -29,6 +29,8 @@ export function weatherSummary(weather: Weather): string {
 @Injectable({ providedIn: 'root' })
 export class WeatherService {
   private readonly api = inject(ApiService);
+  /** True while X-Plane is being asked for the weather and has not yet answered. */
+  readonly waiting = signal(false);
 
   /** The part's own weather when it has one. Resolves to whether it was set. */
   async set(spec: ExerciseSpec, partId?: string): Promise<boolean> {
@@ -44,7 +46,12 @@ export class WeatherService {
         'To go back, choose your weather again in X-Plane’s weather settings.',
     );
     if (!confirmed) return false;
-    await this.api.setWeatherAndWait(spec.exerciseId, partId);
+    this.waiting.set(true);
+    try {
+      await this.api.setWeatherAndWait(spec.exerciseId, partId);
+    } finally {
+      this.waiting.set(false);
+    }
     return true;
   }
 }
