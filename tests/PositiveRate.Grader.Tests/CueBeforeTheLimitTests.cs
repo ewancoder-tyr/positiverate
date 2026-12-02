@@ -54,7 +54,6 @@ public class CueBeforeTheLimitTests
         ["landingLightOn"] = "A switch is on or off, and remembering it is the lesson: its position is the student's own doing, not a drift.",
         ["mixtureRatio"] = "A control the prompt says to set: its position is the student's own doing, not a drift.",
         ["autopilotServosOn"] = "The autopilot is engaged or not: engaging it is the student's own doing, not a drift.",
-        ["gpsCdiDots"] = "Graded only with the autopilot in NAV, which holds the course itself: a deviation is a wrong mode or needle source, shown on the annunciator, not a drift for a cue to correct.",
     };
 
     /// <summary>The school's three profiles, and the grader's own standard.</summary>
