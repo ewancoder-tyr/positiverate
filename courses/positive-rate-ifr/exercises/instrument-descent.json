@@ -1,6 +1,6 @@
 {
   "exerciseId": "instrument-descent",
-  "syllabusVersion": 1,
+  "syllabusVersion": 2,
   "aircraft": "C172",
   "focus": [
     {
@@ -125,7 +125,10 @@
           {
             "id": "descending",
             "text": "Hold five hundred feet per minute and your heading. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
-            "conditions": [
+            "conditions": [],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
               {
                 "field": "verticalSpeedFpm",
                 "op": "near",
@@ -150,8 +153,6 @@
                 "value": 115
               }
             ],
-            "holdSeconds": 0,
-            "measure": true,
             "until": [
               {
                 "field": "altitudeFtMsl",
@@ -261,7 +262,11 @@
       "guide": [
         {
           "after": "start",
-          "say": "Roll left to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed."
+          "say": "Roll left to fifteen degrees of bank."
+        },
+        {
+          "after": "in",
+          "say": "Fifteen degrees. Keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed."
         },
         {
           "after": "turn",
@@ -272,8 +277,21 @@
         "kind": "sequence",
         "steps": [
           {
+            "id": "in",
+            "text": "Roll left to fifteen degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
             "id": "turn",
-            "text": "Roll left to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed.",
+            "text": "Fifteen degrees. Keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed.",
             "conditions": [
               {
                 "field": "bankDeg",
@@ -362,7 +380,11 @@
         },
         {
           "after": "descending",
-          "say": "Roll right to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed."
+          "say": "Roll right to fifteen degrees of bank."
+        },
+        {
+          "after": "in",
+          "say": "Fifteen degrees. Keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed."
         },
         {
           "after": "turn",
@@ -391,8 +413,21 @@
             "holdSeconds": 5
           },
           {
+            "id": "in",
+            "text": "Roll right to fifteen degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
             "id": "turn",
-            "text": "Roll right to fifteen degrees of bank, and keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed.",
+            "text": "Fifteen degrees. Keep five hundred feet per minute down for twenty seconds. Eyes on the attitude indicator, with a glance at the vertical speed.",
             "conditions": [
               {
                 "field": "bankDeg",

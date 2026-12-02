@@ -1,6 +1,6 @@
 {
   "exerciseId": "instrument-climb",
-  "syllabusVersion": 1,
+  "syllabusVersion": 2,
   "aircraft": "C172",
   "focus": [
     {
@@ -122,6 +122,15 @@
             "text": "Hold {vy:words} knots and your heading. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
             "conditions": [
               {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              }
+            ],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
+              {
                 "field": "airspeedKt",
                 "op": "near",
                 "value": "$vy",
@@ -133,15 +142,8 @@
                 "value": 0,
                 "tol": 15,
                 "other": "note"
-              },
-              {
-                "field": "throttleRatio",
-                "op": ">=",
-                "value": 0.9
               }
             ],
-            "holdSeconds": 0,
-            "measure": true,
             "until": [
               {
                 "field": "altitudeFtMsl",
@@ -246,7 +248,11 @@
       "guide": [
         {
           "after": "start",
-          "say": "Roll left to fifteen degrees of bank, and keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed."
+          "say": "Roll left to fifteen degrees of bank."
+        },
+        {
+          "after": "in",
+          "say": "Fifteen degrees. Keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed."
         },
         {
           "after": "turn",
@@ -257,8 +263,21 @@
         "kind": "sequence",
         "steps": [
           {
+            "id": "in",
+            "text": "Roll left to fifteen degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
             "id": "turn",
-            "text": "Roll left to fifteen degrees of bank, and keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed.",
+            "text": "Fifteen degrees. Keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed.",
             "conditions": [
               {
                 "field": "bankDeg",
@@ -353,7 +372,11 @@
         },
         {
           "after": "climbing",
-          "say": "Roll right to fifteen degrees of bank, and keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed."
+          "say": "Roll right to fifteen degrees of bank."
+        },
+        {
+          "after": "in",
+          "say": "Fifteen degrees. Keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed."
         },
         {
           "after": "turn",
@@ -392,8 +415,21 @@
             "holdSeconds": 5
           },
           {
+            "id": "in",
+            "text": "Roll right to fifteen degrees of bank.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
             "id": "turn",
-            "text": "Roll right to fifteen degrees of bank, and keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed.",
+            "text": "Fifteen degrees. Keep {vy:words} knots for twenty seconds. Eyes on the attitude indicator, with a glance at the airspeed.",
             "conditions": [
               {
                 "field": "bankDeg",

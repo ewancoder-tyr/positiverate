@@ -1,6 +1,6 @@
 {
   "exerciseId": "instrument-turns",
-  "syllabusVersion": 1,
+  "syllabusVersion": 2,
   "aircraft": "C172",
   "focus": [
     {
@@ -42,7 +42,11 @@
         },
         {
           "after": "heading",
-          "say": "Roll left to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter."
+          "say": "Roll left to fifteen degrees of bank, with a little back pressure."
+        },
+        {
+          "after": "in",
+          "say": "Fifteen degrees. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter."
         },
         {
           "after": "turn",
@@ -65,9 +69,25 @@
             "holdSeconds": 3
           },
           {
-            "id": "turn",
-            "text": "Roll left to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "id": "in",
+            "text": "Roll left to fifteen degrees of bank, with a little back pressure.",
             "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": -15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "turn",
+            "text": "Fifteen degrees. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
               {
                 "field": "bankDeg",
                 "op": "near",
@@ -91,8 +111,6 @@
                 "value": 4.5
               }
             ],
-            "holdSeconds": 0,
-            "measure": true,
             "until": [
               {
                 "field": "headingDegTrue",
@@ -186,7 +204,11 @@
         },
         {
           "after": "heading",
-          "say": "Roll right to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter."
+          "say": "Roll right to fifteen degrees of bank, with a little back pressure."
+        },
+        {
+          "after": "in",
+          "say": "Fifteen degrees. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter."
         },
         {
           "after": "turn",
@@ -209,9 +231,25 @@
             "holdSeconds": 3
           },
           {
-            "id": "turn",
-            "text": "Roll right to fifteen degrees of bank, with a little back pressure. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "id": "in",
+            "text": "Roll right to fifteen degrees of bank, with a little back pressure.",
             "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "near",
+                "value": 15,
+                "tol": 5
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "turn",
+            "text": "Fifteen degrees. Hold the bank and your altitude. Eyes on the attitude indicator, with a glance at the altimeter.",
+            "conditions": [],
+            "holdSeconds": 0,
+            "measure": true,
+            "aims": [
               {
                 "field": "bankDeg",
                 "op": "near",
@@ -235,8 +273,6 @@
                 "value": 4.5
               }
             ],
-            "holdSeconds": 0,
-            "measure": true,
             "until": [
               {
                 "field": "headingDegTrue",
