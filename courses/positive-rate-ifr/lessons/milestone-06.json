@@ -1,0 +1,29 @@
+{
+  "id": "milestone-06",
+  "kind": "milestone",
+  "title": "You can fly an LPV approach",
+  "tagline": "Stage 6 complete: The LPV approach.",
+  "briefing": "You can fly an RNAV approach to LPV minimums in cloud: check the approach and that LPV is available, capture the glidepath from below, fly both needles within half scale on the autopilot or by hand, and either land or go around at minimums.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Say what LPV gives you and how it compares with an ILS and with LNAV.",
+      "Say how SBAS corrects the GPS and warns when it can’t vouch for the position.",
+      "See that LPV is available before trusting its minimums, and what to do with a downgrade before and after the final approach fix.",
+      "Say what an AIRAC cycle is, and why an approach comes only from a current database.",
+      "Set the altitude selector and arm the approach, and read GPS and GP on the annunciator.",
+      "Capture the glidepath from below, at the final approach fix’s altitude.",
+      "Fly both needles within half scale to minimums, on the autopilot and by hand.",
+      "Go around at minimums from a coupled approach, and fly the missed approach on the GPS.",
+      "Land from an LPV approach."
+    ]
+  },
+  "exam": "stage-06",
+  "context": {
+    "text": "You can fly an RNAV approach to LPV minimums in cloud: check the approach and that LPV is available, capture the glidepath from below, fly both needles within half scale on the autopilot or by hand, and either land or go around at minimums.",
+    "readMore": []
+  }
+}

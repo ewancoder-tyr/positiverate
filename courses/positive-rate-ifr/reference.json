@@ -250,6 +250,38 @@
       ]
     },
     {
+      "type": "table",
+      "title": "An LPV approach on the annunciator",
+      "note": "What the autopilot shows on the G1000 as an LPV approach is armed and flown, and what to do at each.",
+      "columns": [
+        "Shown",
+        "Means",
+        "You"
+      ],
+      "rows": [
+        [
+          "LPV beside the needle",
+          "The GPS gives LPV guidance",
+          "LPV minimums are yours. LNAV/VNAV or LNAV instead: that line’s minimums"
+        ],
+        [
+          "GPS green, GP white",
+          "Following the GPS course, glidepath armed",
+          "The final approach fix’s altitude in the selector, level below the glidepath"
+        ],
+        [
+          "GP green",
+          "Glidepath captured and flown",
+          "The missed approach altitude in the selector"
+        ],
+        [
+          "Minimums",
+          "The decision altitude",
+          "Runway in sight: autopilot off, land. If not: autopilot off, go around"
+        ]
+      ]
+    },
+    {
       "type": "speed-tape",
       "title": "Airspeed indicator",
       "tape": {

@@ -1037,6 +1037,125 @@
     ]
   },
   {
+    "id": "lpv",
+    "title": "LPV: the glidepath from the satellites",
+    "tagline": "How SBAS makes the GPS good enough to fly down to 200 ft, what the panel shows, and what to do when it can’t.",
+    "points": [
+      {
+        "text": "LPV, localizer performance with vertical guidance, is the line of minimums on an RNAV (GPS) approach that gives a course and a glidepath, both from the GPS. Flown, it is an ILS without the ILS: the course narrows toward the runway like a localizer, and the glidepath leads to the threshold like a glide slope."
+      },
+      {
+        "text": "Its decision altitude can be as low as 200 ft above the touchdown zone, as on a Category I ILS, and nothing is needed at the airport. That is why so many runways without an ILS now have one."
+      },
+      {
+        "text": "In the FAA’s words it is an approach with vertical guidance (APV), not a precision approach, a name kept for the ILS, PAR, and GLS. It is flown to a decision altitude all the same."
+      }
+    ],
+    "sections": [
+      {
+        "title": "SBAS",
+        "points": [
+          {
+            "text": "RAIM is good enough for LNAV, not for a glidepath to 200 ft. For that the GPS takes corrections from SBAS, a satellite-based augmentation system: WAAS in North America, EGNOS in Europe, MSAS in Japan, GAGAN in India."
+          },
+          {
+            "text": "Ground reference stations at precisely surveyed places receive the GPS signals and compare the position they work out with the one they know. Master stations turn the differences into corrections and integrity information, and uplink stations send them to geostationary satellites, which broadcast them back to every receiver."
+          },
+          {
+            "text": "The result is a position within a few meters, and a warning within about 6 seconds when that can no longer be guaranteed."
+          },
+          {
+            "text": "The glidepath is geometric, from the corrected position, so a cold day or a wrong altimeter setting does not bend it as it bends a barometric glide path. The decision altitude is still read on the altimeter: the altimeter setting still matters at the bottom."
+          }
+        ]
+      },
+      {
+        "title": "What the panel shows",
+        "points": [
+          {
+            "text": "Loading an approach with LPV minimums does not mean you will get LPV. The mode beside the needle must read LPV before the final approach fix; only then are LPV minimums yours."
+          },
+          {
+            "text": "On the annunciator, GPS in green: the autopilot follows the GPS course. GP in white: the glidepath is armed. GP in green: captured, and the autopilot is flying it down."
+          },
+          {
+            "text": "Before arming the approach, set the final approach fix’s altitude in the altitude selector, so the autopilot levels there if the glidepath is never captured. Once GP is green, set the missed approach altitude."
+          },
+          {
+            "text": "Capture the glidepath from below: level at the final approach fix’s altitude, letting it come down to you. From above, catching it takes a steep descent close to the ground, and the autopilot may capture it hard or not at all."
+          }
+        ]
+      },
+      {
+        "title": "When LPV is lost",
+        "points": [
+          {
+            "text": "Before the final approach fix the GPS may downgrade the approach to LNAV/VNAV, still with vertical guidance, or to LNAV, with none. LPV minimums are then gone: use the line of minimums and the technique of the guidance you have, or, without time to set it up, discontinue the approach, hold, take another approach, or divert."
+          },
+          {
+            "text": "After the final approach fix: with an integrity alert or the vertical guidance lost, fly the missed approach, unless the visual references are already there. Any failure that low is a reason to go around."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-18: Wide Area Augmentation System (WAAS)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "FAA Instrument Procedures Handbook, Chapter 4: Approaches",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      }
+    ]
+  },
+  {
+    "id": "navigation-database",
+    "title": "The navigation database and AIRAC",
+    "tagline": "Why every RNAV approach is only as good as the data behind it, and how that data is kept current.",
+    "points": [
+      {
+        "text": "An RNAV approach is data: the coordinates of its fixes, its tracks, its altitude restrictions, the runway, each leg, and the missed approach. All of it must be coded correctly in the aircraft’s navigation database."
+      },
+      {
+        "text": "The data changes. Magnetic variation drifts and courses are renumbered, a fix is moved or renamed, an altitude restriction rises when a new obstacle is built."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The AIRAC cycle",
+        "points": [
+          {
+            "text": "Changes are published on a fixed schedule, AIRAC (aeronautical information regulation and control): a new cycle every 28 days, the same day the world over, thirteen a year and now and then fourteen."
+          },
+          {
+            "text": "A cycle is named by four digits, the year and its number in the year: 2608 is the eighth cycle of 2026, whatever month it falls in."
+          }
+        ]
+      },
+      {
+        "title": "An out-of-date database",
+        "points": [
+          {
+            "text": "An RNAV approach is flown only from a current database. With an expired one, don’t fly the approach from it at all: flying it by hand does not make old data right."
+          },
+          {
+            "text": "Fly an approach on its own radios instead, an ILS or a VOR approach checked against a current chart, or go to another airport."
+          },
+          {
+            "text": "In the sim the database is whatever was installed. Check its cycle at start-up, as in the aircraft."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-17: Global Positioning System (GPS)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  {
     "id": "illusions",
     "additional": true,
     "title": "Why the body misleads in cloud",

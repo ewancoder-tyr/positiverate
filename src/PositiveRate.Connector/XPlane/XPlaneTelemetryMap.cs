@@ -224,6 +224,8 @@ internal static class XPlaneTelemetryMap
         Number(s => s.GpsDistanceNm, "sim/cockpit2/radios/indicators/gps_dme_distance_nm"),
         Number(s => s.GpsBearingDeg, "sim/cockpit2/radios/indicators/gps_bearing_deg_mag"),
         Number(s => s.GpsCdiDots, "sim/cockpit2/radios/indicators/gps_hdef_dots_pilot"),
+        // The cockpit2 family has no vertical deflection for the GPS: this older one is the only one there is.
+        Number(s => s.GpsGlidepathDots, "sim/cockpit/radios/gps_vdef_dot"),
         Flag(s => s.OuterMarker, "sim/cockpit2/radios/indicators/outer_marker_lit"),
         Flag(s => s.MiddleMarker, "sim/cockpit2/radios/indicators/middle_marker_lit"),
         Flag(s => s.InnerMarker, "sim/cockpit2/radios/indicators/inner_marker_lit"),

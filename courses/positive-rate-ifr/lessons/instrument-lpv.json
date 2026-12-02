@@ -1,0 +1,132 @@
+{
+  "id": "instrument-lpv",
+  "kind": "maneuver",
+  "title": "The LPV approach",
+  "tagline": "An RNAV approach with a glidepath from the satellites, down to LPV minimums: on the autopilot to a missed approach, then by hand to a landing.",
+  "briefing": "Today you fly an RNAV (GPS) approach to LPV minimums in cloud. It begins as the RNAV approach did, from the database and checked against the chart, and ends like an ILS: a course and a glidepath, both needles within half scale, down to a decision altitude as low as 200 ft. The first time the autopilot flies it and you go around at minimums; the second time you fly it by hand and land.",
+  "setup": [
+    "An airport with an RNAV (GPS) approach that has LPV minimums, and a runway long enough to land on. Its chart.",
+    "A GPS that can fly LPV: the G1000, or the GNS 530W on the steam panel. The database current: check its AIRAC cycle on the start-up page.",
+    "The chart briefed: the initial fix you will start from, each fix and its altitude, the final approach fix and its altitude, the LPV decision altitude, the LNAV minimums in case of a downgrade, and the missed approach.",
+    "In the air, 10 NM or more from the initial fix, at or above the altitude the chart gives for your arrival.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud, with its base 1,000 ft above the ground at the lowest.",
+    "Straight-and-level cruise, trimmed, about 100 KIAS. The descent checklist done."
+  ],
+  "sections": [
+    {
+      "title": "Load and check",
+      "steps": [
+        "Load the approach with the initial fix you will fly from, and read it back against the chart: every fix and its order, each altitude restriction, the final approach fix, and the missed approach.",
+        "See that the approach offers LPV: the G1000 shows it once the approach is loaded. An old database, or a fix that differs, and the approach is not flown.",
+        "Set the LPV decision altitude as your minimums (on the G1000, the BARO minimums), so you hear it called."
+      ]
+    },
+    {
+      "title": "To the glidepath",
+      "steps": [
+        "GPS on the course needle, magenta on the G1000. Fly direct to the initial fix, then the legs with the needle centered, down to each fix’s altitude and never below it before the fix.",
+        "On the autopilot: the final approach fix’s altitude in the altitude selector, then arm the approach (APR). GPS in green, GP in white: the glidepath is armed.",
+        "Level at that altitude, below the glidepath, and let it come down to you. Never capture it from above.",
+        "Before the final approach fix, check the mode beside the needle reads LPV. If it reads LNAV/VNAV or LNAV, use that line of minimums, or don’t fly the approach.",
+        "Before landing checklist, descent power about 2000 RPM, flaps 10° as the glidepath comes alive, about 90 KIAS."
+      ]
+    },
+    {
+      "title": "On the glidepath",
+      "steps": [
+        "As the needle centers, GP turns green and the descent begins. On the autopilot, set the missed approach altitude now.",
+        "Both needles within half scale all the way down, with smaller corrections as the runway nears.",
+        "A loss of LPV or an integrity alert after the final approach fix: go around, unless the runway is already in sight."
+      ]
+    },
+    {
+      "title": "Minimums",
+      "steps": [
+        "First approach: at minimums, autopilot off and go around. Full power, the climb attitude, climb at {vy} KIAS, flaps up at 300 ft. Tell the GPS to continue past the missed approach point (on the G1000, the SUSP key), and fly the published missed approach.",
+        "Second approach, by hand: at minimums, with the runway in sight, continue. Power back, flaps full below {vfe} KIAS, and the PAPI to the threshold at {threshold} KIAS.",
+        "Land on the centerline."
+      ]
+    }
+  ],
+  "standards": [
+    "No lower than 1,000 ft above the airport before established on the final course.",
+    "GPS needle within half scale from the initial fix to minimums.",
+    "Glidepath captured from below, and within half scale from the capture to minimums.",
+    "At or below {vfe-10} KIAS with flaps 10°.",
+    "In the go-around, no lower than 150 ft above the runway, and at or above {vx} KIAS in the climb.",
+    "Over the threshold at 20 to 65 ft, 56 to {glide} KIAS, within 3 m of the centerline.",
+    "Touchdown within 3 m of the centerline."
+  ],
+  "targets": [
+    "vfe-10",
+    "vfe",
+    "threshold",
+    "vy"
+  ],
+  "theory": [
+    "lpv",
+    "navigation-database",
+    "gps-integrity"
+  ],
+  "instructorNotes": [
+    {
+      "text": "An LPV course is built like a localizer: full scale is an angle that narrows toward the runway, to about 350 ft either side at the threshold. The glidepath is an angle too, like a glide slope.",
+      "source": "FAA Instrument Procedures Handbook"
+    },
+    {
+      "text": "An LPV approach is an approach with vertical guidance (APV). Its decision altitude can be as low as 200 ft above the touchdown zone, like a Category I ILS.",
+      "source": "FAA Instrument Procedures Handbook"
+    },
+    {
+      "text": "The school calls minimums at 250 ft above the runway. Your chart’s LPV decision altitude is the one that counts: fly to it.",
+      "source": "Course note"
+    },
+    {
+      "text": "The school grades both needles within half scale, as it grades the ILS, and the capture from below as a path to the runway no steeper than 3.4° until the glidepath is captured. Where your chart publishes a steeper glidepath, fly the chart.",
+      "source": "Course note"
+    },
+    {
+      "text": "Once the glidepath is captured, the altitude selector no longer stops the descent: set the missed approach altitude, so the go-around has a target.",
+      "source": "Garmin G1000 Pilot’s Guide"
+    },
+    {
+      "text": "Flaps 10° up to 110 KIAS; more than 10° up to 85 KIAS. The course uses the same figures.",
+      "source": "C172S POH"
+    },
+    {
+      "text": "The first approach asks for the autopilot and the second for your hands, so that you fly both. The school grades the needles, not who flies them.",
+      "source": "Course note"
+    },
+    {
+      "text": "The cloud this lesson sets has its base 1,000 ft above the ground at the lowest, so the runway comes into sight above minimums. Fly to minimums all the same, and go around there on the first approach as if it had not.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "Flying the approach as loaded without reading it back against the chart, or from an old database.",
+    "Taking LPV for granted: the approach downgraded to LNAV before the final approach fix, and flown to the LPV decision altitude anyway.",
+    "Arming the approach without the final approach fix’s altitude in the selector, so nothing stops the aircraft if the glidepath is never captured.",
+    "Arriving above the glidepath and diving to catch it.",
+    "Leaving the selector at the final approach fix’s altitude after the capture, so the go-around has no altitude to climb to.",
+    "Following the autopilot down without watching the needles, or still on the autopilot below minimums.",
+    "Corrections as large near the runway as far from it."
+  ],
+  "context": {
+    "text": "An LPV approach gives an ILS where there is none: a course and a glidepath from the GPS, corrected and watched over by SBAS (WAAS in North America), with minimums as low as 200 ft. The pilot’s part is the RNAV approach’s checks, and seeing that LPV is what the GPS is giving before trusting its minimums.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Procedures Handbook, Chapter 4: Approaches",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-18: Wide Area Augmentation System (WAAS)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Load the approach and check it against the chart and for LPV, fly the legs to the final approach fix’s altitude, capture the glidepath from below, and fly both needles within half scale to minimums. Go around there on the autopilot’s approach, and land from the one you fly by hand.",
+    "feel": "The start of an RNAV approach and the end of an ILS. On the autopilot the cockpit goes quiet once GP is green, and the hard part is staying ahead of it.",
+    "why": "LPV approaches bring ILS minimums to runways without an ILS, and there are more of them every year. They are only as good as the data and the satellites, so the checks matter as much as the flying."
+  }
+}

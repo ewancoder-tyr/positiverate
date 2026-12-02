@@ -60,7 +60,7 @@ public static class TestSyllabus
     /// <summary>C172 PPL: Visual navigation: ground operations, from the cold cockpit to the shutdown.</summary>
     public static readonly TestCourse Navigation = new("positive-rate-ppl-navigation");
 
-    /// <summary>C172 IFR: Instrument flying: level flight, turns, climbs, descents, and slow flight by the panel alone, the autopilot, an IFR route, the ILS, holds, the VOR approach, and the RNAV approach.</summary>
+    /// <summary>C172 IFR: Instrument flying: level flight, turns, climbs, descents, and slow flight by the panel alone, the autopilot, an IFR route, the ILS, holds, the VOR approach, and the RNAV approach to LNAV and to LPV minimums.</summary>
     public static readonly TestCourse Instrument = new("positive-rate-ifr");
 
     public static readonly IReadOnlyList<TestCourse> OurCourses = [Main, Navigation, Instrument, Extreme, Advanced];

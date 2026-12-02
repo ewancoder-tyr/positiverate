@@ -496,6 +496,7 @@ public class InstrumentFlyingTests
         public double Bank { get; set; }
         public double Cdi { get; set; }
         public double Gps { get; set; }
+        public double? GpsGlidepath { get; set; }
         public int ToFrom { get; set; } = 1;
         public double DmeRate { get; set; } = -100 / 3600.0;
         public double Flaps { get; set; }
@@ -524,7 +525,7 @@ public class InstrumentFlyingTests
                 {
                     SimTimeS = _t, PitchDeg = 2, BankDeg = Bank, VerticalSpeedFpm = Vs, AirspeedKt = Ias, GroundSpeedKt = Ias, AltitudeFtMsl = 100 + _height,
                     HeightAboveRunwayFt = _height, HeightFtAgl = _height, RunwayAlongM = _along ?? -30000, CenterlineOffsetM = 1, GlidepathDeg = path,
-                    HeadingDegMag = _heading, HeadingDegTrue = _heading, Nav1ToFrom = ToFrom, Nav1CdiDots = Cdi, Nav1DmeNm = _dme, GpsCdiDots = Gps, RunwayHeadingOffDeg = 0,
+                    HeadingDegMag = _heading, HeadingDegTrue = _heading, Nav1ToFrom = ToFrom, Nav1CdiDots = Cdi, Nav1DmeNm = _dme, GpsCdiDots = Gps, GpsGlidepathDots = GpsGlidepath, RunwayHeadingOffDeg = 0,
                     FlapRatio = Flaps, ThrottleRatio = Throttle, EngineRpm = 2300, SlipDeg = 0, OnGround = Ground, StallWarning = false, LoadFactorG = 1,
                     Paused = false, SimRate = 1,
                 });
@@ -670,6 +671,74 @@ public class InstrumentFlyingTests
             .Fly(3, f => f.Ias = 10);
 
         var grade = Grade("instrument-rnav", "land", flight);
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    /// <summary>
+    /// Direct to the initial fix on the GPS, down a leg to 1,800 ft and established on the final course below the glidepath, level with
+    /// the glidepath alive above, then the capture, and down to 250 ft with its needle at <paramref name="glidepath"/> after the first 30 s.
+    /// With <paramref name="fromAbove"/>, the leg ends 800 ft higher, above the glidepath, and the aircraft dives to catch it.
+    /// </summary>
+    private static Procedure LpvToMinimums(double glidepath = 0.3, bool fromAbove = false)
+    {
+        var flight = new Procedure { Gps = 0.2 }.Fly(17).Fly(12)
+            .Fly(30, f => { f.Bank = 15; f.Gps = 0.4; })
+            .Fly(120, f => { f.Bank = 0; f.Gps = 0.2; f.Vs = fromAbove ? -200 : -600; })
+            .Final(-11090)
+            .Fly(20, f => { f.Vs = 0; f.Ias = 90; f.Flaps = 0.33; f.GpsGlidepath = 1.8; });
+        if (fromAbove) flight.Fly(60, f => f.Vs = -1300);
+        return flight
+            .Fly(30, f => { f.Vs = -477; f.GpsGlidepath = 0.2; })
+            .Fly(fromAbove ? 87 : 165, f => f.GpsGlidepath = glidepath);
+    }
+
+    private static Procedure LpvMissed(double glidepath = 0.3, bool fromAbove = false) => LpvToMinimums(glidepath, fromAbove)
+        .Fly(3, f => { f.Ias = 80; f.Vs = 100; f.Throttle = 1; })
+        .Fly(3, f => { f.Ias = 75; f.Vs = 500; })
+        .Fly(5, f => { f.Vs = 600; f.Flaps = 0; })
+        .Fly(90, f => f.Vs = 600);
+
+    [Fact]
+    public void An_lpv_approach_within_half_scale_and_a_missed_approach_passes()
+    {
+        var grade = Grade("instrument-lpv", "missed", LpvMissed());
+
+        Assert.True(grade.Passed, Why(grade));
+        Assert.Equal(CheckStatus.Pass, Check(grade, "from-below").Status);
+        Assert.Equal(CheckStatus.Pass, Check(grade, "glidepath").Status);
+    }
+
+    [Fact]
+    public void An_lpv_approach_beyond_half_scale_on_the_glidepath_fails_on_the_glidepath()
+    {
+        var grade = Grade("instrument-lpv", "missed", LpvMissed(glidepath: 1.5));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "glidepath").Status);
+        Assert.Equal(CheckStatus.Pass, Check(grade, "final-course").Status);
+    }
+
+    [Fact]
+    public void An_lpv_glidepath_captured_from_above_fails()
+    {
+        var grade = Grade("instrument-lpv", "missed", LpvMissed(fromAbove: true));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "from-below").Status);
+    }
+
+    [Fact]
+    public void An_lpv_approach_to_a_landing_passes()
+    {
+        var flight = LpvToMinimums()
+            .Fly(25, f => { f.Ias = 70; f.Vs = -400; f.Flaps = 1; f.Throttle = 0.3; })
+            .Fly(8, f => { f.Ias = 61; f.Vs = -385; f.Gps = 0; f.GpsGlidepath = 0; })
+            .Fly(1, f => { f.Ias = 58; f.Vs = 0; f.Ground = true; f.Throttle = 0; })
+            .Fly(5, f => f.Ias = 30)
+            .Fly(3, f => f.Ias = 10);
+
+        var grade = Grade("instrument-lpv", "land", flight);
 
         Assert.True(grade.Passed, Why(grade));
     }
