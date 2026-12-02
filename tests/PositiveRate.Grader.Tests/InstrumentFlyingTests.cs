@@ -476,4 +476,211 @@ public class InstrumentFlyingTests
         Assert.False(grade.Passed);
         Assert.Equal(CheckStatus.Fail, Check(grade, "glideslope").Status);
     }
+
+    /// <summary>
+    /// A flight around a VOR, put together from stretches. Each stretch holds the state given and moves the rest on:
+    /// the distance from the VOR at the rate given, the height at the vertical speed, the heading at the bank's standard rate,
+    /// and on the final approach the place along the runway, from which the path angle to the runway is worked out.
+    /// </summary>
+    private sealed class Procedure
+    {
+        public List<TelemetrySample> Samples { get; } = [];
+        private double _t = 100;
+        private double _height = 3000;
+        private double _heading = 200;
+        private double _dme = 12;
+        private double? _along;
+
+        public double Ias { get; set; } = 100;
+        public double Vs { get; set; }
+        public double Bank { get; set; }
+        public double Cdi { get; set; }
+        public int ToFrom { get; set; } = 1;
+        public double DmeRate { get; set; } = -100 / 3600.0;
+        public double Flaps { get; set; }
+        public double Throttle { get; set; } = 0.7;
+        public bool Ground { get; set; }
+
+        /// <summary>From here on the aircraft is on the final approach, this many metres before the runway's threshold.</summary>
+        public Procedure Final(double alongM)
+        {
+            _along = alongM;
+            return this;
+        }
+
+        public Procedure Fly(double seconds, Action<Procedure>? set = null)
+        {
+            set?.Invoke(this);
+            for (var i = 0; i < (int)(seconds * 10); i++)
+            {
+                _t += 0.1;
+                _height = Ground ? 0 : _height + Vs / 600;
+                _heading = (_heading + Bank / 15 * 3 / 10 + 360) % 360;
+                _dme = Math.Max(0.5, _dme + DmeRate / 10);
+                if (_along is { } along) _along = along + Ias * 0.514444 / 10;
+                double? path = _along is { } a && 305 - a > 50 && _height > 0 ? double.RadiansToDegrees(Math.Atan2(_height * 0.3048, 305 - a)) : null;
+                Samples.Add(new TelemetrySample
+                {
+                    SimTimeS = _t, PitchDeg = 2, BankDeg = Bank, VerticalSpeedFpm = Vs, AirspeedKt = Ias, GroundSpeedKt = Ias, AltitudeFtMsl = 100 + _height,
+                    HeightAboveRunwayFt = _height, HeightFtAgl = _height, RunwayAlongM = _along ?? -30000, CenterlineOffsetM = 1, GlidepathDeg = path,
+                    HeadingDegMag = _heading, HeadingDegTrue = _heading, Nav1ToFrom = ToFrom, Nav1CdiDots = Cdi, Nav1DmeNm = _dme,
+                    FlapRatio = Flaps, ThrottleRatio = Throttle, EngineRpm = 2300, SlipDeg = 0, OnGround = Ground, StallWarning = false, LoadFactorG = 1,
+                    Paused = false, SimRate = 1,
+                });
+            }
+            return this;
+        }
+
+        public double Dme => _dme;
+    }
+
+    private static GradeResult Grade(string exercise, string part, Procedure flight) =>
+        ExerciseGrader.Grade(flight.Samples, TestSyllabus.Instrument.Specs[exercise].ForPart(part), Strictness.Standard);
+
+    /// <summary>
+    /// Level toward the VOR with a TO flag, over it, a direct entry onto the base turn's outbound course and down 1,200 ft on it,
+    /// the turn inbound, and established inbound at 1,800 ft, level until the 3° path to the runway, then down it to minimums.
+    /// With <paramref name="dive"/>, the descent is dive and drive instead: 1,000 ft/min to 600 ft, and level there.
+    /// </summary>
+    private static Procedure VorToMinimums(double cdi = 0.3, bool dive = false)
+    {
+        var flight = new Procedure().Fly(17);
+        while (flight.Dme > 1.2) flight.Fly(1);
+        flight
+            .Fly(60, f => { f.ToFrom = 2; f.DmeRate = 100 / 3600.0; f.Cdi = 0.2; })
+            .Fly(100, f => { f.Cdi = cdi; f.Vs = -720; })
+            .Fly(5, f => { f.Vs = 0; f.Bank = 15; f.DmeRate = 0; })
+            .Fly(55, f => f.Cdi = 2.5)
+            .Fly(10, f => { f.Bank = 0; f.ToFrom = 1; f.Cdi = 0.2; f.DmeRate = -90 / 3600.0; f.Ias = 90; f.Flaps = 0.33; })
+            .Final(-11090)
+            .Fly(20, f => f.Cdi = cdi);
+        return dive
+            ? flight.Fly(72, f => f.Vs = -1000).Fly(60, f => f.Vs = 0).Fly(10, f => f.Vs = -400)
+            : flight.Fly(158, f => f.Vs = -477);
+    }
+
+    private static Procedure VorMissed(double cdi = 0.3, bool dive = false) => VorToMinimums(cdi, dive)
+        .Fly(3, f => { f.Ias = 80; f.Vs = 100; f.Throttle = 1; })
+        .Fly(3, f => { f.Ias = 75; f.Vs = 500; })
+        .Fly(5, f => { f.Vs = 600; f.Flaps = 0; })
+        .Fly(60, f => f.Vs = 600);
+
+    [Fact]
+    public void A_vor_approach_within_half_scale_on_a_continuous_descent_and_a_missed_approach_passes()
+    {
+        var grade = Grade("instrument-vor", "missed", VorMissed());
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_vor_approach_beyond_half_scale_fails_on_the_course()
+    {
+        var grade = Grade("instrument-vor", "missed", VorMissed(cdi: 1.5));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "final-course").Status);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "outbound-course").Status);
+    }
+
+    [Fact]
+    public void Dive_and_drive_fails_on_the_path()
+    {
+        var grade = Grade("instrument-vor", "missed", VorMissed(dive: true));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "path").Status);
+    }
+
+    [Fact]
+    public void A_vor_approach_to_a_landing_passes()
+    {
+        var flight = VorToMinimums()
+            .Fly(67, f => { f.Ias = 70; f.Vs = -370; f.Flaps = 1; f.Throttle = 0.3; })
+            .Fly(14, f => { f.Ias = 61; f.Vs = -385; f.Cdi = 0; })
+            .Fly(1, f => { f.Ias = 58; f.Vs = 0; f.Ground = true; f.Throttle = 0; })
+            .Fly(5, f => f.Ias = 30)
+            .Fly(3, f => f.Ias = 10);
+
+        var grade = Grade("instrument-vor", "land", flight);
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    /// <summary>
+    /// Toward the VOR from the side the entry asks for, over it, the entry's turns at standard rate, and the hold once around:
+    /// a turn of 180° to the right, a minute outbound, 180° to the right inbound, and over the VOR again.
+    /// </summary>
+    private static Procedure Hold(string entry, double altitudeDrift = 0)
+    {
+        var arriving = entry == "direct" ? 1 : 2;
+        var passed = entry == "direct" ? 2 : 1;
+        var flight = new Procedure()
+            .Fly(17, f => { f.ToFrom = arriving; f.DmeRate = -1.5 / 60; })
+            .Fly(30, f => f.Vs = altitudeDrift);
+        while (flight.Dme > 1.3) flight.Fly(1);
+        flight.Fly(10, f => { f.ToFrom = passed; f.DmeRate = 1.5 / 60; });
+        flight = entry switch
+        {
+            "direct" => flight
+                .Fly(60, f => f.Bank = 15)
+                .Fly(60, f => f.Bank = 0)
+                .Fly(60, f => { f.Bank = 15; f.DmeRate = -1.5 / 60; })
+                .Fly(20, f => { f.Bank = 0; f.ToFrom = 1; f.Cdi = 0.2; }),
+            "parallel" => flight
+                .Fly(60, f => f.Bank = 0)
+                .Fly(75, f => f.Bank = -15)
+                .Fly(15, f => { f.Bank = 0; f.DmeRate = -1.5 / 60; }),
+            _ => flight
+                .Fly(60, f => f.Bank = 0)
+                .Fly(70, f => f.Bank = 15)
+                .Fly(20, f => { f.Bank = 0; f.ToFrom = 1; f.Cdi = 0.2; f.DmeRate = -1.5 / 60; }),
+        };
+        while (flight.Dme > 1.2) flight.Fly(1);
+        flight
+            .Fly(10, f => { f.ToFrom = 2; f.DmeRate = 1.5 / 60; })
+            .Fly(60, f => f.Bank = 15)
+            .Fly(60, f => f.Bank = 0)
+            .Fly(60, f => { f.Bank = 15; f.DmeRate = -1.5 / 60; })
+            .Fly(20, f => { f.Bank = 0; f.ToFrom = 1; f.Cdi = 0.2; });
+        while (flight.Dme > 1.2) flight.Fly(1);
+        return flight.Fly(10, f => f.ToFrom = 2);
+    }
+
+    [Theory]
+    [InlineData("direct")]
+    [InlineData("parallel")]
+    [InlineData("teardrop")]
+    public void Each_holding_entry_flown_as_asked_passes(string entry)
+    {
+        var grade = Grade("instrument-hold", entry, Hold(entry));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void A_parallel_entry_that_turns_right_after_the_first_minute_never_gets_to_the_hold()
+    {
+        var flight = new Procedure().Fly(17, f => { f.ToFrom = 2; f.DmeRate = -1.5 / 60; });
+        while (flight.Dme > 1.3) flight.Fly(1);
+        flight
+            .Fly(10, f => { f.ToFrom = 1; f.DmeRate = 1.5 / 60; })
+            .Fly(60)
+            .Fly(75, f => f.Bank = 15)
+            .Fly(60, f => f.Bank = 0);
+
+        var grade = Grade("instrument-hold", "parallel", flight);
+
+        Assert.False(grade.Passed);
+        Assert.Equal("out", grade.Tasks.Single(t => t.TaskId == "parallel").Current?.StepId);
+    }
+
+    [Fact]
+    public void A_hold_that_loses_altitude_fails_on_the_altitude()
+    {
+        var grade = Grade("instrument-hold", "direct", Hold("direct", altitudeDrift: -300));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "altitude").Status);
+    }
 }

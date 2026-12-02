@@ -1,0 +1,54 @@
+{
+  "id": "navigraph-ifr-04",
+  "kind": "study",
+  "title": "Read and watch: Full procedure VOR approach",
+  "tagline": "Navigraph Academy, IFR Approaches. Text and video.",
+  "briefing": "How an aircraft with no radar vectors puts itself on the final approach: to the VOR, an entry chosen by the direction you arrive from, and a course reversal. Then a final approach with no glide slope, where the descent is yours to work out. The lessons here fly each entry into a hold, then the whole procedure twice: once to minimums and a missed approach, once to a landing.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "course-reversal",
+    "vor-approach",
+    "cdfa"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "IFR Approaches: Full Procedure VOR Approach",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches/l/YoDnFQ/full-procedure-vor-approach"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches/l/YoDnFQ/full-procedure-vor-approach/preflight",
+        "note": "Needs a Navigraph account. Their flight runs in Microsoft Flight Simulator with a G1000: read what it asks for, then fly the lesson here instead, on any panel and at any airport with a VOR approach that has a course reversal."
+      }
+    ],
+    "lookFor": [
+      "What a full procedure approach lets you do without radar vectors.",
+      "What a VOR with DME tells you, and what it doesn’t: no vertical guidance.",
+      "How a base turn reverses your direction, and how far out it takes you.",
+      "From which directions you may join the base turn directly, and what to do when you arrive from outside them.",
+      "How the hold drawn at the VOR is entered: direct, parallel, or teardrop.",
+      "Where the chart gives each segment’s minimum altitude, the final approach fix, and the minimums.",
+      "How the top of descent and the rate are worked out for a 3° descent, and how the height is checked at each mile.",
+      "Why a continuous descent is safer than descending to the minimum altitude and flying level there.",
+      "How to show the bearing to the VOR and the distance from it on your panel, and how to start a timer."
+    ],
+    "then": [
+      "instrument-hold",
+      "instrument-vor"
+    ]
+  },
+  "context": {
+    "text": "Many airports have no ILS, and many approaches begin where no controller will vector you. The full procedure VOR approach is both: you find your own way onto the final course, and you make your own glide path down it.",
+    "readMore": [
+      {
+        "label": "Aeronautical Information Manual (AIM), Chapter 5, Section 4: Arrival procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  }
+}

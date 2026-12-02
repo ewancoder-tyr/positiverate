@@ -90,10 +90,43 @@
           ]
         }
       ]
+    },
+    {
+      "number": 4,
+      "title": "The VOR approach",
+      "summary": "An approach with no one to vector you and no glide slope: a hold entered from any direction, a course reversal flown by the chart and the clock, and a continuous descent you plan yourself, down to minimums.",
+      "sections": [
+        {
+          "id": "hold",
+          "title": "The hold and its entries",
+          "summary": "What a full procedure approach asks of you, and the three ways into a hold, flown one by one at a VOR.",
+          "theory": [
+            "course-reversal",
+            "vor-approach"
+          ],
+          "lessons": [
+            "navigraph-ifr-04",
+            "instrument-hold"
+          ]
+        },
+        {
+          "id": "vor",
+          "title": "The VOR approach",
+          "summary": "The course reversal and a continuous descent from a table written on the ground, flown twice: to minimums and a missed approach, then to a landing.",
+          "theory": [
+            "vor-approach",
+            "cdfa"
+          ],
+          "lessons": [
+            "instrument-vor",
+            "milestone-04"
+          ]
+        }
+      ]
     }
   ],
   "intro": "This course follows C172 PPL: First Solo and assumes you can fly everything in it by looking outside. Here the outside is taken away. You fly the same aircraft through the same maneuvers with only the instruments, which is where every IFR flight begins.",
-  "later": "Not in this course yet: the other kinds of instrument approach.",
+  "later": "Not in this course yet: the RNAV (GPS) approach, and the other kinds of instrument approach.",
   "links": [
     {
       "label": "FAA Instrument Flying Handbook",
@@ -110,11 +143,15 @@
     {
       "label": "Navigraph Academy Instrument Flying",
       "url": "https://academy.navigraph.com/courses/Gygssg/instrument-flying"
+    },
+    {
+      "label": "Navigraph Academy IFR Approaches",
+      "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches"
     }
   ],
   "welcome": {
-    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, on an IFR route from one airport to another and down an ILS to the runway",
-    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the first stage. Then you learn the minimum altitudes that keep a flight in cloud clear of the ground, manage the autopilot by its modes, and fly a whole route in cloud on the GPS, from a published departure to a landing below the cloud. Last, you fly the ILS: both needles within half scale down to minimums, a missed approach there, and an approach to a landing. Lessons open one at a time, as each one before is done.",
+    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, on an IFR route from one airport to another and down an ILS or a VOR approach to the runway",
+    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the first stage. Then you learn the minimum altitudes that keep a flight in cloud clear of the ground, manage the autopilot by its modes, and fly a whole route in cloud on the GPS, from a published departure to a landing below the cloud. Then you fly the ILS: both needles within half scale down to minimums, a missed approach there, and an approach to a landing. Last, the VOR approach with no one to vector you: the three entries into a hold, a course reversal, and a continuous descent you plan yourself, to minimums and to a landing. Lessons open one at a time, as each one before is done.",
     "after": [
       {
         "title": "Fly it in the weather of the day",

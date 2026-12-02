@@ -1,0 +1,509 @@
+{
+  "id": "stage-04",
+  "title": "Exam: the VOR approach",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on holds and their entries, the VOR approach and its chart, the continuous descent, and the decision at minimums. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "full-procedure",
+      "topic": "The VOR approach",
+      "text": "No radar, no vectors, and the airport’s only approach is a VOR approach with a base turn. What lets you get onto its final course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The published procedure itself: the VOR, the entry, and the course reversal",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Flying the final course from wherever you are, descending as you go"
+        },
+        {
+          "id": "c",
+          "text": "A visual approach above the cloud"
+        },
+        {
+          "id": "d",
+          "text": "Asking for a contact approach"
+        }
+      ],
+      "why": "A full procedure approach is built to be flown without vectors: from the VOR, the chart’s own entry and course reversal bring you onto the final course inside protected airspace."
+    },
+    {
+      "id": "no-glideslope",
+      "topic": "The VOR approach",
+      "text": "Why does a VOR approach usually have a higher minimum than an ILS to the same runway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The VOR is farther from the runway than the localizer"
+        },
+        {
+          "id": "b",
+          "text": "The VOR gives no vertical guidance, and its course is coarser",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The VOR signal is weaker near the ground"
+        },
+        {
+          "id": "d",
+          "text": "Non-precision approaches are flown faster"
+        }
+      ],
+      "why": "A VOR gives only a course, four times wider than a localizer, and nothing up and down. Less precise guidance needs more room above the obstacles."
+    },
+    {
+      "id": "needle-scale",
+      "topic": "The VOR approach",
+      "text": "Your course needle is two dots off on a five-dot indicator. How far off course is that, on a VOR and on a localizer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can’t be told from the needle"
+        },
+        {
+          "id": "b",
+          "text": "The same on both"
+        },
+        {
+          "id": "c",
+          "text": "About 4° on the VOR, about 1° on the localizer",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "About 1° on the VOR, about 4° on the localizer"
+        }
+      ],
+      "why": "A VOR’s dot is 2°, a localizer’s about 0.5°. The same needle means four times as much off course on a VOR, which is why its half scale is 5° and the localizer’s 1.25°."
+    },
+    {
+      "id": "ident",
+      "topic": "The VOR approach",
+      "text": "You tune the VOR, and the needle and the DME come alive. Before you use it, what do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the flag reads FROM"
+        },
+        {
+          "id": "b",
+          "text": "Wait for the DME to read less than 10 NM"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: a live needle means the right station"
+        },
+        {
+          "id": "d",
+          "text": "Listen to its Morse code and check it against the chart’s identifier",
+          "correct": true
+        }
+      ],
+      "why": "A needle moves for any station on that frequency, or for one being tested. Only the identifier tells you it is the right one and in service."
+    },
+    {
+      "id": "dme-overhead",
+      "topic": "The VOR approach",
+      "text": "Passing right over the VOR at 4,000 ft above it, the DME never reads less than about 0.7 NM. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DME measures the slant distance to the station, and you are high above it",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "You passed beside the VOR, not over it"
+        },
+        {
+          "id": "c",
+          "text": "The DME rounds up near the station"
+        },
+        {
+          "id": "d",
+          "text": "The DME is faulty"
+        }
+      ],
+      "why": "DME is a slant range. Overhead, the distance it reads is your height above the station."
+    },
+    {
+      "id": "flag-after-turn",
+      "topic": "The VOR approach",
+      "text": "Established inbound after the course reversal, the needle is centered but the flag reads FROM and the needle moves the wrong way when you correct. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The VOR has failed"
+        },
+        {
+          "id": "b",
+          "text": "The outbound course is still set: set the inbound course",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "You are on the wrong radial and must go around"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: FROM is normal inbound"
+        }
+      ],
+      "why": "With the outbound course still set, flying toward the station reads FROM and the needle senses backwards. Setting the inbound course gives a TO flag and a needle that points to the course."
+    },
+    {
+      "id": "stepdown",
+      "topic": "The continuous descent",
+      "text": "Your descent table puts you at 1,400 ft at 5 NM, but the chart has a step-down fix at 5 NM with 1,700 ft. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go around"
+        },
+        {
+          "id": "b",
+          "text": "Follow the table: it is a 3° path"
+        },
+        {
+          "id": "c",
+          "text": "Stay at or above 1,700 ft until the fix, then continue down",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Split the difference"
+        }
+      ],
+      "why": "A step-down altitude protects you from an obstacle before the fix. The chart wins over any table; if the path would take you below it, level at it until the fix."
+    },
+    {
+      "id": "dive-drive",
+      "topic": "The continuous descent",
+      "text": "What is the main hazard of descending to the MDA right after the final approach fix and flying level there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The autopilot can’t hold it"
+        },
+        {
+          "id": "b",
+          "text": "ATC does not allow it"
+        },
+        {
+          "id": "c",
+          "text": "It wastes fuel"
+        },
+        {
+          "id": "d",
+          "text": "A long level stretch low in cloud, then a steep descent or a missed approach when the runway appears",
+          "correct": true
+        }
+      ],
+      "why": "Dive and drive leaves you level at the lowest altitude for the longest time, and arriving at the runway too high for a normal descent. A continuous descent arrives on a normal path to it."
+    },
+    {
+      "id": "top-of-descent",
+      "topic": "The continuous descent",
+      "text": "You must lose 1,800 ft on a 3° path. Where does the descent begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 NM before the point",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "9 NM before the point"
+        },
+        {
+          "id": "c",
+          "text": "Over the final approach fix whatever its distance"
+        },
+        {
+          "id": "d",
+          "text": "3 NM before the point"
+        }
+      ],
+      "why": "About 300 ft per nautical mile on a 3° path: 1,800 ft takes about 6 NM."
+    },
+    {
+      "id": "headwind-rate",
+      "topic": "The continuous descent",
+      "text": "Flying the same 3° path, you descend into a strong headwind. Compared with calm air, the descent rate you need is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Higher"
+        },
+        {
+          "id": "b",
+          "text": "Lower",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The same"
+        },
+        {
+          "id": "d",
+          "text": "Zero until the wind drops"
+        }
+      ],
+      "why": "The rate is about five times the ground speed. A headwind lowers the ground speed, so the same path needs less rate."
+    },
+    {
+      "id": "table-check",
+      "topic": "The continuous descent",
+      "text": "At 4 NM your table says 1,300 ft, and the altimeter reads 1,450 ft. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: being high is always safe"
+        },
+        {
+          "id": "b",
+          "text": "Dive to 1,300 ft at once"
+        },
+        {
+          "id": "c",
+          "text": "Increase the rate a little and check again at 3 NM",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Level off until the path catches up"
+        }
+      ],
+      "why": "A small correction to the rate, checked at the next mile, brings you back to the path without a dive. Leveling off makes it worse; diving unstabilizes the approach."
+    },
+    {
+      "id": "where-table",
+      "topic": "The continuous descent",
+      "text": "When is the descent table for a VOR approach best worked out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the ground or in cruise, before the approach",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "At minimums"
+        },
+        {
+          "id": "c",
+          "text": "Once established inbound"
+        },
+        {
+          "id": "d",
+          "text": "At the top of descent"
+        }
+      ],
+      "why": "Arithmetic in cloud, close to the ground, competes with flying the needle. Written beforehand, the table turns each check into a glance."
+    },
+    {
+      "id": "dme-not-threshold",
+      "topic": "The continuous descent",
+      "text": "The VOR is 1 NM past the threshold, on the airport. You write your table by the DME. What must you account for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The DME reads 1 NM more than your distance from the threshold",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The DME reads 1 NM less than your distance from the threshold"
+        },
+        {
+          "id": "c",
+          "text": "DME is not used on the final approach"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: the DME is distance to the runway"
+        }
+      ],
+      "why": "The DME counts from the VOR. With the VOR beyond the threshold, every DME reading is a mile more than the distance to the threshold, and the table is shifted by it."
+    },
+    {
+      "id": "sector",
+      "topic": "Holds and entries",
+      "text": "A hold has its inbound course 090° to the VOR and right turns. You arrive heading 090°, along the inbound course. Which entry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parallel"
+        },
+        {
+          "id": "b",
+          "text": "Teardrop"
+        },
+        {
+          "id": "c",
+          "text": "Direct",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "None: ask ATC for vectors"
+        }
+      ],
+      "why": "Arriving along the inbound course you are in the direct sector: at the fix, turn right and fly the hold."
+    },
+    {
+      "id": "parallel-turn",
+      "topic": "Holds and entries",
+      "text": "In a parallel entry, after a minute on the outbound heading on the side away from the hold, which way do you turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hold’s direction, as always"
+        },
+        {
+          "id": "b",
+          "text": "Away from the hold, the shorter way"
+        },
+        {
+          "id": "c",
+          "text": "Toward the holding side, through more than half a circle",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Whichever way is shorter to the fix"
+        }
+      ],
+      "why": "The parallel entry turns back across toward the holding side, where the protected airspace is. Turning the other way would take you outside it."
+    },
+    {
+      "id": "teardrop-entry",
+      "topic": "Holds and entries",
+      "text": "What does a teardrop entry do after crossing the fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flies the outbound heading on the non-holding side"
+        },
+        {
+          "id": "b",
+          "text": "Circles the fix once"
+        },
+        {
+          "id": "c",
+          "text": "Turns straight onto the inbound course"
+        },
+        {
+          "id": "d",
+          "text": "Flies 30° off the outbound heading into the holding side, then turns the hold’s way onto the inbound course",
+          "correct": true
+        }
+      ],
+      "why": "The teardrop turns you around inside the holding side, with one turn the hold’s own way at the end. A base turn has the same shape."
+    },
+    {
+      "id": "decide-early",
+      "topic": "Holds and entries",
+      "text": "When should you decide which entry to fly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Before reaching the fix, from your heading and the sectors",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "After the first minute outbound"
+        },
+        {
+          "id": "c",
+          "text": "When ATC tells you"
+        },
+        {
+          "id": "d",
+          "text": "At the fix, by the heading you have then"
+        }
+      ],
+      "why": "Decided at the fix, the turn starts late and wide. Decided before, you cross the fix already knowing which way to turn."
+    },
+    {
+      "id": "base-turn-sector",
+      "topic": "Holds and entries",
+      "text": "You arrive at the VOR from the opposite direction to a base turn’s outbound course. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn onto the outbound course anyway, the shorter way"
+        },
+        {
+          "id": "b",
+          "text": "Enter the published hold with the right entry, then join the base turn",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Fly the base turn the other way round"
+        },
+        {
+          "id": "d",
+          "text": "Descend to minimums and fly the final course"
+        }
+      ],
+      "why": "A base turn is joined directly only from near its outbound course. From elsewhere the published hold turns you around first, inside protected airspace."
+    },
+    {
+      "id": "mda-decision",
+      "topic": "Minimums and the missed approach",
+      "text": "Flying a continuous descent, you reach the MDA and the runway is not in sight. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Circle to look for the runway"
+        },
+        {
+          "id": "b",
+          "text": "Level off at the MDA and fly on to the missed approach point"
+        },
+        {
+          "id": "c",
+          "text": "Go around at once, climbing straight ahead on the final course",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Descend 100 ft more to look"
+        }
+      ],
+      "why": "On a continuous descent the MDA is used as a decision altitude: no level-off. Climb straight ahead, and make the missed approach’s turns from the missed approach point."
+    },
+    {
+      "id": "missed-route",
+      "topic": "Minimums and the missed approach",
+      "text": "Where does a VOR approach’s missed approach usually take you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Straight to the alternate airport"
+        },
+        {
+          "id": "b",
+          "text": "Back to the final approach fix to try again at once"
+        },
+        {
+          "id": "c",
+          "text": "Anywhere you choose, at a safe altitude"
+        },
+        {
+          "id": "d",
+          "text": "Along the published route and altitude, often back to the VOR to hold",
+          "correct": true
+        }
+      ],
+      "why": "The missed approach is flown as published unless ATC says otherwise. Many end in a hold at the VOR, ready for another approach or a diversion."
+    }
+  ]
+}

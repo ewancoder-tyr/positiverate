@@ -1,0 +1,1314 @@
+{
+  "exerciseId": "instrument-hold",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "nav1CdiDots",
+      "label": "Course deviation",
+      "unit": "dots"
+    },
+    {
+      "field": "nav1DmeNm",
+      "label": "Distance from the VOR",
+      "unit": "NM"
+    },
+    {
+      "field": "altitudeFtMsl",
+      "label": "Altitude",
+      "unit": "ft"
+    },
+    {
+      "field": "bankDeg",
+      "label": "Bank (right is positive)",
+      "unit": "°"
+    }
+  ],
+  "parts": [
+    {
+      "id": "direct",
+      "title": "The direct entry",
+      "entry": "level",
+      "tasks": [
+        "direct"
+      ],
+      "brief": {
+        "do": "Arrive at the VOR from the direct entry sector, turn right at it to the outbound heading, and fly the hold: one minute outbound, a standard-rate turn to the inbound course, and the needle centered back to the VOR. Then once around again.",
+        "feel": "The simplest of the three: the turn at the VOR is already the hold’s own turn.",
+        "why": "Most arrivals at a hold are direct entries. Flying it cleanly first leaves room to think about the other two."
+      }
+    },
+    {
+      "id": "parallel",
+      "title": "The parallel entry",
+      "entry": "level",
+      "tasks": [
+        "parallel"
+      ],
+      "brief": {
+        "do": "Arrive at the VOR from the parallel entry sector. Turn at it to the outbound heading, but fly it on the side away from the hold. After one minute turn left, toward the hold, through more than half a circle, and fly back to the VOR. Then fly the hold once around.",
+        "feel": "The left turn feels wrong in a hold with right turns: it is what brings you back across to the holding side.",
+        "why": "Arriving head-on from the side away from the hold, a right turn at the VOR would take you out of the airspace the hold protects. The parallel entry keeps you inside it."
+      }
+    },
+    {
+      "id": "teardrop",
+      "title": "The teardrop entry",
+      "entry": "level",
+      "tasks": [
+        "teardrop"
+      ],
+      "brief": {
+        "do": "Arrive at the VOR from the teardrop entry sector. At it, turn to 30° off the outbound heading toward the holding side, fly one minute, then turn right to the inbound course and center the needle back to the VOR. Then fly the hold once around.",
+        "feel": "A long right turn at the end of the leg, rolling out already close to the inbound course.",
+        "why": "Arriving from behind the hold on its own side, the teardrop turns you around inside the hold’s airspace with one turn the hold’s own way. The base turn of a VOR approach is the same shape."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "direct",
+      "title": "The direct entry",
+      "how": [
+        "Before the VOR, place yourself in the direct entry sector, and hold one altitude.",
+        "Start the timer at the VOR, and again abeam it on the outbound leg.",
+        "Standard-rate turns, the needle centered on the inbound course."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the VOR, and set your hold’s inbound course. Fly to the VOR from the direct entry sector, level.",
+          "phase": "To the VOR"
+        },
+        {
+          "after": "toward",
+          "say": "At the VOR, start the timer, and turn right to the outbound heading.",
+          "phase": "Entry"
+        },
+        {
+          "after": "overhead",
+          "say": "Turn right, standard rate, to the outbound heading."
+        },
+        {
+          "after": "out",
+          "say": "Roll out on the outbound heading."
+        },
+        {
+          "after": "leg",
+          "say": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "back",
+          "say": "Turn right, standard rate, to the inbound course, and center the needle."
+        },
+        {
+          "after": "inbound",
+          "say": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter."
+        },
+        {
+          "after": "fix",
+          "say": "Over the VOR: start the timer, and turn right, standard rate, to the outbound heading.",
+          "phase": "The hold"
+        },
+        {
+          "after": "hold-turn",
+          "say": "Roll out on the outbound heading."
+        },
+        {
+          "after": "hold-out",
+          "say": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "hold-leg",
+          "say": "Turn right, standard rate, to the inbound course, and center the needle."
+        },
+        {
+          "after": "hold-in",
+          "say": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1DmeNm",
+        "altitudeFtMsl",
+        "bankDeg"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "toward",
+            "text": "Tune and identify the VOR, and set your hold’s inbound course. Fly to the VOR from the direct entry sector, level.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "overhead",
+            "text": "At the VOR, start the timer, and turn right to the outbound heading.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "text": "Turn right, standard rate, to the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "leg",
+            "text": "Roll out on the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "text": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 1.3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "inbound",
+            "text": "Turn right, standard rate, to the inbound course, and center the needle.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "fix",
+            "text": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-turn",
+            "text": "Over the VOR: start the timer, and turn right, standard rate, to the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-out",
+            "text": "Roll out on the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-leg",
+            "text": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 1.3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-in",
+            "text": "Turn right, standard rate, to the inbound course, and center the needle.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-fix",
+            "text": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held within 100 ft",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "fromStep": "toward",
+          "step": "hold-fix"
+        },
+        {
+          "id": "leg-time",
+          "type": "duration",
+          "label": "Entry leg about one minute",
+          "category": "duration",
+          "limit": 45,
+          "fromStep": "leg",
+          "step": "back"
+        },
+        {
+          "id": "hold-out-time",
+          "type": "duration",
+          "label": "Outbound leg about one minute",
+          "category": "duration",
+          "limit": 45,
+          "fromStep": "hold-out",
+          "step": "hold-leg"
+        },
+        {
+          "id": "inbound-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale inbound",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "hold-in",
+          "step": "hold-fix"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "VOR identified",
+          "text": "Identified the VOR by its Morse code before using it"
+        },
+        {
+          "id": "sector",
+          "type": "manual",
+          "label": "Sector",
+          "text": "Arrived from the direct entry sector, worked out before reaching the VOR"
+        },
+        {
+          "id": "timer",
+          "type": "manual",
+          "label": "Timed",
+          "text": "Started the timer at the VOR and abeam it, and turned at one minute"
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "title": "The parallel entry",
+      "how": [
+        "Before the VOR, place yourself in the parallel entry sector, and hold one altitude.",
+        "Start the timer at the VOR, and again abeam it on the outbound leg.",
+        "Standard-rate turns, the needle centered on the inbound course."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the VOR, and set your hold’s inbound course. Fly to the VOR from the parallel entry sector, level.",
+          "phase": "To the VOR"
+        },
+        {
+          "after": "toward",
+          "say": "At the VOR, start the timer, and turn to the outbound heading, on the side away from the hold.",
+          "phase": "Entry"
+        },
+        {
+          "after": "overhead",
+          "say": "Roll out parallel to the inbound course, flying away from the VOR on the side away from the hold."
+        },
+        {
+          "after": "leg",
+          "say": "Outbound. One minute, then turn left, toward the hold. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "out",
+          "say": "Turn left, standard rate, through more than half a circle, and fly back to the VOR."
+        },
+        {
+          "after": "back",
+          "say": "Wings level, to the VOR. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "fix",
+          "say": "Over the VOR: start the timer, and turn right, standard rate, to the outbound heading.",
+          "phase": "The hold"
+        },
+        {
+          "after": "hold-turn",
+          "say": "Roll out on the outbound heading."
+        },
+        {
+          "after": "hold-out",
+          "say": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "hold-leg",
+          "say": "Turn right, standard rate, to the inbound course, and center the needle."
+        },
+        {
+          "after": "hold-in",
+          "say": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1DmeNm",
+        "altitudeFtMsl",
+        "bankDeg"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "toward",
+            "text": "Tune and identify the VOR, and set your hold’s inbound course. Fly to the VOR from the parallel entry sector, level.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "overhead",
+            "text": "At the VOR, start the timer, and turn to the outbound heading, on the side away from the hold.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "leg",
+            "text": "Roll out parallel to the inbound course, flying away from the VOR on the side away from the hold.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "text": "Outbound. One minute, then turn left, toward the hold. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "<=",
+                "value": -10
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 1.3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "text": "Turn left, standard rate, through more than half a circle, and fly back to the VOR.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              },
+              {
+                "field": "headingDegMag",
+                "op": "turned",
+                "value": -200,
+                "tol": 40,
+                "other": "leg"
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "fix",
+            "text": "Wings level, to the VOR. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-turn",
+            "text": "Over the VOR: start the timer, and turn right, standard rate, to the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-out",
+            "text": "Roll out on the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-leg",
+            "text": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 1.3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-in",
+            "text": "Turn right, standard rate, to the inbound course, and center the needle.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-fix",
+            "text": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held within 100 ft",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "fromStep": "toward",
+          "step": "hold-fix"
+        },
+        {
+          "id": "leg-time",
+          "type": "duration",
+          "label": "Entry leg about one minute",
+          "category": "duration",
+          "limit": 45,
+          "fromStep": "leg",
+          "step": "out"
+        },
+        {
+          "id": "hold-out-time",
+          "type": "duration",
+          "label": "Outbound leg about one minute",
+          "category": "duration",
+          "limit": 45,
+          "fromStep": "hold-out",
+          "step": "hold-leg"
+        },
+        {
+          "id": "inbound-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale inbound",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "hold-in",
+          "step": "hold-fix"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "VOR identified",
+          "text": "Identified the VOR by its Morse code before using it"
+        },
+        {
+          "id": "sector",
+          "type": "manual",
+          "label": "Sector",
+          "text": "Arrived from the parallel entry sector, worked out before reaching the VOR"
+        },
+        {
+          "id": "timer",
+          "type": "manual",
+          "label": "Timed",
+          "text": "Started the timer at the VOR and abeam it, and turned at one minute"
+        }
+      ]
+    },
+    {
+      "id": "teardrop",
+      "title": "The teardrop entry",
+      "how": [
+        "Before the VOR, place yourself in the teardrop entry sector, and hold one altitude.",
+        "Start the timer at the VOR, and again abeam it on the outbound leg.",
+        "Standard-rate turns, the needle centered on the inbound course."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the VOR, and set your hold’s inbound course. Fly to the VOR from the teardrop entry sector, level.",
+          "phase": "To the VOR"
+        },
+        {
+          "after": "toward",
+          "say": "At the VOR, start the timer, and turn to thirty degrees off the outbound heading, toward the hold.",
+          "phase": "Entry"
+        },
+        {
+          "after": "overhead",
+          "say": "Roll out thirty degrees off the outbound heading, on the holding side."
+        },
+        {
+          "after": "leg",
+          "say": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "out",
+          "say": "Turn right, standard rate, to the inbound course, and center the needle."
+        },
+        {
+          "after": "inbound",
+          "say": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter."
+        },
+        {
+          "after": "fix",
+          "say": "Over the VOR: start the timer, and turn right, standard rate, to the outbound heading.",
+          "phase": "The hold"
+        },
+        {
+          "after": "hold-turn",
+          "say": "Roll out on the outbound heading."
+        },
+        {
+          "after": "hold-out",
+          "say": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter."
+        },
+        {
+          "after": "hold-leg",
+          "say": "Turn right, standard rate, to the inbound course, and center the needle."
+        },
+        {
+          "after": "hold-in",
+          "say": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1DmeNm",
+        "altitudeFtMsl",
+        "bankDeg"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "toward",
+            "text": "Tune and identify the VOR, and set your hold’s inbound course. Fly to the VOR from the teardrop entry sector, level.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1
+          },
+          {
+            "id": "overhead",
+            "text": "At the VOR, start the timer, and turn to thirty degrees off the outbound heading, toward the hold.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "leg",
+            "text": "Roll out thirty degrees off the outbound heading, on the holding side.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "text": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 1.3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "inbound",
+            "text": "Turn right, standard rate, to the inbound course, and center the needle.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "fix",
+            "text": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-turn",
+            "text": "Over the VOR: start the timer, and turn right, standard rate, to the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-out",
+            "text": "Roll out on the outbound heading.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-leg",
+            "text": "Outbound. One minute, then turn right. Eyes on the attitude indicator, with a glance at the heading and the altimeter.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": ">=",
+                "value": 10
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 1.3
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-in",
+            "text": "Turn right, standard rate, to the inbound course, and center the needle.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "id": "hold-fix",
+            "text": "Established inbound. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.5
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "altitudeFtMsl",
+                "op": "within",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "altitude",
+          "type": "deviation",
+          "label": "Altitude held within 100 ft",
+          "field": "altitudeFtMsl",
+          "category": "altitude",
+          "limit": 100,
+          "unit": " ft",
+          "fromStep": "toward",
+          "step": "hold-fix"
+        },
+        {
+          "id": "leg-time",
+          "type": "duration",
+          "label": "Entry leg about one minute",
+          "category": "duration",
+          "limit": 45,
+          "fromStep": "leg",
+          "step": "out"
+        },
+        {
+          "id": "hold-out-time",
+          "type": "duration",
+          "label": "Outbound leg about one minute",
+          "category": "duration",
+          "limit": 45,
+          "fromStep": "hold-out",
+          "step": "hold-leg"
+        },
+        {
+          "id": "inbound-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale inbound",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "hold-in",
+          "step": "hold-fix"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "VOR identified",
+          "text": "Identified the VOR by its Morse code before using it"
+        },
+        {
+          "id": "sector",
+          "type": "manual",
+          "label": "Sector",
+          "text": "Arrived from the teardrop entry sector, worked out before reaching the VOR"
+        },
+        {
+          "id": "timer",
+          "type": "manual",
+          "label": "Timed",
+          "text": "Started the timer at the VOR and abeam it, and turned at one minute"
+        }
+      ]
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}
