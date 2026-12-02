@@ -224,6 +224,8 @@ public sealed record TelemetrySample
     public double? GpsDistanceNm { get; init; }
     public double? GpsBearingDeg { get; init; }
     public double? GpsCdiDots { get; init; }
+    /// <summary>The GPS's vertical deviation, dots, on an approach that has a glidepath (LPV, LNAV/VNAV, LNAV+V).</summary>
+    public double? GpsGlidepathDots { get; init; }
     public bool? OuterMarker { get; init; }
     public bool? MiddleMarker { get; init; }
     public bool? InnerMarker { get; init; }

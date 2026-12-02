@@ -47,6 +47,7 @@ public sealed class Cues
     // The needle in front of the student already shows which way to fly: the cue names only which one to work.
     private const string CourseNeedle = "Course. Center the needle.";
     private const string Glideslope = "Glideslope. Center the needle.";
+    private const string GpsGlidepath = "Glidepath. Center the needle.";
 
     /// <summary>A bank limit this small asks for level wings, a larger one for less bank.</summary>
     private const double LevelWingsDeg = 10;
@@ -81,6 +82,7 @@ public sealed class Cues
         ["nav1CdiDots"] = 0.25,
         ["gpsCdiDots"] = 0.25,
         ["nav1GlideslopeDots"] = 0.25,
+        ["gpsGlidepathDots"] = 0.25,
     };
 
     /// <summary>Null for a quantity the instructor has no cue for.</summary>
@@ -91,7 +93,7 @@ public sealed class Cues
     [
         BankSteeper, BankShallower, WingsLevel, Low, High, Slow, Fast, Climbing, Descending, Ball, Heading, RateLow, RateHigh,
         ComeLeft, ComeRight, PathHigh, PathLow, NoseDown, NoseUp, EaseOff, PullMore, SlowDown, Faster, MorePower, LessPower, Aligned, Drifting, Sinking,
-        CourseNeedle, Glideslope,
+        CourseNeedle, Glideslope, GpsGlidepath,
     ];
 
     private readonly Dictionary<string, double> _missedSince = [];
@@ -146,6 +148,7 @@ public sealed class Cues
             "runwayDriftKt" => Drifting,
             "nav1CdiDots" or "gpsCdiDots" => CourseNeedle,
             "nav1GlideslopeDots" => Glideslope,
+            "gpsGlidepathDots" => GpsGlidepath,
             _ => null,
         };
     }
