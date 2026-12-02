@@ -1,0 +1,51 @@
+{
+  "id": "navigraph-ifr-05",
+  "kind": "study",
+  "title": "Read and watch: RNP LNAV approach",
+  "tagline": "Navigraph Academy, IFR Approaches. Text and video.",
+  "briefing": "An approach flown on the GPS alone: what RNAV and RNP mean, how the GPS knows its position is good enough to fly close to the ground, and what the needle’s modes tell you. Then the LNAV approach itself, loaded from the database, checked against the chart, and flown to minimums. The lesson here flies it twice: once to minimums and a missed approach, once to a landing.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "gps-integrity",
+    "rnav-approach",
+    "cdfa"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "IFR Approaches: RNP LNAV Approach",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches/l/h3K2GX/rnp-lnav-approach"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches/l/h3K2GX/rnp-lnav-approach/preflight",
+        "note": "Needs a Navigraph account. Their flight runs in Microsoft Flight Simulator with a G1000: read what it asks for, then fly the lesson here instead, on any panel and at any airport with an RNAV (GPS) approach."
+      }
+    ],
+    "lookFor": [
+      "The difference between RNAV and RNP, and what LNAV names.",
+      "How many satellites a position needs, and how many the GPS needs to check it (RAIM) or to throw out a faulty one (FDE).",
+      "The needle’s modes beside it (ENR, TERM, LNAV, LNAV+V, LPV, MAPR), and how wide full scale is in each.",
+      "Why the needle grows more sensitive on the final approach.",
+      "How to load the approach and what to check against the chart before flying it.",
+      "Where the missed approach point is, and how to set the minimums so the panel calls them.",
+      "What the glide path shown on an LNAV approach is, and why it does not replace the chart’s altitudes."
+    ],
+    "then": [
+      "instrument-rnav"
+    ]
+  },
+  "context": {
+    "text": "Most runways without an ILS have an approach built from GPS fixes alone. Flown to LNAV minimums it gives a course and no vertical guidance you may rely on: the same continuous descent as a VOR approach, with the database and the satellites in place of the station.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Flying Handbook, Chapter 9: Navigation Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  }
+}

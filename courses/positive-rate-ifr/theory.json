@@ -873,6 +873,170 @@
     ]
   },
   {
+    "id": "gps-integrity",
+    "title": "RNAV, RNP, and the GPS’s own check",
+    "tagline": "How the GPS finds its position, how it knows the position is good enough, and what it does when it isn’t.",
+    "points": [
+      {
+        "text": "RNAV, area navigation, is flying between any points the aircraft knows, not only to and from radio stations. In a Cessna 172 it comes from the GPS; larger aircraft can also take it from DME stations or an inertial system."
+      },
+      {
+        "text": "RNP, required navigation performance, is RNAV that watches its own accuracy and warns you when it can’t meet what the procedure needs. An approach on the GPS asks for exactly that, and the chart names it RNAV (GPS) in the United States, RNP or RNAV (GNSS) in much of the world."
+      }
+    ],
+    "sections": [
+      {
+        "title": "A position from the satellites",
+        "points": [
+          {
+            "text": "Each satellite sends where it is and the exact time. The receiver measures how long each signal took, and from four satellites works out four unknowns: latitude, longitude, altitude, and the error of its own clock."
+          },
+          {
+            "text": "The position can be wrong: the signal slowed in the atmosphere or reflected, a satellite’s clock or orbit off, or satellites bunched together in one part of the sky. On a route a small error does no harm; close to the ground on an approach it can."
+          }
+        ]
+      },
+      {
+        "title": "RAIM and FDE",
+        "points": [
+          {
+            "text": "RAIM, receiver autonomous integrity monitoring: the receiver checks itself, comparing the fixes from different sets of satellites. To see that one measurement is wrong it needs a fifth satellite, or four and the altitude from the altimeter."
+          },
+          {
+            "text": "FDE, fault detection and exclusion: with a sixth satellite, or five and the altimeter, it can also tell which measurement is wrong, leave it out, and carry on."
+          },
+          {
+            "text": "RAIM is each aircraft’s own, worked out for itself alone, and it needs nothing on the ground."
+          },
+          {
+            "text": "A WAAS GPS, such as the G1000 or the GNS 530W, also receives corrections and integrity from satellites of its own. That is what makes approaches with vertical guidance possible. Without WAAS, check before the flight that RAIM is predicted at your destination for your arrival time (AIM 1-1-17)."
+          }
+        ]
+      },
+      {
+        "title": "When it can’t vouch for itself",
+        "points": [
+          {
+            "text": "The GPS says so: on the G1000 a loss-of-integrity flag beside the needle (LOI), or a message that the approach has been downgraded."
+          },
+          {
+            "text": "Before the final approach fix, don’t start the approach. After it, fly the missed approach."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-17: Global Positioning System (GPS)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "FAA Instrument Flying Handbook, Chapter 9: Navigation Systems",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_flying_handbook"
+      }
+    ]
+  },
+  {
+    "id": "rnav-approach",
+    "title": "The RNAV (GPS) approach",
+    "tagline": "Fixes from the database, a needle that narrows as the runway nears, and minimums for the guidance you have.",
+    "figure": {
+      "src": "cdi-scale.webp",
+      "alt": "Top view of a final approach course to a runway, with a shaded corridor around it: wide far out, half as wide nearer in, then narrowing to a thin band at the final approach fix and almost to a point at the runway.",
+      "caption": "How far the needle’s full scale reaches either side of the course: 2 NM en route, 1 NM in the terminal area, narrowing over the 2 NM before the final approach fix to 0.3 NM or less.",
+      "key": [
+        {
+          "color": "amber",
+          "label": "Full scale either side"
+        },
+        {
+          "color": "sky",
+          "label": "Final approach course"
+        }
+      ]
+    },
+    "points": [
+      {
+        "text": "An RNAV (GPS) approach needs nothing on the ground. Its fixes, its final course, and its missed approach all come from the GPS’s database, and the GPS checks its own position against the satellites."
+      },
+      {
+        "text": "The chart gives a line of minimums for each kind of guidance: LPV, LNAV/VNAV, LP, and LNAV. LNAV is lateral guidance only, like a localizer with no glide slope, flown to a minimum descent altitude. It is usually the highest line, and any GPS approved for approaches can fly it."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The needle and its mode",
+        "points": [
+          {
+            "text": "With the GPS on the needle (magenta on the G1000, chosen with the CDI key), a mode is shown beside it, and it sets how far full scale reaches either side of the course."
+          },
+          {
+            "text": "ENR, en route: 2 NM. TERM, terminal, within 30 NM of the airport and on the approach’s first legs: 1 NM. Over the 2 NM before the final approach fix, the scale narrows to the approach mode’s: LNAV, LNAV+V, or LPV, 0.3 NM or less. MAPR, on the missed approach: 0.3 NM."
+          },
+          {
+            "text": "So the same needle movement means less and less distance as the runway nears, and corrections must grow smaller with it. The ILS does the same, because its beam is an angle that narrows toward the runway."
+          },
+          {
+            "text": "If the mode has not changed to LNAV by the final approach fix, the GPS is not giving approach guidance: don’t descend, and fly the missed approach."
+          }
+        ]
+      },
+      {
+        "title": "The advisory glide path",
+        "points": [
+          {
+            "text": "On many LNAV approaches the G1000 draws a glide path anyway and shows LNAV+V. It is advisory: a help to fly a steady descent, not vertical guidance."
+          },
+          {
+            "text": "The minimums are still LNAV’s, a minimum descent altitude, and every altitude on the chart still rules. Check the height against the chart at every fix and every mile, as on a VOR approach."
+          }
+        ]
+      },
+      {
+        "title": "Before you trust it",
+        "points": [
+          {
+            "text": "The database current: an approach is flown only from a current database (the AIRAC cycle), loaded whole by its name, never typed in fix by fix or changed."
+          },
+          {
+            "text": "Read it back against the chart: each fix and its order, the altitude restrictions, the final approach fix, the missed approach point, and the missed approach. The runway number matching proves nothing about the rest."
+          },
+          {
+            "text": "The GPS on the needle, not the VOR or localizer: the autopilot’s NAV follows whatever the needle shows."
+          },
+          {
+            "text": "The minimum descent altitude set as the minimums (on the G1000, BARO minimums from the timer and reference key), so the panel calls it."
+          }
+        ]
+      },
+      {
+        "title": "The missed approach point",
+        "points": [
+          {
+            "text": "On an RNAV approach the missed approach point is a fix, often at the threshold."
+          },
+          {
+            "text": "Past it the GPS stops sequencing (SUSP on the G1000) and shows the final course extended. Tell it to continue, and it gives the missed approach with the needle in MAPR."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "FAA Instrument Procedures Handbook, Chapter 4: Approaches",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-17: Global Positioning System (GPS)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "label": "Aeronautical Information Manual (AIM) 5-4-5: Instrument approach procedure charts",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  {
     "id": "illusions",
     "additional": true,
     "title": "Why the body misleads in cloud",
