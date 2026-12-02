@@ -78,7 +78,7 @@ A lesson can be flown in more than one way, such as on a steam-gauge panel and o
 
 ## Exams
 
-`exams/<id>.json` holds `id`, `title`, `version`, `passPercent`, an optional `intro`, and `questions`: each with an `id`, a `text`, an optional `topic` and `why`, and `options` with `"correct": true` on the right ones. More than one correct option makes it a question where every one that applies is chosen. Name the exam in the stage's milestone lesson with `"exam": "<id>"`; the milestone is then done by passing the exam. Raise `version` when a change alters what a set of answers scores.
+`exams/<id>.json` holds `id`, `title`, `version`, `passPercent`, an optional `intro`, and `questions`: each with an `id`, a `text`, an optional `topic` and `why`, and `options` with `"correct": true` on the right ones. More than one correct option makes it a question where every one that applies is chosen. Name the exam in the stage's milestone lesson with `"exam": "<id>"`; the milestone is then done by passing the exam, or marked done by hand like any lesson. Raise `version` when a change alters what a set of answers scores.
 
 ## Checklists
 
