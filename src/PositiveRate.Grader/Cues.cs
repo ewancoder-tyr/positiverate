@@ -45,7 +45,7 @@ public sealed class Cues
     private const string Drifting = "You are drifting. Stop the drift.";
     private const string Sinking = "Sink rate. Ease the descent.";
     // The needle in front of the student already shows which way to fly: the cue names only which one to work.
-    private const string Localizer = "Localizer. Center the needle.";
+    private const string CourseNeedle = "Course. Center the needle.";
     private const string Glideslope = "Glideslope. Center the needle.";
 
     /// <summary>A bank limit this small asks for level wings, a larger one for less bank.</summary>
@@ -90,7 +90,7 @@ public sealed class Cues
     [
         BankSteeper, BankShallower, WingsLevel, Low, High, Slow, Fast, Climbing, Descending, Ball, Heading, RateLow, RateHigh,
         ComeLeft, ComeRight, PathHigh, PathLow, NoseDown, NoseUp, EaseOff, PullMore, SlowDown, Faster, MorePower, LessPower, Aligned, Drifting, Sinking,
-        Localizer, Glideslope,
+        CourseNeedle, Glideslope,
     ];
 
     private readonly Dictionary<string, double> _missedSince = [];
@@ -143,7 +143,7 @@ public sealed class Cues
             "engineRpm" => side < 0 ? MorePower : side > 0 ? LessPower : null,
             "runwayHeadingOffDeg" => Aligned,
             "runwayDriftKt" => Drifting,
-            "nav1CdiDots" => Localizer,
+            "nav1CdiDots" => CourseNeedle,
             "nav1GlideslopeDots" => Glideslope,
             _ => null,
         };
