@@ -1,0 +1,94 @@
+{
+  "id": "instrument-hold",
+  "kind": "maneuver",
+  "title": "Holding entries",
+  "tagline": "A hold over a VOR, entered three ways: direct, parallel, and teardrop.",
+  "briefing": "Today you fly a hold over a VOR in cloud and enter it three times, once from each sector: direct, parallel, and teardrop. A hold is where ATC parks you, and the published hold at a VOR is how a full procedure approach turns you around when you arrive from the wrong side.",
+  "setup": [
+    "A VOR with DME, and a hold at it: the one published there, or one of your own with right turns and a chosen inbound course, at an altitude at or above the area’s minimum.",
+    "The three sectors drawn for your hold before you fly: the line through the VOR at 70° to the inbound course, on the holding side, splits them.",
+    "In the air, 5 NM or more from the VOR, in the sector of the entry you fly next.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud, with its base 1,000 ft above the ground at the lowest.",
+    "Straight-and-level cruise, trimmed, about 100 KIAS."
+  ],
+  "sections": [
+    {
+      "title": "Every entry",
+      "steps": [
+        "Tune the VOR, identify its Morse code, and set the hold’s inbound course.",
+        "Work out your sector before the VOR, and say the entry aloud.",
+        "At the VOR, start the timer. Hold one altitude all the way round.",
+        "After the entry, the hold once around: right turns at standard rate, one minute outbound timed from abeam the VOR, the needle centered inbound."
+      ]
+    },
+    {
+      "title": "Direct",
+      "steps": [
+        "At the VOR, turn right to the outbound heading, and fly the hold."
+      ]
+    },
+    {
+      "title": "Parallel",
+      "steps": [
+        "At the VOR, turn to the outbound heading, on the side away from the hold.",
+        "After one minute, turn left, toward the hold, through more than half a circle.",
+        "Fly back to the VOR, or intercept the inbound course to it."
+      ]
+    },
+    {
+      "title": "Teardrop",
+      "steps": [
+        "At the VOR, turn to 30° off the outbound heading, toward the holding side.",
+        "After one minute, turn right to the inbound course, and center the needle."
+      ]
+    }
+  ],
+  "standards": [
+    "Altitude within 100 ft.",
+    "Each outbound leg at least 45 s, timed to one minute.",
+    "Course needle within half scale inbound."
+  ],
+  "targets": [],
+  "theory": [
+    "course-reversal"
+  ],
+  "instructorNotes": [
+    {
+      "text": "A standard hold turns right. In still air the inbound leg takes one minute at or below 14,000 ft MSL; timing outbound starts over or abeam the fix, whichever is later.",
+      "source": "AIM 5-3-8"
+    },
+    {
+      "text": "The entries are recommended, not required: what is required is to stay inside the holding airspace, which lies on the holding side. The three entries are the simplest ways to do that.",
+      "source": "AIM 5-3-8"
+    },
+    {
+      "text": "The prompts and the steps are written for a hold with right turns, the standard. A hold with left turns mirrors every entry: fly one of those on your own once this lesson is passed.",
+      "source": "Course note"
+    },
+    {
+      "text": "Each part waits for the turn its entry makes: the parallel entry’s left turn, the others’ right. A turn the other way is not taken for the entry.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "Deciding the entry at the VOR instead of before it.",
+    "The timer started at the VOR on the hold’s outbound leg, instead of abeam it.",
+    "In the parallel entry, turning right after the first minute, away from the holding side.",
+    "Chasing the needle near the VOR, where it swings fastest.",
+    "Letting the altitude go while the eyes are on the clock."
+  ],
+  "context": {
+    "text": "A hold is a racetrack tied to a fix: one minute each way, turns at standard rate, inside airspace protected for it. Where you arrive from decides how you join it, and the 70° line drawn through the fix decides which entry that is.",
+    "readMore": [
+      {
+        "label": "Aeronautical Information Manual (AIM) 5-3-8: Holding",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Arrive at a VOR from each sector of its hold in turn, and enter it: direct, parallel, and teardrop. After each entry, fly the hold once around: right turns at standard rate, one minute outbound, the needle centered inbound, one altitude throughout.",
+    "feel": "Each entry is planned before the VOR and flown by the clock after it. The parallel entry’s left turn feels backwards the first time.",
+    "why": "A hold is where ATC sends you to wait, and at a VOR with no radar it is how an approach turns you around. Picking the entry early, and flying it by the clock, keeps you inside the airspace protected for it."
+  }
+}

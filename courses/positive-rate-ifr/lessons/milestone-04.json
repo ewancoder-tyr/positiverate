@@ -1,0 +1,29 @@
+{
+  "id": "milestone-04",
+  "kind": "milestone",
+  "title": "You can fly a VOR approach",
+  "tagline": "Stage 4 complete: The VOR approach.",
+  "briefing": "You can fly a full procedure VOR approach in cloud: enter the course reversal by your sector, track the courses within half scale, plan and fly a continuous descent, and either land or go around at minimums without leveling off.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Say what a VOR with DME tells you, and why a VOR approach has minimums higher than an ILS.",
+      "Find on the chart the course reversal, each segment’s minimum altitude, the final approach fix, the minimums, and the missed approach.",
+      "Tell from your direction of arrival whether you may join a base turn directly, and pick the hold entry when you may not.",
+      "Fly the entry your arrival asks for, direct, parallel, or teardrop, by the instruments.",
+      "Track a VOR course outbound and inbound within half scale, and turn inbound at the published distance or time.",
+      "Write a descent table before the approach: the top of descent, the height at each mile, and the rate for your ground speed.",
+      "Fly a continuous descent from the final approach fix to minimums, never below a step-down altitude.",
+      "Go around at minimums without leveling off, and fly the missed approach back to the VOR.",
+      "Land from a VOR approach."
+    ]
+  },
+  "exam": "stage-04",
+  "context": {
+    "text": "You can fly a full procedure VOR approach in cloud: enter the course reversal by your sector, track the courses within half scale, plan and fly a continuous descent, and either land or go around at minimums without leveling off.",
+    "readMore": []
+  }
+}

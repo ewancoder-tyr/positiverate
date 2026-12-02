@@ -1,0 +1,1042 @@
+{
+  "exerciseId": "instrument-vor",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "nav1CdiDots",
+      "label": "Course deviation",
+      "unit": "dots"
+    },
+    {
+      "field": "nav1DmeNm",
+      "label": "Distance from the VOR",
+      "unit": "NM"
+    },
+    {
+      "field": "glidepathDeg",
+      "label": "Path to the runway",
+      "unit": "°"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "missed",
+      "title": "The VOR approach to minimums, and the missed approach",
+      "entry": "level",
+      "tasks": [
+        "missed"
+      ],
+      "brief": {
+        "do": "Fly to the VOR and enter the course reversal by your sector: outbound on the published course, then inbound at the published distance. Descend from your top of descent in one continuous descent, checking the height at every mile. At minimums go around: full power, the climb attitude, climb at {vy} kts, flaps up, and the published missed approach back to the VOR.",
+        "feel": "Busy before the VOR, quiet outbound, busy again on the final approach, where the descent is yours to work out and to keep. The go-around comes without a level-off: at minimums the descent simply turns into a climb.",
+        "why": "With no beam to follow down, the descent is planned before the approach and checked at every mile. A continuous descent ending in a decision at minimums is how a non-precision approach is flown safely, and the missed approach takes you back to the VOR to try again."
+      }
+    },
+    {
+      "id": "land",
+      "title": "The VOR approach to a landing",
+      "entry": "level",
+      "tasks": [
+        "land"
+      ],
+      "brief": {
+        "do": "Fly the approach again from the VOR, the same continuous descent to minimums. With the runway in sight continue: power back, flaps full below 85 kts, the PAPI to the threshold at {threshold} kts, and land on the centerline.",
+        "feel": "The runway may appear a little to one side: a VOR’s final course need not lie on the centerline. The last turn to line up is small and late.",
+        "why": "A continuous descent arrives at minimums already on a normal path to the runway, so the landing is an ordinary one, not a dive from a level segment."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "missed",
+      "title": "The VOR approach to minimums, and the missed approach",
+      "how": [
+        "Brief the chart, and write the height for each mile of the final approach before you reach the VOR.",
+        "Find your sector before the VOR, and fly its entry.",
+        "Turn inbound at the published distance or time, the way the chart shows.",
+        "Descend at your top of descent and keep descending: check the height at every mile.",
+        "At minimums, go around at once, without leveling off."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the VOR, and set the outbound course. Fly to the VOR, at or above the chart’s altitude.",
+          "phase": "To the VOR"
+        },
+        {
+          "after": "toward",
+          "say": "Work out your entry before the VOR, from the chart and your heading."
+        },
+        {
+          "after": "overhead",
+          "say": "At station passage, start the timer, and fly your entry to the outbound course.",
+          "phase": "Course reversal"
+        },
+        {
+          "after": "outbound",
+          "say": "Established outbound. Eyes on the attitude indicator, with a glance at the needle and the distance. At the published distance or time, turn the way the chart shows."
+        },
+        {
+          "after": "turn",
+          "say": "Standard rate. Set the inbound course, and center the needle with a to flag."
+        },
+        {
+          "after": "inbound",
+          "say": "Established inbound. Before landing checklist, flaps ten. Hold the altitude to your top of descent. Eyes on the attitude indicator, with a glance at the needle.",
+          "phase": "Final approach"
+        },
+        {
+          "after": "descent",
+          "say": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance."
+        },
+        {
+          "after": "minimums",
+          "say": "Minimums. Go around: full power, and the nose up to the climb attitude.",
+          "phase": "Missed approach"
+        },
+        {
+          "after": "full",
+          "say": "Positive rate. Climb at {vy:words} knots."
+        },
+        {
+          "after": "climb",
+          "say": "Flaps up. Retrim."
+        },
+        {
+          "after": "clean",
+          "say": "Climb flow, and the published missed approach, back to the VOR. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1DmeNm",
+        "glidepathDeg",
+        "heightAboveRunwayFt",
+        "airspeedKt"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "toward",
+            "text": "Tune and identify the VOR, and set the outbound course. Fly to the VOR, at or above the chart’s altitude.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "overhead",
+            "text": "Work out your entry before the VOR, from the chart and your heading.",
+            "conditions": [
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.2
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "outbound",
+            "text": "At station passage, start the timer, and fly your entry to the outbound course.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "turn",
+            "text": "Established outbound. Eyes on the attitude indicator, with a glance at the needle and the distance. At the published distance or time, turn the way the chart shows.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "inbound",
+            "text": "Standard rate. Set the inbound course, and center the needle with a to flag.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "descent",
+            "text": "Established inbound. Before landing checklist, flaps ten. Hold the altitude to your top of descent. Eyes on the attitude indicator, with a glance at the needle.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "minimums",
+            "text": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 550
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "full",
+            "text": "Minimums. Go around: full power, and the nose up to the climb attitude.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Positive rate. Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "clean",
+            "text": "Flaps up. Retrim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          },
+          {
+            "id": "away",
+            "text": "Climb flow, and the published missed approach, back to the VOR. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "floor",
+          "type": "range",
+          "label": "No lower than 1,000 ft above the airport before established inbound",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 1000,
+          "unit": " ft",
+          "fromStep": "toward",
+          "step": "inbound"
+        },
+        {
+          "id": "outbound-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale outbound",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "outbound",
+          "step": "turn"
+        },
+        {
+          "id": "final-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale, from established inbound to minimums",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "inbound",
+          "step": "minimums"
+        },
+        {
+          "id": "path",
+          "type": "range",
+          "label": "Within 0.7° of a 3° path, from the top of descent to minimums",
+          "field": "glidepathDeg",
+          "category": "altitude",
+          "min": 2.3,
+          "max": 3.7,
+          "unit": "°",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "flap-speed",
+          "type": "range",
+          "label": "At or below {vfe-10} kts with flaps 10°, in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "lowest",
+          "type": "range",
+          "label": "No lower than 500 ft above the runway in the go-around",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 500,
+          "unit": " ft",
+          "fromStep": "minimums",
+          "step": "climb"
+        },
+        {
+          "id": "climb-speed",
+          "type": "range",
+          "label": "At or above {vx} kts in the missed approach",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": "$vx",
+          "unit": " kts",
+          "fromStep": "climb",
+          "step": "away"
+        },
+        {
+          "id": "chart",
+          "type": "manual",
+          "label": "Approach briefing",
+          "text": "Briefed the chart before the VOR: the frequency and identifier, the outbound and inbound courses, the turn inbound, each segment’s altitude, the minimums, and the missed approach"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "VOR identified",
+          "text": "Identified the VOR by its Morse code before using it"
+        },
+        {
+          "id": "entry",
+          "type": "manual",
+          "label": "Entry",
+          "text": "Flew the entry for the sector you arrived in, and the published turn inbound at its distance or time"
+        },
+        {
+          "id": "table",
+          "type": "manual",
+          "label": "Descent table",
+          "text": "Wrote the height for each mile before the approach, and never below a step-down fix’s altitude before reaching it"
+        },
+        {
+          "id": "published",
+          "type": "manual",
+          "label": "Missed approach",
+          "text": "Flew the missed approach as published: its route and its altitude"
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "title": "The VOR approach to a landing",
+      "how": [
+        "Brief the chart, and write the height for each mile of the final approach before you reach the VOR.",
+        "Find your sector before the VOR, and fly its entry.",
+        "Turn inbound at the published distance or time, the way the chart shows.",
+        "Descend at your top of descent and keep descending: check the height at every mile.",
+        "Continue below minimums only with the runway in sight."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Tune and identify the VOR, and set the outbound course. Fly to the VOR, at or above the chart’s altitude.",
+          "phase": "To the VOR"
+        },
+        {
+          "after": "toward",
+          "say": "Work out your entry before the VOR, from the chart and your heading."
+        },
+        {
+          "after": "overhead",
+          "say": "At station passage, start the timer, and fly your entry to the outbound course.",
+          "phase": "Course reversal"
+        },
+        {
+          "after": "outbound",
+          "say": "Established outbound. Eyes on the attitude indicator, with a glance at the needle and the distance. At the published distance or time, turn the way the chart shows."
+        },
+        {
+          "after": "turn",
+          "say": "Standard rate. Set the inbound course, and center the needle with a to flag."
+        },
+        {
+          "after": "inbound",
+          "say": "Established inbound. Before landing checklist, flaps ten. Hold the altitude to your top of descent. Eyes on the attitude indicator, with a glance at the needle.",
+          "phase": "Final approach"
+        },
+        {
+          "after": "descent",
+          "say": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance."
+        },
+        {
+          "after": "minimums",
+          "say": "Minimums. Runway in sight: continue. Power back, flaps full below eighty five knots, and fly the PAPI.",
+          "phase": "Landing"
+        },
+        {
+          "after": "short",
+          "say": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle."
+        },
+        {
+          "after": "thr",
+          "say": "Main wheels first. Hold the nose off."
+        },
+        {
+          "after": "down",
+          "say": "Nosewheel down. Brake to taxi speed, on the centerline."
+        }
+      ],
+      "charts": [
+        "nav1CdiDots",
+        "nav1DmeNm",
+        "glidepathDeg",
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "centerlineOffsetM"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "toward",
+            "text": "Tune and identify the VOR, and set the outbound course. Fly to the VOR, at or above the chart’s altitude.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "overhead",
+            "text": "Work out your entry before the VOR, from the chart and your heading.",
+            "conditions": [
+              {
+                "field": "nav1DmeNm",
+                "op": "<=",
+                "value": 1.2
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "outbound",
+            "text": "At station passage, start the timer, and fly your entry to the outbound course.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 2
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "nav1DmeNm",
+                "op": ">=",
+                "value": 2.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "turn",
+            "text": "Established outbound. Eyes on the attitude indicator, with a glance at the needle and the distance. At the published distance or time, turn the way the chart shows.",
+            "conditions": [
+              {
+                "field": "bankDeg",
+                "op": "abs>=",
+                "value": 10
+              }
+            ],
+            "holdSeconds": 3,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "inbound",
+            "text": "Standard rate. Set the inbound course, and center the needle with a to flag.",
+            "conditions": [
+              {
+                "field": "nav1ToFrom",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "nav1ToFrom",
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "descent",
+            "text": "Established inbound. Before landing checklist, flaps ten. Hold the altitude to your top of descent. Eyes on the attitude indicator, with a glance at the needle.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "minimums",
+            "text": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 550
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "nav1CdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "short",
+            "text": "Minimums. Runway in sight: continue. Power back, flaps full below eighty five knots, and fly the PAPI.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -450
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ],
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 42.5,
+                "tol": 22.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 62,
+                "tol": 6
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Main wheels first. Hold the nose off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "Nosewheel down. Brake to taxi speed, on the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "floor",
+          "type": "range",
+          "label": "No lower than 1,000 ft above the airport before established inbound",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 1000,
+          "unit": " ft",
+          "fromStep": "toward",
+          "step": "inbound"
+        },
+        {
+          "id": "outbound-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale outbound",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "outbound",
+          "step": "turn"
+        },
+        {
+          "id": "final-course",
+          "type": "maxAbs",
+          "label": "Course needle within half scale, from established inbound to minimums",
+          "field": "nav1CdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "inbound",
+          "step": "minimums"
+        },
+        {
+          "id": "path",
+          "type": "range",
+          "label": "Within 0.7° of a 3° path, from the top of descent to minimums",
+          "field": "glidepathDeg",
+          "category": "altitude",
+          "min": 2.3,
+          "max": 3.7,
+          "unit": "°",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "flap-speed",
+          "type": "range",
+          "label": "At or below {vfe-10} kts with flaps 10°, in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "thr-height",
+          "type": "atStep",
+          "label": "Threshold crossing height",
+          "field": "heightAboveRunwayFt",
+          "min": 20,
+          "max": 65,
+          "unit": " ft",
+          "step": "thr"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "min": 56,
+          "max": "$glide",
+          "unit": " kts",
+          "step": "thr"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "Centerline at threshold",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "thr",
+          "abs": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "chart",
+          "type": "manual",
+          "label": "Approach briefing",
+          "text": "Briefed the chart before the VOR: the frequency and identifier, the outbound and inbound courses, the turn inbound, each segment’s altitude, the minimums, and the missed approach"
+        },
+        {
+          "id": "ident",
+          "type": "manual",
+          "label": "VOR identified",
+          "text": "Identified the VOR by its Morse code before using it"
+        },
+        {
+          "id": "entry",
+          "type": "manual",
+          "label": "Entry",
+          "text": "Flew the entry for the sector you arrived in, and the published turn inbound at its distance or time"
+        },
+        {
+          "id": "table",
+          "type": "manual",
+          "label": "Descent table",
+          "text": "Wrote the height for each mile before the approach, and never below a step-down fix’s altitude before reaching it"
+        }
+      ]
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}

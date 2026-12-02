@@ -1,0 +1,133 @@
+{
+  "id": "instrument-vor",
+  "kind": "maneuver",
+  "title": "The VOR approach",
+  "tagline": "To the VOR, the course reversal, and a continuous descent to minimums: a missed approach, then the approach again to a landing.",
+  "briefing": "Today you fly a VOR approach in cloud with no one to vector you: to the VOR, outbound, and back onto the final course by the chart alone. There is no glide slope, so the descent is the one you planned on the ground. The first time you go around at minimums and fly the missed approach back to the VOR; the second time you land.",
+  "setup": [
+    "An airport with a VOR approach whose VOR has DME and whose course reversal is a base turn or a procedure turn, and a runway long enough to land on. Its chart.",
+    "The chart briefed: the VOR’s frequency and identifier, the outbound and inbound courses, where to turn inbound, each segment’s minimum altitude, the final approach fix, the minimums, and the missed approach.",
+    "A descent table written beside the chart: your top of descent, the height for each mile from the final approach fix to minimums, and the rate for your ground speed.",
+    "In the air, 10 NM or more from the VOR, at or above the altitude the chart gives for your arrival.",
+    "The view outside hidden: Set the weather puts the aircraft in smooth, solid cloud, with its base 1,000 ft above the ground at the lowest.",
+    "Straight-and-level cruise, trimmed, about 100 KIAS. The descent checklist done."
+  ],
+  "sections": [
+    {
+      "title": "To the VOR and the entry",
+      "steps": [
+        "Tune the VOR, identify its Morse code, and show its distance on the panel.",
+        "Fly to it: the bearing pointer, or the needle centered with a TO flag.",
+        "Set the outbound course. Arriving within 30° of it, join a base turn directly; from anywhere else, enter the published hold first. A procedure turn reverses your direction by itself: fly to the VOR and outbound.",
+        "Over the VOR, start the timer."
+      ]
+    },
+    {
+      "title": "Outbound and inbound",
+      "steps": [
+        "Track the outbound course within half scale, descending only to the chart’s altitude for this leg.",
+        "At the published distance or time, turn the way the chart shows, at standard rate: the base turn’s one turn, or the procedure turn’s 45° out, one minute, and 180° back.",
+        "Set the inbound course, and center the needle with a TO flag.",
+        "Before landing checklist, flaps 10°, about 90 KIAS."
+      ]
+    },
+    {
+      "title": "The continuous descent",
+      "steps": [
+        "At your top of descent, lower the nose: about five times the ground speed in feet per minute.",
+        "At every mile, check the height against your table, and change the rate a little to correct.",
+        "Never below a step-down fix’s altitude before reaching the fix.",
+        "No level-off: at minimums, the runway is in sight or you go around."
+      ]
+    },
+    {
+      "title": "Minimums",
+      "steps": [
+        "First approach: go around at minimums. Full power, the climb attitude, climb at {vy} KIAS, flaps up, and the published missed approach back to the VOR.",
+        "Second approach: at minimums, with the runway in sight, continue. Power back, flaps full below {vfe} KIAS, and the PAPI to the threshold at {threshold} KIAS.",
+        "Land on the centerline."
+      ]
+    }
+  ],
+  "standards": [
+    "No lower than 1,000 ft above the airport before established inbound.",
+    "Course needle within half scale outbound, and from established inbound to minimums.",
+    "Within 0.7° of a 3° path to the runway, from the top of descent to minimums.",
+    "At or below {vfe-10} KIAS with flaps 10°.",
+    "In the go-around, no lower than 500 ft above the runway, and at or above {vx} KIAS in the climb.",
+    "Over the threshold at 20 to 65 ft, 56 to {glide} KIAS, within 3 m of the centerline.",
+    "Touchdown within 3 m of the centerline."
+  ],
+  "targets": [
+    "vfe-10",
+    "vfe",
+    "threshold",
+    "vy"
+  ],
+  "theory": [
+    "vor-approach",
+    "course-reversal",
+    "cdfa"
+  ],
+  "instructorNotes": [
+    {
+      "text": "On a VOR, full scale is 10° either side of the course, and half scale 5°. On a five-dot indicator each dot is 2°; on the G1000’s two dots, half scale is one dot.",
+      "source": "FAA Instrument Flying Handbook"
+    },
+    {
+      "text": "Where the chart gives a DME distance and your panel shows none, the GPS distance to the VOR may stand in for it.",
+      "source": "AIM 1-2-3"
+    },
+    {
+      "text": "A non-precision approach is flown as a continuous descent, and the minimum descent altitude is then used as a decision altitude: the go-around begins at it, so the aircraft never sinks below it. Some operators add 50 ft to it for that sink.",
+      "source": "FAA AC 120-108"
+    },
+    {
+      "text": "The school calls minimums at 550 ft above the runway: 500 ft, a typical minimum descent height for a VOR approach, plus 50 ft for the go-around. Your chart’s minimum descent altitude is the one that counts: fly to it.",
+      "source": "Course note"
+    },
+    {
+      "text": "The school grades the descent against a 3° path to the runway’s aiming point. Where your chart publishes a different vertical descent angle or a profile of altitudes by distance, fly the chart.",
+      "source": "Course note"
+    },
+    {
+      "text": "Flaps 10° up to 110 KIAS; more than 10° up to 85 KIAS. The course uses the same figures.",
+      "source": "C172S POH"
+    },
+    {
+      "text": "Fly this lesson at more than one airport: once with a base turn, once with a procedure turn, and arriving from a different sector each time. The holding entries of the lesson before are flown here for real.",
+      "source": "Course note"
+    },
+    {
+      "text": "The cloud this lesson sets has its base 1,000 ft above the ground at the lowest, so the runway comes into sight above minimums. Fly to minimums all the same, and go around there on the first approach as if it had not.",
+      "source": "Course note"
+    }
+  ],
+  "commonMistakes": [
+    "A VOR used without identifying it.",
+    "The outbound course left set after the turn inbound: the needle reads backwards with a FROM flag.",
+    "Joining the base turn directly from outside its sector, instead of through the hold.",
+    "The turn inbound made the other way from the chart’s, outside the airspace the approach protects.",
+    "Descending to the minimum altitude at once and flying level there, then diving for the runway.",
+    "Working out the descent in the cloud instead of writing the table on the ground.",
+    "Leveling off at minimums to look for the runway instead of deciding."
+  ],
+  "context": {
+    "text": "A VOR approach gives you a course and a distance, and nothing else: the entry, the turn inbound, and the descent are flown by the chart and the clock. Flown as one continuous descent from a table written beforehand, it arrives at minimums on a normal path to the runway, ready to land or to climb away.",
+    "readMore": [
+      {
+        "label": "FAA Instrument Procedures Handbook, Chapter 4: Approaches",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook"
+      },
+      {
+        "label": "FAA AC 120-108: Continuous Descent Final Approach",
+        "url": "https://www.faa.gov/regulations_policies/advisory_circulars"
+      }
+    ]
+  },
+  "inBrief": {
+    "do": "Fly to the VOR, enter the course reversal by your sector, track outbound and turn inbound at the published distance, then descend in one continuous descent from your table to minimums, both times with the course needle within half scale. Go around at minimums on the first approach, and land on the second.",
+    "feel": "Busy before the VOR, quiet outbound, then busy again on the final approach, with the height checked against your table at every mile. The go-around comes without a level-off: the descent simply turns into a climb.",
+    "why": "Most airports have no ILS, and away from radar no one puts you on the final course. A VOR approach is flown by the chart, the clock, and a descent planned on the ground. A continuous descent to minimums keeps it stable and clear of the ground."
+  }
+}
