@@ -1,0 +1,509 @@
+{
+  "id": "stage-05",
+  "title": "Exam: the RNAV approach",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on how the GPS finds and checks its position, the needle and its modes, the checks before an RNAV approach, the descent to LNAV minimums, and the missed approach. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "rnp-adds",
+      "topic": "The GPS and its integrity",
+      "text": "What does an RNP system add to plain RNAV?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can fly between stations as well as between fixes"
+        },
+        {
+          "id": "b",
+          "text": "It monitors its own accuracy and alerts you when it falls short",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "It gives vertical guidance on every approach"
+        },
+        {
+          "id": "d",
+          "text": "It needs no database"
+        }
+      ],
+      "why": "RNAV is the ability to fly between any points. RNP adds the monitoring: the system knows whether its position meets what the procedure needs, and tells you when it doesn’t."
+    },
+    {
+      "id": "four-satellites",
+      "topic": "The GPS and its integrity",
+      "text": "Why does a GPS need at least four satellites for a position, not three?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One is kept in reserve in case another fails"
+        },
+        {
+          "id": "b",
+          "text": "The fourth checks the other three"
+        },
+        {
+          "id": "c",
+          "text": "Its own clock is not exact, so the time error is a fourth unknown along with latitude, longitude, and altitude",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Three would give only a position on the ground"
+        }
+      ],
+      "why": "Each satellite gives a time of flight. With an inexact clock in the receiver there are four unknowns, so four measurements are needed. Checking them takes more."
+    },
+    {
+      "id": "raim",
+      "topic": "The GPS and its integrity",
+      "text": "The GPS has exactly the satellites it needs for a position and no more, and no altitude input. What can’t it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Show your position on the map"
+        },
+        {
+          "id": "b",
+          "text": "Tell whether one of the satellites is giving a wrong measurement",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Fly a direct-to"
+        },
+        {
+          "id": "d",
+          "text": "Show the distance to the next fix"
+        }
+      ],
+      "why": "With no spare measurement there is nothing to compare: RAIM needs a fifth satellite, or four and the barometric altitude, to detect a fault, and a sixth, or five and the altimeter, to exclude it."
+    },
+    {
+      "id": "loi-after-faf",
+      "topic": "The GPS and its integrity",
+      "text": "Past the final approach fix in cloud, the GPS shows that it has lost integrity. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continue: the position was good a minute ago"
+        },
+        {
+          "id": "b",
+          "text": "Switch the needle to NAV and continue"
+        },
+        {
+          "id": "c",
+          "text": "Descend to the minimums faster, to finish the approach before it gets worse"
+        },
+        {
+          "id": "d",
+          "text": "Fly the missed approach",
+          "correct": true
+        }
+      ],
+      "why": "Without integrity the GPS can no longer vouch that you are on the course near the ground. After the final approach fix, that ends the approach."
+    },
+    {
+      "id": "waas",
+      "topic": "The GPS and its integrity",
+      "text": "Your GPS has no WAAS. What should you check before a flight that ends with an RNAV approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That RAIM is predicted to be available at your destination for your arrival time",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "That the destination has a VOR"
+        },
+        {
+          "id": "c",
+          "text": "That the approach has LPV minimums"
+        },
+        {
+          "id": "d",
+          "text": "Nothing: RAIM works everywhere at all times"
+        }
+      ],
+      "why": "Without WAAS the GPS relies on RAIM alone, and the satellites above can be too few or too badly placed at a given time and place. A prediction tells you before you go."
+    },
+    {
+      "id": "scale-narrows",
+      "topic": "The needle and its mode",
+      "text": "On the final approach of an RNAV approach the needle moves much more for small corrections than it did on the way in. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The GPS is losing accuracy near the ground"
+        },
+        {
+          "id": "b",
+          "text": "Its full scale has narrowed, from 1 NM in the terminal area to 0.3 NM or less",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The autopilot is overcorrecting"
+        },
+        {
+          "id": "d",
+          "text": "The needle is now showing the localizer"
+        }
+      ],
+      "why": "The needle’s scale follows the mode: narrower on the final approach, so the same movement means less distance. Make smaller corrections as it narrows."
+    },
+    {
+      "id": "ils-sensitive",
+      "topic": "The needle and its mode",
+      "text": "Why does an ILS localizer needle also grow more sensitive as you near the runway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The signal grows stronger"
+        },
+        {
+          "id": "b",
+          "text": "The receiver changes scale at the outer marker"
+        },
+        {
+          "id": "c",
+          "text": "Its beam is an angle, so the same deflection covers less distance closer to the antenna",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "The localizer narrows in cloud"
+        }
+      ],
+      "why": "A localizer’s full scale is a fixed angle. The nearer the runway, the fewer feet that angle covers, so each dot means a smaller error and asks for a smaller correction."
+    },
+    {
+      "id": "no-lnav",
+      "topic": "The needle and its mode",
+      "text": "You are 1 NM before the final approach fix and the mode beside the needle still reads TERM. What does that tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: it changes at the fix"
+        },
+        {
+          "id": "b",
+          "text": "The approach has no LNAV minimums"
+        },
+        {
+          "id": "c",
+          "text": "The approach is flown on the localizer"
+        },
+        {
+          "id": "d",
+          "text": "The GPS is not giving approach guidance: don’t descend on the approach, fly the missed approach",
+          "correct": true
+        }
+      ],
+      "why": "The approach mode should be active before the final approach fix. Without it the needle is still at the terminal scale and the integrity the approach needs is not assured."
+    },
+    {
+      "id": "magenta",
+      "topic": "The needle and its mode",
+      "text": "The autopilot is in NAV, but on the final approach it follows the green needle of the VOR instead of the approach. What was missed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The approach was loaded backwards"
+        },
+        {
+          "id": "b",
+          "text": "The needle’s source was left on NAV instead of GPS",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The minimums were not set"
+        },
+        {
+          "id": "d",
+          "text": "The altitude was not selected"
+        }
+      ],
+      "why": "NAV follows whatever the needle shows. The source key decides whether that is the GPS or a VOR or localizer, so check it before the approach."
+    },
+    {
+      "id": "half-scale",
+      "topic": "The needle and its mode",
+      "text": "On the final approach to LNAV minimums the needle reaches half scale and is still moving. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bank more steeply to catch it before full scale"
+        },
+        {
+          "id": "b",
+          "text": "Fly the missed approach",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Switch to the advisory glide path"
+        },
+        {
+          "id": "d",
+          "text": "Continue: half scale is still inside the corridor"
+        }
+      ],
+      "why": "Beyond half scale the approach is no longer stable, and on a scale of 0.3 NM or less there is little room left. Go around and fly it again."
+    },
+    {
+      "id": "readback",
+      "topic": "Before the approach",
+      "text": "After loading the approach, the runway number on the GPS matches the chart. What else must you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: the runway number confirms the procedure"
+        },
+        {
+          "id": "b",
+          "text": "Only the final approach fix"
+        },
+        {
+          "id": "c",
+          "text": "Every fix and its order, the altitude restrictions, and the missed approach, against the chart",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "That the autopilot is engaged"
+        }
+      ],
+      "why": "A GPS flies exactly what was loaded. A wrong transition, a missing fix, or an old procedure can share the runway number: only the chart side by side shows it."
+    },
+    {
+      "id": "database",
+      "topic": "Before the approach",
+      "text": "Your GPS database expired last week. The approach looks the same as on your current chart. May you fly it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, if every fix has been checked against the chart"
+        },
+        {
+          "id": "b",
+          "text": "No: an approach is flown only from a current database",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Yes, but only with the autopilot"
+        },
+        {
+          "id": "d",
+          "text": "Yes, to LNAV minimums only"
+        }
+      ],
+      "why": "Procedures change every AIRAC cycle, and a change need not be visible on a quick look. An instrument approach is retrieved only from a current database."
+    },
+    {
+      "id": "typed-fix",
+      "topic": "Before the approach",
+      "text": "One fix of the approach is missing from your GPS. Can you type it in to complete the procedure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, from the chart’s coordinates"
+        },
+        {
+          "id": "b",
+          "text": "Yes, if you are in VMC"
+        },
+        {
+          "id": "c",
+          "text": "No: an approach is loaded whole from the database and never built or changed by hand",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Yes, if ATC approves"
+        }
+      ],
+      "why": "A hand-typed fix bypasses the checks that make the database trustworthy, and one wrong digit puts you somewhere else close to the ground. Don’t fly that approach on the GPS."
+    },
+    {
+      "id": "mins-set",
+      "topic": "Before the approach",
+      "text": "Why set the minimum descent altitude as the panel’s minimums before the approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So the panel calls them, and the decision comes when it is due",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "So the autopilot levels there"
+        },
+        {
+          "id": "c",
+          "text": "So the GPS can draw the glide path"
+        },
+        {
+          "id": "d",
+          "text": "Because the approach can’t be loaded without it"
+        }
+      ],
+      "why": "On the final approach the eyes are full. A call at minimums brings the decision exactly where it belongs."
+    },
+    {
+      "id": "advisory",
+      "topic": "The descent",
+      "text": "On an LNAV approach the panel shows a glide path (LNAV+V). How do you use it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Follow it down below the minimums while it stays centered"
+        },
+        {
+          "id": "b",
+          "text": "As a help for a steady descent, still checking the chart’s altitudes and the minimums yourself",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "As LPV guidance, to LPV minimums"
+        },
+        {
+          "id": "d",
+          "text": "Ignore it: it is always wrong"
+        }
+      ],
+      "why": "The advisory path is the GPS’s own drawing, not approved vertical guidance. It helps keep the descent steady; the chart’s altitudes and the LNAV minimums still rule."
+    },
+    {
+      "id": "step-down",
+      "topic": "The descent",
+      "text": "The advisory glide path would take you below a step-down fix’s altitude before you reach the fix. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Follow the glide path: it is built for the approach"
+        },
+        {
+          "id": "b",
+          "text": "Level at the step-down altitude until the fix",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Go around at once"
+        },
+        {
+          "id": "d",
+          "text": "Ask ATC which to follow"
+        }
+      ],
+      "why": "Below a fix’s altitude before the fix is where the obstacles are. The chart’s altitude wins over any advisory path."
+    },
+    {
+      "id": "cdfa-why",
+      "topic": "The descent",
+      "text": "Why fly an LNAV approach as one continuous descent rather than diving to each altitude and flying level?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is quicker"
+        },
+        {
+          "id": "b",
+          "text": "The GPS needs a constant rate to sequence"
+        },
+        {
+          "id": "c",
+          "text": "It keeps the aircraft stable and arrives at minimums on a normal path to the runway, not level above it",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Dive and drive is prohibited on GPS approaches"
+        }
+      ],
+      "why": "A steady descent keeps the aircraft trimmed for one thing and puts it on a normal path at minimums, ready to land or climb away without a dive."
+    },
+    {
+      "id": "map",
+      "topic": "Minimums and the missed approach",
+      "text": "In cloud at minimums you go around, and pass the missed approach point. The needle keeps showing the final course straight ahead. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The missed approach is straight ahead"
+        },
+        {
+          "id": "b",
+          "text": "The GPS is suspended at the missed approach point until you tell it to continue",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The GPS has lost integrity"
+        },
+        {
+          "id": "d",
+          "text": "The approach was loaded without its missed approach"
+        }
+      ],
+      "why": "Past the missed approach point a GPS stops sequencing and holds the final course extended. Resume it, and the missed approach becomes the active leg."
+    },
+    {
+      "id": "early-goaround",
+      "topic": "Minimums and the missed approach",
+      "text": "You go around a mile before the missed approach point. When do you make the missed approach’s first turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At once, toward the holding fix"
+        },
+        {
+          "id": "b",
+          "text": "At the missed approach altitude"
+        },
+        {
+          "id": "c",
+          "text": "At the missed approach point, climbing straight ahead on the final course until then",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Whenever ATC clears you"
+        }
+      ],
+      "why": "The missed approach is protected from the missed approach point. Before it, stay on the final course and climb."
+    },
+    {
+      "id": "runway-in-sight",
+      "topic": "Minimums and the missed approach",
+      "text": "At the LNAV minimums the runway lights come into view ahead, but the aircraft is well above a normal path. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dive for the runway to land in the touchdown zone"
+        },
+        {
+          "id": "b",
+          "text": "Continue below minimums only if you can land with a normal descent, otherwise go around",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Slip down to the PAPI and land"
+        },
+        {
+          "id": "d",
+          "text": "Level off at minimums and wait for the PAPI to show white over red"
+        }
+      ],
+      "why": "Below minimums needs the runway environment in sight and a position from which a normal landing is possible (14 CFR 91.175). A steep dive near the ground is neither."
+    }
+  ]
+}

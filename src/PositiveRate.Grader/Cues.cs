@@ -79,6 +79,7 @@ public sealed class Cues
         ["runwayHeadingOffDeg"] = 2,
         ["runwayDriftKt"] = 1,
         ["nav1CdiDots"] = 0.25,
+        ["gpsCdiDots"] = 0.25,
         ["nav1GlideslopeDots"] = 0.25,
     };
 
@@ -143,7 +144,7 @@ public sealed class Cues
             "engineRpm" => side < 0 ? MorePower : side > 0 ? LessPower : null,
             "runwayHeadingOffDeg" => Aligned,
             "runwayDriftKt" => Drifting,
-            "nav1CdiDots" => CourseNeedle,
+            "nav1CdiDots" or "gpsCdiDots" => CourseNeedle,
             "nav1GlideslopeDots" => Glideslope,
             _ => null,
         };

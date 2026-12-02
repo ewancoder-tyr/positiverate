@@ -1,0 +1,29 @@
+{
+  "id": "milestone-05",
+  "kind": "milestone",
+  "title": "You can fly an RNAV approach",
+  "tagline": "Stage 5 complete: The RNAV approach.",
+  "briefing": "You can fly an RNAV (GPS) approach in cloud to LNAV minimums: check what the GPS loaded against the chart, see that it is in approach mode, track the needle within half scale, fly a continuous descent, and either land or go around at minimums.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [],
+  "milestone": {
+    "canDo": [
+      "Say what RNAV, RNP, and LNAV mean, and what an LNAV approach gives you and what it doesn’t.",
+      "Say how the GPS checks its own position (RAIM, FDE), and what to do when it can’t.",
+      "Load an approach and check it against the chart: the fixes and their order, the altitudes, and the missed approach, from a current database.",
+      "Read the needle’s mode, and know how wide its full scale is in each.",
+      "Set the minimums so the panel calls them.",
+      "Fly the legs with the needle within half scale, never below a fix’s altitude before the fix.",
+      "Fly a continuous descent from the final approach fix to LNAV minimums, using the advisory glide path only as a help.",
+      "Go around at minimums without leveling off, and fly the missed approach on the GPS.",
+      "Land from an RNAV approach."
+    ]
+  },
+  "exam": "stage-05",
+  "context": {
+    "text": "You can fly an RNAV (GPS) approach in cloud to LNAV minimums: check what the GPS loaded against the chart, see that it is in approach mode, track the needle within half scale, fly a continuous descent, and either land or go around at minimums.",
+    "readMore": []
+  }
+}

@@ -495,6 +495,7 @@ public class InstrumentFlyingTests
         public double Vs { get; set; }
         public double Bank { get; set; }
         public double Cdi { get; set; }
+        public double Gps { get; set; }
         public int ToFrom { get; set; } = 1;
         public double DmeRate { get; set; } = -100 / 3600.0;
         public double Flaps { get; set; }
@@ -523,7 +524,7 @@ public class InstrumentFlyingTests
                 {
                     SimTimeS = _t, PitchDeg = 2, BankDeg = Bank, VerticalSpeedFpm = Vs, AirspeedKt = Ias, GroundSpeedKt = Ias, AltitudeFtMsl = 100 + _height,
                     HeightAboveRunwayFt = _height, HeightFtAgl = _height, RunwayAlongM = _along ?? -30000, CenterlineOffsetM = 1, GlidepathDeg = path,
-                    HeadingDegMag = _heading, HeadingDegTrue = _heading, Nav1ToFrom = ToFrom, Nav1CdiDots = Cdi, Nav1DmeNm = _dme,
+                    HeadingDegMag = _heading, HeadingDegTrue = _heading, Nav1ToFrom = ToFrom, Nav1CdiDots = Cdi, Nav1DmeNm = _dme, GpsCdiDots = Gps, RunwayHeadingOffDeg = 0,
                     FlapRatio = Flaps, ThrottleRatio = Throttle, EngineRpm = 2300, SlipDeg = 0, OnGround = Ground, StallWarning = false, LoadFactorG = 1,
                     Paused = false, SimRate = 1,
                 });
@@ -603,6 +604,72 @@ public class InstrumentFlyingTests
             .Fly(3, f => f.Ias = 10);
 
         var grade = Grade("instrument-vor", "land", flight);
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    /// <summary>
+    /// Direct to the initial fix on the GPS, a turn onto the next leg and down 1,200 ft along it, established on the final course
+    /// at 1,800 ft, level to the final approach fix, then down the 3° path to minimums with the needle at <paramref name="gps"/>.
+    /// With <paramref name="dive"/>, the descent is dive and drive instead: 1,000 ft/min to 600 ft, and level there.
+    /// </summary>
+    private static Procedure RnavToMinimums(double gps = 0.3, bool dive = false)
+    {
+        var flight = new Procedure { Gps = 0.2 }.Fly(17).Fly(12)
+            .Fly(30, f => { f.Bank = 15; f.Gps = 0.4; })
+            .Fly(120, f => { f.Bank = 0; f.Gps = 0.2; f.Vs = -600; })
+            .Final(-11090)
+            .Fly(20, f => { f.Vs = 0; f.Ias = 90; f.Flaps = 0.33; })
+            .Fly(0, f => f.Gps = gps);
+        return dive
+            ? flight.Fly(72, f => f.Vs = -1000).Fly(60, f => f.Vs = 0).Fly(10, f => f.Vs = -400)
+            : flight.Fly(158, f => f.Vs = -477);
+    }
+
+    private static Procedure RnavMissed(double gps = 0.3, bool dive = false) => RnavToMinimums(gps, dive)
+        .Fly(3, f => { f.Ias = 80; f.Vs = 100; f.Throttle = 1; })
+        .Fly(3, f => { f.Ias = 75; f.Vs = 500; })
+        .Fly(5, f => { f.Vs = 600; f.Flaps = 0; })
+        .Fly(60, f => f.Vs = 600);
+
+    [Fact]
+    public void An_rnav_approach_within_half_scale_on_a_continuous_descent_and_a_missed_approach_passes()
+    {
+        var grade = Grade("instrument-rnav", "missed", RnavMissed());
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void An_rnav_approach_beyond_half_scale_on_the_final_course_fails_on_the_course()
+    {
+        var grade = Grade("instrument-rnav", "missed", RnavMissed(gps: 1.5));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "final-course").Status);
+        Assert.Equal(CheckStatus.Pass, Check(grade, "legs-course").Status);
+    }
+
+    [Fact]
+    public void An_rnav_approach_flown_dive_and_drive_fails_on_the_path()
+    {
+        var grade = Grade("instrument-rnav", "missed", RnavMissed(dive: true));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "path").Status);
+    }
+
+    [Fact]
+    public void An_rnav_approach_to_a_landing_passes()
+    {
+        var flight = RnavToMinimums()
+            .Fly(67, f => { f.Ias = 70; f.Vs = -370; f.Flaps = 1; f.Throttle = 0.3; })
+            .Fly(14, f => { f.Ias = 61; f.Vs = -385; f.Gps = 0; })
+            .Fly(1, f => { f.Ias = 58; f.Vs = 0; f.Ground = true; f.Throttle = 0; })
+            .Fly(5, f => f.Ias = 30)
+            .Fly(3, f => f.Ias = 10);
+
+        var grade = Grade("instrument-rnav", "land", flight);
 
         Assert.True(grade.Passed, Why(grade));
     }

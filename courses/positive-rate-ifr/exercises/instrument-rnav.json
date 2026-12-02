@@ -1,0 +1,894 @@
+{
+  "exerciseId": "instrument-rnav",
+  "syllabusVersion": 1,
+  "aircraft": "C172",
+  "focus": [
+    {
+      "field": "gpsCdiDots",
+      "label": "GPS course deviation",
+      "unit": "dots"
+    },
+    {
+      "field": "gpsDistanceNm",
+      "label": "Distance to the next fix",
+      "unit": "NM"
+    },
+    {
+      "field": "glidepathDeg",
+      "label": "Path to the runway",
+      "unit": "°"
+    },
+    {
+      "field": "heightAboveRunwayFt",
+      "label": "Height above the runway",
+      "unit": "ft"
+    },
+    {
+      "field": "airspeedKt",
+      "label": "Airspeed",
+      "unit": "kts"
+    },
+    {
+      "field": "centerlineOffsetM",
+      "label": "Distance from centerline (right is positive)",
+      "unit": "m"
+    }
+  ],
+  "allowGround": true,
+  "parts": [
+    {
+      "id": "missed",
+      "title": "The RNAV approach to minimums, and the missed approach",
+      "entry": "level",
+      "tasks": [
+        "missed"
+      ],
+      "brief": {
+        "do": "Load the approach and check it against the chart, then fly direct to the initial fix and along the legs, down to each fix’s altitude. Check the mode reads LNAV before the final approach fix, then descend from it in one continuous descent, checking the height at every mile. At minimums go around: full power, the climb attitude, climb at {vy} kts, flaps up, and the published missed approach on the GPS.",
+        "feel": "The GPS does the finding: there is no station to fly to and no reversal to work out. The work is in the checking, before the approach and at every fix, and in the descent, which is still yours.",
+        "why": "An RNAV approach is only as good as what was loaded into the GPS and whether the GPS can vouch for its position. Checked on the ground and flown as a continuous descent, it is as calm as an ILS, with a higher minimum."
+      }
+    },
+    {
+      "id": "land",
+      "title": "The RNAV approach to a landing",
+      "entry": "level",
+      "tasks": [
+        "land"
+      ],
+      "brief": {
+        "do": "Fly the approach again from the initial fix, the same continuous descent to minimums. With the runway in sight continue: power back, flaps full below 85 kts, the PAPI to the threshold at {threshold} kts, and land on the centerline.",
+        "feel": "The final course usually leads straight to the runway, so the runway appears ahead. The glide path shown on the screen is tempting to follow: keep checking the altitudes on the chart all the same.",
+        "why": "An RNAV approach is how most runways without an ILS are flown in cloud today. A continuous descent arrives at minimums on a normal path, so the landing is an ordinary one."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "missed",
+      "title": "The RNAV approach to minimums, and the missed approach",
+      "how": [
+        "Load the approach, and check every fix, its altitude, and the missed approach against the chart.",
+        "Write the height for each mile of the final approach before the initial fix.",
+        "Fly the legs with the needle centered, down to each fix’s altitude and no lower.",
+        "Check the mode reads LNAV before the final approach fix, then descend there and keep descending: check the height at every mile.",
+        "At minimums, go around at once, without leveling off."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Load the approach, check it against the chart, and fly direct to the initial fix. GPS on the course needle.",
+          "phase": "To the initial fix"
+        },
+        {
+          "after": "direct",
+          "say": "On the approach. Down to each fix’s altitude, never below it before the fix. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+          "phase": "The approach"
+        },
+        {
+          "after": "final",
+          "say": "Established on the final course. Before landing checklist, flaps ten. Check the mode reads LNAV, and hold the altitude to the final approach fix. Eyes on the attitude indicator, with a glance at the needle.",
+          "phase": "Final approach"
+        },
+        {
+          "after": "descent",
+          "say": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance."
+        },
+        {
+          "after": "minimums",
+          "say": "Minimums. Go around: full power, and the nose up to the climb attitude.",
+          "phase": "Missed approach"
+        },
+        {
+          "after": "full",
+          "say": "Positive rate. Climb at {vy:words} knots."
+        },
+        {
+          "after": "climb",
+          "say": "Flaps up. Retrim."
+        },
+        {
+          "after": "clean",
+          "say": "Climb flow, and the published missed approach on the GPS. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading."
+        }
+      ],
+      "charts": [
+        "gpsCdiDots",
+        "gpsDistanceNm",
+        "glidepathDeg",
+        "heightAboveRunwayFt",
+        "airspeedKt"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "direct",
+            "text": "Load the approach, check it against the chart, and fly direct to the initial fix. GPS on the course needle.",
+            "conditions": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 10,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "final",
+            "text": "On the approach. Down to each fix’s altitude, never below it before the fix. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 30
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 1500
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -4000
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -25000
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "descent",
+            "text": "Established on the final course. Before landing checklist, flaps ten. Check the mode reads LNAV, and hold the altitude to the final approach fix. Eyes on the attitude indicator, with a glance at the needle.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "minimums",
+            "text": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 550
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "full",
+            "text": "Minimums. Go around: full power, and the nose up to the climb attitude.",
+            "conditions": [
+              {
+                "field": "throttleRatio",
+                "op": ">=",
+                "value": 0.9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "climb",
+            "text": "Positive rate. Climb at {vy:words} knots.",
+            "conditions": [
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": "$vy",
+                "tol": 9
+              },
+              {
+                "field": "verticalSpeedFpm",
+                "op": ">=",
+                "value": 200
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "id": "clean",
+            "text": "Flaps up. Retrim.",
+            "conditions": [
+              {
+                "field": "flapRatio",
+                "op": "<=",
+                "value": 0.05
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          },
+          {
+            "id": "away",
+            "text": "Climb flow, and the published missed approach on the GPS. Eyes on the attitude indicator, with a glance at the airspeed, and a glance at the heading.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ],
+            "holdSeconds": 2,
+            "aims": [
+              {
+                "field": "airspeedKt",
+                "op": ">=",
+                "value": "$vx"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "floor",
+          "type": "range",
+          "label": "No lower than 1,000 ft above the airport before established on the final course",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 1000,
+          "unit": " ft",
+          "fromStep": "direct",
+          "step": "final"
+        },
+        {
+          "id": "legs-course",
+          "type": "maxAbs",
+          "label": "GPS needle within half scale, from the initial fix to the final course",
+          "field": "gpsCdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "direct",
+          "step": "final"
+        },
+        {
+          "id": "final-course",
+          "type": "maxAbs",
+          "label": "GPS needle within half scale, from established on the final course to minimums",
+          "field": "gpsCdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "final",
+          "step": "minimums"
+        },
+        {
+          "id": "path",
+          "type": "range",
+          "label": "Within 0.7° of a 3° path, from the top of descent to minimums",
+          "field": "glidepathDeg",
+          "category": "altitude",
+          "min": 2.3,
+          "max": 3.7,
+          "unit": "°",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "flap-speed",
+          "type": "range",
+          "label": "At or below {vfe-10} kts with flaps 10°, in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "lowest",
+          "type": "range",
+          "label": "No lower than 500 ft above the runway in the go-around",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 500,
+          "unit": " ft",
+          "fromStep": "minimums",
+          "step": "climb"
+        },
+        {
+          "id": "climb-speed",
+          "type": "range",
+          "label": "At or above {vx} kts in the missed approach",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": "$vx",
+          "unit": " kts",
+          "fromStep": "climb",
+          "step": "away"
+        },
+        {
+          "id": "loaded",
+          "type": "manual",
+          "label": "Approach checked",
+          "text": "Loaded the approach from a current database and checked it against the chart: every fix and its order, the altitude restrictions, and the missed approach"
+        },
+        {
+          "id": "source",
+          "type": "manual",
+          "label": "GPS and its mode",
+          "text": "The GPS on the course needle, and its mode reading LNAV before the final approach fix"
+        },
+        {
+          "id": "minimums-set",
+          "type": "manual",
+          "label": "Minimums set",
+          "text": "Set the minimum descent altitude as the barometric minimums, or wrote it where you can see it, before the final approach fix"
+        },
+        {
+          "id": "table",
+          "type": "manual",
+          "label": "Descent table",
+          "text": "Wrote the height for each mile before the approach, and never below a step-down fix’s altitude before reaching it"
+        },
+        {
+          "id": "published",
+          "type": "manual",
+          "label": "Missed approach",
+          "text": "Flew the missed approach as published, its route and its altitude, with the GPS sequencing past the missed approach point"
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "title": "The RNAV approach to a landing",
+      "how": [
+        "Load the approach, and check every fix, its altitude, and the missed approach against the chart.",
+        "Write the height for each mile of the final approach before the initial fix.",
+        "Fly the legs with the needle centered, down to each fix’s altitude and no lower.",
+        "Check the mode reads LNAV before the final approach fix, then descend there and keep descending: check the height at every mile.",
+        "Continue below minimums only with the runway in sight."
+      ],
+      "notice": [],
+      "guide": [
+        {
+          "after": "start",
+          "say": "Load the approach, check it against the chart, and fly direct to the initial fix. GPS on the course needle.",
+          "phase": "To the initial fix"
+        },
+        {
+          "after": "direct",
+          "say": "On the approach. Down to each fix’s altitude, never below it before the fix. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+          "phase": "The approach"
+        },
+        {
+          "after": "final",
+          "say": "Established on the final course. Before landing checklist, flaps ten. Check the mode reads LNAV, and hold the altitude to the final approach fix. Eyes on the attitude indicator, with a glance at the needle.",
+          "phase": "Final approach"
+        },
+        {
+          "after": "descent",
+          "say": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance."
+        },
+        {
+          "after": "minimums",
+          "say": "Minimums. Runway in sight: continue. Power back, flaps full below eighty five knots, and fly the PAPI.",
+          "phase": "Landing"
+        },
+        {
+          "after": "short",
+          "say": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle."
+        },
+        {
+          "after": "thr",
+          "say": "Main wheels first. Hold the nose off."
+        },
+        {
+          "after": "down",
+          "say": "Nosewheel down. Brake to taxi speed, on the centerline."
+        }
+      ],
+      "charts": [
+        "gpsCdiDots",
+        "gpsDistanceNm",
+        "glidepathDeg",
+        "heightAboveRunwayFt",
+        "airspeedKt",
+        "centerlineOffsetM"
+      ],
+      "pattern": {
+        "kind": "sequence",
+        "steps": [
+          {
+            "id": "direct",
+            "text": "Load the approach, check it against the chart, and fly direct to the initial fix. GPS on the course needle.",
+            "conditions": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 10,
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "final",
+            "text": "On the approach. Down to each fix’s altitude, never below it before the fix. Eyes on the attitude indicator, with a glance at the needle and the altimeter.",
+            "conditions": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 0.5
+              },
+              {
+                "field": "runwayHeadingOffDeg",
+                "op": "abs<=",
+                "value": 30
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 1500
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": -4000
+              },
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -25000
+              },
+              {
+                "field": "bankDeg",
+                "op": "abs<=",
+                "value": 5
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "heightAboveRunwayFt",
+                "op": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          {
+            "id": "descent",
+            "text": "Established on the final course. Before landing checklist, flaps ten. Check the mode reads LNAV, and hold the altitude to the final approach fix. Eyes on the attitude indicator, with a glance at the needle.",
+            "conditions": [
+              {
+                "field": "verticalSpeedFpm",
+                "op": "<=",
+                "value": -300
+              }
+            ],
+            "holdSeconds": 5,
+            "aims": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "minimums",
+            "text": "Descending. Check your height at every mile against your table, and correct the rate. Eyes on the attitude indicator, with a glance at the altimeter and the distance.",
+            "conditions": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "<=",
+                "value": 550
+              },
+              {
+                "field": "runwayAlongM",
+                "op": "<=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "gpsCdiDots",
+                "op": "abs<=",
+                "value": 1
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe-10"
+              }
+            ]
+          },
+          {
+            "id": "short",
+            "text": "Minimums. Runway in sight: continue. Power back, flaps full below eighty five knots, and fly the PAPI.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -450
+              }
+            ],
+            "holdSeconds": 0.1,
+            "aims": [
+              {
+                "field": "flapRatio",
+                "op": ">=",
+                "value": 0.95
+              },
+              {
+                "field": "airspeedKt",
+                "op": "<=",
+                "value": "$vfe"
+              },
+              {
+                "field": "glidepathDeg",
+                "op": "near",
+                "value": 3,
+                "tol": 0.7
+              }
+            ]
+          },
+          {
+            "id": "thr",
+            "text": "Threshold. Sixty one knots. In the flare: nose up, power smoothly to idle.",
+            "conditions": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": 0
+              }
+            ],
+            "holdSeconds": 0.1,
+            "announce": [
+              {
+                "field": "runwayAlongM",
+                "op": ">=",
+                "value": -250
+              }
+            ],
+            "aims": [
+              {
+                "field": "heightAboveRunwayFt",
+                "op": "near",
+                "value": 42.5,
+                "tol": 22.5
+              },
+              {
+                "field": "airspeedKt",
+                "op": "near",
+                "value": 62,
+                "tol": 6
+              },
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "text": "Main wheels first. Hold the nose off.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              }
+            ],
+            "holdSeconds": 0.3,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "id": "roll",
+            "text": "Nosewheel down. Brake to taxi speed, on the centerline.",
+            "conditions": [
+              {
+                "field": "onGround",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "field": "groundSpeedKt",
+                "op": "<=",
+                "value": 15
+              }
+            ],
+            "holdSeconds": 1,
+            "aims": [
+              {
+                "field": "centerlineOffsetM",
+                "op": "abs<=",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "id": "floor",
+          "type": "range",
+          "label": "No lower than 1,000 ft above the airport before established on the final course",
+          "field": "heightAboveRunwayFt",
+          "category": "altitude",
+          "min": 1000,
+          "unit": " ft",
+          "fromStep": "direct",
+          "step": "final"
+        },
+        {
+          "id": "legs-course",
+          "type": "maxAbs",
+          "label": "GPS needle within half scale, from the initial fix to the final course",
+          "field": "gpsCdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "direct",
+          "step": "final"
+        },
+        {
+          "id": "final-course",
+          "type": "maxAbs",
+          "label": "GPS needle within half scale, from established on the final course to minimums",
+          "field": "gpsCdiDots",
+          "category": "heading",
+          "limit": 1.25,
+          "unit": " dots",
+          "fromStep": "final",
+          "step": "minimums"
+        },
+        {
+          "id": "path",
+          "type": "range",
+          "label": "Within 0.7° of a 3° path, from the top of descent to minimums",
+          "field": "glidepathDeg",
+          "category": "altitude",
+          "min": 2.3,
+          "max": 3.7,
+          "unit": "°",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "flap-speed",
+          "type": "range",
+          "label": "At or below {vfe-10} kts with flaps 10°, in the descent",
+          "field": "airspeedKt",
+          "category": "speed",
+          "min": 0,
+          "max": "$vfe-10",
+          "unit": " kts",
+          "fromStep": "descent",
+          "step": "minimums"
+        },
+        {
+          "id": "thr-height",
+          "type": "atStep",
+          "label": "Threshold crossing height",
+          "field": "heightAboveRunwayFt",
+          "min": 20,
+          "max": 65,
+          "unit": " ft",
+          "step": "thr"
+        },
+        {
+          "id": "thr-speed",
+          "type": "atStep",
+          "label": "Threshold airspeed",
+          "field": "airspeedKt",
+          "min": 56,
+          "max": "$glide",
+          "unit": " kts",
+          "step": "thr"
+        },
+        {
+          "id": "thr-cl",
+          "type": "atStep",
+          "label": "Centerline at threshold",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "thr",
+          "abs": true
+        },
+        {
+          "id": "touchdown-cl",
+          "type": "atStep",
+          "label": "Centerline at touchdown",
+          "field": "centerlineOffsetM",
+          "min": 0,
+          "max": 3,
+          "unit": " m",
+          "step": "down",
+          "abs": true
+        },
+        {
+          "id": "loaded",
+          "type": "manual",
+          "label": "Approach checked",
+          "text": "Loaded the approach from a current database and checked it against the chart: every fix and its order, the altitude restrictions, and the missed approach"
+        },
+        {
+          "id": "source",
+          "type": "manual",
+          "label": "GPS and its mode",
+          "text": "The GPS on the course needle, and its mode reading LNAV before the final approach fix"
+        },
+        {
+          "id": "minimums-set",
+          "type": "manual",
+          "label": "Minimums set",
+          "text": "Set the minimum descent altitude as the barometric minimums, or wrote it where you can see it, before the final approach fix"
+        },
+        {
+          "id": "table",
+          "type": "manual",
+          "label": "Descent table",
+          "text": "Wrote the height for each mile before the approach, and never below a step-down fix’s altitude before reaching it"
+        }
+      ]
+    }
+  ],
+  "weather": {
+    "cloud": true
+  }
+}

@@ -218,6 +218,38 @@
       ]
     },
     {
+      "type": "table",
+      "title": "The GPS needle’s full scale",
+      "note": "How far either side of the course the needle’s full scale reaches, by the mode shown beside it. Half scale is half of it.",
+      "columns": [
+        "Mode",
+        "Where",
+        "Full scale"
+      ],
+      "rows": [
+        [
+          "ENR",
+          "En route",
+          "2 NM"
+        ],
+        [
+          "TERM",
+          "Within 30 NM of the airport, and the approach’s first legs",
+          "1 NM"
+        ],
+        [
+          "LNAV, LNAV+V, LPV",
+          "From the final approach fix, narrowing over the 2 NM before it",
+          "0.3 NM or less"
+        ],
+        [
+          "MAPR",
+          "The missed approach",
+          "0.3 NM"
+        ]
+      ]
+    },
+    {
       "type": "speed-tape",
       "title": "Airspeed indicator",
       "tape": {

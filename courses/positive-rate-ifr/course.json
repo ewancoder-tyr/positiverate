@@ -123,10 +123,32 @@
           ]
         }
       ]
+    },
+    {
+      "number": 5,
+      "title": "The RNAV approach",
+      "summary": "An approach that needs nothing on the ground: fixes from the GPS database, checked against the chart before you trust them, a needle that narrows as the runway nears, and a continuous descent to LNAV minimums.",
+      "sections": [
+        {
+          "id": "rnav-approach",
+          "title": "The RNAV approach to LNAV minimums",
+          "summary": "How the GPS vouches for its own position and what its modes mean, then the approach flown twice: to minimums and a missed approach, then to a landing.",
+          "theory": [
+            "gps-integrity",
+            "rnav-approach",
+            "cdfa"
+          ],
+          "lessons": [
+            "navigraph-ifr-05",
+            "instrument-rnav",
+            "milestone-05"
+          ]
+        }
+      ]
     }
   ],
   "intro": "This course follows C172 PPL: First Solo and assumes you can fly everything in it by looking outside. Here the outside is taken away. You fly the same aircraft through the same maneuvers with only the instruments, which is where every IFR flight begins.",
-  "later": "Not in this course yet: the RNAV (GPS) approach, and the other kinds of instrument approach.",
+  "later": "Not in this course yet: the RNAV approach with vertical guidance to LPV minimums, and the other kinds of instrument approach.",
   "links": [
     {
       "label": "FAA Instrument Flying Handbook",
@@ -150,8 +172,8 @@
     }
   ],
   "welcome": {
-    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, on an IFR route from one airport to another and down an ILS or a VOR approach to the runway",
-    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the first stage. Then you learn the minimum altitudes that keep a flight in cloud clear of the ground, manage the autopilot by its modes, and fly a whole route in cloud on the GPS, from a published departure to a landing below the cloud. Then you fly the ILS: both needles within half scale down to minimums, a missed approach there, and an approach to a landing. Last, the VOR approach with no one to vector you: the three entries into a hold, a course reversal, and a continuous descent you plan yourself, to minimums and to a landing. Lessons open one at a time, as each one before is done.",
+    "goal": "to flying a Cessna 172 by its instruments alone, in cloud, on an IFR route from one airport to another and down an ILS, a VOR, or an RNAV approach to the runway",
+    "path": "This course follows C172 PPL: First Solo and assumes you can fly everything in it. You fly inside a smooth layer of cloud that the school sets for you, and learn the scan: the attitude indicator most of the time, and short glances at the instruments that the maneuver can change. Then you hold level flight, turn at standard rate, climb and descend to an altitude, and fly slow flight with the flaps going down and coming up, all by the panel. A short exam ends the first stage. Then you learn the minimum altitudes that keep a flight in cloud clear of the ground, manage the autopilot by its modes, and fly a whole route in cloud on the GPS, from a published departure to a landing below the cloud. Then you fly the ILS: both needles within half scale down to minimums, a missed approach there, and an approach to a landing. Then the VOR approach with no one to vector you: the three entries into a hold, a course reversal, and a continuous descent you plan yourself, to minimums and to a landing. Last, the RNAV approach on the GPS alone: checked against the chart, flown in approach mode, and down the same continuous descent to LNAV minimums. Lessons open one at a time, as each one before is done.",
     "after": [
       {
         "title": "Fly it in the weather of the day",
