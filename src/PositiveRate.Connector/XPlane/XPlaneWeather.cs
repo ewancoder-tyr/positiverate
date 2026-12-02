@@ -33,6 +33,9 @@ internal sealed class XPlaneWeather(XPlaneApi api, RunwayTracker? runways = null
     /// <summary>X-Plane says which system controls the weather: 1 is real-world weather.</summary>
     private const int SourceRealWeather = 1;
     private static readonly TimeSpan Settle = TimeSpan.FromSeconds(1);
+
+    /// <summary>Cloud appears only at X-Plane's next weather update, which X-Plane says can take up to a minute, so it is waited for longer than wind.</summary>
+    private static readonly TimeSpan CloudSettle = TimeSpan.FromSeconds(60);
     private const int Attempts = 3;
     private const double HeldWithin = 0.2;
 
@@ -115,14 +118,23 @@ internal sealed class XPlaneWeather(XPlaneApi api, RunwayTracker? runways = null
             await api.WriteAsync(SeaLevelTemperature, temperature, ct);
             await api.WriteAsync(UpdateNow, 1, ct);
 
-            await Task.Delay(Settle, ct);
-            if (await HeldAsync(windKt, turbulence, layer is not null, ct)) return Describe(windKt, windFrom, turbulence, wasReal, runway, request.WindFromRunwayDeg, layer);
+            if (await HoldsWithinAsync(layer is null ? Settle : CloudSettle, windKt, turbulence, layer is not null, ct)) return Describe(windKt, windFrom, turbulence, wasReal, runway, request.WindFromRunwayDeg, layer);
         }
 
         if ((int)await api.ReadAsync(Source, ct) == SourceRealWeather)
             throw new InvalidOperationException("X-Plane is still on real-world weather. Switch it to manual weather in X-Plane's weather settings, then try again.");
 
         throw new InvalidOperationException("X-Plane did not keep the weather it was given. Set it in X-Plane's weather settings.");
+    }
+
+    private async Task<bool> HoldsWithinAsync(TimeSpan wait, double windKt, double turbulence, bool cloud, CancellationToken ct)
+    {
+        for (var waited = TimeSpan.Zero; waited < wait; waited += Settle)
+        {
+            await Task.Delay(Settle, ct);
+            if (await HeldAsync(windKt, turbulence, cloud, ct)) return true;
+        }
+        return false;
     }
 
     /// <summary>Whether X-Plane now has the wind and rough air that were written, at the lowest layer, and is off real-world weather.</summary>
