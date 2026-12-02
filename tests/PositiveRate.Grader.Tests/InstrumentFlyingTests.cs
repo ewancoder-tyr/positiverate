@@ -97,12 +97,32 @@ public class InstrumentFlyingTests
     }
 
     [Fact]
+    public void Rolling_in_through_the_shallow_bank_is_not_graded()
+    {
+        var grade = Grade("instrument-turns", "left", new Flight().Level().Level(4)
+            .Fly(0.5, 100, 0, -4).Fly(0.5, 100, 0, -8).Fly(0.5, 100, 0, -12).Fly(57, 100, 0, -15).Level(5));
+
+        Assert.True(grade.Passed, Why(grade));
+    }
+
+    [Fact]
+    public void Overbanking_in_the_middle_of_a_turn_fails_on_the_bank()
+    {
+        var grade = Grade("instrument-turns", "left", new Flight().Level().Level(4)
+            .Fly(10, 100, 0, -15).Fly(15, 100, 0, -28).Fly(20.5, 100, 0, -15).Level(5));
+
+        Assert.False(grade.Passed);
+        Assert.Equal(CheckStatus.Fail, Check(grade, "bank-held").Status);
+        Assert.Contains("13.0", Check(grade, "bank-held").Actual);
+    }
+
+    [Fact]
     public void A_turn_the_wrong_way_never_reaches_the_roll_out()
     {
         var grade = Grade("instrument-turns", "left", HalfCircle(15));
 
         Assert.False(grade.Passed);
-        Assert.Contains("waits at turn", Why(grade));
+        Assert.Contains("waits at in", Why(grade));
     }
 
     [Fact]
@@ -148,7 +168,7 @@ public class InstrumentFlyingTests
     [Fact]
     public void Climbing_turns_each_way_pass()
     {
-        var grade = Grade("instrument-climb", "turning", new Flight().Climb().Climb(21, -15).Climb(4).Climb(6).Climb(21, 15).Climb(4));
+        var grade = Grade("instrument-climb", "turning", new Flight().Climb().Climb(22, -15).Climb(4).Climb(6).Climb(22, 15).Climb(4));
 
         Assert.True(grade.Passed, Why(grade));
     }
@@ -184,7 +204,7 @@ public class InstrumentFlyingTests
     [Fact]
     public void Descending_turns_each_way_pass()
     {
-        var grade = Grade("instrument-descent", "turning", new Flight().Descend().Descend(21, -15).Descend(4).Descend(6).Descend(21, 15).Descend(4));
+        var grade = Grade("instrument-descent", "turning", new Flight().Descend().Descend(22, -15).Descend(4).Descend(6).Descend(22, 15).Descend(4));
 
         Assert.True(grade.Passed, Why(grade));
     }

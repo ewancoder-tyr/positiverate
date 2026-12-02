@@ -1,6 +1,6 @@
 {
   "exerciseId": "pattern-legs",
-  "syllabusVersion": 2,
+  "syllabusVersion": 3,
   "aircraft": "C172",
   "focus": [
     {
@@ -228,7 +228,8 @@
           "target": "$vy",
           "limit": 7,
           "unit": " kts",
-          "scope": "hold"
+          "fromStep": "clear",
+          "step": "turn"
         },
         {
           "id": "bank",
@@ -238,7 +239,8 @@
           "category": "attitude",
           "limit": 25,
           "unit": "°",
-          "scope": "hold"
+          "fromStep": "clear",
+          "step": "turn"
         },
         {
           "id": "ball",
@@ -248,7 +250,8 @@
           "category": "attitude",
           "limit": 3,
           "unit": "°",
-          "scope": "hold"
+          "fromStep": "clear",
+          "step": "turn"
         },
         {
           "id": "turn-height",
