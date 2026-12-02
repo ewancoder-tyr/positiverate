@@ -89,7 +89,7 @@ public sealed class ProblemReportTests
 
         using var zip = new ZipArchive(new MemoryStream(await ReportAsync(school, new { description = "The Courses page is blank." })));
         Assert.Equal(["description.txt", "report.json"], zip.Entries.Select(e => e.FullName).Order());
-        Assert.Empty(Directory.GetFileSystemEntries(school.DataDir, "report-*"));
+        await NoWorkLeftAsync(school);
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public sealed class ProblemReportTests
         Assert.Equal(new Uri("https://reports.example/api/reports"), inbox.AskedAt);
         using (var zip = new ZipArchive(new MemoryStream(inbox.Body!)))
             Assert.Equal(["description.txt", "report.json"], zip.Entries.Select(e => e.FullName).Order());
-        Assert.Empty(Directory.GetFileSystemEntries(school.DataDir, "report-*"));
+        await NoWorkLeftAsync(school);
 
         inbox.Answer = HttpStatusCode.TooManyRequests;
         var refused = await school.Http.PostAsJsonAsync("/api/reports/send", new { description = "Again." });
@@ -139,6 +139,16 @@ public sealed class ProblemReportTests
             Body = await request.Content!.ReadAsByteArrayAsync(cancellationToken);
             return new HttpResponseMessage(Answer) { Content = JsonContent.Create(new { id = "kept-1" }) };
         }
+    }
+
+    /// <summary>
+    /// The report is streamed from a file that is deleted when the server closes it, which happens only after the last byte has
+    /// gone out: the client can read the whole body a moment before that, so the check waits for it.
+    /// </summary>
+    private static async Task NoWorkLeftAsync(TestSchool school)
+    {
+        for (var i = 0; i < 100 && Directory.GetFileSystemEntries(school.DataDir, "report-*").Length > 0; i++) await Task.Delay(50);
+        Assert.Empty(Directory.GetFileSystemEntries(school.DataDir, "report-*"));
     }
 
     private static async Task<byte[]> ReportAsync(TestSchool school, object request)
