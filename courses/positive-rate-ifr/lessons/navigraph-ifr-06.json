@@ -1,0 +1,51 @@
+{
+  "id": "navigraph-ifr-06",
+  "kind": "study",
+  "title": "Read and watch: RNP LPV approach",
+  "tagline": "Navigraph Academy, IFR Approaches. Text and video.",
+  "briefing": "The RNAV approach with a glidepath: how SBAS corrects the GPS and vouches for it within seconds, what the annunciations tell you, and what to do when LPV is lost. Then how the database behind every RNAV approach is kept current. The lesson here flies the approach twice: on the autopilot to minimums and a missed approach, by hand to a landing.",
+  "setup": [],
+  "standards": [],
+  "targets": [],
+  "theory": [
+    "lpv",
+    "navigation-database",
+    "gps-integrity"
+  ],
+  "study": {
+    "source": "Navigraph Academy",
+    "title": "IFR Approaches: RNP LPV Approach",
+    "links": [
+      {
+        "label": "Lesson and video",
+        "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches/l/8NqyiT/rnp-lpv-approach"
+      },
+      {
+        "label": "Pre-flight briefing",
+        "url": "https://academy.navigraph.com/courses/3noBd8/ifr-approaches/l/8NqyiT/rnp-lpv-approach/preflight",
+        "note": "Needs a Navigraph account. Their flight runs in Microsoft Flight Simulator with a G1000: read what it asks for, then fly the lesson here instead, on any panel with a WAAS GPS and at any airport with an LPV approach."
+      }
+    ],
+    "lookFor": [
+      "What LPV stands for, and how its course and glidepath compare with an ILS.",
+      "How SBAS corrects the GPS position, and how fast it warns when it can’t vouch for it.",
+      "Where the panel tells you that LPV is available, and why loading the approach does not guarantee it.",
+      "GPS and GP on the annunciator: what white and green mean.",
+      "Why the glidepath is captured from below, and what goes in the altitude selector first.",
+      "What to do when LPV is lost before the final approach fix, and after it.",
+      "What an AIRAC cycle is, how it is numbered, and what an out-of-date database means for the approach."
+    ],
+    "then": [
+      "instrument-lpv"
+    ]
+  },
+  "context": {
+    "text": "An RNAV approach with a glidepath that you may rely on, from the satellites: flown like an ILS, to minimums as low as 200 ft, at runways that have no ILS.",
+    "readMore": [
+      {
+        "label": "Aeronautical Information Manual (AIM) 1-1-18: Wide Area Augmentation System (WAAS)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      }
+    ]
+  }
+}

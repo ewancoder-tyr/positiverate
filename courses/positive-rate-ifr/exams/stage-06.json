@@ -1,0 +1,509 @@
+{
+  "id": "stage-06",
+  "title": "Exam: the LPV approach",
+  "version": 1,
+  "passPercent": 80,
+  "intro": "Twenty questions on LPV and SBAS, the annunciator and the altitude selector on a coupled approach, what to do when LPV is lost, the navigation database, and the decision at minimums. No time limit, and you can take it as often as you like.",
+  "questions": [
+    {
+      "id": "lpv-gives",
+      "topic": "LPV and SBAS",
+      "text": "What does an approach flown to LPV minimums give you that one flown to LNAV minimums does not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A course from a ground station"
+        },
+        {
+          "id": "b",
+          "text": "A glidepath you may rely on, down to a decision altitude",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "A wider course near the runway"
+        },
+        {
+          "id": "d",
+          "text": "No need to check the chart"
+        }
+      ],
+      "why": "LNAV gives a course only, and the descent is yours to plan to an MDA. LPV adds an approved glidepath from the GPS and a decision altitude, as on an ILS."
+    },
+    {
+      "id": "lpv-like-ils",
+      "topic": "LPV and SBAS",
+      "text": "On an LPV approach, how does the course needle behave as you near the runway?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps the same width all the way"
+        },
+        {
+          "id": "b",
+          "text": "It grows less sensitive, so corrections can be larger"
+        },
+        {
+          "id": "c",
+          "text": "It narrows like a localizer, so the same movement means less and less distance",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "It switches to the VOR at the final approach fix"
+        }
+      ],
+      "why": "The LPV course is built like a localizer’s: an angle that narrows toward the threshold. Corrections must shrink with it."
+    },
+    {
+      "id": "lpv-ground",
+      "topic": "LPV and SBAS",
+      "text": "A small airport has no ILS but publishes an RNAV (GPS) approach with LPV minimums of 250 ft. What does the airport need on the ground for it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A localizer antenna"
+        },
+        {
+          "id": "b",
+          "text": "A glide slope transmitter"
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the guidance comes from the GPS and SBAS satellites",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "A DME at the threshold"
+        }
+      ],
+      "why": "That is the point of LPV: ILS-like guidance with nothing installed at the airport, which is why many small fields have one."
+    },
+    {
+      "id": "why-sbas",
+      "topic": "LPV and SBAS",
+      "text": "Why can’t RAIM alone support LPV minimums?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RAIM works only en route"
+        },
+        {
+          "id": "b",
+          "text": "RAIM cannot give the accuracy and the fast integrity warning that a glidepath to 200 ft needs",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "RAIM needs a ground station at the airport"
+        },
+        {
+          "id": "d",
+          "text": "RAIM works only with the autopilot"
+        }
+      ],
+      "why": "RAIM checks consistency between satellites, good enough for LNAV. A glidepath close to the ground needs corrected positions within meters and a warning within seconds: SBAS provides both."
+    },
+    {
+      "id": "sbas-how",
+      "topic": "LPV and SBAS",
+      "text": "How does SBAS know how far off the GPS position is?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The aircraft compares the GPS with its altimeter"
+        },
+        {
+          "id": "b",
+          "text": "Ground stations at precisely surveyed places compare the GPS position with the one they know, and the corrections are sent up to geostationary satellites and broadcast back",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Each GPS satellite corrects itself"
+        },
+        {
+          "id": "d",
+          "text": "Air traffic control sends the corrections by radio"
+        }
+      ],
+      "why": "Reference stations know exactly where they are. The difference from what the GPS says becomes a correction, sent through master and uplink stations to geostationary satellites, which rebroadcast it to every receiver."
+    },
+    {
+      "id": "cold-day",
+      "topic": "LPV and SBAS",
+      "text": "On a very cold day, what happens to an LPV glidepath compared with a barometric glide path?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both are bent lower by the cold"
+        },
+        {
+          "id": "b",
+          "text": "The LPV glidepath is geometric, from the GPS, and is not bent by temperature or the altimeter setting",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The LPV glidepath is bent higher"
+        },
+        {
+          "id": "d",
+          "text": "LPV is not available below freezing"
+        }
+      ],
+      "why": "Barometric vertical guidance follows the altimeter and is distorted by temperature. LPV’s glidepath comes from the corrected position. The decision altitude is still read on the altimeter, so the setting still matters there."
+    },
+    {
+      "id": "lpv-loaded",
+      "topic": "The panel and the autopilot",
+      "text": "You load an RNAV (GPS) approach whose chart shows LPV minimums. When may you use those minimums?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As soon as the approach is loaded"
+        },
+        {
+          "id": "b",
+          "text": "When the chart shows LPV minimums"
+        },
+        {
+          "id": "c",
+          "text": "When the mode beside the needle reads LPV before the final approach fix",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "When the autopilot is engaged"
+        }
+      ],
+      "why": "Loading the approach does not guarantee LPV. Only the GPS showing LPV tells you it is giving that guidance."
+    },
+    {
+      "id": "gp-white",
+      "topic": "The panel and the autopilot",
+      "text": "After you arm the approach, GP shows in white on the G1000. What does it tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The glidepath is captured"
+        },
+        {
+          "id": "b",
+          "text": "The glidepath is armed, and not yet captured",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The glidepath has failed"
+        },
+        {
+          "id": "d",
+          "text": "The approach has downgraded to LNAV"
+        }
+      ],
+      "why": "White is armed, green is active. GP turns green when the autopilot captures the glidepath and begins following it."
+    },
+    {
+      "id": "gp-green",
+      "topic": "The panel and the autopilot",
+      "text": "What confirms that the autopilot has captured the glidepath?",
+      "options": [
+        {
+          "id": "a",
+          "text": "GP changes from white to green",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "ALT stays green throughout the descent"
+        },
+        {
+          "id": "c",
+          "text": "The selected altitude flashes"
+        },
+        {
+          "id": "d",
+          "text": "GPS is green and GP stays white"
+        }
+      ],
+      "why": "GP green means the glidepath is captured and controlling the vertical path. GPS green with GP white means it is still only armed."
+    },
+    {
+      "id": "selector-before",
+      "topic": "The panel and the autopilot",
+      "text": "Why set the final approach fix’s altitude in the altitude selector before arming the approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the glidepath steeper"
+        },
+        {
+          "id": "b",
+          "text": "So the autopilot levels there if the glidepath is never captured",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The approach cannot be loaded without it"
+        },
+        {
+          "id": "d",
+          "text": "So the minimums are called"
+        }
+      ],
+      "why": "The selector is the floor until the capture. With a lower altitude in it, an approach that never captures the glidepath keeps descending."
+    },
+    {
+      "id": "selector-after",
+      "topic": "The panel and the autopilot",
+      "text": "GP has just turned green. What goes in the altitude selector now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: leave the final approach fix’s altitude"
+        },
+        {
+          "id": "b",
+          "text": "The decision altitude"
+        },
+        {
+          "id": "c",
+          "text": "The missed approach altitude",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "The field elevation"
+        }
+      ],
+      "why": "Once captured, the glidepath is not stopped by the selector, and the go-around needs a target. Set the missed approach altitude."
+    },
+    {
+      "id": "from-below",
+      "topic": "The panel and the autopilot",
+      "text": "Why should the glidepath be captured from below?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Capturing it from above can mean a steep descent close to the ground, which the autopilot may handle badly or not at all",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "The glidepath exists only below the final approach fix altitude"
+        },
+        {
+          "id": "c",
+          "text": "From above the course needle stops working"
+        },
+        {
+          "id": "d",
+          "text": "It saves fuel"
+        }
+      ],
+      "why": "Arriving level and below lets the path come down to you, as with an ILS glide slope. From above, catching it takes an excessive rate of descent."
+    },
+    {
+      "id": "downgrade-before",
+      "topic": "When LPV is lost",
+      "text": "Before the final approach fix, the mode beside the needle changes from LPV to LNAV. What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continue to the LPV decision altitude"
+        },
+        {
+          "id": "b",
+          "text": "Use the LNAV minimums and fly it as an LNAV approach, or, without time to set that up, discontinue it",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Turn the autopilot off and on again"
+        },
+        {
+          "id": "d",
+          "text": "Descend on the glidepath anyway"
+        }
+      ],
+      "why": "After a downgrade LPV minimums are gone. Brief and fly the LNAV line, an MDA usually much higher, or leave the approach, hold, take another, or divert."
+    },
+    {
+      "id": "lost-after",
+      "topic": "When LPV is lost",
+      "text": "Past the final approach fix, in cloud, the GPS gives an integrity alert and the glidepath disappears. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continue on the course needle to the LPV decision altitude"
+        },
+        {
+          "id": "b",
+          "text": "Level off and wait for it to come back"
+        },
+        {
+          "id": "c",
+          "text": "Fly the missed approach",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Descend to the LNAV MDA by the vertical speed"
+        }
+      ],
+      "why": "An integrity alert or the loss of vertical guidance after the final approach fix calls for a missed approach, unless the runway is already in sight."
+    },
+    {
+      "id": "lnavvnav",
+      "topic": "When LPV is lost",
+      "text": "A downgrade from LPV to LNAV/VNAV before the final approach fix leaves you with what?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No vertical guidance at all"
+        },
+        {
+          "id": "b",
+          "text": "Vertical guidance still, to the LNAV/VNAV line of minimums",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The same LPV minimums"
+        },
+        {
+          "id": "d",
+          "text": "An ILS"
+        }
+      ],
+      "why": "LNAV/VNAV is another kind of approved vertical guidance, usually with a higher decision altitude than LPV. Use its own minimums."
+    },
+    {
+      "id": "at-da",
+      "topic": "Flying the approach",
+      "text": "You reach the decision altitude on an LPV approach without the required visual references. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Level off at the decision altitude until the runway appears"
+        },
+        {
+          "id": "b",
+          "text": "Keep descending as long as the glidepath is centered"
+        },
+        {
+          "id": "c",
+          "text": "Go around and fly the published missed approach",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Disconnect the autopilot and descend a little to look for the runway"
+        }
+      ],
+      "why": "A decision altitude is a decision: runway in sight to land, otherwise a go-around at once, without leveling off."
+    },
+    {
+      "id": "airac-what",
+      "topic": "The database",
+      "text": "What is an AIRAC cycle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A monthly check of the aircraft’s GPS antenna"
+        },
+        {
+          "id": "b",
+          "text": "The 28-day schedule on which aeronautical data such as procedures and fixes is changed and published",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The time the GPS needs to find its position"
+        },
+        {
+          "id": "d",
+          "text": "A cycle of maintenance for the autopilot"
+        }
+      ],
+      "why": "Procedures, fixes, and restrictions change. They are published on a fixed 28-day schedule, the same day worldwide, so databases can be kept current."
+    },
+    {
+      "id": "airac-number",
+      "topic": "The database",
+      "text": "What does AIRAC 2608 name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "August 2026"
+        },
+        {
+          "id": "b",
+          "text": "The eighth cycle of 2026",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "The 2,608th cycle since the system began"
+        },
+        {
+          "id": "d",
+          "text": "Cycle 26 of 2008"
+        }
+      ],
+      "why": "Two digits of the year, then the number of the cycle in the year. The eighth cycle need not fall in August."
+    },
+    {
+      "id": "expired",
+      "topic": "The database",
+      "text": "At start-up you see the GPS database expired last week. The airport you are going to has an RNAV (GPS) approach and an ILS. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fly the RNAV approach by hand instead of on the autopilot"
+        },
+        {
+          "id": "b",
+          "text": "Fly the RNAV approach after checking a few fixes"
+        },
+        {
+          "id": "c",
+          "text": "Plan the ILS, flown on its own radio and checked against a current chart",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "Fly the RNAV approach to LNAV minimums instead of LPV"
+        }
+      ],
+      "why": "An RNAV approach comes only from a current database. Flying it by hand does not make old data right. An approach on its own radios avoids the problem."
+    },
+    {
+      "id": "why-change",
+      "topic": "The database",
+      "text": "Why does the data behind an RNAV approach change at all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It doesn’t: once published, a procedure never changes"
+        },
+        {
+          "id": "b",
+          "text": "Magnetic variation drifts, fixes are moved or renamed, and new obstacles raise altitude restrictions",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Only because GPS satellites move"
+        },
+        {
+          "id": "d",
+          "text": "Only when the runway is repaved"
+        }
+      ],
+      "why": "The world under the procedure changes, and the procedure with it. That is why the database must be current and checked against the chart."
+    }
+  ]
+}
