@@ -125,7 +125,7 @@ const REPOSITION_NOTES: Record<string, string> = {
       </div>
       @if (pip.on() && !pip.canAsk) { <p class="small muted">Press the picture-in-picture button on the video in the corner of this page, then drag the picture over X-Plane.</p> }
       @if (control.readOnly()) { <p class="small muted">Read-only: the controls are with {{ control.holder() }}.</p> }
-      @if (weatherSet(); as w) { <p class="small muted">{{ w }}</p> }
+      @if (weather.waiting()) { <p class="small muted">Waiting for X-Plane to change the weather. Cloud can take up to a minute to appear.</p> } @else if (weatherSet(); as w) { <p class="small muted">{{ w }}</p> }
       @if (placeReached(); as p) { <p class="small muted">{{ p }}</p> }
       @if (requests.error(); as e) { <p class="problem small">{{ e }}</p> }
     </div>
@@ -141,7 +141,7 @@ export class LessonStart {
   protected readonly practice = computed(() => this.syllabus.isPractice(this.spec().exerciseId));
   private readonly partsProgress = inject(PartsProgressService);
   private readonly voice = inject(InstructorVoice);
-  private readonly weather = inject(WeatherService);
+  protected readonly weather = inject(WeatherService);
   private readonly startPlace = inject(StartPlaceService);
   protected readonly live = inject(LiveService);
   protected readonly control = inject(ControlService);

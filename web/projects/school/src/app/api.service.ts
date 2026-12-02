@@ -47,6 +47,8 @@ const SET_UP_POLL_MS = 250;
 // A new flight takes X-Plane far longer than moving the aircraft does.
 const START_PLACE_POLLS = 600;
 const SET_UP_POLLS = 60;
+/** Longer than the connector waits for X-Plane to bring in cloud, on every one of its attempts. */
+const WEATHER_POLLS = 4 * 60 * 4;
 /** The sim needs a moment to settle after the aircraft is placed, before a recording starts. */
 const SET_UP_SETTLE_MS = 1500;
 
@@ -140,7 +142,7 @@ export class ApiService {
   /** Resolves once the connector reports the weather set. The aircraft is not touched. */
   async setWeatherAndWait(exerciseId: string, partId?: string): Promise<void> {
     await sendJson<void>('POST', `${this.course}/exercises/${exerciseId}/weather${forPart(partId)}`);
-    for (let i = 0; i < SET_UP_POLLS; i++) {
+    for (let i = 0; i < WEATHER_POLLS; i++) {
       await wait(SET_UP_POLL_MS);
       const result = (await this.live()).weather;
       if (result?.ok === false) throw new Error(result.note);
