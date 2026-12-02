@@ -10,7 +10,7 @@ import { CoursesService } from '../courses.service';
 
 /**
  * The lesson that ends a stage. It is marked done like any lesson, so with locking on nobody passes a stage's end without seeing it.
- * Where the stage has an exam, the lesson is the exam until that is passed: the pass marks it done, and only then is the milestone shown.
+ * Where the stage has an exam, the lesson is the exam until that is passed or the lesson is marked done without it; only then is the milestone shown.
  */
 @Component({
   selector: 'app-milestone-lesson',
@@ -26,6 +26,7 @@ import { CoursesService } from '../courses.service';
         <p class="lede">Every lesson of stage {{ s.number }} is done. Pass the exam to complete the stage{{ next() ? ' and open the next one' : '' }}.</p>
       </header>
       <app-stage-exam [examId]="exam" />
+      <p class="more"><button type="button" title="Counts the stage as complete without a passed exam, so the next one opens." [disabled]="control.readOnly()" (click)="progress.toggle(lesson().id)">Mark as done</button></p>
     } @else {
     @if (s.left.length === 0) {
       <header class="page-head milestone">

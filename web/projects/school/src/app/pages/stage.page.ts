@@ -82,7 +82,7 @@ const FILTERS: { value: PlanKind; label: string }[] = [
                 }
                 <!-- On every row, so the kind chips line up whether or not a lesson has a rank. -->
                 @if (mastery.shown()) { <span class="rank">@if (mastery.hasLadder(e.id)) { <app-mastery-ladder compact [standing]="mastery.of(e.id)" /> }</span> }
-                <button type="button" class="check" [disabled]="locked || control.readOnly() || (!!e.exam && !progress.isDone(e.id))" [class.on]="progress.isDone(e.id)" [class.partly]="!!e.exam && exams.missedSome(e.exam)" [attr.title]="e.exam && exams.missedSome(e.exam) ? 'Passed with questions missed' : null" [attr.aria-pressed]="progress.isDone(e.id)" [attr.aria-label]="'Mark ' + e.title + ' as done'" (click)="progress.toggle(e.id)">
+                <button type="button" class="check" [disabled]="locked || control.readOnly()" [class.on]="progress.isDone(e.id)" [class.partly]="!!e.exam && exams.missedSome(e.exam)" [attr.title]="e.exam && exams.missedSome(e.exam) ? 'Passed with questions missed' : null" [attr.aria-pressed]="progress.isDone(e.id)" [attr.aria-label]="'Mark ' + e.title + ' as done'" (click)="progress.toggle(e.id)">
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>
                 </button>
               </li>

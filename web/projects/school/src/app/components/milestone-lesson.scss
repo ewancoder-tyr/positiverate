@@ -74,3 +74,19 @@ h2 {
   @include button-block;
   margin-top: 12px;
 }
+
+// Mark as done, at the foot of the exam, as on a flown lesson.
+.more {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: $rule;
+  font-size: $text-compact;
+
+  button {
+    @include link-button(var(--muted));
+
+    &:hover:not(:disabled) {
+      color: var(--amber);
+    }
+  }
+}
